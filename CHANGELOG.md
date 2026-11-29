@@ -4,7 +4,7 @@ What changed in each version of ngPost Deluxe, in more detail than the [release 
 
 Newest first.
 
-## Version 1.5 - One list and profiles (not released yet)
+## Version 1.5 - One list and profiles
 
 Goal: one place for all the posts, profiles that keep everything, and a program that is easy to move to another computer.
 
