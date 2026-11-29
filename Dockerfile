@@ -12,6 +12,10 @@
 # ---------- build ----------
 FROM ubuntu:22.04 AS build
 ENV DEBIAN_FRONTEND=noninteractive
+# the servers of Ubuntu sometimes do not answer from the build machines (GitHub): use the mirror of Azure, where
+# those machines run, and try again instead of failing
+RUN printf 'Acquire::Retries "5";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' > /etc/apt/apt.conf.d/80-retries \
+    && sed -i 's|http://archive.ubuntu.com|http://azure.archive.ubuntu.com|g; s|http://security.ubuntu.com|http://azure.archive.ubuntu.com|g' /etc/apt/sources.list
 RUN apt-get update && apt-get install -y --no-install-recommends \
         build-essential qtbase5-dev qt5-qmake libssl-dev \
     && rm -rf /var/lib/apt/lists/*
@@ -22,6 +26,10 @@ RUN qmake /src/ngPost_cmd.pro CONFIG+=release && make -j"$(nproc)" && strip ngPo
 # ---------- ParPar (fast par2 generator, public domain) ----------
 # the file is in the repository (release/libs): no download that can fail (GitHub answered 504 for hours)
 FROM ubuntu:22.04 AS parpar
+# the servers of Ubuntu sometimes do not answer from the build machines (GitHub): use the mirror of Azure, where
+# those machines run, and try again instead of failing
+RUN printf 'Acquire::Retries "5";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' > /etc/apt/apt.conf.d/80-retries \
+    && sed -i 's|http://archive.ubuntu.com|http://azure.archive.ubuntu.com|g; s|http://security.ubuntu.com|http://azure.archive.ubuntu.com|g' /etc/apt/sources.list
 RUN apt-get update && apt-get install -y --no-install-recommends xz-utils \
     && rm -rf /var/lib/apt/lists/*
 COPY release/libs/parpar-v0.4.6-linux-static-amd64.xz /parpar.xz
@@ -31,6 +39,10 @@ RUN echo "25da379e76f968608b6f24d332b93ca75e0c8a88b92a6ebbb21cbbb0d00c1f18  /par
 # ---------- runtime ----------
 FROM ubuntu:22.04
 ENV DEBIAN_FRONTEND=noninteractive
+# the servers of Ubuntu sometimes do not answer from the build machines (GitHub): use the mirror of Azure, where
+# those machines run, and try again instead of failing
+RUN printf 'Acquire::Retries "5";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' > /etc/apt/apt.conf.d/80-retries \
+    && sed -i 's|http://archive.ubuntu.com|http://azure.archive.ubuntu.com|g; s|http://security.ubuntu.com|http://azure.archive.ubuntu.com|g' /etc/apt/sources.list
 RUN apt-get update && apt-get install -y --no-install-recommends \
         libqt5core5a libqt5network5 libssl3 ca-certificates p7zip-full mediainfo \
     && rm -rf /var/lib/apt/lists/*

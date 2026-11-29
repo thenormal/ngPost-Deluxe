@@ -10,22 +10,12 @@ Legend: **Done**, **In progress**, **Not started**.
 
 | Version | Theme |
 |---|---|
+| 1.5 | One list and profiles: page Posts, complete profiles, NFO file in six styles, more notifications, export and import of the settings |
 | 1.4 | Guided and informed: Guided Post, statistics, speed limit, more history data |
 | 1.3 | Easier to use: Auto Posting redesigned, profiles, checks before posting, notifications, Help in 8 languages |
 | 1.2 | Reliability: tests, retry of failed Articles, persistent queue, colored log, Help section |
 
 Details of each version: [CHANGELOG.md](CHANGELOG.md).
-
-## Version 1.5 - One list and profiles (ready, not released yet)
-
-All the points are done and tested; the version is waiting to be published. Details: [CHANGELOG.md](CHANGELOG.md).
-
-- One list of the posts (page Posts), with priority, reordering and pause for each post
-- Complete profiles (name template, newsgroups, servers, NZB folder) and favorite newsgroups
-- NFO file in six styles, with a preview to choose
-- More notifications: email, ntfy, Gotify, Pushover and Slack
-- Export and import of the settings and the profiles
-- Watched folders remembered between restarts
 
 ## Before 1.6 - Split the biggest source file (done)
 
@@ -39,6 +29,7 @@ All the points are done and tested; the version is waiting to be published. Deta
 - **Backup servers and priority**: if a server fails, the posts continue on another one by themselves (it extends the second round of Articles, which already tries another server)
 - **Speed test for each server** and **automatic tuning** of the number of connections and of the Article size, from the measures of the speed and the latency
 - **Actions from the history**: check again, post again, write the NFO file again
+- **History colors follow the theme**: when the theme is changed while the History is open, the column Status keeps the colors of the old theme (light green on the light theme, hard to read) until the program is restarted; the colors should change at once
 
 ## Version 1.7 - Web panel and automation (not started)
 

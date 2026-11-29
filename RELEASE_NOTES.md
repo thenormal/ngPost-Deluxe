@@ -10,6 +10,7 @@ Sixth release of **ngPost Deluxe**, a revisited and redesigned version of the Us
 - **Export and import of the settings**: Settings, History and queue, or `--export_settings` and `--import_settings`. The file has the settings, profiles, favorite newsgroups, notifications chosen and, if you want, the servers. It never has passwords, tokens, notification addresses or folders of the computer; imported servers stay off until you type their password, and your old configuration is kept as `.before-import`.
 - **Watched folders are remembered**: if the program is closed while Auto Posting watches folders, the next start offers to watch them again.
 - The Auto Posting page in Watch mode now fits a 1280 px window.
+- **Less scrolling in Quick Post and Auto Posting**: the Log and the NFO card are now one line each ("▸ Log", "▸ NFO file: on, style Scene") that open with a click; the Log also opens by itself when an error arrives. They are closed at each start.
 
 ### Download
 | File | For |
