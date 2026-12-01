@@ -64,6 +64,7 @@ public:
         QString   exactBytes; //!< exact size in bytes (empty for the lines written before 1.4: bytes comes from the rounded size)
         QStringList source;  //!< the original files (empty for the lines written before 1.6)
         QString   verified;  //!< OK, OK (n posted again), MISSING (n/N), NOT CHECKED (n/N), empty: not verified
+        QDateTime lastCheck; //!< last check of the availability (invalid: never)
     };
 
     HistoryWidget(NgPost *ngPost, QWidget *parent = nullptr);
@@ -84,6 +85,11 @@ private slots:
     void onContextMenu(const QPoint &pos);
     void onExport();
     void onOpenFile();
+    void onCheckNzb(const QString &path = QString());
+
+protected:
+    void dragEnterEvent(QDragEnterEvent *e) override;
+    void dropEvent(QDropEvent *e) override;
 
 private:
     void _fillTable();
@@ -105,6 +111,7 @@ private:
     QPushButton   *_passButton;
     QPushButton   *_exportButton;
     QPushButton   *_openButton;
+    QPushButton   *_checkNzbButton;
     QLabel        *_summary;
     QTableWidget  *_table;
     QLabel        *_emptyLbl;
@@ -112,7 +119,7 @@ private:
     QStackedWidget *_views;
     StatsWidget   *_stats;
 
-    enum Column {COL_DATE = 0, COL_NAME, COL_SIZE, COL_SPEED, COL_STATUS, COL_VERIFIED, COL_FILES, COL_DURATION,
+    enum Column {COL_DATE = 0, COL_NAME, COL_SIZE, COL_SPEED, COL_STATUS, COL_VERIFIED, COL_LAST_CHECK, COL_FILES, COL_DURATION,
                  COL_ARCHIVE, COL_PASS, COL_GROUPS, COL_FROM, NB_COLUMNS};
 };
 

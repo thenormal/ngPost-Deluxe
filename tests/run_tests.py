@@ -541,6 +541,53 @@ def test_queue_resume_after_crash(work):
         stub.stop()
 
 
+def test_check_old_posts(work):
+    # --check_old: the posts of the history are checked again with a sample of their Articles; a post that
+    # disappears gets MISSING in the history and one notification, which is not sent again if it doesn't get worse
+    stub = NntpStub().start()
+    sink = HttpSink()
+    try:
+        hist = os.path.join(work, "history.csv")
+        base = "POST_HISTORY = %s\nnotify_webhook = http://127.0.0.1:%d/hook\n" % (hist, sink.port)
+        for name, seed in (("kept.bin", 61), ("gone.bin", 62)):
+            src = os.path.join(work, name)
+            make_file(src, 200_000, seed)
+            r = run_ngpost_conf([stub], work, [src], os.path.join(work, name.replace(".bin", ".nzb")), conf_extra=base + "notify_ok = off\n")
+            check(r.returncode == 0, "post failed\n" + LAST_OUTPUT)
+        n = sum(1 for a in stub.accepted.values() if a.name == "gone.bin")
+        check(n == 4, "test setup: gone.bin has %d Articles, expected 4" % n)
+        sink.requests.clear()
+        stub.lost = lambda article, nb: article.name == "gone.bin" and article.part in (1, 2)
+
+        def check_old(days):
+            cmd, env = ngpost_conf_cmd([stub], work, [], None, extra=["--check_old"],
+                                       conf_extra=base + "check_old_days = %d\ncheck_old_sample = 3\n" % days)
+            r = subprocess.run(cmd, env=env, cwd=work, capture_output=True, text=True, timeout=120)
+            return r.returncode, r.stdout + r.stderr
+        code, out = check_old(0)
+        check(code == 1, "exit code %d, expected 1 post with missing Articles\n%s" % (code, out))
+        lines = {l.split(";")[1]: l.split(";") for l in open(hist, encoding="utf-8").read().splitlines()[1:]}
+        check(lines["kept.nzb"][18] == "OK" and lines["kept.nzb"][19], "kept.nzb: %r" % lines["kept.nzb"])
+        check(lines["gone.nzb"][18] == "MISSING (2/3)" and lines["gone.nzb"][19], "gone.nzb: %r" % lines["gone.nzb"])
+        gone_ids = [m for m, a in stub.accepted.items() if a.name == "gone.bin"]
+        check(sum(stub.stats.get(m, 0) for m in gone_ids) == 3, "not a sample of 3 Articles: %r" % stub.stats)
+        import time
+        time.sleep(0.5)
+        check(len(sink.requests) == 1 and "gone.nzb" in sink.requests[0][1] and "kept.nzb" not in sink.requests[0][1],
+              "notification: %r" % sink.requests)
+
+        # checked less than 7 days ago: nothing to do
+        code, out = check_old(7)
+        check(code == 0 and "no post to check" in out, "a recent check was done again: %d\n%s" % (code, out))
+        # checked again, not worse: no new notification
+        code, out = check_old(0)
+        time.sleep(0.5)
+        check(code == 1 and len(sink.requests) == 1, "a second notification for the same missing Articles: %r" % sink.requests)
+    finally:
+        stub.stop()
+        sink.stop()
+
+
 def test_verify_crash_not_posted_again(work):
     # ngPost is killed while it waits to verify: the upload was finished, so the queue must not keep the post
     # (a restart would post everything again) and the history has it
@@ -855,7 +902,8 @@ def test_history_columns(work):
         check(lines[0] + "\n" == old, "the old line was changed: %s" % lines[0])
         check(len(lines) == 2, "expected the old line and one more, got %d" % len(lines))
         f = lines[1].split(";")
-        check(len(f) == 19, "expected 19 columns, got %d: %s" % (len(f), lines[1]))
+        check(len(f) == 20, "expected 20 columns, got %d: %s" % (len(f), lines[1]))
+        check(f[19] == "", "last check column of a new post: %r" % f[19])
         check(f[18] == "", "verified column of a post not verified: %r" % f[18])
         # column added in 1.6: the original files (to post again), '|' between the paths
         check(f[17] == os.path.abspath(src), "source column: %r" % f[17])
@@ -870,7 +918,7 @@ def test_history_columns(work):
         r = run_ngpost(stub, work, [odd], os.path.join(work, "odd.nzb"), extra=["--conf", conf])
         check(r.returncode == 0, "post with a strange name failed\n" + LAST_OUTPUT)
         f = open(hist, encoding="utf-8").read().splitlines()[-1].split(";")
-        check(len(f) == 19 and "|" not in f[17] and f[17].count("%") == 3, "escaped source: %r" % f)
+        check(len(f) == 20 and "|" not in f[17] and f[17].count("%") == 3, "escaped source: %r" % f)
         check(urllib.parse.unquote(f[17]) == os.path.abspath(odd), "decoded source: %r" % f[17])
 
         seven = shutil.which("7z")
@@ -884,7 +932,7 @@ def test_history_columns(work):
                                 extra=["--compress", "--rar_name", "colsarch", "--rar_pass", "secret"])
             check(r.returncode == 0, "compressed post failed\n" + LAST_OUTPUT)
             f = open(hist, encoding="utf-8").read().splitlines()[-1].split(";")
-            check(len(f) == 19 and f[14] == "compress+password", "options of a compressed post: %r" % f)
+            check(len(f) == 20 and f[14] == "compress+password", "options of a compressed post: %r" % f)
     finally:
         stub.stop()
 
@@ -912,7 +960,7 @@ def test_verify_ok(work):
         check(all(stub.stats.get(i) == 1 for i in ids), "not every Article was checked once: %r" % stub.stats)
         check("Verification done" in out, "no verification message\n" + out[-1500:])
         f = last_history(hist)
-        check(len(f) == 19 and f[18] == "OK", "verified column: %r" % f)
+        check(len(f) == 20 and f[18] == "OK", "verified column: %r" % f)
     finally:
         stub.stop()
 
@@ -2027,7 +2075,7 @@ TESTS = [test_single_file, test_several_files_and_folder, test_obfuscation,
          test_queue_used_by_another_ngpost, test_phase_durations, test_progress_line_has_eta, test_groups_are_cleaned,
          test_help_pages, test_latency_is_measured, test_feedback_forms,
          test_duplicate_is_skipped, test_history_columns, test_verify_ok, test_verify_missing_is_posted_again, test_verify_on_another_server,
-         test_verify_server_unreachable, test_check_nzb_command_line, test_verify_crash_not_posted_again, test_nfo_file, test_nfo_media_info, test_profiles_and_par2_default, test_post_checker_unit, test_move_posted, test_move_posted_never_overwrites,
+         test_verify_server_unreachable, test_check_nzb_command_line, test_check_old_posts, test_verify_crash_not_posted_again, test_nfo_file, test_nfo_media_info, test_profiles_and_par2_default, test_post_checker_unit, test_move_posted, test_move_posted_never_overwrites,
          test_move_posted_kept_when_articles_failed, test_move_posted_options, test_posted_mover_unit, test_notifications,
          test_notification_when_all_done, test_version_number_unit, test_post_request_unit, test_translations_compiled,
          test_speed_limiter_unit, test_speed_limit, test_process_text_unit,

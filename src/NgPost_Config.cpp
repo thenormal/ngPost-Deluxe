@@ -452,6 +452,29 @@ QString NgPost::_parseConfig(const QString &configPath)
                         _limitSpeed = (val == "on" || val == "true" || val == "1" || val == "yes");
                         _limitSpeedKey = true;
                     }
+                    else if (opt == "check_old_posts")
+                    {
+                        val = val.toLower();
+                        _checkOld = (val == "on" || val == "true" || val == "1" || val == "yes");
+                    }
+                    else if (opt == "check_old_days")
+                    {
+                        bool ok = false;
+                        int nb = val.toInt(&ok);
+                        if (ok && nb >= 0 && nb <= 365)
+                            _checkOldDays = nb;
+                        else
+                            _error(tr("check_old_days must be a number of days between 0 and 365"));
+                    }
+                    else if (opt == "check_old_sample")
+                    {
+                        bool ok = false;
+                        int nb = val.toInt(&ok);
+                        if (ok && nb >= 0)
+                            _checkOldSample = nb;
+                        else
+                            _error(tr("check_old_sample must be a number of Articles (0: all)"));
+                    }
                     else if (opt == "verify_posts")
                     {
                         val = val.toLower();
@@ -1104,6 +1127,12 @@ void NgPost::saveConfig(bool quiet)
                << "verify_tries = " << _verifyTries << "\n"
                << tr("## post again by itself what is missing, and fix the nzb (ON or OFF)") << "\n"
                << "verify_repost = " << (_verifyRepost ? "ON" : "OFF") << "\n"
+               << tr("## Availability of the old posts: check again from time to time that the posts of the history are still there") << "\n"
+               << tr("## (ON or OFF; with the window or watched folders, when nothing is posted; --check_old for one check).") << "\n"
+               << tr("## A post is checked again after check_old_days days, with check_old_sample Articles (0: all of them)") << "\n"
+               << "check_old_posts = " << (_checkOld ? "ON" : "OFF") << "\n"
+               << "check_old_days = " << _checkOldDays << "\n"
+               << "check_old_sample = " << _checkOldSample << "\n"
                << "\n"
                << tr("## Warn when a post is already in the history (same name and size): the GUI asks, the auto posting and the command line skip it (ON or OFF)") << "\n"
                << "warn_duplicates = " << (_checkDuplicates ? "ON" : "OFF") << "\n"

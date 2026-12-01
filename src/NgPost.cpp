@@ -30,6 +30,7 @@
 #include "nntp/NntpServerParams.h"
 #include "FileUploader.h"
 #include "NzbCheck.h"
+#include "AvailabilityMonitor.h"
 #ifdef __USE_HMI__
   #include "hmi/MainWindow.h"
   #include "hmi/PostingWidget.h"
@@ -228,6 +229,7 @@ const QList<QCommandLineOption> NgPost::sCmdOptions = {
     { "mediainfo_path",                       tr("path of the MediaInfo program (default: automatic)"), "mediainfo_path"},
     { "nfo_text",                             tr("text file whose content is added at the end of the NFO file"), "nfo_text"},
     { "allow_repost",                         tr("post again the files that are already in the history (by default they are skipped)")},
+    { "check_old",                            tr("check again that the old posts of the history are still on the servers (the ones not checked for check_old_days days, check_old_sample Articles each), then exit; the exit code is the number of posts with missing Articles")},
     { "verify",                               tr("once the post is uploaded, check that its Articles are on the server (servers with nzbCheck = true, else the servers of the post) and post again what is missing")},
     { "max_speed",                            tr("limit the upload speed to this number of MB/s for all the connections (0: no limit)"), "MB/s"},
 
@@ -434,6 +436,8 @@ NgPost::NgPost(int &argc, char *argv[]):
 
 NgPost::~NgPost()
 {
+    delete _availability;
+    _availability = nullptr;
 #ifdef __DEBUG__
     _log("Destuction NgPost...");
 #endif
@@ -472,6 +476,11 @@ NgPost::~NgPost()
     if (_storage)
         delete _storage;
 #endif
+}
+
+int NgPost::nbOldPostsMissing() const
+{
+    return _availability ? _availability->nbWithMissing() : 0;
 }
 
 int NgPost::nbMissingArticles() const
@@ -636,6 +645,7 @@ int NgPost::startHMI()
 #endif
     _hmi->init(this);
     _hmi->show();
+    updateAvailabilityMonitor();
     changeLanguage(_lang); // reforce lang set up...
 
     return _app->exec();
@@ -1298,6 +1308,7 @@ void NgPost::writeHistoryLine(PostingJob *job, const QString &verified)
                << _historyFieldSeparator << encodeHistoryPaths(job->originalFiles(), _historyFieldSeparator)
                // column added in 1.6: result of the verification (empty: not verified)
                << _historyFieldSeparator << verified
+               << _historyFieldSeparator // column added in 1.6: date of the last check of the availability (empty: never)
                << "\n" << MB_FLUSH;
         hist.close();
     }

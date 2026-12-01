@@ -100,6 +100,15 @@ private:
     QCheckBox      *_verifyRepostCB = nullptr;
     QLabel         *_verifyHint     = nullptr;
     void _updateVerifyWidgets();
+    // availability of the old posts (1.6)
+    QCheckBox      *_checkOldCB      = nullptr;
+    QLabel         *_checkOldDaysLbl = nullptr;
+    QSpinBox       *_checkOldDaysSB  = nullptr;
+    QLabel         *_checkOldSampleLbl = nullptr;
+    QSpinBox       *_checkOldSampleSB  = nullptr;
+    QPushButton    *_checkOldNowButton = nullptr;
+    QLabel         *_checkOldStatus  = nullptr;
+    QLabel         *_checkOldHint    = nullptr;
     QCheckBox      *_limitSpeedCB = nullptr;   //!< Settings > Upload: limit the upload speed
     QDoubleSpinBox *_maxSpeedSB = nullptr;     //!< the limit in MB/s
     QLabel         *_limitSpeedHint = nullptr;

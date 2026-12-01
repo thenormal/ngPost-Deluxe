@@ -12,6 +12,8 @@ Newest first.
 - **History**: new column **Verified** (OK, OK with the number posted again, missing, not checked) and right-click **Check again**, which asks the server for every Article of the NZB and updates the line. The line is written when the upload ends and updated after the verification, so a post closed during its verification is in the history and is not posted again at the next start
 - **`--check`**: an Article is counted as present only when the server says so; a server that can't be reached or doesn't answer gives "not checked" (it used to give "0 missing"), and the exit code counts them. With no server marked nzbCheck, the enabled servers are used (it used to wait for ever)
 - The average speed of a post no longer includes the time of its verification
+- **Check an NZB** (History page, button or NZB file dropped on the page): checks any NZB with the servers used to verify and shows the percentage still available, file by file; **Quick check** asks only 200 Articles spread over the post
+- **Availability of the old posts** (Settings > History and queue, off by default; `check_old_posts`, `check_old_days`, `check_old_sample`): once an hour, when nothing is posted, up to 10 posts of the History not checked for 7 days are checked again with a sample of 200 Articles. The result goes in the columns Verified and **Last check** (new last column of the history file); a post that starts to disappear, or gets worse, is notified (as an error). It stops when a post starts; **Check now** checks every post at once. Works with the window and with watched folders (Docker); `--check_old` checks the due posts once and exits with the number of posts with missing Articles
 
 ## Version 1.5 - One list and profiles
 

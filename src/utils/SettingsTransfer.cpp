@@ -32,6 +32,7 @@ const QSet<QString> &generalKeys()
         "gen_nfo", "nfo_in_post", "nfo_password", "nfo_media", "nfo_style", "nfo_ascii", "nfo_text",
         "limit_speed", "max_speed", "warn_duplicates", "queue",
         "verify_posts", "verify_wait", "verify_tries", "verify_repost",
+        "check_old_posts", "check_old_days", "check_old_sample",
         "groups", "group_policy", "thread", "article_size", "retry", "msg_id", "obfuscate", "nzb_rm_accents",
         "auto_close_tabs", "resume_wait", "no_resume_auto", "sock_timeout", "prepare_packing",
         "pack", "length_name", "length_pass", "rar_size", "rar_max", "keep_rar", "rar_no_root_folder",

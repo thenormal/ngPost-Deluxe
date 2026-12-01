@@ -60,6 +60,9 @@ public:
     //! the Message-IDs of an nzb (without < >); \a missingInNzb: Articles announced by the subjects but absent
     static bool readNzb(const QString &nzbPath, QStringList &msgIds, int &missingInNzb, QString &error,
                         QStringList *problems = nullptr);
+    //! one file of an nzb: its subject, its Message-IDs, the Articles announced by the subject but absent
+    struct NzbFile { QString subject; QStringList msgIds; int missingInNzb = 0; QString name() const; };
+    static bool readNzbFiles(const QString &nzbPath, QList<NzbFile> &files, QString &error);
     //! the servers used to check: the ones marked "nzbCheck" (enabled or not: a server can be used only to check),
     //! or all the enabled ones if none is marked
     static QList<NntpServerParams*> checkServers(const QList<NntpServerParams*> &servers);

@@ -155,6 +155,12 @@ QString Notifier::sendTest(const QString &appName)
     return done.isEmpty() ? tr("No notification channel is set.") : tr("Test message sent: %1 (a failure is written in the log).").arg(done.join(", "));
 }
 
+void Notifier::sendAlert(const QString &title, const QString &text)
+{
+    if (_settings.isActive() && _settings.onErrors)
+        _send(title, text);
+}
+
 void Notifier::_send(const QString &title, const QString &text)
 {
     if (_settings.tray)

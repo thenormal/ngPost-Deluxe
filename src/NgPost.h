@@ -63,6 +63,7 @@ class NzbCheck;
 class PostQueue;
 class PostList;
 struct RepostInfo;
+class AvailabilityMonitor;
 
 #define NB_ARTICLES_TO_PREPARE_PER_CONNECTION 3
 
@@ -96,6 +97,8 @@ class NgPost : public QObject, public CmdOrGuiApp
     friend class GuidedPostWidget;
     friend class StatsWidget;
     friend class HistoryWidget;
+    friend class AvailabilityMonitor;
+    friend class NzbCheckDialog;
 
 public:
     enum LOG_LEVEL {LOG_INFO = 0, LOG_PHASE, LOG_OK, LOG_WARN, LOG_DEBUG}; //!< colors of the log in the GUI
@@ -261,7 +264,12 @@ private:
     bool        _verifyPosts  = false; //!< check that the Articles are on the server once a post is uploaded (key "verify_posts", --verify)
     int         _verifyWait   = 30;    //!< seconds before the check, and between the tries (key "verify_wait")
     int         _verifyTries  = 3;     //!< times a missing Article is looked for before it is declared missing (key "verify_tries")
-    bool        _verifyRepost = true;  //!< post again by itself what is missing (key "verify_repost")
+    bool        _verifyRepost = true;
+    bool        _checkOld     = false; //!< check again the old posts from time to time (key "check_old_posts")
+    int         _checkOldDays = 7;     //!< days between two checks of the same post (key "check_old_days")
+    int         _checkOldSample = 200; //!< Articles asked for each post, 0: all (key "check_old_sample")
+    bool        _checkOldOnce = false; //!< (command line --check_old) one pass, then exit
+    AvailabilityMonitor *_availability = nullptr;  //!< post again by itself what is missing (key "verify_repost")
     bool        _checkDuplicates = true; //!< warn (GUI) / skip (auto, command line) a post already in the history (key "warn_duplicates", --allow_repost turns it off)
     bool        _limitSpeed = false;     //!< limit the upload speed of all the posts (key "limit_speed", --max_speed)
     double      _maxSpeed   = 10.;       //!< the limit in MB/s (1 MB = 1024 KB, like the speeds shown) (key "max_speed")
@@ -463,6 +471,15 @@ public:
     //! changes the column "verified" of a line of the history (the line of \a nzbPath written at \a date,
     //! or its last line if \a date is empty); \a value gets the old value. False if the line is not found
     bool setHistoryVerified(const QString &nzbPath, const QString &date, const std::function<QString(const QString &)> &value);
+    //! result of a check and its date (columns "verified" and "last check")
+    bool setHistoryCheck(const QString &nzbPath, const QString &date, const QString &verified, const QString &checkDate);
+    bool updateHistoryLine(const QString &nzbPath, const QString &date, const std::function<void(QStringList &)> &edit);
+    void historyChangedOutside(); //!< (GUI) the History page reads the file again
+    //! columns of the history file
+    static constexpr int HISTORY_COL_DATE = 0, HISTORY_COL_NAME = 1, HISTORY_COL_STATUS = 8, HISTORY_COL_NZB = 11,
+                         HISTORY_COL_SOURCE = 17, HISTORY_COL_VERIFIED = 18, HISTORY_COL_LAST_CHECK = 19;
+    AvailabilityMonitor *availability();    //!< the check of the old posts (created when needed)
+    void updateAvailabilityMonitor();       //!< starts or stops the checks from time to time (option check_old_posts)
     static QStringList decodeHistoryPaths(const QString &field);
 
     QString historyProfile(const PostingJob *job) const; //!< options of the post as keys that are not translated: compress, password, par2:10, keep (or none)
@@ -573,6 +590,8 @@ public:
 
     inline bool nzbCheck() const;
     int nbMissingArticles() const;
+    bool checkOldOnce() const { return _checkOldOnce; }
+    int  nbOldPostsMissing() const; //!< (--check_old) posts with missing Articles
 
     inline QString par2ProgramName() const;
     inline bool useParPar() const;

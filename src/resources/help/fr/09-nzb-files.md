@@ -18,6 +18,8 @@ En ligne de commande, `--check` vérifie que les articles d'un NZB sont toujours
 
 Dans l'**Historique**, clic droit sur un post puis **Vérifier à nouveau** : la même vérification, avec les serveurs cochés **utiliser pour vérifier** (ou les serveurs activés) ; le résultat va dans la colonne **Vérifié**.
 
+Dans la page **Historique**, le bouton **Vérifier un NZB...** (ou un fichier NZB déposé sur la page) ouvre une fenêtre qui vérifie n'importe quel NZB, le vôtre ou non : combien d'articles sont encore là, fichier par fichier. **Vérification rapide** n'interroge que 200 articles répartis sur le post : beaucoup plus rapide, le pourcentage est alors une estimation.
+
 ## Historique
 
 La page **Historique** liste vos téléversements passés (date, nom, taille, vitesse, archive, mot de passe, groupes). Vous pouvez désactiver l'historique dans les Paramètres. Le mot de passe est enregistré en clair.
@@ -29,6 +31,12 @@ La colonne **Vérifié** montre le résultat de la [vérification](07-failed-art
 ### Envois déjà dans l'historique
 
 Avant qu'un envoi ne démarre, ngPost cherche dans l'historique un envoi réussi ayant le même nom de NZB et la même taille totale de fichiers. Dans **Post Rapide**, une fenêtre demande s'il faut le reposter (**Poster quand même** ou **Annuler**). Dans **Post Auto** et en ligne de commande, l'envoi est ignoré et une ligne du journal l'indique. Pour le poster malgré tout, utilisez l'option `--allow_repost` ou désactivez l'avertissement dans **Paramètres**, catégorie **Historique et file d'attente** (carte Historique des téléversements). La vérification demande que l'historique soit activé, et elle ne regarde que le nom et la taille : un dossier renommé n'est pas reconnu.
+
+## Disponibilité des anciens posts
+
+Dans **Paramètres**, catégorie **Historique et file d'attente**, carte **Disponibilité des anciens posts**, activez **Vérifier de temps en temps que les anciens posts sont toujours sur les serveurs**. Une fois par heure, quand rien n'est posté, ngPost revérifie jusqu'à 10 posts de l'Historique non vérifiés depuis 7 jours (modifiable), avec un échantillon de 200 articles chacun (0 : tous), avec les serveurs cochés **utiliser pour vérifier** (sinon les serveurs activés). Le résultat va dans les colonnes **Vérifié** et **Dernière vérification** de l'Historique. Un post qui commence à disparaître, ou perd d'autres articles, est écrit dans le journal et notifié si les notifications d'erreurs sont actives. La vérification s'arrête dès qu'un post commence. **Vérifier maintenant** vérifie tout de suite tous les posts de l'Historique.
+
+Cela fonctionne quand la fenêtre est ouverte, ou avec des dossiers surveillés (Docker). En ligne de commande, `--check_old` vérifie une fois les posts dus et quitte (pour une tâche planifiée).
 
 ## Fichier NFO
 

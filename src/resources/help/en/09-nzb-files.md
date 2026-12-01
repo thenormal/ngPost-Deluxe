@@ -18,6 +18,8 @@ On the command line, `--check` verifies that the articles of an NZB are still av
 
 In the **History**, right click on a post and choose **Check again**: the same check, with the servers marked **use to verify** (or the enabled servers); the result goes in the column **Verified**.
 
+In the **History** page, the button **Check an NZB...** (or an NZB file dropped on the page) opens a window that checks any NZB, yours or not: how many articles are still there, file by file. **Quick check** asks only 200 articles spread over the post: much faster, the percentage is then an estimate.
+
 ## History
 
 The **History** page lists your past uploads (date, name, size, speed, archive, password, groups). You can turn the history off in Settings. The password is saved in clear text.
@@ -29,6 +31,12 @@ The column **Verified** shows the result of the [verification](07-failed-article
 ### Posts already in the history
 
 Before a post starts, ngPost looks in the history for a successful post with the same NZB name and the same total size of the files. In **Quick Post** a window asks whether to post it again (**Post anyway** or **Cancel**). In **Auto Posting** and on the command line the post is skipped and a line in the log says so. To post it again anyway, use the option `--allow_repost` or turn the warning off in **Settings**, category **History and queue** (card History of the uploads). The check needs the history to be on, and it only looks at the name and the size: a renamed folder is not recognised.
+
+## Availability of the old posts
+
+In **Settings**, category **History and queue**, card **Availability of the old posts**, turn on **Check again from time to time that the old posts are still on the servers**. Once an hour, when nothing is being posted, ngPost checks again up to 10 posts of the History that were not checked for 7 days (can be changed), with a sample of 200 articles each (0: all of them), using the servers marked **use to verify** (else the enabled servers). The result goes in the columns **Verified** and **Last check** of the History. A post that starts to disappear, or loses more articles, is written in the log and notified if the notifications of errors are on. The check stops as soon as a post starts. **Check now** checks every post of the History at once.
+
+It works while the window is open, or with watched folders (Docker). On the command line, `--check_old` checks the posts that are due once and exits (for a scheduled task).
 
 ## NFO file
 
