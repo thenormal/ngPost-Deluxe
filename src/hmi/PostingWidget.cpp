@@ -1040,6 +1040,18 @@ bool PostingWidget::isEmptyAndIdle() const
     return _ui->filesList->count() == 0;
 }
 
+void PostingWidget::addPaths(const QStringList &paths)
+{
+    for (const QString &path : paths)
+    {
+        QFileInfo fi(path);
+        if (!path.trimmed().isEmpty())
+            addPath(fi.absoluteFilePath(), _ui->filesList->count(), fi.isDir());
+    }
+    _updateReleaseInfo();
+    _updateSummary();
+}
+
 void PostingWidget::applyRequest(const PostRequest &request)
 {
     // the profile first: a random name is only made while the name of the archive is empty (the files fill it)

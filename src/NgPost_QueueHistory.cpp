@@ -17,6 +17,7 @@
 //
 //========================================================================
 
+#include <QUrl>
 #include "NgPost.h"
 #include "utils/SpeedLimiter.h"
 #include "utils/PostedMover.h"
@@ -76,7 +77,41 @@ QStringList NgPost::historyHeader()
 {
     return {tr("date"), tr("nzb name"), tr("size"), tr("avg. speed"), tr("archive name"), tr("archive pass"),
             tr("groups"), tr("from"), tr("status"), tr("files"), tr("duration"), tr("nzb file"), tr("input size"),
-            tr("servers"), tr("options"), tr("kind"), tr("bytes")};
+            tr("servers"), tr("options"), tr("kind"), tr("bytes"), tr("source")};
+}
+
+QString NgPost::encodeHistoryPaths(const QFileInfoList &files, const QString &fieldSeparator)
+{
+    QStringList paths;
+    for (const QFileInfo &fi : files)
+        paths << fi.absoluteFilePath();
+    return encodeHistoryPaths(paths, fieldSeparator);
+}
+
+QString NgPost::encodeHistoryPaths(const QStringList &files, const QString &fieldSeparator)
+{
+    QStringList paths;
+    for (const QString &path : files)
+    {
+        QString out;
+        for (const QChar &c : path)
+        {
+            if (c == '%' || c == '|' || c == '\n' || c == '\r' || fieldSeparator.contains(c))
+                out += QString::fromLatin1(QUrl::toPercentEncoding(QString(c)));
+            else
+                out += c;
+        }
+        paths << out;
+    }
+    return paths.join('|');
+}
+
+QStringList NgPost::decodeHistoryPaths(const QString &field)
+{
+    QStringList paths;
+    for (const QString &part : field.trimmed().split('|', QString::SkipEmptyParts))
+        paths << QUrl::fromPercentEncoding(part.toUtf8());
+    return paths;
 }
 
 QString NgPost::historyProfile(const PostingJob *job) const

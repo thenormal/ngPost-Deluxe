@@ -95,6 +95,7 @@ class NgPost : public QObject, public CmdOrGuiApp
     friend class AboutNgPost;
     friend class GuidedPostWidget;
     friend class StatsWidget;
+    friend class HistoryWidget;
 
 public:
     enum LOG_LEVEL {LOG_INFO = 0, LOG_PHASE, LOG_OK, LOG_WARN, LOG_DEBUG}; //!< colors of the log in the GUI
@@ -449,6 +450,12 @@ public:
     QString historyFile() const;  //!< history file used (explicit POST_HISTORY or ngPost_history.csv next to the config), empty if off
     inline QString historyFieldSeparator() const { return _historyFieldSeparator; }
     static QStringList historyHeader();
+    //! the original files of a post as one field of the history file: '|' between the paths, and '%', '|', the
+    //! field separator and the line breaks written as %XX (a path can have any of them)
+    static QString encodeHistoryPaths(const QFileInfoList &files, const QString &fieldSeparator);
+    static QString encodeHistoryPaths(const QStringList &files, const QString &fieldSeparator);
+    static QStringList decodeHistoryPaths(const QString &field);
+
     QString historyProfile(const PostingJob *job) const; //!< options of the post as keys that are not translated: compress, password, par2:10, keep (or none)
     QString historyKind(const PostingJob *job) const;    //!< how it was posted: quick, choose, scan, watch (Auto Posting page) or cli
     //! date of the post already in the history with this nzb name and these input files (empty if none, or if the check is off)

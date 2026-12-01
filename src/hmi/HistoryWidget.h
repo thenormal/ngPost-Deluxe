@@ -24,6 +24,7 @@
 #include <QWidget>
 #include <QDateTime>
 #include <QList>
+#include <QStringList>
 
 class NgPost;
 class QTableWidget;
@@ -61,15 +62,20 @@ public:
         QString   options;   //!< compress, password, par2:10, keep or none (empty for the lines written before 1.4)
         QString   kind;      //!< quick, choose, scan, watch or cli (empty for the lines written before 1.4)
         QString   exactBytes; //!< exact size in bytes (empty for the lines written before 1.4: bytes comes from the rounded size)
+        QStringList source;  //!< the original files (empty for the lines written before 1.6)
     };
 
     HistoryWidget(NgPost *ngPost, QWidget *parent = nullptr);
 
     void reload();       //!< read the history file again
     void retranslate();
+    void refreshColors(); //!< the theme changed: the colors of the Status column follow it
 
     static double parseSize(const QString &str);  //!< "12.34 MB" => bytes
     static double parseSpeed(const QString &str); //!< "62.45 MB/s" => bytes per second
+
+signals:
+    void postAgain(const QStringList &paths); //!< "Post again": the files of an entry go to Quick Post
 
 private slots:
     void onFilter();
@@ -80,6 +86,7 @@ private slots:
 
 private:
     void _fillTable();
+    void _writeNfoAgain(const Entry &entry);
     QList<int> _visibleEntries() const;
     const Entry *_entryAt(int row) const;
 

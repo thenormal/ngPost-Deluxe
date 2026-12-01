@@ -7,6 +7,7 @@ import glob
 import hashlib
 import shutil
 import os
+import urllib.parse
 import subprocess
 import sys
 import tempfile
@@ -822,11 +823,22 @@ def test_history_columns(work):
         check(lines[0] + "\n" == old, "the old line was changed: %s" % lines[0])
         check(len(lines) == 2, "expected the old line and one more, got %d" % len(lines))
         f = lines[1].split(";")
-        check(len(f) == 17, "expected 17 columns, got %d: %s" % (len(f), lines[1]))
+        check(len(f) == 18, "expected 18 columns, got %d: %s" % (len(f), lines[1]))
+        # column added in 1.6: the original files (to post again), '|' between the paths
+        check(f[17] == os.path.abspath(src), "source column: %r" % f[17])
         check(f[16].isdigit() and int(f[16]) >= 150_000, "bytes column: %r" % f[16])
         check(f[13] == "127.0.0.1", "servers column: %r" % f[13])
         check(f[14] == "none", "options column: %r" % f[14])
         check(f[15] == "cli", "kind column: %r" % f[15])
+
+        # a path with the separators in it stays one field and can be read back
+        odd = os.path.join(work, "od;d|na%me.bin")
+        make_file(odd, 100_000, 33)
+        r = run_ngpost(stub, work, [odd], os.path.join(work, "odd.nzb"), extra=["--conf", conf])
+        check(r.returncode == 0, "post with a strange name failed\n" + LAST_OUTPUT)
+        f = open(hist, encoding="utf-8").read().splitlines()[-1].split(";")
+        check(len(f) == 18 and "|" not in f[17] and f[17].count("%") == 3, "escaped source: %r" % f)
+        check(urllib.parse.unquote(f[17]) == os.path.abspath(odd), "decoded source: %r" % f[17])
 
         seven = shutil.which("7z")
         if seven:  # a compressed post with a password
@@ -839,7 +851,7 @@ def test_history_columns(work):
                                 extra=["--compress", "--rar_name", "colsarch", "--rar_pass", "secret"])
             check(r.returncode == 0, "compressed post failed\n" + LAST_OUTPUT)
             f = open(hist, encoding="utf-8").read().splitlines()[-1].split(";")
-            check(len(f) == 17 and f[14] == "compress+password", "options of a compressed post: %r" % f)
+            check(len(f) == 18 and f[14] == "compress+password", "options of a compressed post: %r" % f)
     finally:
         stub.stop()
 

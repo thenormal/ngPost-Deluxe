@@ -1147,6 +1147,34 @@ Elke voltooide post verschijnt hier.</translation>
         <translation>De NZB-map openen</translation>
     </message>
     <message>
+        <source>Post again</source>
+        <translation>Opnieuw posten</translation>
+    </message>
+    <message>
+        <source>Write the NFO file again</source>
+        <translation>NFO-bestand opnieuw schrijven</translation>
+    </message>
+    <message>
+        <source>Posts made before version 1.6 don&apos;t remember their files</source>
+        <translation>Posts van vóór versie 1.6 onthouden hun bestanden niet</translation>
+    </message>
+    <message>
+        <source>These files or folders are not there any more:
+
+%1</source>
+        <translation>Deze bestanden of mappen bestaan niet meer:
+
+%1</translation>
+    </message>
+    <message>
+        <source>NFO file written: %1</source>
+        <translation>NFO-bestand geschreven: %1</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t write the NFO file</source>
+        <translation>Het NFO-bestand kon niet worden geschreven</translation>
+    </message>
+    <message>
         <location filename="../hmi/HistoryWidget.cpp" line="425"/>
         <source>NZB folder</source>
         <translation>NZB-map</translation>
@@ -3803,6 +3831,10 @@ Gebruik --par2_pct of stel PAR2_PCT of PAR2_ARGS in het configuratiebestand in.<
     <message>
         <source>bytes</source>
         <translation>bytes</translation>
+    </message>
+    <message>
+        <source>source</source>
+        <translation>bron</translation>
     </message>
     <message>
         <source>limit the upload speed to this number of MB/s for all the connections (0: no limit)</source>

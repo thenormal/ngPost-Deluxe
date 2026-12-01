@@ -125,6 +125,7 @@ public:
     int postFiles(bool updateMainParams);
 
     bool isEmptyAndIdle() const; //!< nothing in the list
+    void addPaths(const QStringList &paths); //!< adds files and folders to the list (History: Post again)
     void applyRequest(const PostRequest &request); //!< files and options of a Guided Post (one release)
     int  startFromRequest(); //!< posts like the button (checks, items already posted...); id of the post, -1 if nothing started
 

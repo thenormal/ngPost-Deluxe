@@ -47,6 +47,9 @@
 #include <QSaveFile>
 #include <QMessageBox>
 #include <QRegularExpression>
+#include <QDirIterator>
+#include "utils/NfoWriter.h"
+#include <algorithm>
 
 static const int sSortRole  = Qt::UserRole + 1;
 static const int sEntryRole = Qt::UserRole + 2;
@@ -320,6 +323,7 @@ void HistoryWidget::reload()
             e.options   = f.value(14).trimmed();
             e.kind      = f.value(15).trimmed();
             e.exactBytes = f.value(16).trimmed();
+            e.source     = NgPost::decodeHistoryPaths(f.value(17));
             bool exactOk = false;
             const double exact = e.exactBytes.toDouble(&exactOk);
             if (exactOk && exact > 0)
@@ -456,6 +460,11 @@ const HistoryWidget::Entry *HistoryWidget::_entryAt(int row) const
     return idx >= 0 && idx < _entries.size() ? &_entries.at(idx) : nullptr;
 }
 
+void HistoryWidget::refreshColors()
+{
+    _fillTable();
+}
+
 void HistoryWidget::onFilter()
 {
     _fillTable();
@@ -483,6 +492,17 @@ void HistoryWidget::onContextMenu(const QPoint &pos)
     copyArchive->setEnabled(!entry.archive.isEmpty());
     menu.addSeparator();
     QAction *openFolder = menu.addAction(tr("Open the NZB folder"));
+    menu.addSeparator();
+    QAction *actPostAgain = menu.addAction(tr("Post again"));
+    actPostAgain->setEnabled(!entry.source.isEmpty());
+    QAction *nfoAgain = menu.addAction(tr("Write the NFO file again"));
+    nfoAgain->setEnabled(!entry.source.isEmpty() && !entry.nzbPath.isEmpty());
+    if (entry.source.isEmpty())
+    {
+        const QString why = tr("Posts made before version 1.6 don't remember their files");
+        actPostAgain->setToolTip(why);
+        nfoAgain->setToolTip(why);
+    }
 
     QAction *res = menu.exec(_table->viewport()->mapToGlobal(pos));
     if (res == copyPass)
@@ -491,6 +511,22 @@ void HistoryWidget::onContextMenu(const QPoint &pos)
         QApplication::clipboard()->setText(entry.name);
     else if (res == copyArchive)
         QApplication::clipboard()->setText(entry.archive);
+    else if (res == actPostAgain)
+    {
+        QStringList missing;
+        for (const QString &p : entry.source)
+            if (!QFileInfo::exists(p))
+                missing << QDir::toNativeSeparators(p);
+        if (!missing.isEmpty())
+        {
+            QMessageBox::warning(this, tr("Post again"),
+                                 tr("These files or folders are not there any more:\n\n%1").arg(missing.join("\n")));
+            return;
+        }
+        emit postAgain(entry.source);
+    }
+    else if (res == nfoAgain)
+        _writeNfoAgain(entry);
     else if (res == openFolder)
     {
         QString folder;
@@ -503,6 +539,76 @@ void HistoryWidget::onContextMenu(const QPoint &pos)
         else
             QMessageBox::information(this, tr("NZB folder"), tr("The folder of this NZB was not found."));
     }
+}
+
+//! rebuilds the NFO file of an entry from what the history knows, next to its NZB, with the style chosen now
+void HistoryWidget::_writeNfoAgain(const Entry &entry)
+{
+    const QString nzb = QDir::fromNativeSeparators(entry.nzbPath);
+    if (!QFileInfo(nzb).absoluteDir().exists())
+    {
+        QMessageBox::warning(this, tr("Write the NFO file again"), tr("The folder of this NZB was not found."));
+        return;
+    }
+    NfoWriter::NfoInfo info;
+    info.postName   = QFileInfo(nzb).completeBaseName();
+    info.appName    = _ngPost->appName();
+    info.appVersion = NgPost::versionLabel();
+    info.date       = entry.date;
+    QStringList missing;
+    for (const QString &p : entry.source)
+    {
+        QFileInfo fi(p);
+        if (!fi.exists())
+        {
+            missing << QDir::toNativeSeparators(p);
+            continue;
+        }
+        if (fi.isDir())
+        {
+            QDir base(fi.absoluteFilePath());
+            QDirIterator it(base.absolutePath(), QDir::Files|QDir::NoDotAndDotDot, QDirIterator::Subdirectories);
+            QList<NfoWriter::File> found;
+            while (it.hasNext())
+            {
+                it.next();
+                found.append({fi.fileName() + "/" + base.relativeFilePath(it.filePath()), it.fileInfo().size()});
+            }
+            std::sort(found.begin(), found.end(), [](const NfoWriter::File &a, const NfoWriter::File &b){ return a.name < b.name; });
+            info.files += found;
+        }
+        else
+            info.files.append({fi.fileName(), fi.size()});
+    }
+    if (!missing.isEmpty())
+    {
+        QMessageBox::warning(this, tr("Write the NFO file again"),
+                             tr("These files or folders are not there any more:\n\n%1").arg(missing.join("\n")));
+        return;
+    }
+    const QStringList opts = entry.options.split('+', QString::SkipEmptyParts);
+    info.compressed = opts.contains("compress");
+    info.archiveFormat = QFileInfo(_ngPost->_rarPath).completeBaseName().toLower().startsWith("7z") ? "7z" : "RAR";
+    for (const QString &o : opts)
+        if (o.startsWith("par2:"))
+        {
+            info.par2    = true;
+            info.par2Pct = o.mid(5).toUInt();
+        }
+    info.uploadedSize = static_cast<qint64>(entry.bytes);
+    if (_ngPost->_nfoPassword && opts.contains("password"))
+        info.password = entry.pass;
+    info.freeText = _ngPost->_nfoText;
+    info.style    = NfoWriter::styleFromKey(_ngPost->_nfoStyle);
+    info.ascii    = _ngPost->_nfoAscii;
+
+    QFileInfo nzbInfo(nzb);
+    QSaveFile file(QString("%1/%2.nfo").arg(nzbInfo.absolutePath(), nzbInfo.completeBaseName()));
+    if (file.open(QIODevice::WriteOnly) && file.write(NfoWriter::encode(NfoWriter::build(info))) >= 0 && file.commit())
+        QMessageBox::information(this, tr("Write the NFO file again"),
+                                 tr("NFO file written: %1").arg(QDir::toNativeSeparators(QFileInfo(file.fileName()).absoluteFilePath())));
+    else
+        QMessageBox::warning(this, tr("Write the NFO file again"), tr("Couldn't write the NFO file"));
 }
 
 void HistoryWidget::onExport()
@@ -531,7 +637,8 @@ void HistoryWidget::onExport()
                << sep << e->archive << sep << e->pass << sep << e->groups << sep << e->from << sep << e->status
                << sep << (e->nbFiles >= 0 ? QString::number(e->nbFiles) : QString()) << sep << e->duration
                << sep << e->nzbPath << sep << e->inputSize
-               << sep << e->servers << sep << e->options << sep << e->kind << sep << e->exactBytes << "\n";
+               << sep << e->servers << sep << e->options << sep << e->kind << sep << e->exactBytes
+               << sep << NgPost::encodeHistoryPaths(e->source, sep) << "\n";
     }
     stream.flush();
     if (!file.commit())

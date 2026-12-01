@@ -1144,6 +1144,34 @@ Cada post terminado aparecerá aqui.</translation>
         <translation>Abrir a pasta do NZB</translation>
     </message>
     <message>
+        <source>Post again</source>
+        <translation>Publicar novamente</translation>
+    </message>
+    <message>
+        <source>Write the NFO file again</source>
+        <translation>Escrever o arquivo NFO novamente</translation>
+    </message>
+    <message>
+        <source>Posts made before version 1.6 don&apos;t remember their files</source>
+        <translation>As publicações anteriores à versão 1.6 não guardam os seus arquivos</translation>
+    </message>
+    <message>
+        <source>These files or folders are not there any more:
+
+%1</source>
+        <translation>Estes arquivos ou pastas já não existem:
+
+%1</translation>
+    </message>
+    <message>
+        <source>NFO file written: %1</source>
+        <translation>Arquivo NFO escrito: %1</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t write the NFO file</source>
+        <translation>Não foi possível escrever o arquivo NFO</translation>
+    </message>
+    <message>
         <location filename="../hmi/HistoryWidget.cpp" line="425"/>
         <source>NZB folder</source>
         <translation>Pasta NZB</translation>
@@ -3797,6 +3825,10 @@ OU use --par2_pct ou coloque PAR2_PCT ou PAR2_ARGS na configuração de arquivo.
     <message>
         <source>bytes</source>
         <translation>bytes</translation>
+    </message>
+    <message>
+        <source>source</source>
+        <translation>origem</translation>
     </message>
     <message>
         <source>limit the upload speed to this number of MB/s for all the connections (0: no limit)</source>

@@ -198,6 +198,11 @@ void MainWindow::init(NgPost *ngPost)
     QWidget *placeholder = _pages->widget(PAGE_HISTORY);
     _pages->insertWidget(PAGE_HISTORY, _history);
     _pages->removeWidget(placeholder);
+    // "Post again" in the history: the files go to Quick Post, to check them and press Post
+    connect(_history, &HistoryWidget::postAgain, this, [this](const QStringList &paths) {
+        _navButtons[NAV_QUICK]->click();
+        _quickJobTab->addPaths(paths);
+    });
     placeholder->deleteLater();
     // help page (offline pages embedded in the program)
     _help = new HelpWidget(_pages);
@@ -2178,6 +2183,8 @@ void MainWindow::onThemeApplied()
 {
     if (!_pages || !_ngPost)
         return;
+    if (_history)
+        _history->refreshColors();
     bool dark = _ngPost->isDarkTheme();
     QColor normal  = dark ? QColor("#d6d6d6") : QColor("#3b3b3b");
     QColor checked = dark ? QColor("#4cc2ff") : QColor("#0067c0");
