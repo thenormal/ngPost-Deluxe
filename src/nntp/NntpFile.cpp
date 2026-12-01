@@ -18,6 +18,7 @@
 //========================================================================
 
 #include "NntpFile.h"
+#include <QMap>
 #include "PostingJob.h"
 #include "NgPost.h"
 #include "NntpArticle.h"
@@ -148,12 +149,21 @@ void NntpFile::writeToNZB(QTextStream &stream, const QString &from)
         stream << tab << tab << "</groups>\n";
 
         stream << tab << tab << "<segments>\n";
+        // (continued post) the Articles posted before the stop come with the new ones, in the order of the parts
+        QMap<uint, QPair<qint64, QString>> segments;
+        for (auto it = _resumed.cbegin(); it != _resumed.cend(); ++it)
+        {
+            const qint64 pos = static_cast<qint64>(it.key() - 1) * _resumedArticleSize;
+            segments.insert(it.key(), qMakePair(qMin(_resumedArticleSize, _file.size() - pos), it.value()));
+        }
         for (NntpArticle *article : _articles)
+            segments.insert(article->_part, qMakePair(static_cast<qint64>(article->_fileBytes), article->_msgId));
+        for (auto it = segments.cbegin(); it != segments.cend(); ++it)
         {
             stream << tab << tab << tab << "<segment"
-                   << " bytes=\""  << article->_fileBytes << "\""
-                   << " number=\"" << article->_part << "\">"
-                   << article->_msgId
+                   << " bytes=\""  << it.value().first << "\""
+                   << " number=\"" << it.key() << "\">"
+                   << it.value().second
                    << "</segment>\n";
         }
         stream << tab << tab << "</segments>\n";
@@ -161,6 +171,26 @@ void NntpFile::writeToNZB(QTextStream &stream, const QString &from)
 
         stream << tab << "</file>\n" << MB_FLUSH;
     }
+}
+
+void NntpFile::setResumed(const QHash<uint, QString> &posted, qint64 articleSize)
+{
+    _resumed = posted;
+    _resumedArticleSize = articleSize;
+    _isResume = true;
+    _repostParts.clear();
+    const qint64 size = _file.size();
+    for (uint part = 1; part <= _nbAticles; ++part)
+    {
+        if (_resumed.contains(part))
+            continue;
+        RepostPart p;
+        p.part  = part;
+        p.pos   = static_cast<qint64>(part - 1) * articleSize;
+        p.bytes = qMin(articleSize, size - p.pos);
+        _repostParts.append(p);
+    }
+    _nbExpected = static_cast<uint>(_repostParts.size());
 }
 
 bool NntpFile::collectRepost(RepostFile &out) const
@@ -205,6 +235,15 @@ bool NntpFile::collectPosted(RepostFile &out) const
     out.size       = current.size();
     out.mtimeMs    = current.lastModified().toMSecsSinceEpoch();
     out.parts.clear();
+    for (auto it = _resumed.cbegin(); it != _resumed.cend(); ++it)
+    {
+        RepostPart part;
+        part.part     = it.key();
+        part.pos      = static_cast<qint64>(it.key() - 1) * _resumedArticleSize;
+        part.bytes    = qMin(_resumedArticleSize, out.size - part.pos);
+        part.oldMsgId = it.value();
+        out.parts.append(part);
+    }
     for (const NntpArticle *article : _articles)
     {
         if (_posted.contains(article->_part) && !article->_msgId.isEmpty())
@@ -222,6 +261,8 @@ bool NntpFile::collectPosted(RepostFile &out) const
 
 void NntpFile::postedMsgIds(QHash<uint, QString> &out) const
 {
+    for (auto it = _resumed.cbegin(); it != _resumed.cend(); ++it)
+        out.insert(it.key(), it.value());
     for (const NntpArticle *article : _articles)
     {
         if (_posted.contains(article->_part))
@@ -238,6 +279,8 @@ QString NntpFile::missingArticles() const
 
     allArticles.subtract(_posted);
     allArticles.subtract(_failed);
+    for (auto it = _resumed.cbegin(); it != _resumed.cend(); ++it)
+        allArticles.remove(it.key());
 
     if (allArticles.isEmpty())
         return QString();

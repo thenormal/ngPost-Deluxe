@@ -9,6 +9,7 @@ Um servidor é o seu fornecedor de Usenet. Pode introduzir vários: as publicaç
 - **Utilizador** e **Palavra-passe**: a sua conta.
 - **Ligações**: quantas ligações são abertas em paralelo. Mais ligações podem ser mais rápidas, mas o seu fornecedor tem um limite (muitas vezes de 20 a 50). Passar o limite provoca erros.
 - **usar para verificar**: o servidor é consultado para [verificar as publicações](07-failed-articles.md) e os ficheiros NZB. Escolha um servidor de outro fornecedor; desative-o se só deve verificar (assim não é usado para o upload).
+- **reserva**: o servidor não é usado no início de uma publicação. Se as ligações aos outros servidores se perderem ou forem recusadas, a publicação continua nele automaticamente. Com vários servidores de reserva, são usados um após o outro, pela ordem da lista (a prioridade).
 
 ## Testar ligação
 

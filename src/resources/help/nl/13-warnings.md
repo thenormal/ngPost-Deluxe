@@ -10,7 +10,7 @@ De Geschiedenis en de opgeslagen wachtrij bewaren het wachtwoord van elk archief
 
 ## Bekende beperkingen
 
-- Een post die na een herstart wordt hervat, begint opnieuw vanaf het begin.
+- Een post die na een herstart wordt hervat, gaat alleen verder waar hij stopte als zijn voorbereide bestanden (archieven, par2, NFO) nog ongewijzigd in de tijdelijke map staan; anders begint hij opnieuw vanaf het begin.
 - De pauze wordt na een herstart niet onthouden.
 - De lijst van de pagina Posts wordt na een herstart niet bewaard (de Geschiedenis bewaart elke upload).
 - Ongeldige nieuwsgroepen blijven in het instellingenbestand staan, maar blokkeren het posten tot u ze herstelt.

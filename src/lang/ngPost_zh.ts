@@ -1877,12 +1877,12 @@ Close the tab anyway?</source>
     <message>
         <source>%1 post(s) were not finished the last time ngPost was closed.
 
-Resume: they are started again (a post that was being sent starts from the beginning).
+Resume: they are started again (a post that was being sent continues where it stopped, if the files prepared for it are still there).
 Discard: they are removed from the queue.
 Decide later: they stay in the queue and will be offered again at the next start.</source>
         <translation>上次关闭ngPost时有%1个发布任务未完成.
 
-恢复: 重新启动它们 (正在发送的任务将从头开始).
+恢复：重新开始这些发布（正在发送的发布会从中断处继续，前提是为它准备的文件仍然存在）。
 放弃: 将它们从队列中移除.
 稍后决定: 它们保留在队列中, 下次启动时会再次提示.</translation>
     </message>
@@ -2411,6 +2411,14 @@ Decide later: they stay in the queue and will be offered again at the next start
     <message>
         <source>Stop</source>
         <translation>停止</translation>
+    </message>
+    <message>
+        <source>Queue: continuing %1 where it stopped (%2 Articles already posted)</source>
+        <translation>队列：从中断处继续 %1（已发布 %2 篇文章）</translation>
+    </message>
+    <message>
+        <source>%1: continues where it stopped (%2 Articles already posted)</source>
+        <translation>%1：从中断处继续（已发布 %2 篇文章）</translation>
     </message>
 </context>
 <context>
@@ -4251,6 +4259,14 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <source>Availability of the old posts: no post to check (history off, no NZB file, or all checked less than %1 day(s) ago)</source>
         <translation>旧发布的可用性：没有需要检查的发布（历史记录关闭、没有 NZB 文件，或全部在 %1 天内检查过）</translation>
     </message>
+    <message>
+        <source>Queue: continuing %1 where it stopped (%2 Articles already posted)</source>
+        <translation>队列：从中断处继续 %1（已发布 %2 篇文章）</translation>
+    </message>
+    <message>
+        <source>## backup = true: used only if the connections to the other servers are lost (in the order of the list)</source>
+        <translation>## backup = true：仅在与其他服务器的连接断开时使用（按列表顺序）</translation>
+    </message>
 </context>
 <context>
     <name>NntpCheckCon</name>
@@ -4901,6 +4917,26 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <source>Verification: %1 more Article(s) could not be checked</source>
         <translation>验证：另有 %1 篇文章无法检查</translation>
     </message>
+    <message>
+        <source>Continuing the post: %1 Article(s) were already on the server, the files prepared before are used again</source>
+        <translation>继续发布：已有 %1 篇文章在服务器上，重新使用之前准备的文件</translation>
+    </message>
+    <message>
+        <source>All the connections to the servers are lost: the post continues on the backup server %1 (%2 connections)</source>
+        <translation>与服务器的所有连接都已断开：发布将在备用服务器 %1 上继续（%2 个连接）</translation>
+    </message>
+    <message>
+        <source>the Article size has changed</source>
+        <translation>文章大小已更改</translation>
+    </message>
+    <message>
+        <source>%1 is not there any more or has changed</source>
+        <translation>%1 已不存在或已更改</translation>
+    </message>
+    <message>
+        <source>%1 can&apos;t continue where it stopped (%2): it is posted again from the beginning</source>
+        <translation>%1 无法从中断处继续（%2）：将从头重新发布</translation>
+    </message>
 </context>
 <context>
     <name>PostingWidget</name>
@@ -5550,6 +5586,18 @@ Click on &quot;Add&quot; to configure your Usenet provider.</source>
     <message>
         <source>Server asked to verify the posts and to check the NZB files (--check). Choose a server of another provider to see that a post has spread; disable it to use it only to verify.</source>
         <translation>用于验证发布和检查 NZB 文件（--check）的服务器。选择其他提供商的服务器可确认发布已传播；禁用它则仅用于验证。</translation>
+    </message>
+    <message>
+        <source>backup</source>
+        <translation>备用</translation>
+    </message>
+    <message>
+        <source>Not used at the start of a post: the post continues on it only if the connections to the other servers are lost or refused. With several backup servers, they are used in the order of the list.</source>
+        <translation>发布开始时不使用：只有当与其他服务器的连接断开或被拒绝时，发布才会在它上面继续。有多个备用服务器时，按列表顺序使用。</translation>
+    </message>
+    <message>
+        <source>backup: used only if the connections to the other servers are lost</source>
+        <translation>备用：仅在与其他服务器的连接断开时使用</translation>
     </message>
 </context>
 <context>

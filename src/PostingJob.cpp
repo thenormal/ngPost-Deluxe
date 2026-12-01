@@ -152,7 +152,13 @@ PostingJob::PostingJob(NgPost *ngPost,
 
 PostingJob::~PostingJob()
 {
-    delete _nfoDir;
+    if (_nfoDir)
+    {   // the NFO of a post that stays in the queue is kept: the post can continue with it
+        const bool kept = !_postFinished && _postStarted && (_ngPost->_closingApp || _keepInQueue);
+        if (!kept)
+            _nfoDir->remove();
+        delete _nfoDir;
+    }
     _ngPost->postListJobGone(this); // a post deleted before its end (cancelled, or the program is closed)
 
 #ifdef __DEBUG__
@@ -271,6 +277,15 @@ qDebug() << "[MB_TRACE][Issue#82][PostingJob::onStartPosting] job: " << this
 #endif
         _logAs(NgPost::LOG_PHASE, QString("\n\n[%1] %2: %3").arg(timestamp()).arg(_isRepost ? tr("Post again the missing Articles") : tr("Start posting")).arg(_nzbName));
 
+    if (_continued)
+    {   // the archives, par2 and NFO of the first start are still there: only the missing Articles are posted
+        _logAs(NgPost::LOG_PHASE, tr("Continuing the post: %1 Article(s) were already on the server, the files prepared before are used again")
+               .arg(_nbAlreadyPosted));
+        _packed = true;
+        _postFiles();
+        return;
+    }
+
     _readMediaInfo();
 
     if (_doCompress)
@@ -352,7 +367,15 @@ void PostingJob::_postFiles()
 #ifdef __USE_HMI__
 #endif
 
-    if (_doCompress)
+    if (_continued)
+    {
+        _files.clear();
+        for (const ResumeFile &rf : _resumeFiles)
+            _files << rf.file;
+        if (!_resumeCompressDir.isEmpty() && !_compressDir)
+            _compressDir = new QDir(_resumeCompressDir); // cleaned at the end like the first time
+    }
+    else if (_doCompress)
     {
         QStringList archiveNames;
         _files.clear();
@@ -380,7 +403,7 @@ void PostingJob::_postFiles()
         }
         emit archiveFileNames(archiveNames);
     }
-    if (!_isRepost && _ngPost->_genNfo)
+    if (!_isRepost && !_continued && _ngPost->_genNfo)
         _prepareNfo();
     _initPosting();
     if (!_isRepost)
@@ -433,7 +456,29 @@ void PostingJob::_postFiles()
         _nzbStream << MB_FLUSH;
     }
 
+    if (_continued)
+    {
+        _writeCompleteFiles();
+        if (_filesToUpload.isEmpty())
+        {   // everything was posted before the stop: only the nzb had to be written
+            _timeStart.start();
+            QTimer::singleShot(0, this, [this]() {
+                _postFinished = true;
+                _finishPosting();
+                if (!_verifying)
+                    emit postingFinished();
+            });
+            return;
+        }
+    }
 
+    // the Articles on the server are saved in the queue from time to time, to continue after a stop
+    if (!_isRepost)
+    {
+        _progressTimer.setInterval(progressSaveMs());
+        connect(&_progressTimer, &QTimer::timeout, this, [this]() { _ngPost->queueSaveJob(this); }, Qt::UniqueConnection);
+        _progressTimer.start();
+    }
 
     _timeStart.start();
 
@@ -581,6 +626,10 @@ void PostingJob::onDisconnectedConnection(NntpConnection *con)
             }
             else
             {
+                // a backup server takes over (refused logins or lost connections)
+                if (_switchToBackupServer())
+                    return;
+
                 // every connection was refused by the server because of the user / password:
                 // waiting and retrying would loop for ever, so we stop here
                 bool allRefused = !_closedConnections.isEmpty();
@@ -762,6 +811,7 @@ void PostingJob::onNntpFilePosted()
         // the Post is already closed (stopped, or all the connections were lost): the nzb is closed,
         // _finishPosting has listed this file as not posted. Nothing to write, just free it.
         _filesInProgress.remove(nntpFile);
+        _liveFiles.remove(nntpFile->path());
         emit nntpFile->scheduleDeletion();
         return;
     }
@@ -792,6 +842,10 @@ void PostingJob::onNntpFilePosted()
         RepostFile repostFile;
         if (nntpFile->collectRepost(repostFile))
             _repostInfo.files.append(repostFile);
+        // what is on the server, to continue after a stop (the NntpFile is deleted now)
+        QHash<uint, QString> ids;
+        nntpFile->postedMsgIds(ids);
+        _progressDone.insert(nntpFile->path(), ids);
         // and every posted Article, to verify them at the end
         if (_ngPost->_verifyPosts)
         {
@@ -801,6 +855,7 @@ void PostingJob::onNntpFilePosted()
         }
     }
     _filesInProgress.remove(nntpFile);
+    _liveFiles.remove(nntpFile->path());
     emit nntpFile->scheduleDeletion();
     if (_nbPosted == _nbFiles)
     {
@@ -892,8 +947,16 @@ int PostingJob::_createNntpConnections()
     }
     if (servers.isEmpty())
         for (NntpServerParams *srvParams : _ngPost->_nntpServers)
-            if (srvParams->enabled)
+            if (srvParams->enabled && !srvParams->backup)
                 servers << srvParams;
+    // the backup servers wait: the post goes on them only if the connections to these servers are lost
+    _backupServers.clear();
+    _backupIdx = 0;
+    for (NntpServerParams *srvParams : _ngPost->_nntpServers)
+        if (srvParams->enabled && srvParams->backup && !servers.contains(srvParams))
+            _backupServers << srvParams;
+    if (servers.isEmpty() && !_backupServers.isEmpty())
+        servers << _backupServers.at(_backupIdx++); // only backup servers: the first one is used
 
     for (NntpServerParams *srvParams : servers)
     {
@@ -905,20 +968,11 @@ int PostingJob::_createNntpConnections()
     if (_nbEnabledServers == 0)
         _nbEnabledServers = 1;
 
+    _usedServers = servers;
     _nntpConnections.reserve(_nbConnections);
-    int conIdx = 0;
     for (NntpServerParams *srvParams : servers)
-    {
         for (int k = 0 ; k < srvParams->nbCons ; ++k)
-        {
-            NntpConnection *nntpCon = new NntpConnection(_ngPost, ++conIdx, *srvParams);
-            connect(nntpCon, &NntpConnection::log,   _ngPost, &NgPost::onLog, Qt::QueuedConnection);
-            connect(nntpCon, &NntpConnection::error, _ngPost, &NgPost::onError, Qt::QueuedConnection);
-            connect(nntpCon, &NntpConnection::errorConnecting, _ngPost, &NgPost::onErrorConnecting, Qt::QueuedConnection);
-            connect(nntpCon, &NntpConnection::disconnected, this, &PostingJob::onDisconnectedConnection, Qt::QueuedConnection);
-            _nntpConnections.append(nntpCon);
-        }
-    }
+            _nntpConnections.append(_newConnection(*srvParams));
 
     if (_ngPost->useHMI())
         _log(tr("Number of available Nntp Connections: %1").arg(_nbConnections));
@@ -929,6 +983,37 @@ int PostingJob::_createNntpConnections()
                  QLocale().toString(SpeedLimiter::limit() / (1024. * 1024.), 'g', 4)));
 
     return _nbConnections;
+}
+
+NntpConnection *PostingJob::_newConnection(const NntpServerParams &srvParams)
+{
+    NntpConnection *nntpCon = new NntpConnection(_ngPost, ++_lastConIdx, srvParams);
+    connect(nntpCon, &NntpConnection::log,   _ngPost, &NgPost::onLog, Qt::QueuedConnection);
+    connect(nntpCon, &NntpConnection::error, _ngPost, &NgPost::onError, Qt::QueuedConnection);
+    connect(nntpCon, &NntpConnection::errorConnecting, _ngPost, &NgPost::onErrorConnecting, Qt::QueuedConnection);
+    connect(nntpCon, &NntpConnection::disconnected, this, &PostingJob::onDisconnectedConnection, Qt::QueuedConnection);
+    return nntpCon;
+}
+
+bool PostingJob::_switchToBackupServer()
+{
+    if (_backupIdx >= _backupServers.size() || _posters.isEmpty() || _isPaused)
+        return false;
+    NntpServerParams *srv = _backupServers.at(_backupIdx++);
+    _logAs(NgPost::LOG_WARN, tr("All the connections to the servers are lost: the post continues on the backup server %1 (%2 connections)")
+           .arg(srv->host).arg(srv->nbCons));
+    ++_nbEnabledServers;
+    _usedServers << srv;
+    if (!_serverHosts.contains(srv->host))
+        _serverHosts << srv->host;
+    // the connections that were lost stay closed: they are only tried again if every backup fails
+    for (int k = 0; k < srv->nbCons; ++k)
+    {
+        NntpConnection *con = _newConnection(*srv);
+        _nntpConnections.append(con);
+        _posters.at(k % _posters.size())->addConnection(con); // starts it in the thread of the Poster
+    }
+    return true;
 }
 
 void PostingJob::_preparePostersArticles()
@@ -1015,9 +1100,9 @@ NntpArticle *PostingJob::_readNextArticleIntoBufferPtr(const QString &threadName
     }
 
 
-    if (_file && _nntpFile->isRepost())
+    if (_file && _nntpFile->usesPartList())
     {
-        // posting again only the Articles that failed: we read exactly their part of the file
+        // posting again only the Articles that failed, or the ones not posted before a stop: we read exactly their part of the file
         const QVector<RepostPart> &parts = _nntpFile->repostParts();
         if (static_cast<int>(_part) < parts.size())
         {
@@ -1136,13 +1221,25 @@ void PostingJob::_initPosting()
     int nbGroups = _grpList.size();
     for (const QFileInfo &file : _files)
     {
+        // a continued post keeps the groups of each file (they can be chosen at random)
+        QList<QString> groups = _continued ? _resumeFiles.at(static_cast<int>(fileNum)).groups :
+                                (_obfuscateArticles && _ngPost->groupPolicyPerFile() && nbGroups > 1 ?
+                                     QStringList(_grpList.at(std::rand() % nbGroups)) : _grpList);
         NntpFile *nntpFile = new NntpFile(this,
                                           file,
                                           ++fileNum,
                                           _nbFiles,
                                           numPadding,
-                                          _obfuscateArticles && _ngPost->groupPolicyPerFile() && nbGroups > 1 ?
-                                              QStringList(_grpList.at(std::rand() % nbGroups)) : _grpList);
+                                          groups);
+        if (_continued)
+            nntpFile->setResumed(_resumeFiles.at(static_cast<int>(fileNum) - 1).posted, NgPost::articleSize());
+        ProgressFile pf;
+        pf.path    = file.absoluteFilePath();
+        pf.size    = file.size();
+        pf.mtimeMs = QFileInfo(pf.path).lastModified().toMSecsSinceEpoch();
+        pf.groups  = groups;
+        _progressFiles << pf;
+        _liveFiles.insert(pf.path, nntpFile);
         connect(nntpFile, &NntpFile::allArticlesArePosted, this, &PostingJob::onNntpFilePosted, Qt::QueuedConnection);
         connect(nntpFile, &NntpFile::errorReadingFile,     this, &PostingJob::onNntpErrorReading, Qt::QueuedConnection);
         if (_ngPost->_dispFilesPosting && _ngPost->debugMode())
@@ -1150,7 +1247,11 @@ void PostingJob::_initPosting()
 
         _filesToUpload.enqueue(nntpFile);
         _nbArticlesTotal += nntpFile->nbExpectedArticles();
-        _plannedSize += static_cast<quint64>(nntpFile->fileSize());
+        if (nntpFile->isResumed())
+            for (const RepostPart &part : nntpFile->repostParts())
+                _plannedSize += static_cast<quint64>(part.bytes);
+        else
+            _plannedSize += static_cast<quint64>(nntpFile->fileSize());
     }
     emit articlesNumber(_nbArticlesTotal);
 }
@@ -1243,6 +1344,7 @@ void PostingJob::_prepareNfo()
     if (!_ngPost->_nfoInPost)
         return;
     _nfoDir = new QTemporaryDir();
+    _nfoDir->setAutoRemove(false); // kept if the post stops and stays in the queue (to continue it)
     if (!_nfoDir->isValid())
     {
         _error(tr("Couldn't create a temporary folder for the NFO file: it is not posted"));
@@ -1283,6 +1385,10 @@ void PostingJob::_finishPosting()
 #ifdef __DEBUG__
 qDebug() << "[MB_TRACE][PostingJob::_finishPosting]";
 #endif
+    _progressTimer.stop();
+    // stopped before the end (closed, connections lost...): the queue keeps what is on the server
+    if (_postStarted && !_postFinished && !_isRepost)
+        _ngPost->queueSaveJob(this);
     _stopPosting = 0x1;
 
     if (_timeStart.isValid() && _postFinished)
@@ -1399,10 +1505,12 @@ QList<NntpServerParams*> PostingJob::verifyServers() const
     {
         if (srv->nzbCheck) // even if it is disabled: a server can be used only to check
             marked << srv;
-        if (_serverKeys.isEmpty() ? srv->enabled : _serverKeys.contains(NgPost::serverKey(*srv)))
+        if (_serverKeys.isEmpty() ? (srv->enabled && !srv->backup) : _serverKeys.contains(NgPost::serverKey(*srv)))
             ofPost << srv;
     }
-    return marked.isEmpty() ? ofPost : marked;
+    if (!marked.isEmpty())
+        return marked;
+    return _usedServers.isEmpty() ? ofPost : _usedServers; // the servers that really got the Articles
 }
 
 int PostingJob::verifyDone() const { return _verifier ? _verifier->nbDone() : 0; }
@@ -1590,7 +1698,77 @@ QJsonObject PostingJob::toQueueEntry() const
     entry.insert("delFiles", MB_LoadAtomic(_delFilesAfterPost) ? true : false);
     entry.insert("priority", QueueOrder::priorityKey(_priority));
     entry.insert("paused", _held || _pauseRequested || (_isPaused && _pausedByUser));
+    if (!_isRepost && !_progressFiles.isEmpty())
+        entry.insert("progress", _progressJson());
     return entry;
+}
+
+int PostingJob::progressSaveMs()
+{
+    bool ok = false;
+    int ms = qEnvironmentVariableIntValue("NGPOST_PROGRESS_SAVE_MS", &ok);
+    return ok && ms > 0 ? ms : 30000;
+}
+
+QJsonObject PostingJob::_progressJson() const
+{
+    QJsonArray files;
+    for (const ProgressFile &pf : _progressFiles)
+    {
+        QHash<uint, QString> ids = _progressDone.value(pf.path);
+        if (NntpFile *live = _liveFiles.value(pf.path, nullptr))
+            live->postedMsgIds(ids);
+        QJsonObject posted;
+        for (auto it = ids.cbegin(); it != ids.cend(); ++it)
+            posted.insert(QString::number(it.key()), it.value());
+        QJsonObject f;
+        f.insert("path", pf.path);
+        f.insert("size", static_cast<double>(pf.size));
+        f.insert("mtime", static_cast<double>(pf.mtimeMs));
+        f.insert("groups", sToJsonArray(pf.groups));
+        f.insert("posted", posted);
+        files << f;
+    }
+    QJsonObject progress;
+    QList<QString> inputs;
+    for (const QFileInfo &fi : _inputFiles)
+        inputs << fi.absoluteFilePath();
+    progress.insert("inputs", sToJsonArray(inputs)); // the progress belongs to these files only
+    progress.insert("articleSize", static_cast<double>(NgPost::articleSize()));
+    progress.insert("compressDir", _compressDir ? _compressDir->absolutePath() : _resumeCompressDir);
+    progress.insert("files", files);
+    return progress;
+}
+
+void PostingJob::_writeCompleteFiles()
+{
+    // files of a continued post that were completely posted before the stop: they go in the nzb at once
+    QQueue<NntpFile*> left;
+    while (!_filesToUpload.isEmpty())
+    {
+        NntpFile *nntpFile = _filesToUpload.dequeue();
+        if (nntpFile->nbExpectedArticles() > 0)
+        {
+            left.enqueue(nntpFile);
+            continue;
+        }
+        nntpFile->writeToNZB(_nzbStream, QString::fromStdString(_from));
+        QHash<uint, QString> ids;
+        nntpFile->postedMsgIds(ids);
+        _progressDone.insert(nntpFile->path(), ids);
+        if (_ngPost->_verifyPosts)
+        {
+            RepostFile posted;
+            if (nntpFile->collectPosted(posted))
+                _verifyFiles.append(posted);
+        }
+        _totalSize += static_cast<quint64>(nntpFile->fileSize());
+        ++_nbPosted;
+        emit filePosted(nntpFile->path(), nntpFile->nbArticles(), 0);
+        _liveFiles.remove(nntpFile->path());
+        emit nntpFile->scheduleDeletion();
+    }
+    _filesToUpload = left;
 }
 
 PostingJob *PostingJob::fromQueueEntry(NgPost *ngPost, const QJsonObject &entry, PostingWidget *postWidget, QString &error)
@@ -1634,6 +1812,60 @@ PostingJob *PostingJob::fromQueueEntry(NgPost *ngPost, const QJsonObject &entry,
     job->_held     = entry.value("paused").toBool();
     for (const QJsonValue &val : entry.value("servers").toArray())
         job->_serverKeys << val.toString();
+
+    // continue from the Articles that were on the server, if the prepared files are still the same
+    const QJsonObject progress = entry.value("progress").toObject();
+    const QJsonArray  pfiles   = progress.value("files").toArray();
+    QString why;
+    QStringList inputs, entryFiles;
+    for (const QJsonValue &v : progress.value("inputs").toArray())
+        inputs << QFileInfo(v.toString()).absoluteFilePath();
+    for (const QFileInfo &fi : files)
+        entryFiles << fi.absoluteFilePath();
+    if (pfiles.isEmpty() || inputs != entryFiles)
+        why = QString(); // the upload had not started (or the files of the post are others): nothing to continue
+    else if (static_cast<qint64>(progress.value("articleSize").toDouble()) != static_cast<qint64>(NgPost::articleSize()))
+        why = tr("the Article size has changed");
+    else
+    {
+        QList<ResumeFile> resumeFiles;
+        int nbPosted = 0;
+        for (const QJsonValue &v : pfiles)
+        {
+            const QJsonObject o = v.toObject();
+            ResumeFile rf;
+            rf.file = QFileInfo(o.value("path").toString());
+            QFileInfo fresh(rf.file.absoluteFilePath());
+            if (!fresh.exists() || fresh.size() != static_cast<qint64>(o.value("size").toDouble())
+                    || fresh.lastModified().toMSecsSinceEpoch() != static_cast<qint64>(o.value("mtime").toDouble()))
+            {
+                why = tr("%1 is not there any more or has changed").arg(QDir::toNativeSeparators(rf.file.absoluteFilePath()));
+                break;
+            }
+            for (const QJsonValue &g : o.value("groups").toArray())
+                rf.groups << g.toString();
+            const QJsonObject posted = o.value("posted").toObject();
+            for (auto it = posted.constBegin(); it != posted.constEnd(); ++it)
+            {
+                bool ok = false;
+                uint part = it.key().toUInt(&ok);
+                if (ok && part > 0 && !it.value().toString().isEmpty())
+                    rf.posted.insert(part, it.value().toString());
+            }
+            nbPosted += rf.posted.size();
+            resumeFiles << rf;
+        }
+        if (why.isEmpty())
+        {
+            job->_continued         = true;
+            job->_resumeFiles       = resumeFiles;
+            job->_resumeCompressDir = progress.value("compressDir").toString();
+            job->_nbAlreadyPosted   = nbPosted;
+        }
+    }
+    if (!why.isEmpty())
+        ngPost->_log(tr("%1 can't continue where it stopped (%2): it is posted again from the beginning").arg(
+                         QFileInfo(job->_nzbFilePath).fileName(), why));
     return job;
 }
 

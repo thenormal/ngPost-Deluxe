@@ -10,7 +10,7 @@ L'Historique et la file d'attente enregistrée conservent le mot de passe de cha
 
 ## Limites connues
 
-- Un envoi repris après un redémarrage recommence depuis le début.
+- Un envoi repris après un redémarrage reprend là où il s'était arrêté seulement si ses fichiers préparés (archives, par2, NFO) sont toujours dans le dossier temporaire, inchangés ; sinon il recommence depuis le début.
 - La pause n'est pas mémorisée après un redémarrage.
 - La liste de la page Posts n'est pas conservée après un redémarrage (l'Historique garde chaque envoi).
 - Les newsgroups non valides sont conservés dans le fichier de réglages, mais bloquent l'envoi tant que vous ne les corrigez pas.

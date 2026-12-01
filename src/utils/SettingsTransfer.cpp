@@ -47,7 +47,7 @@ const QSet<QString> &notificationKeys()
 }
 const QSet<QString> &serverKeys()
 {
-    static const QSet<QString> keys = {"host", "port", "ssl", "user", "pass", "connection", "enabled", "nzbcheck"};
+    static const QSet<QString> keys = {"host", "port", "ssl", "user", "pass", "connection", "enabled", "nzbcheck", "backup"};
     return keys;
 }
 
@@ -96,6 +96,7 @@ QList<SettingsTransfer::Server> readServers(const QString &text)
         else if (l.key == "connection") s.connections = l.value;
         else if (l.key == "enabled") s.enabled = l.value;
         else if (l.key == "nzbcheck") s.nzbCheck = l.value;
+        else if (l.key == "backup") s.backup = l.value;
     }
     return out;
 }
@@ -172,7 +173,7 @@ QString SettingsTransfer::exportText(const QString &configText, const ExportOpti
         for (const Server &s : readServers(configText))
         {
             out << "[server]" << "host = " + s.host << "port = " + s.port << "ssl = " + s.ssl << "user = " + s.user
-                << "connection = " + s.connections << "enabled = " + s.enabled << "nzbCheck = " + s.nzbCheck << "";
+                << "connection = " + s.connections << "enabled = " + s.enabled << "nzbCheck = " + s.nzbCheck << "backup = " + onOff(s.backup) << "";
         }
     }
     return out.join("\n") + "\n";
@@ -215,6 +216,7 @@ SettingsTransfer::Parsed SettingsTransfer::parse(const QString &exportedText)
             else if (l.key == "connection") server->connections = l.value;
             else if (l.key == "enabled") server->enabled = l.value;
             else if (l.key == "nzbcheck") server->nzbCheck = l.value;
+            else if (l.key == "backup") server->backup = l.value;
             // "pass" is never read: even in a file edited by hand
             continue;
         }
@@ -375,7 +377,8 @@ QString SettingsTransfer::merge(const QString &configText, const Parsed &parsed,
                   << "connection = " + (s.connections.isEmpty() ? QString("10") : s.connections)
                   // a server with a user but no password can't connect: it is switched off until the password is typed
                   << "enabled = " + (needsPass ? QString("false") : onOff(s.enabled.isEmpty() ? "true" : s.enabled))
-                  << "nzbCheck = " + onOff(s.nzbCheck);
+                  << "nzbCheck = " + onOff(s.nzbCheck)
+                  << "backup = " + onOff(s.backup);
         }
     }
     if (summary)

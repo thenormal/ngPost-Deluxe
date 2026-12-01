@@ -10,7 +10,7 @@ O Histórico e a fila guardada guardam a palavra-passe de cada arquivo em texto 
 
 ## Limites conhecidos
 
-- Uma publicação retomada depois de um reinício recomeça do princípio.
+- Uma publicação retomada depois de um reinício só continua onde parou se os seus ficheiros preparados (arquivos, par2, NFO) ainda estiverem inalterados na pasta temporária; senão recomeça do princípio.
 - A pausa não é recordada depois de um reinício.
 - A lista da página Publicações não é guardada após reiniciar (o Histórico guarda cada envio).
 - Os newsgroups que não são válidos ficam guardados no ficheiro de definições, mas bloqueiam a publicação até os corrigir.

@@ -10,7 +10,7 @@ Der Verlauf und die gespeicherte Warteschlange bewahren das Passwort jedes Archi
 
 ## Bekannte Grenzen
 
-- Ein nach einem Neustart fortgesetzter Post beginnt wieder von vorn.
+- Ein nach einem Neustart fortgesetzter Post geht nur dort weiter, wo er aufgehört hat, wenn seine vorbereiteten Dateien (Archive, par2, NFO) unverändert im temporären Ordner liegen; sonst beginnt er wieder von vorn.
 - Die Pause wird nach einem Neustart nicht gemerkt.
 - Die Liste der Seite Posts wird nach einem Neustart nicht behalten (der Verlauf behält jeden Upload).
 - Ungültige Newsgroups bleiben in der Einstellungsdatei erhalten, blockieren aber das Posten, bis Sie sie korrigieren.

@@ -99,6 +99,7 @@ private:
     QAction        *_showPassAction;
     QSpinBox       *_consSB;
     QCheckBox      *_nzbCheckCB;
+    QCheckBox      *_backupCB = nullptr;
     QPushButton    *_testButton;
     QLabel         *_testLbl;
     QLabel         *_hostLbl, *_portLbl, *_userLbl, *_passLbl, *_consLbl;

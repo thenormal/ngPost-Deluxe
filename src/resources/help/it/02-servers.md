@@ -9,6 +9,7 @@ Un server è il tuo provider Usenet. Puoi inserirne diversi: i post vengono cari
 - **Nome utente** e **Password**: il tuo account.
 - **Connessioni**: quante connessioni vengono aperte in parallelo. Più connessioni possono essere più veloci, ma il provider ha un limite (spesso da 20 a 50). Superarlo causa errori.
 - **usa per verificare**: il server viene interrogato per [verificare i post](07-failed-articles.md) e controllare i file NZB. Scegli un server di un altro provider; disattivalo se deve solo verificare (così non viene usato per l'upload).
+- **di riserva**: il server non viene usato all'inizio di un post. Se le connessioni agli altri server cadono o vengono rifiutate, il post continua da solo su di lui. Con più server di riserva, vengono usati uno dopo l'altro, nell'ordine della lista (la priorità).
 
 ## Prova connessione
 

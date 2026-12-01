@@ -19,7 +19,7 @@ Pendant qu'un post est envoyé, le suivant peut déjà être compressé (*En pr�
 
 Par défaut, les envois non terminés sont enregistrés. Si vous fermez ngPost, ou si l'ordinateur s'arrête, au démarrage suivant une fenêtre indique combien d'envois n'étaient pas terminés :
 
-- **Reprendre** : ils sont relancés. Un envoi qui était en cours repart **du début**.
+- **Reprendre** : ils sont relancés. Un envoi qui était en cours **reprend là où il s'était arrêté** : les archives et les par2 préparés avant sont réutilisés et seuls les articles qui n'étaient pas encore sur le serveur sont envoyés (au plus les 30 dernières secondes d'envoi sont refaites). Si ces fichiers ont été supprimés ou modifiés, il repart du début.
 - **Abandonner** : ils sont supprimés.
 - **Décider plus tard** : ils restent enregistrés et seront proposés de nouveau au prochain démarrage.
 

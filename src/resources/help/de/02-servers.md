@@ -9,6 +9,7 @@ Ein Server ist Ihr Usenet-Anbieter. Sie können mehrere eintragen: Die Posts wer
 - **Benutzername** und **Passwort**: Ihr Konto.
 - **Verbindungen**: wie viele Verbindungen parallel geöffnet werden. Mehr Verbindungen können schneller sein, aber Ihr Anbieter hat ein Limit (oft 20 bis 50). Wird es überschritten, gibt es Fehler.
 - **zum Prüfen verwenden**: der Server wird gefragt, um [die Posts zu prüfen](07-failed-articles.md) und NZB-Dateien zu kontrollieren. Wählen Sie einen Server eines anderen Anbieters; deaktivieren Sie ihn, wenn er nur prüfen soll (dann wird er nicht für den Upload verwendet).
+- **Ersatz**: der Server wird am Anfang eines Posts nicht verwendet. Wenn die Verbindungen zu den anderen Servern verloren gehen oder abgelehnt werden, geht der Post automatisch auf ihm weiter. Mehrere Ersatzserver werden nacheinander verwendet, in der Reihenfolge der Liste (die Priorität).
 
 ## Verbindung testen
 

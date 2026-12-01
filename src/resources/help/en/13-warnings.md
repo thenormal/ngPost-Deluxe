@@ -10,7 +10,7 @@ The History and the saved queue keep the password of each archive in clear text,
 
 ## Known limits
 
-- A post that is resumed after a restart starts again from the beginning.
+- A post resumed after a restart continues where it stopped only if its prepared files (archives, par2, NFO) are still in the temporary folder, unchanged; otherwise it starts again from the beginning.
 - The pause is not remembered after a restart.
 - The list of the page Posts is not kept after a restart (the History keeps every upload).
 - Newsgroups that are not valid are kept in the settings file, but block the posting until you fix them.

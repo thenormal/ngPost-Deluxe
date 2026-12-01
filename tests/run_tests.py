@@ -67,9 +67,10 @@ def ngpost_conf_cmd(stubs, work, inputs, nzb, conns=2, threads=None, extra=(), e
         f.write(conf_extra)
         for st in stubs:
             f.write("\n[server]\nhost = 127.0.0.1\nport = %d\nssl = false\nuser = %s\npass = %s\n"
-                    "connection = %d\nenabled = %s\nnzbCheck = %s\n" % (st.port, st.user, st.password, conns,
+                    "connection = %d\nenabled = %s\nnzbCheck = %s\nbackup = %s\n" % (st.port, st.user, st.password, conns,
                                                                        "true" if st.enabled else "false",
-                                                                       "true" if st.nzbcheck else "false"))
+                                                                       "true" if st.nzbcheck else "false",
+                                                                       "true" if getattr(st, "backup", False) else "false"))
     env = dict(os.environ, HOME=work, NGPOST_SECOND_ROUND_DELAY_MS="2000")
     env.update(env_extra or {})
     cmd = [NGPOST, "--conf", conf, "-q"] + (["-o", nzb] if nzb else []) + list(extra)
@@ -524,7 +525,8 @@ def test_queue_resume_after_crash(work):
                             conf_extra=conf_extra)
         out = r.stdout + r.stderr
         check(r.returncode == 0, "exit code %d\n%s" % (r.returncode, out[-2000:]))
-        check("posting again from the beginning" in out, "the post was not started again")
+        # (since 1.6 it continues with the archive of the first start when it is still there)
+        check("posting again from the beginning" in out or "continuing crash.nzb" in out, "the post was not started again")
         check(queue_entries(work) == [], "the queue is not empty after the post: %s" % queue_entries(work))
         common_checks(stub, nzb, None)
         rebuilt = stub.rebuild_files()
@@ -616,6 +618,143 @@ def test_verify_crash_not_posted_again(work):
         check(f[1] == "vcrash.nzb" and f[18].startswith("NOT CHECKED"), "history line: %r" % f)
     finally:
         stub.stop()
+
+
+def kill_during_upload(stub, work, inputs, nzb, after, conf_extra="", extra=()):
+    """start a post, let it save its progress often, and kill ngPost (like a crash) after `after` articles"""
+    import time
+    cmd, env = ngpost_conf_cmd([stub], work, inputs, nzb, conns=1, threads=1, extra=extra, conf_extra=conf_extra,
+                               env_extra={"NGPOST_PROGRESS_SAVE_MS": "100"})
+    proc = subprocess.Popen(cmd, env=env, cwd=work, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    t0 = time.time()
+    while len(stub.accepted) < after and time.time() - t0 < 60 and proc.poll() is None:
+        time.sleep(0.02)
+    time.sleep(0.4)  # at least one save of the progress after `after` articles
+    check(proc.poll() is None, "ngPost finished before it could be interrupted")
+    proc.kill()
+    proc.wait()
+
+
+def test_queue_continue_after_crash(work):
+    # ngPost is killed in the middle of a post: --resume_queue continues it, only the Articles that were not
+    # saved as posted are sent, and the nzb lists all the Articles (the old ones and the new ones)
+    stub = NntpStub(policy=slow).start()
+    try:
+        src = os.path.join(work, "cont.bin")
+        data = make_file(src, 600_000, 71)
+        nzb = os.path.join(work, "cont.nzb")
+        kill_during_upload(stub, work, [src], nzb, after=5)
+        entries = queue_entries(work)
+        check(len(entries) == 1 and "progress" in entries[0], "no progress in the queue: %s" % entries)
+        saved = sum(len(f["posted"]) for f in entries[0]["progress"]["files"])
+        check(saved >= 5, "only %d Articles saved as posted" % saved)
+        import time
+        time.sleep(0.5)  # an Article that was being sent when ngPost was killed is accepted now
+        before = len(stub.accepted)
+
+        stub.policy = lambda article, attempt: None
+        r = run_ngpost_conf([stub], work, [], None, conns=2, threads=1, extra=["--resume_queue"])
+        out = r.stdout + r.stderr
+        check(r.returncode == 0, "exit code %d\n%s" % (r.returncode, out[-2000:]))
+        check("continuing cont.nzb where it stopped (%d Articles" % saved in out, "not continued:\n" + out[-2000:])
+        check(queue_entries(work) == [], "the queue is not empty: %s" % queue_entries(work))
+        n = len(stub.accepted) - before
+        check(n == 12 - saved, "%d Articles posted after the restart, expected %d" % (n, 12 - saved))
+        ids = [i for l in read_nzb(nzb).values() for i in l]
+        check(len(ids) == 12 and all(i in stub.accepted for i in ids), "the nzb is not complete: %d segments" % len(ids))
+        parts = sorted(stub.accepted[i].part for i in ids)
+        check(parts == list(range(1, 13)), "parts in the nzb: %s" % parts)
+        check(stub.rebuild_files().get("cont.bin") == data or
+              b"".join(stub.accepted[i].data for i in sorted(ids, key=lambda i: stub.accepted[i].part)) == data,
+              "the file rebuilt from the nzb is different")
+    finally:
+        stub.stop()
+
+
+def test_queue_continue_compressed(work):
+    # a compressed post continues with the archive of the first start: no new compression, same archive name
+    seven = shutil.which("7z")
+    if not seven:
+        print("SKIP  (7z is not installed)")
+        return
+    tmp = os.path.join(work, "tmp")
+    os.makedirs(tmp)
+    conf_extra = "TMP_DIR = %s\nRAR_PATH = %s\nRAR_SIZE = 0\n" % (tmp, seven)
+    stub = NntpStub(policy=slow).start()
+    try:
+        src = os.path.join(work, "contz.bin")
+        data = make_file(src, 600_000, 72)
+        nzb = os.path.join(work, "contz.nzb")
+        kill_during_upload(stub, work, [src], nzb, after=4, conf_extra=conf_extra,
+                           extra=["--compress", "--rar_name", "contarch", "--rar_pass", "secret"])
+        stub.policy = lambda article, attempt: None
+        r = run_ngpost_conf([stub], work, [], None, conns=2, threads=1, extra=["--resume_queue"], conf_extra=conf_extra)
+        out = r.stdout + r.stderr
+        check(r.returncode == 0, "exit code %d\n%s" % (r.returncode, out[-2000:]))
+        check("Continuing the post" in out and "Compressing" not in out, "compressed again:\n" + out[-2000:])
+        ids = [i for l in read_nzb(nzb).values() for i in l]
+        check(all(i in stub.accepted for i in ids), "the nzb has Articles the server doesn't have")
+        arch = b"".join(stub.accepted[i].data for i in sorted(ids, key=lambda i: stub.accepted[i].part))
+        out_dir = os.path.join(work, "extract")
+        os.makedirs(out_dir)
+        path = os.path.join(work, "check.7z")
+        with open(path, "wb") as f:
+            f.write(arch)
+        subprocess.run([seven, "x", "-psecret", "-o" + out_dir, path], capture_output=True, check=True)
+        with open(os.path.join(out_dir, "contz.bin"), "rb") as f:
+            check(f.read() == data, "the file in the archive is different")
+        check(not os.path.exists(os.path.join(tmp, "contarch")), "the archive was not deleted at the end")
+    finally:
+        stub.stop()
+
+
+def test_backup_server(work):
+    # a backup server is not used while the main server works; when the main server goes down (or refuses the
+    # logins), the post continues on the backup server by itself and the nzb is complete
+    main = NntpStub().start()
+    backup = NntpStub(backup=True).start()
+    try:
+        src = os.path.join(work, "ok.bin")
+        data = make_file(src, 300_000, 81)
+        r = run_ngpost_conf([main, backup], work, [src], os.path.join(work, "ok.nzb"))
+        check(r.returncode == 0, "post failed\n" + LAST_OUTPUT)
+        check(len(backup.accepted) == 0 and backup._nconn == 0, "the backup server was used while the main one works")
+    finally:
+        main.stop()
+        backup.stop()
+
+    main = NntpStub(policy=slow, die_after=4).start()
+    backup = NntpStub(backup=True).start()
+    try:
+        src = os.path.join(work, "down.bin")
+        data = make_file(src, 600_000, 82)
+        nzb = os.path.join(work, "down.nzb")
+        r = run_ngpost_conf([main, backup], work, [src], nzb, conns=2, threads=1)
+        out = r.stdout + r.stderr
+        check("continues on the backup server" in out, "no switch to the backup server:\n" + out[-2500:])
+        check(len(backup.accepted) > 0, "nothing posted on the backup server")
+        both = merged_accepted([main, backup])
+        ids = [i for l in read_nzb(nzb).values() for i in l]
+        check(len(ids) == 12 and all(i in both.accepted for i in ids), "the nzb is not complete:\n" + out[-2500:])
+        arts = sorted((both.accepted[i] for i in ids), key=lambda a: a.part)
+        check(b"".join(a.data for a in arts) == data, "the file rebuilt from the nzb is different")
+    finally:
+        main.stop()
+        backup.stop()
+
+    main = NntpStub(refuse_logins=1000).start()
+    backup = NntpStub(backup=True).start()
+    try:
+        src = os.path.join(work, "refused.bin")
+        data = make_file(src, 300_000, 83)
+        nzb = os.path.join(work, "refused.nzb")
+        r = run_ngpost_conf([main, backup], work, [src], nzb, conns=2, threads=1)
+        out = r.stdout + r.stderr
+        check("continues on the backup server" in out and len(main.accepted) == 0, "no switch after refused logins:\n" + out[-2500:])
+        common_checks(backup, nzb, {"refused.bin": data})
+    finally:
+        main.stop()
+        backup.stop()
 
 
 def test_queue_file_gone(work):
@@ -2071,7 +2210,7 @@ TESTS = [test_single_file, test_several_files_and_folder, test_obfuscation,
          test_other_server_used, test_second_round, test_too_many_failures,
          test_repost_missing, test_repost_nothing_to_do, test_repost_still_failing,
          test_originals_kept_when_articles_failed, test_repost_cleans_and_deletes_originals,
-         test_queue_resume_after_crash, test_queue_file_gone, test_queue_missing_articles,
+         test_queue_resume_after_crash, test_queue_continue_after_crash, test_queue_continue_compressed, test_backup_server, test_queue_file_gone, test_queue_missing_articles,
          test_queue_used_by_another_ngpost, test_phase_durations, test_progress_line_has_eta, test_groups_are_cleaned,
          test_help_pages, test_latency_is_measured, test_feedback_forms,
          test_duplicate_is_skipped, test_history_columns, test_verify_ok, test_verify_missing_is_posted_again, test_verify_on_another_server,

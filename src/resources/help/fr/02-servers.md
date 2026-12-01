@@ -9,6 +9,7 @@ Un serveur est votre fournisseur Usenet. Vous pouvez en saisir plusieurs : les e
 - **Nom d'utilisateur** et **Mot de passe** : votre compte.
 - **Connexions** : le nombre de connexions ouvertes en parallèle. Plus de connexions peuvent aller plus vite, mais votre fournisseur a une limite (souvent de 20 à 50). La dépasser provoque des erreurs.
 - **utiliser pour vérifier** : le serveur est interrogé pour [vérifier les posts](07-failed-articles.md) et les fichiers NZB. Choisissez un serveur d'un autre fournisseur ; désactivez-le s'il doit seulement vérifier (il n'est alors pas utilisé pour l'envoi).
+- **secours** : le serveur n'est pas utilisé au début d'un envoi. Si les connexions aux autres serveurs sont perdues ou refusées, l'envoi continue dessus automatiquement. Avec plusieurs serveurs de secours, ils sont utilisés l'un après l'autre, dans l'ordre de la liste (la priorité).
 
 ## Tester la connexion
 

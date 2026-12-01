@@ -19,7 +19,7 @@ Enquanto uma publicação é enviada, a seguinte já pode ser comprimida (*A pre
 
 Por predefinição, as publicações que não terminaram são guardadas. Se fechar o ngPost, ou o computador desligar, no início seguinte uma janela mostra quantas publicações não tinham terminado:
 
-- **Retomar**: são iniciadas de novo. Uma publicação que estava a ser enviada recomeça **do princípio**.
+- **Retomar**: são iniciadas de novo. Uma publicação que estava a ser enviada **continua onde parou**: os arquivos e par2 preparados antes são reutilizados e só são enviados os artigos que ainda não estavam no servidor (no máximo repetem-se os últimos 30 segundos de envio). Se esses ficheiros foram apagados ou alterados, recomeça do princípio.
 - **Descartar**: são removidas.
 - **Decidir depois**: ficam guardadas e serão oferecidas outra vez no início seguinte.
 

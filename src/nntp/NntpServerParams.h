@@ -32,6 +32,7 @@ struct NntpServerParams{
     bool        useSSL;
     bool        enabled;
     bool        nzbCheck;
+    bool        backup = false; //!< used only when the connections to the other servers are lost (key "backup")
 
     static const ushort sDefaultPort = 119;
     static const ushort sDefaultSslPort = 563;
