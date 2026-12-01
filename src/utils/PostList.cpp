@@ -30,7 +30,7 @@ bool PostEntry::isFinished() const
 bool PostEntry::isActive() const
 {
     return state == State::COMPRESSING || state == State::PAR2
-            || state == State::UPLOADING || state == State::PAUSED;
+            || state == State::UPLOADING || state == State::PAUSED || state == State::VERIFYING;
 }
 
 int PostEntry::progressPercent() const
@@ -53,6 +53,7 @@ QString PostEntry::stateKey(State state)
     case State::PAR2:             return "par2";
     case State::UPLOADING:        return "uploading";
     case State::PAUSED:           return "paused";
+    case State::VERIFYING:        return "verifying";
     case State::DONE:             return "done";
     case State::DONE_WITH_ERRORS: return "done_with_errors";
     case State::STOPPED:          return "stopped";

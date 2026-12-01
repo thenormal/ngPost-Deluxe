@@ -91,6 +91,15 @@ private:
     bool            _pauseIcon;   //!< the pause button shows pause (true) or play
     QCheckBox      *_historyCB;
     QCheckBox      *_duplicatesCB;
+    // verification of the posts (1.6)
+    QCheckBox      *_verifyCB       = nullptr;
+    QLabel         *_verifyWaitLbl  = nullptr;
+    QSpinBox       *_verifyWaitSB   = nullptr;
+    QLabel         *_verifyTriesLbl = nullptr;
+    QSpinBox       *_verifyTriesSB  = nullptr;
+    QCheckBox      *_verifyRepostCB = nullptr;
+    QLabel         *_verifyHint     = nullptr;
+    void _updateVerifyWidgets();
     QCheckBox      *_limitSpeedCB = nullptr;   //!< Settings > Upload: limit the upload speed
     QDoubleSpinBox *_maxSpeedSB = nullptr;     //!< the limit in MB/s
     QLabel         *_limitSpeedHint = nullptr;

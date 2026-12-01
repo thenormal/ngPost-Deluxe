@@ -16,11 +16,15 @@ A pasta define-se em **Definições**, categoria **Ficheiros NZB**. O ficheiro t
 
 Na linha de comandos, `--check` verifica se os artigos de um NZB ainda estão disponíveis no servidor.
 
+No **Histórico**, clique com o botão direito numa publicação e escolha **Verificar de novo**: a mesma verificação, com os servidores marcados **usar para verificar** (ou os servidores ativos); o resultado vai para a coluna **Verificado**.
+
 ## Histórico
 
 A página **Histórico** lista os seus envios passados (data, nome, tamanho, velocidade, arquivo, palavra-passe, grupos). Pode desativar o histórico nas Definições. A palavra-passe é guardada em texto simples.
 
 A vista **Estatísticas** desta página (o seletor ao lado de **Lista**) transforma o histórico em totais e gráficos: veja [Estatísticas](09b-statistics.md).
+
+A coluna **Verificado** mostra o resultado da [verificação](07-failed-articles.md) de cada publicação: OK, o número de artigos em falta, ou não verificado (*-* para uma publicação que não foi verificada). Clique com o botão direito numa publicação para mais ações: copiar a palavra-passe, o nome ou o nome do arquivo, abrir a pasta do NZB, **Publicar de novo** (os seus ficheiros vão para o Quick Post, prontos a publicar), **Escrever o arquivo NFO novamente** (ao lado do NZB, com o estilo escolhido agora) e **Verificar de novo**. As publicações feitas antes da versão 1.6 não guardam os seus ficheiros: Publicar de novo e Escrever o arquivo NFO novamente não estão disponíveis para elas.
 
 ### Publicações já presentes no histórico
 

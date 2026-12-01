@@ -20,15 +20,13 @@
 #ifndef NZBCHECK_H
 #define NZBCHECK_H
 #include <QObject>
-#include <QStack>
 #include <QString>
+#include <QStringList>
 #include <QTextStream>
-#include <QSet>
 #include <QTimer>
-#include <QCommandLineOption>
 #include <QElapsedTimer>
+#include "ArticleChecker.h"
 struct NntpServerParams;
-class NntpCheckCon;
 
 #if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
     #define MB_FLUSH flush
@@ -36,126 +34,57 @@ class NntpCheckCon;
     #define MB_FLUSH Qt::flush
 #endif
 
+/*!
+ * \brief Command line check of an nzb (--check): are its Articles on the servers?
+ * Uses the servers marked "nzbCheck" (all the enabled servers if none is marked).
+ * The exit code is the number of Articles that are missing or could not be checked.
+ */
 class NzbCheck : public QObject
 {
     Q_OBJECT
-
-private:
-    static constexpr const char *sNntpArticleYencSubjectStrRegExp = "^\\[\\d+/\\d+\\]\\s+.+\\(\\d+/(\\d+)\\)$";
-
-    QString           _nzbPath;
-    QStack<QString>   _articles;
-
-    QTextStream       _cout; //!< stream for stdout
-    QTextStream       _cerr; //!< stream for stderr
-
-    int               _nbTotalArticles;
-    int               _nbMissingArticles;
-    int               _nbCheckedArticles;
-
-
-    QList<NntpServerParams*> _nntpServers; //!< the servers parameters
-
-    ushort            _debug;
-
-    QSet<NntpCheckCon*>    _connections;
-
-    bool              _dispProgressBar;
-    QTimer            _progressbarTimer;      //!< timer to refresh the upload information (progressbar bar, avg. speed)
-    const int         _refreshRate;           //!< refresh rate
-
-    bool              _quietMode;
-
-    QElapsedTimer     _timeStart;
-    int               _nbCons;
-
-    static const int sDefaultRefreshRate  = 200; //!< how often shall we refresh the progressbar bar?
-    static const int sprogressbarBarWidth = 50;
-    static const QRegularExpression sNntpArticleYencSubjectRegExp;
-
-
-public slots:
-    void onDisconnected(NntpCheckCon *con);
-    void onRefreshprogressbarBar();
-
 
 public:
     NzbCheck();
     ~NzbCheck();
 
-    int parseNzb();
-    void checkPost();
-    int nbCheckingServers();
+    int  parseNzb(const QString &nzbPath); //!< number of Articles, < 0 on error
+    void checkPost(const QList<NntpServerParams*> &nntpServers);
 
+    void setDispProgressBar(bool display) { _dispProgressBar = display; }
+    void setQuiet(bool quiet) { _quietMode = quiet; }
+    void setDebug(ushort level) { _debug = level; }
 
-    // For ngPost integration
-    inline int parseNzb(const QString &nzbPath);
-    inline void checkPost(const QList<NntpServerParams*> &nntpServers);
-    inline void setDispProgressBar(bool display);
-    inline void setQuiet(bool quiet);
+    //! missing in the nzb + missing on the servers + not checked
+    int nbMissingArticles() const { return _nbMissingInNzb + _nbMissing + _nbUnchecked; }
 
+    //! the Message-IDs of an nzb (without < >); \a missingInNzb: Articles announced by the subjects but absent
+    static bool readNzb(const QString &nzbPath, QStringList &msgIds, int &missingInNzb, QString &error,
+                        QStringList *problems = nullptr);
+    //! the servers used to check: the ones marked "nzbCheck" (enabled or not: a server can be used only to check),
+    //! or all the enabled ones if none is marked
+    static QList<NntpServerParams*> checkServers(const QList<NntpServerParams*> &servers);
 
-    inline void missingArticle(const QString &article);
-    inline QString getNextArticle();
-    inline void articleChecked();
+private slots:
+    void onFinished();
+    void onRefreshProgressBar();
 
-    inline int nbMissingArticles() const;
-    inline bool debugMode() const;
-    inline void setDebug(ushort level);
+private:
+    QString        _nzbPath;
+    QStringList    _msgIds;
+    QTextStream    _cout;
+    QTextStream    _cerr;
+    int            _nbMissingInNzb = 0;
+    int            _nbMissing      = 0;
+    int            _nbUnchecked    = 0;
+    ushort         _debug          = 0;
+    bool           _dispProgressBar = false;
+    bool           _quietMode      = false;
+    QTimer         _progressTimer;
+    QElapsedTimer  _timeStart;
+    ArticleChecker _checker;
 
-
-    inline void log(const QString     &aMsg);
-    inline void log(const char        *aMsg);
-    inline void log(const std::string &aMsg);
-    inline void error(const QString     &aMsg);
-    inline void error(const char        *aMsg);
-    inline void error(const std::string &aMsg);
+    static const int sRefreshRate   = 200;
+    static const int sProgressWidth = 50;
 };
-
-int NzbCheck::parseNzb(const QString &nzbPath)
-{
-    _nzbPath = nzbPath;
-    return parseNzb();
-}
-
-void NzbCheck::checkPost(const QList<NntpServerParams *> &nntpServers)
-{
-    _nntpServers = nntpServers;
-    checkPost();
-}
-
-void NzbCheck::setDispProgressBar(bool display) { _dispProgressBar = display; }
-void NzbCheck::setQuiet(bool quiet) { _quietMode = quiet; }
-
-void NzbCheck::missingArticle(const QString &article)
-{
-    if (!_quietMode)
-        _cout << (_dispProgressBar ? "\n" : "")
-              << tr("+ Missing Article on server: ") << article << "\n" << MB_FLUSH;
-    ++_nbMissingArticles;
-}
-
-QString NzbCheck::getNextArticle()
-{
-    if (_articles.isEmpty())
-        return QString();
-    else
-        return _articles.pop();
-}
-
-void NzbCheck::articleChecked() { ++_nbCheckedArticles; }
-
-int NzbCheck::nbMissingArticles() const { return _nbMissingArticles; }
-
-bool NzbCheck::debugMode() const { return _debug != 0; }
-void NzbCheck::setDebug(ushort level) { _debug = level; }
-
-void NzbCheck::log(const QString     &aMsg) { _cout << aMsg << "\n" << MB_FLUSH; }
-void NzbCheck::log(const char        *aMsg) { _cout << aMsg << "\n" << MB_FLUSH; }
-void NzbCheck::log(const std::string &aMsg) { _cout << aMsg.c_str() << "\n" << MB_FLUSH; }
-
-void NzbCheck::error(const QString     &aMsg) { _cerr << aMsg << "\n" << MB_FLUSH; }
-void NzbCheck::error(const char        *aMsg) { _cerr << aMsg << "\n" << MB_FLUSH; }
-void NzbCheck::error(const std::string &aMsg) { _cerr << aMsg.c_str() << "\n" << MB_FLUSH; }
 
 #endif // NZBCHECK_H

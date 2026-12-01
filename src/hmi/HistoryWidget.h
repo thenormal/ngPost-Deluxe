@@ -63,6 +63,7 @@ public:
         QString   kind;      //!< quick, choose, scan, watch or cli (empty for the lines written before 1.4)
         QString   exactBytes; //!< exact size in bytes (empty for the lines written before 1.4: bytes comes from the rounded size)
         QStringList source;  //!< the original files (empty for the lines written before 1.6)
+        QString   verified;  //!< OK, OK (n posted again), MISSING (n/N), NOT CHECKED (n/N), empty: not verified
     };
 
     HistoryWidget(NgPost *ngPost, QWidget *parent = nullptr);
@@ -87,6 +88,8 @@ private slots:
 private:
     void _fillTable();
     void _writeNfoAgain(const Entry &entry);
+    void _checkAgain(const Entry &entry);
+    QString _verifiedText(const QString &verified) const;
     QList<int> _visibleEntries() const;
     const Entry *_entryAt(int row) const;
 
@@ -109,7 +112,7 @@ private:
     QStackedWidget *_views;
     StatsWidget   *_stats;
 
-    enum Column {COL_DATE = 0, COL_NAME, COL_SIZE, COL_SPEED, COL_STATUS, COL_FILES, COL_DURATION,
+    enum Column {COL_DATE = 0, COL_NAME, COL_SIZE, COL_SPEED, COL_STATUS, COL_VERIFIED, COL_FILES, COL_DURATION,
                  COL_ARCHIVE, COL_PASS, COL_GROUPS, COL_FROM, NB_COLUMNS};
 };
 

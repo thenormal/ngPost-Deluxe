@@ -106,7 +106,8 @@ class NntpStub:
     gaps counts the times the server had no connection at all after having had some:
     it tells the phases of a post apart (first round: 0, second round: 1, post again the missing articles: 2)."""
 
-    def __init__(self, user="user", password="pass", policy=None, refuse_logins=0, die_after=None, post_delay=0):
+    def __init__(self, user="user", password="pass", policy=None, refuse_logins=0, die_after=None, post_delay=0,
+                 lost=None, nzbcheck=False, enabled=True):
         self.user, self.password = user, password
         self.post_delay = post_delay         # seconds the server waits before answering 340 (a far server)
         self.refuse_logins = refuse_logins   # the first N logins are refused (like a connection limit)
@@ -123,6 +124,12 @@ class NntpStub:
         self._nconn = 0
         self._open = 0
         self.gaps = 0
+        # STAT: lost(article, number of STAT already received for it) -> True if the server doesn't have it (anymore)
+        self.lost = lost or (lambda article, nb: False)
+        self.stats = {}             # msg_id -> number of STAT received
+        self.nzbcheck = nzbcheck    # (config written by the tests) nzbCheck = true
+        self.enabled = enabled      # (config written by the tests) enabled = false: only to check
+        self.peers = []             # other stubs whose articles this one "has" too (propagation)
         stub = self
 
         class Handler(socketserver.StreamRequestHandler):
@@ -203,6 +210,21 @@ class NntpStub:
                         if stub.dead:
                             ev('server down')
                             return
+                    elif cmd == "STAT":
+                        mid = parts[1].strip() if len(parts) > 1 else ""
+                        mid = mid[1:-1] if mid.startswith("<") and mid.endswith(">") else mid
+                        with stub._lock:
+                            n = stub.stats.get(mid, 0)
+                            stub.stats[mid] = n + 1
+                            art = stub.accepted.get(mid)
+                            if art is None:
+                                for peer in stub.peers:
+                                    art = peer.accepted.get(mid)
+                                    if art is not None:
+                                        break
+                            there = art is not None and not stub.lost(art, n)
+                        ev('stat %s %s' % (mid, 'found' if there else 'missing'))
+                        w.write(("223 0 <%s>\r\n" % mid).encode() if there else b"430 no such article\r\n")
                     elif cmd == "QUIT":
                         ev('QUIT')
                         w.write(b"205 bye\r\n")

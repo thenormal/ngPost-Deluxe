@@ -27,6 +27,8 @@ Watch a folder and move the files to a "Posted" folder once posted:
 - `--disp_progress` BAR or FILES
 - `--resume_queue` post again the posts not finished
 - `--allow_repost` post again the files that are already in the history (by default they are skipped)
+- `--verify` once the post is uploaded, check that its articles are on the server and post again what is missing; the same as the keys `verify_posts`, `verify_wait`, `verify_tries` and `verify_repost` of the configuration file
+- `--check file.nzb` check that the articles of an NZB are on the server (servers with `nzbCheck = true`, else the enabled servers); the exit code is the number of articles missing or not checked
 - `--max_speed MB/s` limit the upload speed, for all the connections together (0: no limit); the same as the keys `limit_speed` and `max_speed` of the configuration file
 - `--gen_nfo` write an NFO file next to the nzb; `--nfo_in_post` also post it; `--nfo_password` write the archive password in it; `--nfo_text file.txt` add a text at the end; `--no_nfo_media` leave out the media information (MediaInfo); `--mediainfo_path path` choose the MediaInfo program; `--nfo_style name` choose the look (classic, clean, box, scene, elegant, retro); `--nfo_ascii` only ASCII characters
 - `--notify_discord URL`, `--notify_telegram_token T` with `--notify_telegram_chat ID`, `--notify_webhook URL` and `--notify_when each|all_done`: notifications at the end of the posts (see [Progress and log](06-progress-and-log.md))

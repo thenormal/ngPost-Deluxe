@@ -312,8 +312,9 @@ void ServersWidget::retranslate()
     _showPassAction->setToolTip(tr("Show / hide the password"));
     _consLbl->setText(tr("Connections"));
     _consSB->setToolTip(tr("Don't use more connections than your subscription allows"));
-    _nzbCheckCB->setText(tr("use to check the nzb"));
-    _nzbCheckCB->setToolTip(tr("Server used by the nzb check (--check)"));
+    _nzbCheckCB->setText(tr("use to verify"));
+    _nzbCheckCB->setToolTip(tr("Server asked to verify the posts and to check the NZB files (--check). Choose a server of another "
+                               "provider to see that a post has spread; disable it to use it only to verify."));
     _testButton->setText(tr("Test connection"));
     _testButton->setToolTip(tr("Connect to the server and check the username and password"));
     for (int row = 0; row < _entries.size(); ++row)

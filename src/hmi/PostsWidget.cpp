@@ -473,6 +473,7 @@ QString PostsWidget::stateText(PostEntry::State state)
     case PostEntry::State::PAR2:             return tr("par2");
     case PostEntry::State::UPLOADING:        return tr("Uploading");
     case PostEntry::State::PAUSED:           return tr("Paused");
+    case PostEntry::State::VERIFYING:        return tr("Verifying");
     case PostEntry::State::DONE:             return tr("Done");
     case PostEntry::State::DONE_WITH_ERRORS: return tr("Done with errors");
     case PostEntry::State::STOPPED:          return tr("Stopped");
@@ -1107,7 +1108,9 @@ void PostsWidget::onStop()
     int id = e->id;
     if (e->state != PostEntry::State::WAITING
             && QMessageBox::question(this, tr("Stop the post?"),
-                                     tr("Stop the post %1?\nWhat was already uploaded stays on the server, the rest is not posted.").arg(e->name),
+                                     e->state == PostEntry::State::VERIFYING
+                                     ? tr("Stop the verification of %1?\nThe post is uploaded: its Articles will be shown as not checked.").arg(e->name)
+                                     : tr("Stop the post %1?\nWhat was already uploaded stays on the server, the rest is not posted.").arg(e->name),
                                      QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes)
         return;
     _ngPost->stopPost(id);

@@ -67,7 +67,9 @@ def ngpost_conf_cmd(stubs, work, inputs, nzb, conns=2, threads=None, extra=(), e
         f.write(conf_extra)
         for st in stubs:
             f.write("\n[server]\nhost = 127.0.0.1\nport = %d\nssl = false\nuser = %s\npass = %s\n"
-                    "connection = %d\nenabled = true\n" % (st.port, st.user, st.password, conns))
+                    "connection = %d\nenabled = %s\nnzbCheck = %s\n" % (st.port, st.user, st.password, conns,
+                                                                       "true" if st.enabled else "false",
+                                                                       "true" if st.nzbcheck else "false"))
     env = dict(os.environ, HOME=work, NGPOST_SECOND_ROUND_DELAY_MS="2000")
     env.update(env_extra or {})
     cmd = [NGPOST, "--conf", conf, "-q"] + (["-o", nzb] if nzb else []) + list(extra)
@@ -539,6 +541,36 @@ def test_queue_resume_after_crash(work):
         stub.stop()
 
 
+def test_verify_crash_not_posted_again(work):
+    # ngPost is killed while it waits to verify: the upload was finished, so the queue must not keep the post
+    # (a restart would post everything again) and the history has it
+    import time
+    stub = NntpStub().start()
+    try:
+        hist = os.path.join(work, "history.csv")
+        src = os.path.join(work, "vcrash.bin")
+        make_file(src, 200_000, 47)
+        cmd, env = ngpost_conf_cmd([stub], work, [src], os.path.join(work, "vcrash.nzb"), conns=1, threads=1,
+                                   conf_extra="VERIFY_POSTS = on\nVERIFY_WAIT = 60\nPOST_HISTORY = %s\n" % hist)
+        proc = subprocess.Popen(cmd, env=env, cwd=work, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        out, t0 = "", time.time()
+        while time.time() - t0 < 60 and proc.poll() is None:
+            line = proc.stdout.readline()
+            out += line
+            if "Verification" in line:
+                break
+        check(proc.poll() is None, "ngPost finished before the verification\n" + out)
+        time.sleep(0.5)
+        proc.kill()
+        proc.wait()
+        check(queue_entries(work) == [], "the uploaded post is still in the queue: %s" % queue_entries(work))
+        # and it is in the history (written when the upload ended), as not checked
+        f = last_history(hist)
+        check(f[1] == "vcrash.nzb" and f[18].startswith("NOT CHECKED"), "history line: %r" % f)
+    finally:
+        stub.stop()
+
+
 def test_queue_file_gone(work):
     # the file of an unfinished post has been deleted: the post is dropped with a clear message
     src = os.path.join(work, "gone.bin")
@@ -823,7 +855,8 @@ def test_history_columns(work):
         check(lines[0] + "\n" == old, "the old line was changed: %s" % lines[0])
         check(len(lines) == 2, "expected the old line and one more, got %d" % len(lines))
         f = lines[1].split(";")
-        check(len(f) == 18, "expected 18 columns, got %d: %s" % (len(f), lines[1]))
+        check(len(f) == 19, "expected 19 columns, got %d: %s" % (len(f), lines[1]))
+        check(f[18] == "", "verified column of a post not verified: %r" % f[18])
         # column added in 1.6: the original files (to post again), '|' between the paths
         check(f[17] == os.path.abspath(src), "source column: %r" % f[17])
         check(f[16].isdigit() and int(f[16]) >= 150_000, "bytes column: %r" % f[16])
@@ -837,7 +870,7 @@ def test_history_columns(work):
         r = run_ngpost(stub, work, [odd], os.path.join(work, "odd.nzb"), extra=["--conf", conf])
         check(r.returncode == 0, "post with a strange name failed\n" + LAST_OUTPUT)
         f = open(hist, encoding="utf-8").read().splitlines()[-1].split(";")
-        check(len(f) == 18 and "|" not in f[17] and f[17].count("%") == 3, "escaped source: %r" % f)
+        check(len(f) == 19 and "|" not in f[17] and f[17].count("%") == 3, "escaped source: %r" % f)
         check(urllib.parse.unquote(f[17]) == os.path.abspath(odd), "decoded source: %r" % f[17])
 
         seven = shutil.which("7z")
@@ -851,7 +884,142 @@ def test_history_columns(work):
                                 extra=["--compress", "--rar_name", "colsarch", "--rar_pass", "secret"])
             check(r.returncode == 0, "compressed post failed\n" + LAST_OUTPUT)
             f = open(hist, encoding="utf-8").read().splitlines()[-1].split(";")
-            check(len(f) == 18 and f[14] == "compress+password", "options of a compressed post: %r" % f)
+            check(len(f) == 19 and f[14] == "compress+password", "options of a compressed post: %r" % f)
+    finally:
+        stub.stop()
+
+
+VERIFY_CONF = "VERIFY_POSTS = on\nVERIFY_WAIT = 0\n"
+
+
+def last_history(hist):
+    return open(hist, encoding="utf-8").read().splitlines()[-1].split(";")
+
+
+def test_verify_ok(work):
+    # verification on: every Article is asked to the server (STAT) and the history says OK
+    stub = NntpStub().start()
+    try:
+        hist = os.path.join(work, "history.csv")
+        src = os.path.join(work, "verif.bin")
+        data = make_file(src, 300_000, 41)
+        nzb = os.path.join(work, "verif.nzb")
+        r = run_ngpost_conf([stub], work, [src], nzb, conf_extra=VERIFY_CONF + "POST_HISTORY = %s\n" % hist)
+        out = r.stdout + r.stderr
+        check(r.returncode == 0, "post failed\n" + LAST_OUTPUT)
+        common_checks(stub, nzb, {"verif.bin": data})
+        ids = [i for l in read_nzb(nzb).values() for i in l]
+        check(all(stub.stats.get(i) == 1 for i in ids), "not every Article was checked once: %r" % stub.stats)
+        check("Verification done" in out, "no verification message\n" + out[-1500:])
+        f = last_history(hist)
+        check(len(f) == 19 and f[18] == "OK", "verified column: %r" % f)
+    finally:
+        stub.stop()
+
+
+def test_verify_missing_is_posted_again(work):
+    # the server accepts an Article but doesn't keep it: the verification finds it (after its tries),
+    # posts it again by itself, fixes the nzb, and the history ends with OK (1 posted again)
+    first = {}
+
+    def lost(article, nb):
+        key = (article.name, article.part)
+        first.setdefault(key, article.msg_id)
+        return article.part == 2 and first[key] == article.msg_id
+    stub = NntpStub(lost=lost).start()
+    try:
+        hist = os.path.join(work, "history.csv")
+        src = os.path.join(work, "lost.bin")
+        data = make_file(src, 300_000, 42)
+        nzb = os.path.join(work, "lost.nzb")
+        r = run_ngpost_conf([stub], work, [src], nzb,
+                            conf_extra=VERIFY_CONF + "VERIFY_TRIES = 2\nPOST_HISTORY = %s\n" % hist)
+        out = r.stdout + r.stderr
+        check("1 Article(s) on" in out and "missing on the server" in out, "the missing Article was not found\n" + out[-2000:])
+        check("1 missing Articles posted" in out, "the missing Article was not posted again\n" + out[-2000:])
+        lost_ids = [m for m, a in stub.accepted.items() if a.part == 2 and first.get((a.name, 2)) == m]
+        check(len(lost_ids) == 1 and stub.stats.get(lost_ids[0]) == 2, "the lost Article was not asked twice: %r" % stub.stats)
+        ids = [i for l in read_nzb(nzb).values() for i in l]
+        check(lost_ids[0] not in ids, "the nzb still has the lost Article")
+        check(all(i in stub.accepted for i in ids), "the nzb has an Article the server doesn't have")
+        f = last_history(hist)
+        check(f[18] == "OK (1 posted again)", "verified column: %r" % f)
+        check(len(open(hist, encoding="utf-8").read().splitlines()) == 2, "the history must have the header and one line")
+    finally:
+        stub.stop()
+
+
+def test_verify_on_another_server(work):
+    # a server used only to check (disabled for the upload, nzbCheck = true): it is the one asked, not the
+    # server of the upload. If it doesn't have the post yet, the Articles are missing (no repost asked here)
+    up = NntpStub().start()
+    other = NntpStub(nzbcheck=True, enabled=False).start()
+    try:
+        hist = os.path.join(work, "history.csv")
+        conf = VERIFY_CONF + "VERIFY_TRIES = 1\nVERIFY_REPOST = off\nPOST_HISTORY = %s\n" % hist
+        src = os.path.join(work, "far.bin")
+        make_file(src, 200_000, 43)
+        r = run_ngpost_conf([up, other], work, [src], os.path.join(work, "far.nzb"), conf_extra=conf)
+        check(len(other.accepted) == 0, "the server for the check was used for the upload")
+        check(not up.stats, "the server of the upload was asked instead of the other one")
+        f = last_history(hist)
+        n = len(up.accepted)
+        check(f[18] == "MISSING (%d/%d)" % (n, n), "verified column: %r\n%s" % (f, LAST_OUTPUT[-1500:]))
+        check("missing Articles posted" not in r.stdout + r.stderr, "a repost was made although verify_repost is off")
+
+        # once the post has spread to the other server, it is found there
+        other.peers = [up]
+        src2 = os.path.join(work, "far2.bin")
+        make_file(src2, 200_000, 44)
+        run_ngpost_conf([up, other], work, [src2], os.path.join(work, "far2.nzb"), conf_extra=conf)
+        check(last_history(hist)[18] == "OK", "verified column after propagation: %r" % last_history(hist))
+        check(not up.stats, "the server of the upload was asked")
+    finally:
+        up.stop()
+        other.stop()
+
+
+def test_verify_server_unreachable(work):
+    # the server of the check is down: the Articles are "not checked", never OK
+    up = NntpStub().start()
+    down = NntpStub(nzbcheck=True, enabled=False).start()
+    down.stop()
+    try:
+        hist = os.path.join(work, "history.csv")
+        src = os.path.join(work, "down.bin")
+        make_file(src, 200_000, 45)
+        run_ngpost_conf([up, down], work, [src], os.path.join(work, "down.nzb"),
+                        conf_extra=VERIFY_CONF + "VERIFY_TRIES = 1\nPOST_HISTORY = %s\n" % hist)
+        n = len(up.accepted)
+        f = last_history(hist)
+        check(f[18] == "NOT CHECKED (%d/%d)" % (n, n), "verified column: %r\n%s" % (f, LAST_OUTPUT[-1500:]))
+    finally:
+        up.stop()
+
+
+def test_check_nzb_command_line(work):
+    # --check: exit code 0 when everything is there, else the number of Articles missing or not checked
+    stub = NntpStub().start()
+    try:
+        src = os.path.join(work, "chk.bin")
+        make_file(src, 300_000, 46)
+        nzb = os.path.join(work, "chk.nzb")
+        r = run_ngpost_conf([stub], work, [src], nzb)
+        check(r.returncode == 0, "post failed\n" + LAST_OUTPUT)
+        n = sum(len(l) for l in read_nzb(nzb).values())
+
+        def run_check(stubs):
+            cmd, env = ngpost_conf_cmd(stubs, work, [], None, extra=["--check", nzb])
+            r = subprocess.run(cmd, env=env, cwd=work, capture_output=True, text=True, timeout=120)
+            return r.returncode, r.stdout + r.stderr
+        code, out = run_check([stub])
+        check(code == 0, "check of a complete post: exit code %d\n%s" % (code, out))
+        stub.lost = lambda article, nb: article.part == 1
+        code, out = run_check([stub])
+        check(code == 1, "one Article lost: exit code %d\n%s" % (code, out))
+        stub.stop()
+        code, out = run_check([stub])
+        check(code == n, "server down: exit code %d, expected %d (not checked is not OK)\n%s" % (code, n, out))
     finally:
         stub.stop()
 
@@ -1858,7 +2026,8 @@ TESTS = [test_single_file, test_several_files_and_folder, test_obfuscation,
          test_queue_resume_after_crash, test_queue_file_gone, test_queue_missing_articles,
          test_queue_used_by_another_ngpost, test_phase_durations, test_progress_line_has_eta, test_groups_are_cleaned,
          test_help_pages, test_latency_is_measured, test_feedback_forms,
-         test_duplicate_is_skipped, test_history_columns, test_nfo_file, test_nfo_media_info, test_profiles_and_par2_default, test_post_checker_unit, test_move_posted, test_move_posted_never_overwrites,
+         test_duplicate_is_skipped, test_history_columns, test_verify_ok, test_verify_missing_is_posted_again, test_verify_on_another_server,
+         test_verify_server_unreachable, test_check_nzb_command_line, test_verify_crash_not_posted_again, test_nfo_file, test_nfo_media_info, test_profiles_and_par2_default, test_post_checker_unit, test_move_posted, test_move_posted_never_overwrites,
          test_move_posted_kept_when_articles_failed, test_move_posted_options, test_posted_mover_unit, test_notifications,
          test_notification_when_all_done, test_version_number_unit, test_post_request_unit, test_translations_compiled,
          test_speed_limiter_unit, test_speed_limit, test_process_text_unit,

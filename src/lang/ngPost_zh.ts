@@ -1207,6 +1207,70 @@ Each finished post will appear here.</source>
         <source>Statistics</source>
         <translation>统计</translation>
     </message>
+    <message>
+        <source>Verified</source>
+        <translation>已验证</translation>
+    </message>
+    <message>
+        <source>OK (%1 posted again)</source>
+        <translation>OK（%1 篇已重新发布）</translation>
+    </message>
+    <message>
+        <source>%1 missing</source>
+        <translation>缺失 %1</translation>
+    </message>
+    <message>
+        <source>%1 not checked</source>
+        <translation>%1 未检查</translation>
+    </message>
+    <message>
+        <source>Check again</source>
+        <translation>重新检查</translation>
+    </message>
+    <message>
+        <source>Ask the server whether all the Articles of the NZB are still there</source>
+        <translation>询问服务器该 NZB 的所有文章是否仍然存在</translation>
+    </message>
+    <message>
+        <source>This NZB has no Article.</source>
+        <translation>此 NZB 不含任何文章。</translation>
+    </message>
+    <message>
+        <source>There is no server to ask: add one in Servers.</source>
+        <translation>没有可询问的服务器：请在“服务器”中添加一个。</translation>
+    </message>
+    <message>
+        <source>Asking %1 for %2 Articles...</source>
+        <translation>正在向 %1 查询 %2 篇文章...</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>%1 Article(s) on %2 are missing on the server.</source>
+        <translation>%2 篇文章中有 %1 篇在服务器上缺失。</translation>
+    </message>
+    <message>
+        <source>If the files are still there, &quot;Post again&quot; makes a new post.</source>
+        <translation>如果文件仍在，“再次发布”会创建一个新的发布。</translation>
+    </message>
+    <message>
+        <source>Check stopped: %1 Article(s) on %2 not checked.</source>
+        <translation>检查已停止：%2 篇文章中有 %1 篇未检查。</translation>
+    </message>
+    <message>
+        <source>%1 Article(s) on %2 could not be checked.</source>
+        <translation>%2 篇文章中有 %1 篇无法检查。</translation>
+    </message>
+    <message>
+        <source>The %1 Articles are on the server.</source>
+        <translation>%1 篇文章都在服务器上。</translation>
+    </message>
+    <message>
+        <source>%1 more Article(s) could not be checked.</source>
+        <translation>另有 %1 篇文章无法检查。</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>
@@ -2251,6 +2315,38 @@ Decide later: they stay in the queue and will be offered again at the next start
     <message>
         <source>The message has the same text as the other channels (never the password or the names of the files). The password of the mail server is saved in clear text in the configuration file: with Gmail and similar use an application password.</source>
         <translation>消息的文字与其他渠道相同（绝不含密码或文件名）。邮件服务器的密码以明文保存在配置文件中：使用 Gmail 等服务时请使用应用专用密码。</translation>
+    </message>
+    <message>
+        <source>Verification of the posts</source>
+        <translation>发布的验证</translation>
+    </message>
+    <message>
+        <source>Verify each post: check that its Articles are on the server</source>
+        <translation>验证每个发布：检查其文章是否在服务器上</translation>
+    </message>
+    <message>
+        <source>Once the upload is finished, the server is asked for every Article (it is quick: nothing is downloaded).</source>
+        <translation>上传完成后，会向服务器查询每篇文章（速度很快：不会下载任何内容）。</translation>
+    </message>
+    <message>
+        <source>Wait before checking (seconds):</source>
+        <translation>检查前等待（秒）：</translation>
+    </message>
+    <message>
+        <source>A new post can take some time to reach a server, especially the server of another provider. This wait is also made before each new try.</source>
+        <translation>新发布到达服务器（尤其是其他提供商的服务器）可能需要一些时间。每次重新尝试前也会等待这段时间。</translation>
+    </message>
+    <message>
+        <source>Tries before an Article is declared missing:</source>
+        <translation>判定文章缺失前的尝试次数：</translation>
+    </message>
+    <message>
+        <source>Post again by itself what is missing (and fix the NZB)</source>
+        <translation>自动重新发布缺失的部分（并修正 NZB）</translation>
+    </message>
+    <message>
+        <source>The servers marked &quot;use to verify&quot; in Servers are asked: a server of another provider shows that the post has really spread (it can be disabled, to be used only to verify). If none is marked, the servers of the post are asked. The files are deleted or moved only after the verification.</source>
+        <translation>将询问在“服务器”中勾选了“用于验证”的服务器：其他提供商的服务器可以证明发布确实已传播（它可以处于禁用状态，仅用于验证）。如果没有勾选任何服务器，则询问本次发布的服务器。文件只在验证之后才会被删除或移动。</translation>
     </message>
 </context>
 <context>
@@ -4011,6 +4107,54 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <source>Folders watched by Auto Posting when the program was closed (offered again at the next start), one line each</source>
         <translation>程序关闭时自动发布所监视的文件夹（下次启动时再次提示），每行一个</translation>
     </message>
+    <message>
+        <source>once the post is uploaded, check that its Articles are on the server (servers with nzbCheck = true, else the servers of the post) and post again what is missing</source>
+        <translation>上传完成后，检查文章是否在服务器上（nzbCheck = true 的服务器，否则为本次发布的服务器），并重新发布缺失的部分</translation>
+    </message>
+    <message>
+        <source>Verification: waiting for the server</source>
+        <translation>验证：等待服务器</translation>
+    </message>
+    <message>
+        <source>Verification %1/%2</source>
+        <translation>验证 %1/%2</translation>
+    </message>
+    <message>
+        <source>Posting again the %1 missing Article(s) of %2</source>
+        <translation>正在重新发布 %2 缺失的 %1 篇文章</translation>
+    </message>
+    <message>
+        <source>verify_wait must be a number of seconds between 0 and 3600</source>
+        <translation>verify_wait 必须是 0 到 3600 之间的秒数</translation>
+    </message>
+    <message>
+        <source>verify_tries must be a number between 1 and 10</source>
+        <translation>verify_tries 必须是 1 到 10 之间的数字</translation>
+    </message>
+    <message>
+        <source>## Verification: once a post is uploaded, check that its Articles are on the server (ON or OFF, same as --verify).</source>
+        <translation>## 验证：发布上传完成后，检查其文章是否在服务器上（ON 或 OFF，与 --verify 相同）。</translation>
+    </message>
+    <message>
+        <source>## The servers with nzbCheck = true are asked (a server of another provider shows that the post has spread),</source>
+        <translation>## 将询问 nzbCheck = true 的服务器（其他提供商的服务器可以证明发布已传播），</translation>
+    </message>
+    <message>
+        <source>## else the servers of the post. The files are deleted or moved only after the verification.</source>
+        <translation>## 否则为本次发布的服务器。文件只在验证之后才会被删除或移动。</translation>
+    </message>
+    <message>
+        <source>## seconds to wait before the check and between the tries, and number of tries before an Article is declared missing</source>
+        <translation>## 检查前以及每次尝试之间等待的秒数，以及判定文章缺失前的尝试次数</translation>
+    </message>
+    <message>
+        <source>## post again by itself what is missing, and fix the nzb (ON or OFF)</source>
+        <translation>## 自动重新发布缺失的部分并修正 nzb（ON 或 OFF）</translation>
+    </message>
+    <message>
+        <source>verified</source>
+        <translation>已验证</translation>
+    </message>
 </context>
 <context>
     <name>NntpCheckCon</name>
@@ -4021,21 +4165,6 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>[连接 #%1] 已连接</translation>
     </message>
     <message>
-        <location filename="../NntpCheckCon.cpp" line="146"/>
-        <source>[Connection #%1] Error connecting to server %2:%3</source>
-        <translation>【连接#%1】连接’到服务器%2：%3时发生错误</translation>
-    </message>
-    <message>
-        <location filename="../NntpCheckCon.cpp" line="173"/>
-        <source>[Connection #%1] Error sending user &apos;%4&apos; to server %2:%3</source>
-        <translation>【连接#%1】发送用户‘%4’到服务器%2：%3时发生错误</translation>
-    </message>
-    <message>
-        <location filename="../NntpCheckCon.cpp" line="191"/>
-        <source>[Connection #%1] Error authentication to server %2:%3 with user &apos;%4&apos; and pass &apos;%5&apos;</source>
-        <translation>【连接#%1】使用用户名’%4‘以及密码’%5‘登录’到服务器%2：%3时发生错误</translation>
-    </message>
-    <message>
         <location filename="../NntpCheckCon.cpp" line="244"/>
         <source>[Con #%1] Checking article %2</source>
         <translation>[连接 #%1] 正在检查文章 %2</translation>
@@ -4044,6 +4173,26 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <location filename="../NntpCheckCon.cpp" line="252"/>
         <source>[Con #%1] No more Article</source>
         <translation>[连接 #%1] 无更多文章</translation>
+    </message>
+    <message>
+        <source>Error connecting to the server %1:%2</source>
+        <translation>连接服务器 %1:%2 时出错</translation>
+    </message>
+    <message>
+        <source>The server %1:%2 refused the user &apos;%3&apos;</source>
+        <translation>服务器 %1:%2 拒绝了用户“%3”</translation>
+    </message>
+    <message>
+        <source>Authentication refused by the server %1:%2 (user &apos;%3&apos;)</source>
+        <translation>服务器 %1:%2 拒绝了身份验证（用户“%3”）</translation>
+    </message>
+    <message>
+        <source>SSL error with %1:%2: %3</source>
+        <translation>与 %1:%2 的 SSL 错误：%3</translation>
+    </message>
+    <message>
+        <source>Connection error with %1:%2: %3</source>
+        <translation>与 %1:%2 的连接错误：%3</translation>
     </message>
 </context>
 <context>
@@ -4137,44 +4286,34 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
 <context>
     <name>NzbCheck</name>
     <message>
-        <location filename="../NzbCheck.cpp" line="49"/>
-        <source>Nb Missing Article(s): %1/%2 (check done in %3 (%4 sec) using %5 connections on %6 server(s))</source>
-        <translation>Nb 缺失文章: %1/%2 (使用了%5个连接在%6个服务器上花费%3 (%4 秒) 检查完毕)</translation>
-    </message>
-    <message>
-        <location filename="../NzbCheck.cpp" line="75"/>
-        <source> missing: </source>
-        <translation> 缺失: </translation>
-    </message>
-    <message>
-        <location filename="../NzbCheck.cpp" line="122"/>
-        <source>The file &apos;%1&apos; has %2 articles in the nzb (expected: %3)</source>
-        <translation>文件 &apos;%1&apos;有%2个文章在nzb中 (应有: %3)</translation>
-    </message>
-    <message>
-        <location filename="../NzbCheck.cpp" line="127"/>
-        <source>- %1 missing Article(s) in nzb for &apos;%2&apos;</source>
-        <translation>总计&apos;%2&apos;个文章中 - %1 个在nzb中缺失</translation>
-    </message>
-    <message>
         <location filename="../NzbCheck.cpp" line="153"/>
         <source>%1 has %2 articles</source>
         <translation>%1 有 %2 个文章</translation>
     </message>
     <message>
-        <location filename="../NzbCheck.cpp" line="158"/>
-        <source>Error opening nzb file...</source>
-        <translation>打开nzb文件时发生错误...</translation>
-    </message>
-    <message>
-        <location filename="../NzbCheck.cpp" line="199"/>
-        <source>Using %1 Connections</source>
-        <translation>正在使用%1个连接</translation>
-    </message>
-    <message>
         <location filename="../NzbCheck.h" line="134"/>
         <source>+ Missing Article on server: </source>
         <translation>+ 在服务器上缺失的文章: </translation>
+    </message>
+    <message>
+        <source>Can&apos;t open the nzb file %1</source>
+        <translation>无法打开 nzb 文件 %1</translation>
+    </message>
+    <message>
+        <source>%1 missing Article(s) in the nzb for &apos;%2&apos;</source>
+        <translation>nzb 中“%2”缺少 %1 篇文章</translation>
+    </message>
+    <message>
+        <source>The nzb file can&apos;t be read: %1 (line %2)</source>
+        <translation>无法读取 nzb 文件：%1（第 %2 行）</translation>
+    </message>
+    <message>
+        <source>Nb Missing Article(s): %1/%2 (check done in %3 (%4 sec) on %5)</source>
+        <translation>缺失文章：%1/%2（在 %5 上检查，用时 %3（%4 秒））</translation>
+    </message>
+    <message>
+        <source>Article(s) that could not be checked: %1</source>
+        <translation>无法检查的文章：%1</translation>
     </message>
 </context>
 <context>
@@ -4625,6 +4764,46 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
     <message>
         <source>The servers chosen for this post are not in the list of servers anymore (%1): the enabled servers are used</source>
         <translation>为此发布选择的服务器已不在服务器列表中（%1）：将使用已启用的服务器</translation>
+    </message>
+    <message>
+        <source>The original files have NOT been deleted because some Articles are missing on the server.</source>
+        <translation>原始文件未被删除，因为服务器上缺少部分文章。</translation>
+    </message>
+    <message>
+        <source>The original files have NOT been moved because some Articles are missing on the server.</source>
+        <translation>原始文件未被移动，因为服务器上缺少部分文章。</translation>
+    </message>
+    <message>
+        <source>The Articles are not verified: no server can be used to check them</source>
+        <translation>文章未验证：没有可用于检查它们的服务器</translation>
+    </message>
+    <message>
+        <source>Verification: waiting %1 s so that the Articles reach the server...</source>
+        <translation>验证：等待 %1 秒，让文章到达服务器...</translation>
+    </message>
+    <message>
+        <source>Verification of %1 Articles on %2</source>
+        <translation>在 %2 上验证 %1 篇文章</translation>
+    </message>
+    <message>
+        <source>Verification done: the %1 Articles are on the server</source>
+        <translation>验证完成：%1 篇文章都在服务器上</translation>
+    </message>
+    <message>
+        <source>Verification: %1 Article(s) on %2 are missing on the server</source>
+        <translation>验证：%2 篇文章中有 %1 篇在服务器上缺失</translation>
+    </message>
+    <message>
+        <source>Verification stopped: %1 Article(s) on %2 not checked</source>
+        <translation>验证已停止：%2 篇文章中有 %1 篇未检查</translation>
+    </message>
+    <message>
+        <source>Verification: %1 Article(s) on %2 could not be checked</source>
+        <translation>验证：%2 篇文章中有 %1 篇无法检查</translation>
+    </message>
+    <message>
+        <source>Verification: %1 more Article(s) could not be checked</source>
+        <translation>验证：另有 %1 篇文章无法检查</translation>
     </message>
 </context>
 <context>
@@ -5267,6 +5446,14 @@ Click on &quot;Add&quot; to configure your Usenet provider.</source>
         <location filename="../hmi/ServersWidget.cpp" line="568"/>
         <source>the host is empty</source>
         <translation>主机为空</translation>
+    </message>
+    <message>
+        <source>use to verify</source>
+        <translation>用于验证</translation>
+    </message>
+    <message>
+        <source>Server asked to verify the posts and to check the NZB files (--check). Choose a server of another provider to see that a post has spread; disable it to use it only to verify.</source>
+        <translation>用于验证发布和检查 NZB 文件（--check）的服务器。选择其他提供商的服务器可确认发布已传播；禁用它则仅用于验证。</translation>
     </message>
 </context>
 <context>
@@ -6872,6 +7059,16 @@ Keep them in the list?</source>
         <source>Last %1/s - best %2/s - average %3/s</source>
         <translation>最近 %1/s - 最高 %2/s - 平均 %3/s</translation>
     </message>
+    <message>
+        <source>Verifying</source>
+        <translation>正在验证</translation>
+    </message>
+    <message>
+        <source>Stop the verification of %1?
+The post is uploaded: its Articles will be shown as not checked.</source>
+        <translation>停止验证 %1？
+发布已上传：其文章将显示为未检查。</translation>
+    </message>
 </context>
 <context>
     <name>PostTargetsBox</name>
@@ -7097,6 +7294,25 @@ Example: {name} [{date}]. Empty: the name of the file or folder.</source>
     <message>
         <source>the mail server refused the message</source>
         <translation>邮件服务器拒绝了邮件</translation>
+    </message>
+</context>
+<context>
+    <name>ArticleChecker</name>
+    <message>
+        <source>No server to check the Articles</source>
+        <translation>没有可用于检查文章的服务器</translation>
+    </message>
+    <message>
+        <source>Unexpected answer to STAT: %1</source>
+        <translation>STAT 的意外响应：%1</translation>
+    </message>
+    <message>
+        <source>The server doesn&apos;t answer any more</source>
+        <translation>服务器不再响应</translation>
+    </message>
+    <message>
+        <source>%1 Article(s) not found yet: new check in %2 s (try %3 of %4)</source>
+        <translation>尚有 %1 篇文章未找到：%2 秒后重新检查（第 %3 次，共 %4 次）</translation>
     </message>
 </context>
 </TS>

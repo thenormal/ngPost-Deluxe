@@ -62,6 +62,8 @@ public:
 
     //! Message-IDs of the Articles that have been posted (part number => Message-ID)
     void postedMsgIds(QHash<uint, QString> &out) const;
+    //! every posted Article of the file (to verify them, and to post again the ones the server doesn't have)
+    bool collectPosted(RepostFile &out) const;
 
     //! posting again only some Articles of a file that has already been posted
     inline void setRepostParts(const QVector<RepostPart> &parts);

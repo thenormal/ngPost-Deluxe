@@ -16,11 +16,15 @@ La cartella si imposta in **Impostazioni**, categoria **File NZB**. Il file pren
 
 Da riga di comando, `--check` verifica che gli articoli di un NZB siano ancora disponibili sul server.
 
+Nella **Cronologia**, clic destro su un post e scegli **Controlla di nuovo**: lo stesso controllo, con i server segnati **usa per verificare** (o i server attivi); il risultato va nella colonna **Verificato**.
+
 ## Cronologia
 
 La pagina **Cronologia** elenca i tuoi upload passati (data, nome, dimensione, velocità, archivio, password, gruppi). Puoi disattivare la cronologia nelle Impostazioni. La password è salvata in chiaro.
 
 La vista **Statistiche** di questa pagina (il selettore accanto a **Elenco**) trasforma la cronologia in totali e grafici: vedi [Statistiche](09b-statistics.md).
+
+La colonna **Verificato** mostra il risultato della [verifica](07-failed-articles.md) di ogni post: OK, il numero di articoli mancanti, oppure non controllato (*-* per un post che non è stato verificato). Clic destro su un post per altre azioni: copia la password, il nome o il nome dell'archivio, apri la cartella dell'NZB, **Posta di nuovo** (i suoi file vanno in Quick Post, pronti per essere postati), **Scrivi di nuovo il file NFO** (accanto all'NZB, con lo stile scelto ora) e **Controlla di nuovo**. I post fatti prima della versione 1.6 non ricordano i loro file: Posta di nuovo e Scrivi di nuovo il file NFO non sono disponibili per loro.
 
 ### Post già presenti nella cronologia
 

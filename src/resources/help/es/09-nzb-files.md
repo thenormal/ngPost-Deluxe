@@ -16,11 +16,15 @@ La carpeta se configura en **Ajustes**, categoría **Archivos NZB**. El archivo 
 
 En la línea de comandos, `--check` verifica que los artículos de un NZB siguen disponibles en el servidor.
 
+En el **Historial**, haz clic derecho en una publicación y elige **Comprobar de nuevo**: la misma comprobación, con los servidores marcados **usar para verificar** (o los servidores activados); el resultado va a la columna **Verificado**.
+
 ## Historial
 
 La página **Historial** lista tus subidas pasadas (fecha, nombre, tamaño, velocidad, archivo comprimido, contraseña, grupos). Puedes desactivar el historial en Ajustes. La contraseña se guarda en texto claro.
 
 La vista **Estadísticas** de esta página (el selector junto a **Lista**) convierte el historial en totales y gráficos: consulta [Estadísticas](09b-statistics.md).
+
+La columna **Verificado** muestra el resultado de la [verificación](07-failed-articles.md) de cada publicación: OK, el número de artículos que faltan, o sin comprobar (*-* para una publicación que no se verificó). Clic derecho en una publicación para más acciones: copiar la contraseña, el nombre o el nombre del archivo comprimido, abrir la carpeta del NZB, **Publicar de nuevo** (sus archivos van a Quick Post, listos para publicarse), **Escribir de nuevo el archivo NFO** (junto al NZB, con el estilo elegido ahora) y **Comprobar de nuevo**. Las publicaciones hechas antes de la versión 1.6 no recuerdan sus archivos: Publicar de nuevo y Escribir de nuevo el archivo NFO no están disponibles para ellas.
 
 ### Publicaciones que ya están en el historial
 

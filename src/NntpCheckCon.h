@@ -20,7 +20,7 @@
 #ifndef NNTPCHECKCON_H
 #define NNTPCHECKCON_H
 #include "nntp/NntpServerParams.h"
-class NzbCheck;
+class ArticleChecker;
 
 #include <QObject>
 #include <QTcpSocket>
@@ -37,7 +37,7 @@ private:
                              AUTH_USER, AUTH_PASS,
                              IDLE, CHECKING_ARTICLE};
 
-    NzbCheck *const        _nzbCheck;
+    ArticleChecker *const   _checker;
     const int               _id;        //!< connection id
     const NntpServerParams &_srvParams; //!< server parameters
 
@@ -48,8 +48,10 @@ private:
     QString        _currentArticle;
 
 public:
-    NntpCheckCon(NzbCheck *nzbCheck, int id, const NntpServerParams &srvParams);
+    NntpCheckCon(ArticleChecker *checker, int id, const NntpServerParams &srvParams);
     ~NntpCheckCon();
+
+    void abortNow(); //!< closes the socket at once, without waiting and without signal
 
 signals:
     void startConnection();

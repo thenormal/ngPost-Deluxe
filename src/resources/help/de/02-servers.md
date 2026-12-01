@@ -8,6 +8,7 @@ Ein Server ist Ihr Usenet-Anbieter. Sie können mehrere eintragen: Die Posts wer
 - **SSL**: Verwenden Sie es immer, wenn Ihr Anbieter es anbietet. Es verschlüsselt die Verbindung.
 - **Benutzername** und **Passwort**: Ihr Konto.
 - **Verbindungen**: wie viele Verbindungen parallel geöffnet werden. Mehr Verbindungen können schneller sein, aber Ihr Anbieter hat ein Limit (oft 20 bis 50). Wird es überschritten, gibt es Fehler.
+- **zum Prüfen verwenden**: der Server wird gefragt, um [die Posts zu prüfen](07-failed-articles.md) und NZB-Dateien zu kontrollieren. Wählen Sie einen Server eines anderen Anbieters; deaktivieren Sie ihn, wenn er nur prüfen soll (dann wird er nicht für den Upload verwendet).
 
 ## Verbindung testen
 

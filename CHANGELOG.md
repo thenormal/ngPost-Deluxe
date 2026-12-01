@@ -8,6 +8,10 @@ Newest first.
 
 - **History**: right-click menu with **Post again** (the files go to Quick Post, ready to be posted) and **Write the NFO file again** (next to the NZB, with the style chosen now). The history keeps the original files of each post in a new last column (older lines stay valid, but can't use the two actions)
 - **History**: the colors of the column Status follow the theme at once, without restarting the program
+- **Verification of the posts** (Settings > Posts, off by default; `--verify` or `verify_posts` on the command line): once the upload is finished, every Article is asked to the server (STAT). The servers marked **use to verify** are asked (a server of another provider shows that the post has spread; a disabled server can be used only to verify), else the servers of the post. ngPost waits before checking and tries again for the missing Articles (`verify_wait`, 30 s, and `verify_tries`, 3). The missing Articles are **posted again by themselves** and the NZB is fixed (`verify_repost`, on). The original files are deleted or moved only after the verification. The page Posts shows **Verifying**; Stop ends the verification
+- **History**: new column **Verified** (OK, OK with the number posted again, missing, not checked) and right-click **Check again**, which asks the server for every Article of the NZB and updates the line. The line is written when the upload ends and updated after the verification, so a post closed during its verification is in the history and is not posted again at the next start
+- **`--check`**: an Article is counted as present only when the server says so; a server that can't be reached or doesn't answer gives "not checked" (it used to give "0 missing"), and the exit code counts them. With no server marked nzbCheck, the enabled servers are used (it used to wait for ever)
+- The average speed of a post no longer includes the time of its verification
 
 ## Version 1.5 - One list and profiles
 

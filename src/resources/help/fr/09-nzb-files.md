@@ -16,11 +16,15 @@ Le dossier se définit dans **Paramètres**, catégorie **Fichiers NZB**. Le fic
 
 En ligne de commande, `--check` vérifie que les articles d'un NZB sont toujours disponibles sur le serveur.
 
+Dans l'**Historique**, clic droit sur un post puis **Vérifier à nouveau** : la même vérification, avec les serveurs cochés **utiliser pour vérifier** (ou les serveurs activés) ; le résultat va dans la colonne **Vérifié**.
+
 ## Historique
 
 La page **Historique** liste vos téléversements passés (date, nom, taille, vitesse, archive, mot de passe, groupes). Vous pouvez désactiver l'historique dans les Paramètres. Le mot de passe est enregistré en clair.
 
 La vue **Statistiques** de cette page (la bascule à côté de **Liste**) transforme l'historique en totaux et graphiques : voir [Statistiques](09b-statistics.md).
+
+La colonne **Vérifié** montre le résultat de la [vérification](07-failed-articles.md) de chaque post : OK, le nombre d'articles manquants, ou non vérifié (*-* pour un post qui n'a pas été vérifié). Clic droit sur un post pour d'autres actions : copier le mot de passe, le nom ou le nom de l'archive, ouvrir le dossier du NZB, **Reposter** (ses fichiers vont dans Quick Post, prêts à être postés), **Réécrire le fichier NFO** (à côté du NZB, avec le style choisi maintenant) et **Vérifier à nouveau**. Les posts faits avant la version 1.6 ne gardent pas leurs fichiers : Reposter et Réécrire le fichier NFO ne sont pas disponibles pour eux.
 
 ### Envois déjà dans l'historique
 
