@@ -398,7 +398,10 @@ int NgPost::resumeQueue()
                 queue->remove(id);
                 continue;
             }
-            _log(tr("Queue: posting again from the beginning %1").arg(job->nzbName()));
+            if (job->continuesPost())
+                _log(tr("Queue: continuing %1 where it stopped (%2 Articles already posted)").arg(job->nzbName()).arg(job->nbAlreadyPosted()));
+            else
+                _log(tr("Queue: posting again from the beginning %1").arg(job->nzbName()));
             job->setHeld(false); // command line: nobody can resume a paused post, it is posted
             startPostingJob(job, true); // same order as before (whatever the priorities)
             ++nbJobs;

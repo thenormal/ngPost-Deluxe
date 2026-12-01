@@ -1862,7 +1862,7 @@ Close the tab anyway?</source>
     <message>
         <source>%1 post(s) were not finished the last time ngPost was closed.
 
-Resume: they are started again (a post that was being sent starts from the beginning).
+Resume: they are started again (a post that was being sent continues where it stopped, if the files prepared for it are still there).
 Discard: they are removed from the queue.
 Decide later: they stay in the queue and will be offered again at the next start.</source>
         <translation type="unfinished"></translation>
@@ -2392,6 +2392,14 @@ Decide later: they stay in the queue and will be offered again at the next start
     <message>
         <source>Stop</source>
         <translation>Stop</translation>
+    </message>
+    <message>
+        <source>Queue: continuing %1 where it stopped (%2 Articles already posted)</source>
+        <translation>Queue: continuing %1 where it stopped (%2 Articles already posted)</translation>
+    </message>
+    <message>
+        <source>%1: continues where it stopped (%2 Articles already posted)</source>
+        <translation>%1: continues where it stopped (%2 Articles already posted)</translation>
     </message>
 </context>
 <context>
@@ -4222,6 +4230,14 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <source>Availability of the old posts: no post to check (history off, no NZB file, or all checked less than %1 day(s) ago)</source>
         <translation>Availability of the old posts: no post to check (history off, no NZB file, or all checked less than %1 day(s) ago)</translation>
     </message>
+    <message>
+        <source>Queue: continuing %1 where it stopped (%2 Articles already posted)</source>
+        <translation>Queue: continuing %1 where it stopped (%2 Articles already posted)</translation>
+    </message>
+    <message>
+        <source>## backup = true: used only if the connections to the other servers are lost (in the order of the list)</source>
+        <translation>## backup = true: used only if the connections to the other servers are lost (in the order of the list)</translation>
+    </message>
 </context>
 <context>
     <name>NntpCheckCon</name>
@@ -4864,6 +4880,26 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
     <message>
         <source>Verification: %1 more Article(s) could not be checked</source>
         <translation>Verification: %1 more Article(s) could not be checked</translation>
+    </message>
+    <message>
+        <source>Continuing the post: %1 Article(s) were already on the server, the files prepared before are used again</source>
+        <translation>Continuing the post: %1 Article(s) were already on the server, the files prepared before are used again</translation>
+    </message>
+    <message>
+        <source>All the connections to the servers are lost: the post continues on the backup server %1 (%2 connections)</source>
+        <translation>All the connections to the servers are lost: the post continues on the backup server %1 (%2 connections)</translation>
+    </message>
+    <message>
+        <source>the Article size has changed</source>
+        <translation>the Article size has changed</translation>
+    </message>
+    <message>
+        <source>%1 is not there any more or has changed</source>
+        <translation>%1 is not there any more or has changed</translation>
+    </message>
+    <message>
+        <source>%1 can&apos;t continue where it stopped (%2): it is posted again from the beginning</source>
+        <translation>%1 can&apos;t continue where it stopped (%2): it is posted again from the beginning</translation>
     </message>
 </context>
 <context>
@@ -5512,6 +5548,18 @@ Click on &quot;Add&quot; to configure your Usenet provider.</translation>
     <message>
         <source>Server asked to verify the posts and to check the NZB files (--check). Choose a server of another provider to see that a post has spread; disable it to use it only to verify.</source>
         <translation>Server asked to verify the posts and to check the NZB files (--check). Choose a server of another provider to see that a post has spread; disable it to use it only to verify.</translation>
+    </message>
+    <message>
+        <source>backup</source>
+        <translation>backup</translation>
+    </message>
+    <message>
+        <source>Not used at the start of a post: the post continues on it only if the connections to the other servers are lost or refused. With several backup servers, they are used in the order of the list.</source>
+        <translation>Not used at the start of a post: the post continues on it only if the connections to the other servers are lost or refused. With several backup servers, they are used in the order of the list.</translation>
+    </message>
+    <message>
+        <source>backup: used only if the connections to the other servers are lost</source>
+        <translation>backup: used only if the connections to the other servers are lost</translation>
     </message>
 </context>
 <context>

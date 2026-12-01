@@ -19,7 +19,7 @@ Während ein Post hochgeladen wird, kann der nächste schon komprimiert werden (
 
 Standardmäßig werden Posts, die nicht fertig sind, gespeichert. Wenn Sie ngPost schließen oder der Computer ausgeht, zeigt beim nächsten Start ein Fenster, wie viele Posts nicht fertig waren:
 
-- **Fortsetzen**: Sie werden neu gestartet. Ein Post, der gerade gesendet wurde, beginnt **von vorn**.
+- **Fortsetzen**: Sie werden neu gestartet. Ein Post, der gerade gesendet wurde, **geht dort weiter, wo er aufgehört hat**: die vorher vorbereiteten Archive und par2 werden wiederverwendet und nur die Artikel, die noch nicht auf dem Server waren, werden gesendet (höchstens die letzten 30 Sekunden des Sendens werden wiederholt). Wurden diese Dateien gelöscht oder geändert, beginnt er von vorn.
 - **Verwerfen**: Sie werden entfernt.
 - **Später entscheiden**: Sie bleiben gespeichert und werden beim nächsten Start erneut angeboten.
 

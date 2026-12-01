@@ -10,7 +10,7 @@ La Cronologia e la coda salvata conservano la password di ogni archivio in chiar
 
 ## Limiti noti
 
-- Un post ripreso dopo un riavvio ricomincia dall'inizio.
+- Un post ripreso dopo un riavvio riprende da dove si era fermato solo se i suoi file preparati (archivi, par2, NFO) sono ancora nella cartella temporanea, invariati; altrimenti ricomincia dall'inizio.
 - La pausa non viene ricordata dopo un riavvio.
 - La lista della pagina Post non viene conservata dopo un riavvio (la Cronologia conserva ogni upload).
 - I newsgroup non validi restano nel file delle impostazioni, ma bloccano la pubblicazione finché non li correggi.

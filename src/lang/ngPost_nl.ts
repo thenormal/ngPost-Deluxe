@@ -1879,12 +1879,12 @@ Tabblad toch sluiten?</translation>
     <message>
         <source>%1 post(s) were not finished the last time ngPost was closed.
 
-Resume: they are started again (a post that was being sent starts from the beginning).
+Resume: they are started again (a post that was being sent continues where it stopped, if the files prepared for it are still there).
 Discard: they are removed from the queue.
 Decide later: they stay in the queue and will be offered again at the next start.</source>
         <translation>%1 post(s) waren niet voltooid toen ngPost voor het laatst werd afgesloten.
 
-Hervatten: ze worden opnieuw gestart (een post die werd verzonden begint opnieuw van het begin).
+Hervatten: ze worden opnieuw gestart (een post die werd verstuurd gaat verder waar hij stopte, als de bestanden die ervoor zijn voorbereid er nog zijn).
 Verwerpen: ze worden uit de wachtrij verwijderd.
 Later beslissen: ze blijven in de wachtrij en worden bij de volgende start opnieuw aangeboden.</translation>
     </message>
@@ -2413,6 +2413,14 @@ Later beslissen: ze blijven in de wachtrij en worden bij de volgende start opnie
     <message>
         <source>Stop</source>
         <translation>Stoppen</translation>
+    </message>
+    <message>
+        <source>Queue: continuing %1 where it stopped (%2 Articles already posted)</source>
+        <translation>Wachtrij: %1 gaat verder waar het stopte (%2 artikelen al gepost)</translation>
+    </message>
+    <message>
+        <source>%1: continues where it stopped (%2 Articles already posted)</source>
+        <translation>%1: gaat verder waar hij stopte (%2 artikelen al gepost)</translation>
     </message>
 </context>
 <context>
@@ -4256,6 +4264,14 @@ Gebruik --par2_pct of stel PAR2_PCT of PAR2_ARGS in het configuratiebestand in.<
         <source>Availability of the old posts: no post to check (history off, no NZB file, or all checked less than %1 day(s) ago)</source>
         <translation>Beschikbaarheid van de oude posts: geen post om te controleren (geschiedenis uit, geen NZB-bestand, of alle minder dan %1 dag(en) geleden gecontroleerd)</translation>
     </message>
+    <message>
+        <source>Queue: continuing %1 where it stopped (%2 Articles already posted)</source>
+        <translation>Wachtrij: %1 gaat verder waar het stopte (%2 artikelen al gepost)</translation>
+    </message>
+    <message>
+        <source>## backup = true: used only if the connections to the other servers are lost (in the order of the list)</source>
+        <translation>## backup = true: alleen gebruikt als de verbindingen met de andere servers verbroken zijn (in de volgorde van de lijst)</translation>
+    </message>
 </context>
 <context>
     <name>NntpCheckCon</name>
@@ -4906,6 +4922,26 @@ Gebruik --par2_pct of stel PAR2_PCT of PAR2_ARGS in het configuratiebestand in.<
         <source>Verification: %1 more Article(s) could not be checked</source>
         <translation>Controle: nog %1 artikel(en) konden niet worden gecontroleerd</translation>
     </message>
+    <message>
+        <source>Continuing the post: %1 Article(s) were already on the server, the files prepared before are used again</source>
+        <translation>De post gaat verder: %1 artikel(en) stonden al op de server, de eerder voorbereide bestanden worden opnieuw gebruikt</translation>
+    </message>
+    <message>
+        <source>All the connections to the servers are lost: the post continues on the backup server %1 (%2 connections)</source>
+        <translation>Alle verbindingen met de servers zijn verbroken: de post gaat verder op de reserveserver %1 (%2 verbindingen)</translation>
+    </message>
+    <message>
+        <source>the Article size has changed</source>
+        <translation>de artikelgrootte is gewijzigd</translation>
+    </message>
+    <message>
+        <source>%1 is not there any more or has changed</source>
+        <translation>%1 is er niet meer of is gewijzigd</translation>
+    </message>
+    <message>
+        <source>%1 can&apos;t continue where it stopped (%2): it is posted again from the beginning</source>
+        <translation>%1 kan niet verder waar het stopte (%2): het wordt opnieuw vanaf het begin gepost</translation>
+    </message>
 </context>
 <context>
     <name>PostingWidget</name>
@@ -5555,6 +5591,18 @@ Klik op ‘Toevoegen’ om je Usenet-provider in te stellen.</translation>
     <message>
         <source>Server asked to verify the posts and to check the NZB files (--check). Choose a server of another provider to see that a post has spread; disable it to use it only to verify.</source>
         <translation>Server die wordt gevraagd om de posts te controleren en de NZB-bestanden te controleren (--check). Kies een server van een andere provider om te zien dat een post zich verspreid heeft; schakel hem uit om hem alleen voor de controle te gebruiken.</translation>
+    </message>
+    <message>
+        <source>backup</source>
+        <translation>reserve</translation>
+    </message>
+    <message>
+        <source>Not used at the start of a post: the post continues on it only if the connections to the other servers are lost or refused. With several backup servers, they are used in the order of the list.</source>
+        <translation>Niet gebruikt aan het begin van een post: de post gaat er alleen op verder als de verbindingen met de andere servers verbroken of geweigerd worden. Meerdere reserveservers worden in de volgorde van de lijst gebruikt.</translation>
+    </message>
+    <message>
+        <source>backup: used only if the connections to the other servers are lost</source>
+        <translation>reserve: alleen gebruikt als de verbindingen met de andere servers verbroken zijn</translation>
     </message>
 </context>
 <context>

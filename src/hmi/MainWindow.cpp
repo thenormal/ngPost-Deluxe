@@ -46,6 +46,7 @@
 #include <QPlainTextEdit>
 #include <QSystemTrayIcon>
 #include <QSpinBox>
+#include <QJsonArray>
 #include "AvailabilityMonitor.h"
 #include <QComboBox>
 #include <QFileDialog>
@@ -2523,14 +2524,21 @@ void MainWindow::_offerQueue()
         }
         else
         {
-            lines << tr("%1: to post again from the beginning").arg(QFileInfo(entry.value("nzb").toString()).fileName());
+            int nbPosted = 0; // Articles saved as posted: the post continues from there
+            for (const QJsonValue &f : entry.value("progress").toObject().value("files").toArray())
+                nbPosted += f.toObject().value("posted").toObject().size();
+            if (nbPosted > 0)
+                lines << tr("%1: continues where it stopped (%2 Articles already posted)").arg(
+                             QFileInfo(entry.value("nzb").toString()).fileName()).arg(nbPosted);
+            else
+                lines << tr("%1: to post again from the beginning").arg(QFileInfo(entry.value("nzb").toString()).fileName());
             ++nbWaiting;
         }
     }
 
     QMessageBox box(QMessageBox::Question, tr("Posts that were not finished"),
                     tr("%1 post(s) were not finished the last time ngPost was closed.\n\n"
-                       "Resume: they are started again (a post that was being sent starts from the beginning).\n"
+                       "Resume: they are started again (a post that was being sent continues where it stopped, if the files prepared for it are still there).\n"
                        "Discard: they are removed from the queue.\n"
                        "Decide later: they stay in the queue and will be offered again at the next start.").arg(queue->size()),
                     QMessageBox::NoButton, this);
@@ -2582,6 +2590,8 @@ void MainWindow::_offerQueue()
                 queue->remove(id);
                 continue;
             }
+            if (job->continuesPost())
+                _ngPost->_log(tr("Queue: continuing %1 where it stopped (%2 Articles already posted)").arg(job->nzbName()).arg(job->nbAlreadyPosted()));
         }
         if (!job)
             continue;

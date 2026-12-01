@@ -44,7 +44,7 @@ public:
     };
 
     struct Server {
-        QString host, port, ssl, user, connections, enabled, nzbCheck;
+        QString host, port, ssl, user, connections, enabled, nzbCheck, backup;
         QString identity() const;    //!< user@host:port (lower case), what makes a server the same as another
     };
 

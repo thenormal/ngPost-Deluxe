@@ -1877,12 +1877,12 @@ Chiudere comunque la scheda?</translation>
     <message>
         <source>%1 post(s) were not finished the last time ngPost was closed.
 
-Resume: they are started again (a post that was being sent starts from the beginning).
+Resume: they are started again (a post that was being sent continues where it stopped, if the files prepared for it are still there).
 Discard: they are removed from the queue.
 Decide later: they stay in the queue and will be offered again at the next start.</source>
         <translation>%1 post non erano terminati l&apos;ultima volta che ngPost è stato chiuso.
 
-Riprendi: vengono avviati di nuovo (un post che era in invio riparte dall&apos;inizio).
+Riprendi: vengono avviati di nuovo (un post che stava per essere inviato riprende da dove si era fermato, se i file preparati per lui ci sono ancora).
 Scarta: vengono rimossi dalla coda.
 Decidi dopo: restano in coda e verranno riproposti al prossimo avvio.</translation>
     </message>
@@ -2411,6 +2411,14 @@ Decidi dopo: restano in coda e verranno riproposti al prossimo avvio.</translati
     <message>
         <source>Stop</source>
         <translation>Ferma</translation>
+    </message>
+    <message>
+        <source>Queue: continuing %1 where it stopped (%2 Articles already posted)</source>
+        <translation>Coda: riprendo %1 da dove si era fermato (%2 articoli già postati)</translation>
+    </message>
+    <message>
+        <source>%1: continues where it stopped (%2 Articles already posted)</source>
+        <translation>%1: riprende da dove si era fermato (%2 articoli già postati)</translation>
     </message>
 </context>
 <context>
@@ -4252,6 +4260,14 @@ Usa --par2_pct oppure imposta PAR2_PCT o PAR2_ARGS nel file di configurazione.</
         <source>Availability of the old posts: no post to check (history off, no NZB file, or all checked less than %1 day(s) ago)</source>
         <translation>Disponibilità dei vecchi post: nessun post da controllare (cronologia spenta, nessun file NZB, o tutti controllati meno di %1 giorni fa)</translation>
     </message>
+    <message>
+        <source>Queue: continuing %1 where it stopped (%2 Articles already posted)</source>
+        <translation>Coda: riprendo %1 da dove si era fermato (%2 articoli già postati)</translation>
+    </message>
+    <message>
+        <source>## backup = true: used only if the connections to the other servers are lost (in the order of the list)</source>
+        <translation>## backup = true: usato solo se cadono le connessioni agli altri server (nell&apos;ordine della lista)</translation>
+    </message>
 </context>
 <context>
     <name>NntpCheckCon</name>
@@ -4902,6 +4918,26 @@ Usa --par2_pct oppure imposta PAR2_PCT o PAR2_ARGS nel file di configurazione.</
         <source>Verification: %1 more Article(s) could not be checked</source>
         <translation>Verifica: inoltre non è stato possibile controllare %1 articoli</translation>
     </message>
+    <message>
+        <source>Continuing the post: %1 Article(s) were already on the server, the files prepared before are used again</source>
+        <translation>Riprendo il post: %1 articoli erano già sul server, uso di nuovo i file preparati prima</translation>
+    </message>
+    <message>
+        <source>All the connections to the servers are lost: the post continues on the backup server %1 (%2 connections)</source>
+        <translation>Tutte le connessioni ai server sono cadute: il post continua sul server di riserva %1 (%2 connessioni)</translation>
+    </message>
+    <message>
+        <source>the Article size has changed</source>
+        <translation>la dimensione degli articoli è cambiata</translation>
+    </message>
+    <message>
+        <source>%1 is not there any more or has changed</source>
+        <translation>%1 non c&apos;è più o è cambiato</translation>
+    </message>
+    <message>
+        <source>%1 can&apos;t continue where it stopped (%2): it is posted again from the beginning</source>
+        <translation>%1 non può riprendere da dove si era fermato (%2): viene postato di nuovo dall&apos;inizio</translation>
+    </message>
 </context>
 <context>
     <name>PostingWidget</name>
@@ -5551,6 +5587,18 @@ Clicca su «Aggiungi» per configurare il tuo provider Usenet.</translation>
     <message>
         <source>Server asked to verify the posts and to check the NZB files (--check). Choose a server of another provider to see that a post has spread; disable it to use it only to verify.</source>
         <translation>Server interrogato per verificare i post e controllare i file NZB (--check). Scegli un server di un altro provider per vedere che un post si è diffuso; disattivalo per usarlo solo per verificare.</translation>
+    </message>
+    <message>
+        <source>backup</source>
+        <translation>di riserva</translation>
+    </message>
+    <message>
+        <source>Not used at the start of a post: the post continues on it only if the connections to the other servers are lost or refused. With several backup servers, they are used in the order of the list.</source>
+        <translation>Non usato all&apos;inizio di un post: il post continua su di lui solo se le connessioni agli altri server cadono o vengono rifiutate. Con più server di riserva, vengono usati nell&apos;ordine della lista.</translation>
+    </message>
+    <message>
+        <source>backup: used only if the connections to the other servers are lost</source>
+        <translation>di riserva: usato solo se cadono le connessioni agli altri server</translation>
     </message>
 </context>
 <context>

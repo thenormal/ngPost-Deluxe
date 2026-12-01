@@ -107,7 +107,7 @@ class NntpStub:
     it tells the phases of a post apart (first round: 0, second round: 1, post again the missing articles: 2)."""
 
     def __init__(self, user="user", password="pass", policy=None, refuse_logins=0, die_after=None, post_delay=0,
-                 lost=None, nzbcheck=False, enabled=True):
+                 lost=None, nzbcheck=False, enabled=True, backup=False):
         self.user, self.password = user, password
         self.post_delay = post_delay         # seconds the server waits before answering 340 (a far server)
         self.refuse_logins = refuse_logins   # the first N logins are refused (like a connection limit)
@@ -129,6 +129,7 @@ class NntpStub:
         self.stats = {}             # msg_id -> number of STAT received
         self.nzbcheck = nzbcheck    # (config written by the tests) nzbCheck = true
         self.enabled = enabled      # (config written by the tests) enabled = false: only to check
+        self.backup = backup        # (config written by the tests) backup = true
         self.peers = []             # other stubs whose articles this one "has" too (propagation)
         stub = self
 

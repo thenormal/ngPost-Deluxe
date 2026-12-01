@@ -19,7 +19,7 @@ Terwijl een post geüpload wordt, kan de volgende al gecomprimeerd worden (*Word
 
 Standaard worden de posts die niet klaar zijn opgeslagen. Als u ngPost sluit, of de computer stopt, toont bij de volgende start een venster hoeveel posts niet klaar waren:
 
-- **Hervatten**: ze worden opnieuw gestart. Een post die werd verstuurd begint **opnieuw vanaf het begin**.
+- **Hervatten**: ze worden opnieuw gestart. Een post die werd verstuurd **gaat verder waar hij stopte**: de eerder voorbereide archieven en par2 worden opnieuw gebruikt en alleen de artikelen die nog niet op de server stonden worden verstuurd (hooguit de laatste 30 seconden versturen worden overgedaan). Als die bestanden verwijderd of gewijzigd zijn, begint hij opnieuw vanaf het begin.
 - **Verwerpen**: ze worden verwijderd.
 - **Later beslissen**: ze blijven opgeslagen en worden bij de volgende start opnieuw aangeboden.
 

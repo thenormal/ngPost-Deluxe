@@ -10,7 +10,7 @@ El Historial y la cola guardada conservan la contraseña de cada archivo comprim
 
 ## Límites conocidos
 
-- Una publicación que se reanuda tras un reinicio empieza de nuevo desde el principio.
+- Una publicación que se reanuda tras un reinicio continúa donde se detuvo solo si sus archivos preparados (comprimidos, par2, NFO) siguen sin cambios en la carpeta temporal; si no, empieza de nuevo desde el principio.
 - La pausa no se recuerda tras un reinicio.
 - La lista de la página Publicaciones no se conserva tras reiniciar (el Historial guarda cada subida).
 - Los grupos de noticias que no son válidos se conservan en el archivo de ajustes, pero bloquean la publicación hasta que los corrijas.

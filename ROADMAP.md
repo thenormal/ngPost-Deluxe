@@ -25,8 +25,8 @@ Details of each version: [CHANGELOG.md](CHANGELOG.md).
 
 - ~~**A post is finished when it is verified**~~ (done): check that the Articles are on the server (button, optional automatic), also **on a different server** from the one used for the upload, show the result in the history, and post again by itself what is missing
 - ~~**Availability check** of the old NZB files, by itself and from time to time (warns when a post starts to disappear from the servers), and a **"Check an NZB" tool**: drop any NZB and see the percentage that is still available~~ (done)
-- A post that stops **continues from the last Article sent** instead of starting again
-- **Backup servers and priority**: if a server fails, the posts continue on another one by themselves (it extends the second round of Articles, which already tries another server)
+- ~~A post that stops **continues from the last Article sent** instead of starting again~~ (done)
+- ~~**Backup servers and priority**: if a server fails, the posts continue on another one by themselves (it extends the second round of Articles, which already tries another server)~~ (done)
 - **Speed test for each server** and **automatic tuning** of the number of connections and of the Article size, from the measures of the speed and the latency
 - ~~**Actions from the history**: post again, write the NFO file again, check again~~ (done, in the right-click menu; the history now also keeps the original files of each post, so posts made before 1.6 can't post again nor write the NFO file again)
 - ~~**History colors follow the theme**~~ (done): when the theme is changed while the History is open, the column Status keeps the colors of the old theme (light green on the light theme, hard to read) until the program is restarted; the colors should change at once

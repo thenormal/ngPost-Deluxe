@@ -19,7 +19,7 @@ Mentre un post si carica, il successivo può essere già compresso (*In preparaz
 
 Per impostazione predefinita i post non terminati vengono salvati. Se chiudi ngPost, o il computer si spegne, al successivo avvio una finestra mostra quanti post non erano finiti:
 
-- **Riprendi**: vengono avviati di nuovo. Un post che stava per essere inviato riparte **dall'inizio**.
+- **Riprendi**: vengono avviati di nuovo. Un post che stava per essere inviato **riprende da dove si era fermato**: gli archivi e i par2 preparati prima vengono riusati e si inviano solo gli articoli che non erano ancora sul server (al massimo si rifanno gli ultimi 30 secondi di invio). Se quei file sono stati eliminati o cambiati, riparte dall'inizio.
 - **Scarta**: vengono rimossi.
 - **Decidi dopo**: restano salvati e verranno riproposti al prossimo avvio.
 

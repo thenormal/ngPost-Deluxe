@@ -753,6 +753,11 @@ QString NgPost::_parseConfig(const QString &configPath)
                         else
                             serverParams->nzbCheck = false;
                     }
+                    else if (opt == "backup")
+                    {
+                        val = val.toLower();
+                        serverParams->backup = (val == "true" || val == "on" || val == "1");
+                    }
                     else if (opt == sOptionNames[Opt::USER])
                     {
                         serverParams->user = val.toStdString();
@@ -1339,6 +1344,7 @@ void NgPost::saveConfig(bool quiet)
                    << "connection = " << param->nbCons << "\n"
                    << "enabled = " << (param->enabled ? "true":"false") << "\n"
                    << "nzbCheck = " << (param->nzbCheck ? "true":"false") << "\n"
+                   << "backup = " << (param->backup ? "true":"false") << "\n"
                    << "\n\n";
         }
         stream << tr("## You can add as many server if you have several providers by adding other \"server\" sections") << "\n"
@@ -1351,6 +1357,8 @@ void NgPost::saveConfig(bool quiet)
                << "#connection = 15\n"
                << "#enabled = false\n"
                << "#nzbCheck = false\n"
+               << tr("## backup = true: used only if the connections to the other servers are lost (in the order of the list)") << "\n"
+               << "#backup = false\n"
                << "\n";
 
 

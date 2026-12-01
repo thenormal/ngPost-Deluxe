@@ -207,6 +207,10 @@ private:
     bool                 _verifying = false;
     QString              _verifyResult;       //!< for the history: empty (not verified), OK, MISSING (n/N), NOT CHECKED (n/N)
     int                  _verifyNbMissing = 0;
+    QList<NntpServerParams*> _backupServers;   //!< used only when the connections to the other servers are lost
+    int                  _backupIdx = 0;
+    QList<NntpServerParams*> _usedServers;     //!< the servers that got Articles of this post
+    int                  _lastConIdx = 0;
     QString              _historyDate;        //!< date of its line in the history (empty: not written yet)
     qint64               _uploadEndMs = -1;   //!< time of the upload, frozen at its end (the verification is not in the speed)
     qint64 _uploadMs() const { return _uploadEndMs >= 0 ? _uploadEndMs : _timeStart.elapsed() - _pauseDuration; }
@@ -221,6 +225,24 @@ private:
     QString             _queueId;           //!< id of the entry of this job in the queue (empty: not saved)
     const QFileInfoList _inputFiles;        //!< files and folders given to post (_files is replaced by the archives)
     bool                _resumed     = false; //!< job posted again from the queue (after a restart)
+
+    // ---- continue a post after a stop (1.6): the Articles already on the server are not posted again
+    struct ResumeFile {
+        QFileInfo            file;
+        QList<QString>       groups;
+        QHash<uint, QString> posted;  //!< part => Message-ID
+    };
+    bool                 _continued = false;        //!< continued from the Articles saved in the queue
+    QList<ResumeFile>    _resumeFiles;              //!< the files prepared before the stop (archives, par2, NFO...)
+    QString              _resumeCompressDir;
+    struct ProgressFile { QString path; qint64 size = 0; qint64 mtimeMs = 0; QList<QString> groups; };
+    QList<ProgressFile>  _progressFiles;            //!< the files of the upload, in their order
+    QHash<QString, NntpFile*>            _liveFiles;    //!< NntpFiles not deleted yet (by path)
+    QHash<QString, QHash<uint, QString>> _progressDone; //!< files completely posted: path => part => Message-ID
+    QTimer               _progressTimer;            //!< saves the progress in the queue from time to time
+    int                  _nbAlreadyPosted = 0;      //!< (continued post) Articles posted before the stop
+    QJsonObject _progressJson() const;              //!< what is on the server, to continue after a stop
+    void _writeCompleteFiles();                     //!< (continued post) files that have nothing more to post
     bool                _nzbPathFinal = false; //!< _nzbFilePath is the final one (posting started)
     bool                _keepInQueue = false; //!< the post was interrupted (connections lost): try it again at the next start
 
@@ -344,6 +366,9 @@ public:
     inline bool hasRarPass() const { return !_rarPass.isEmpty(); }
     //! Articles that couldn't be posted (valid once the job is finished)
     inline const RepostInfo &repostInfo() const { return _repostInfo; }
+    inline bool continuesPost() const { return _continued; } //!< continues from the last Articles saved (no compression again)
+    inline int  nbAlreadyPosted() const { return _nbAlreadyPosted; }
+    static int  progressSaveMs();                   //!< how often the progress is saved (NGPOST_PROGRESS_SAVE_MS for the tests)
     inline const QString &verifyResult() const { return _verifyResult; } //!< empty: not verified
     inline int repostSourceNbArticles() const { return _repostSource.nbArticles(); }
     inline int  verifyNbMissing() const { return _verifyNbMissing; }
@@ -445,6 +470,8 @@ private:
     void _collectRepostIds(NntpFile *nntpFile); //!< (repost job) keeps the new Message-IDs of a file
     void _applyRepost();                       //!< (repost job) fixes the nzb and cleans when everything is posted
     bool _patchNzb(const QVector<QPair<QString, QString>> &ids, QSet<QString> &fixed);
+    NntpConnection *_newConnection(const NntpServerParams &srvParams);
+    bool _switchToBackupServer();       //!< all the connections are lost: the next backup server takes over
     bool _startVerification();          //!< true if the verification runs (it ends in _onVerified)
     void _onVerified();
     void _finishPostingEnd();           //!< second half of _finishPosting (after the verification)
@@ -576,7 +603,7 @@ QString PostingJob::humanSize(double size)
 }
 
 bool PostingJob::hasCompressed() const { return _doCompress; }
-inline bool PostingJob::hasPacking() const { return _doCompress || _doPar2; }
+inline bool PostingJob::hasPacking() const { return (_doCompress || _doPar2) && !_continued; } // a continued post uses its files again
 bool PostingJob::isPacked() const { return _packed; }
 bool PostingJob::hasPostStarted() const { return _postStarted; }
 bool PostingJob::hasPostFinished() const { return _postFinished; }

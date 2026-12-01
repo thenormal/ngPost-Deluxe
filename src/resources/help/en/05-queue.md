@@ -19,7 +19,7 @@ While a post is uploaded, the next one can already be compressed (*Preparing (1)
 
 By default the posts that are not finished are saved. If you close ngPost, or the computer stops, at the next start a window shows how many posts were not finished:
 
-- **Resume**: they are started again. A post that was being sent starts again **from the beginning**.
+- **Resume**: they are started again. A post that was being sent **continues where it stopped**: the archives and par2 prepared before are used again and only the articles that were not on the server yet are sent (at most the last 30 seconds of sending are done again). If those files were deleted or changed, it starts again from the beginning.
 - **Discard**: they are removed.
 - **Decide later**: they stay saved and will be offered again at the next start.
 

@@ -252,6 +252,9 @@ ServersWidget::ServersWidget(QWidget *parent) :
     consLayout->addWidget(_consSB);
     consLayout->addSpacing(12);
     consLayout->addWidget(_nzbCheckCB);
+    _backupCB = new QCheckBox(formPage);
+    consLayout->addSpacing(12);
+    consLayout->addWidget(_backupCB);
     consLayout->addStretch();
     _consLbl = new QLabel(formPage);
     _form->addRow(_consLbl, consLayout);
@@ -284,6 +287,7 @@ ServersWidget::ServersWidget(QWidget *parent) :
     connect(_portSB, QOverload<int>::of(&QSpinBox::valueChanged), this, &ServersWidget::onFormEdited);
     connect(_consSB, QOverload<int>::of(&QSpinBox::valueChanged), this, &ServersWidget::onFormEdited);
     connect(_nzbCheckCB, &QAbstractButton::toggled, this, &ServersWidget::onFormEdited);
+    connect(_backupCB,   &QAbstractButton::toggled, this, &ServersWidget::onFormEdited);
 
     connect(_tester, &ServerTester::finished, this, &ServersWidget::onTestFinished);
 
@@ -312,6 +316,9 @@ void ServersWidget::retranslate()
     _showPassAction->setToolTip(tr("Show / hide the password"));
     _consLbl->setText(tr("Connections"));
     _consSB->setToolTip(tr("Don't use more connections than your subscription allows"));
+    _backupCB->setText(tr("backup"));
+    _backupCB->setToolTip(tr("Not used at the start of a post: the post continues on it only if the connections to the other servers "
+                             "are lost or refused. With several backup servers, they are used in the order of the list."));
     _nzbCheckCB->setText(tr("use to verify"));
     _nzbCheckCB->setToolTip(tr("Server asked to verify the posts and to check the NZB files (--check). Choose a server of another "
                                "provider to see that a post has spread; disable it to use it only to verify."));
@@ -415,11 +422,14 @@ void ServersWidget::_refreshItem(int row)
     details << tr("%1 conn.").arg(e.params.nbCons);
     if (e.params.useSSL)
         details << "SSL";
+    if (e.params.backup)
+        details << tr("backup");
     item->setText(QString("%1\n%2").arg(host, details.join(" · ")));
     item->setCheckState(e.params.enabled ? Qt::Checked : Qt::Unchecked);
     item->setIcon(_statusIcon(e.status, e.params.enabled));
 
-    QString tip = e.params.enabled ? tr("used for posting") : tr("disabled (not used)");
+    QString tip = !e.params.enabled ? tr("disabled (not used)") :
+                  e.params.backup ? tr("backup: used only if the connections to the other servers are lost") : tr("used for posting");
     if (!e.statusMsg.isEmpty())
         tip += QString("\n%1").arg(e.statusMsg);
     item->setToolTip(tip);
@@ -441,6 +451,7 @@ void ServersWidget::_loadForm(int row)
     _passEdit->setEchoMode(QLineEdit::Password);
     _consSB->setValue(e.params.nbCons);
     _nzbCheckCB->setChecked(e.params.nzbCheck);
+    _backupCB->setChecked(e.params.backup);
     switch (e.status) {
     case Status::Ok:      _testLbl->setText(QString("<span style='color:#2e9e44;'>✔ %1</span>").arg(e.statusMsg.toHtmlEscaped())); break;
     case Status::Failed:  _testLbl->setText(QString("<span style='color:#d13438;'>✖ %1</span>").arg(e.statusMsg.toHtmlEscaped())); break;
@@ -497,6 +508,7 @@ void ServersWidget::onFormEdited()
     e.params.auth     = !e.params.user.empty();
     e.params.nbCons   = _consSB->value();
     e.params.nzbCheck = _nzbCheckCB->isChecked();
+    e.params.backup   = _backupCB->isChecked();
     if (e.status != Status::Testing)
     {   // the previous test result is not valid anymore
         e.status = Status::Unknown;

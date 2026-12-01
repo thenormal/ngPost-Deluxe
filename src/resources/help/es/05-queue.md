@@ -19,7 +19,7 @@ Mientras se sube una publicación, la siguiente puede comprimirse ya (*Preparand
 
 De forma predeterminada se guardan las publicaciones que no han terminado. Si cierras ngPost, o el ordenador se apaga, en el siguiente inicio una ventana muestra cuántas publicaciones no habían terminado:
 
-- **Reanudar**: se inician de nuevo. Una publicación que se estaba enviando empieza otra vez **desde el principio**.
+- **Reanudar**: se inician de nuevo. Una publicación que se estaba enviando **continúa donde se detuvo**: se reutilizan los archivos comprimidos y par2 preparados antes y solo se envían los artículos que aún no estaban en el servidor (como mucho se repiten los últimos 30 segundos de envío). Si esos archivos se borraron o cambiaron, empieza otra vez desde el principio.
 - **Descartar**: se eliminan.
 - **Decidir más tarde**: siguen guardadas y se ofrecerán de nuevo en el siguiente inicio.
 

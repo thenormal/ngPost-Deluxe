@@ -67,6 +67,12 @@ public:
 
     //! posting again only some Articles of a file that has already been posted
     inline void setRepostParts(const QVector<RepostPart> &parts);
+    //! (post continued after a stop) these Articles are already on the server: only the others are posted
+    void setResumed(const QHash<uint, QString> &posted, qint64 articleSize);
+    inline bool isResumed() const { return _isResume; }
+    //! only some parts of the file are read and posted (post again the failed Articles, or continue a post)
+    inline bool usesPartList() const { return _isRepost || _isResume; }
+    inline const QList<QString> &groupList() const { return _grpList; }
     inline const QVector<RepostPart> &repostParts() const;
     inline bool isRepost() const;
 
@@ -104,10 +110,13 @@ private:
     const QList<QString>    _grpList;   //!< groups where the file is posted
     const std::string       _groups;
     const uint              _nbAticles; //!< total number of articles
-    const uint              _nbExpected;//!< number of articles that will be posted (all, except when we post again the failed ones)
+    uint                    _nbExpected;//!< number of articles that will be posted (all, except when we post again the failed ones or continue a post)
     QVector<NntpArticle*>   _articles;  //!< all articles (that are yEnc encoded)
     QVector<RepostPart>     _repostParts; //!< only filled when we post again the failed Articles of this file
     bool                    _isRepost = false;
+    bool                    _isResume = false;
+    QHash<uint, QString>    _resumed;     //!< (continued post) part => Message-ID of the Articles posted before
+    qint64                  _resumedArticleSize = 0;
 
     QSet<uint> _posted; //!< part number of the Articles that have been posted (uploaded on the socket)
     QSet<uint> _failed; //!< part number of the Articles that FAILED to be posted (uploaded on the socket)
