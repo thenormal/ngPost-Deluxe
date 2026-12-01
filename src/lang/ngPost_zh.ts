@@ -4267,6 +4267,42 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <source>## backup = true: used only if the connections to the other servers are lost (in the order of the list)</source>
         <translation>## backup = true：仅在与其他服务器的连接断开时使用（按列表顺序）</translation>
     </message>
+    <message>
+        <source>speed test of each enabled server: posts Articles of random data in alt.binaries.test with 1, 2, 4... connections (up to the connections of the server), then gives the number of connections and the Article size to use, and exits</source>
+        <translation>测试每个已启用服务器的速度：以 1、2、4... 个连接（最多到服务器的连接数）在 alt.binaries.test 中发布随机数据的文章，然后给出应使用的连接数和文章大小，并退出</translation>
+    </message>
+    <message>
+        <source>Speed test of %1:</source>
+        <translation>%1 的速度测试：</translation>
+    </message>
+    <message>
+        <source>  %1 connection(s): %2 MB/s</source>
+        <translation>  %1 个连接：%2 MB/s</translation>
+    </message>
+    <message>
+        <source>  time to connect: %1 ms, round trip: %2 ms</source>
+        <translation>  连接时间：%1 毫秒，往返时间：%2 毫秒</translation>
+    </message>
+    <message>
+        <source>  the server accepted only %1 connection(s)</source>
+        <translation>  服务器只接受了 %1 个连接</translation>
+    </message>
+    <message>
+        <source>  advice: %1 connection(s) (now %2), Article size %3 bytes (now %4)</source>
+        <translation>  建议：%1 个连接（当前 %2），文章大小 %3 字节（当前 %4）</translation>
+    </message>
+    <message>
+        <source>  no advice: nothing could be posted</source>
+        <translation>  无建议：未能发布任何内容</translation>
+    </message>
+    <message>
+        <source>No enabled server to test</source>
+        <translation>没有可测试的已启用服务器</translation>
+    </message>
+    <message>
+        <source>Speed test of %1: up to %2 connection(s), at most %3 of random data posted in %4</source>
+        <translation>%1 的速度测试：最多 %2 个连接，最多在 %4 中发布 %3 随机数据</translation>
+    </message>
 </context>
 <context>
     <name>NntpCheckCon</name>
@@ -5598,6 +5634,14 @@ Click on &quot;Add&quot; to configure your Usenet provider.</source>
     <message>
         <source>backup: used only if the connections to the other servers are lost</source>
         <translation>备用：仅在与其他服务器的连接断开时使用</translation>
+    </message>
+    <message>
+        <source>Speed test...</source>
+        <translation>速度测试...</translation>
+    </message>
+    <message>
+        <source>Measure the upload speed with 1, 2, 4... connections and get the number of connections and the Article size to use</source>
+        <translation>用 1、2、4... 个连接测量上传速度，并获得应使用的连接数和文章大小</translation>
     </message>
 </context>
 <context>
@@ -7595,6 +7639,131 @@ Example: {name} [{date}]. Empty: the name of the file or folder.</source>
     <message>
         <source>There is no server to ask: add one in Servers.</source>
         <translation>没有可询问的服务器：请在“服务器”中添加一个。</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedTestCon</name>
+    <message>
+        <source>connection error with %1:%2: %3</source>
+        <translation>与 %1:%2 的连接错误：%3</translation>
+    </message>
+    <message>
+        <source>the server %1 refused the connection: %2</source>
+        <translation>服务器 %1 拒绝了连接：%2</translation>
+    </message>
+    <message>
+        <source>the server %1 refused the user: %2</source>
+        <translation>服务器 %1 拒绝了用户：%2</translation>
+    </message>
+    <message>
+        <source>the server %1 refused the login: %2</source>
+        <translation>服务器 %1 拒绝了登录：%2</translation>
+    </message>
+    <message>
+        <source>the server %1 doesn&apos;t accept the post: %2</source>
+        <translation>服务器 %1 不接受发布：%2</translation>
+    </message>
+    <message>
+        <source>Article refused by %1: %2</source>
+        <translation>文章被 %1 拒绝：%2</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedTest</name>
+    <message>
+        <source>No connection could log in to %1</source>
+        <translation>没有任何连接能登录到 %1</translation>
+    </message>
+    <message>
+        <source>No connection could post on %1</source>
+        <translation>没有任何连接能在 %1 上发布</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedTestDialog</name>
+    <message>
+        <source>Speed test of %1</source>
+        <translation>%1 的速度测试</translation>
+    </message>
+    <message>
+        <source>Maximum connections to try:</source>
+        <translation>最多尝试的连接数：</translation>
+    </message>
+    <message>
+        <source>Your provider has a limit: going over it, the server refuses the connections (the test stops there).</source>
+        <translation>您的提供商有上限：超过上限时服务器会拒绝连接（测试到此停止）。</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>开始</translation>
+    </message>
+    <message>
+        <source>Apply the advice</source>
+        <translation>应用建议</translation>
+    </message>
+    <message>
+        <source>Applied</source>
+        <translation>已应用</translation>
+    </message>
+    <message>
+        <source>Articles of random data are posted in %1 (the group made for the tests) with %2 connection(s), a few seconds each. At most %3 MB are sent: it counts in your quota if your plan has one.</source>
+        <translation>将以 %2 个连接（每次几秒）在 %1（专用于测试的组）中发布随机数据的文章。最多发送 %3 MB：如果您的套餐有流量配额，这会计入配额。</translation>
+    </message>
+    <message>
+        <source>%1 MB/s</source>
+        <translation>%1 MB/s</translation>
+    </message>
+    <message>
+        <source>Test with %1 connection(s)...</source>
+        <translation>正在用 %1 个连接测试...</translation>
+    </message>
+    <message>
+        <source>Test with %1 connection(s): %2</source>
+        <translation>用 %1 个连接测试：%2</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>重新开始</translation>
+    </message>
+    <message>
+        <source>Test stopped.</source>
+        <translation>测试已停止。</translation>
+    </message>
+    <message>
+        <source>Test finished: %1 MB posted.</source>
+        <translation>测试完成：已发布 %1 MB。</translation>
+    </message>
+    <message>
+        <source>Time to connect: %1 ms, round trip: %2 ms.</source>
+        <translation>连接时间：%1 毫秒，往返时间：%2 毫秒。</translation>
+    </message>
+    <message>
+        <source>The server accepted only %1 connection(s): it is the limit of your provider.</source>
+        <translation>服务器只接受了 %1 个连接：这是您的提供商的上限。</translation>
+    </message>
+    <message>
+        <source>Advice: %1 connection(s) (now %2) and Articles of %3 bytes (now %4). More connections don&apos;t make it faster: %1 reach at least 90 % of the best speed.</source>
+        <translation>建议：%1 个连接（当前 %2）和 %3 字节的文章（当前 %4）。更多连接不会更快：%1 个连接已达到最佳速度的至少 90%。</translation>
+    </message>
+    <message>
+        <source>No advice: nothing could be posted.</source>
+        <translation>无建议：未能发布任何内容。</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>连接数</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>速度</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
     </message>
 </context>
 </TS>

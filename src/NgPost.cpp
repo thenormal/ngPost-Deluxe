@@ -31,6 +31,8 @@
 #include "FileUploader.h"
 #include "NzbCheck.h"
 #include "AvailabilityMonitor.h"
+#include <memory>
+#include <QLocale>
 #ifdef __USE_HMI__
   #include "hmi/MainWindow.h"
   #include "hmi/PostingWidget.h"
@@ -229,6 +231,7 @@ const QList<QCommandLineOption> NgPost::sCmdOptions = {
     { "mediainfo_path",                       tr("path of the MediaInfo program (default: automatic)"), "mediainfo_path"},
     { "nfo_text",                             tr("text file whose content is added at the end of the NFO file"), "nfo_text"},
     { "allow_repost",                         tr("post again the files that are already in the history (by default they are skipped)")},
+    { "speed_test",                           tr("speed test of each enabled server: posts Articles of random data in alt.binaries.test with 1, 2, 4... connections (up to the connections of the server), then gives the number of connections and the Article size to use, and exits")},
     { "check_old",                            tr("check again that the old posts of the history are still on the servers (the ones not checked for check_old_days days, check_old_sample Articles each), then exit; the exit code is the number of posts with missing Articles")},
     { "verify",                               tr("once the post is uploaded, check that its Articles are on the server (servers with nzbCheck = true, else the servers of the post) and post again what is missing")},
     { "max_speed",                            tr("limit the upload speed to this number of MB/s for all the connections (0: no limit)"), "MB/s"},
@@ -476,6 +479,70 @@ NgPost::~NgPost()
     if (_storage)
         delete _storage;
 #endif
+}
+
+QStringList NgPost::speedTestReport(const QString &host, int currentCons, qint64 currentArticle, const SpeedTest::Result &res)
+{
+    QStringList lines;
+    lines << tr("Speed test of %1:").arg(host);
+    for (const SpeedTuner::Step &s : res.steps)
+        lines << tr("  %1 connection(s): %2 MB/s").arg(s.connections, 3).arg(QLocale().toString(s.bytesPerSec / 1048576., 'f', 2));
+    if (res.connectMs >= 0)
+        lines << tr("  time to connect: %1 ms, round trip: %2 ms").arg(qRound(res.connectMs)).arg(QLocale().toString(res.roundTripMs, 'f', 1));
+    if (res.limit > 0)
+        lines << tr("  the server accepted only %1 connection(s)").arg(res.limit);
+    for (const QString &e : res.errors.mid(0, 5))
+        lines << "  " + e;
+    if (res.recommendedCons > 0)
+    {
+        lines << tr("  advice: %1 connection(s) (now %2), Article size %3 bytes (now %4)")
+                 .arg(res.recommendedCons).arg(currentCons).arg(res.recommendedArticleSize).arg(currentArticle);
+    }
+    else
+        lines << tr("  no advice: nothing could be posted");
+    return lines;
+}
+
+void NgPost::_runSpeedTests()
+{
+    QList<NntpServerParams*> servers;
+    for (NntpServerParams *srv : _nntpServers)
+        if (srv->enabled)
+            servers << srv;
+    if (servers.isEmpty())
+    {
+        _error(tr("No enabled server to test"));
+        _speedTestFailures = 1;
+        qApp->quit();
+        return;
+    }
+    // one server after the other
+    auto runNext = std::make_shared<std::function<void(int)>>();
+    *runNext = [this, servers, runNext](int idx) {
+        if (idx >= servers.size())
+        {
+            qApp->quit();
+            return;
+        }
+        NntpServerParams *srv = servers.at(idx);
+        SpeedTest *test = new SpeedTest(this);
+        test->setServer(*srv);
+        test->setMaxConnections(srv->nbCons);
+        test->setArticleSize(articleSize());
+        _log(tr("Speed test of %1: up to %2 connection(s), at most %3 of random data posted in %4")
+             .arg(srv->host).arg(srv->nbCons).arg(PostingJob::humanSize(static_cast<double>(test->maxBytes()))).arg(SpeedTest::TEST_GROUP));
+        connect(test, &SpeedTest::finished, this, [this, test, srv, idx, runNext]() {
+            const SpeedTest::Result &res = test->result();
+            for (const QString &line : speedTestReport(srv->host, srv->nbCons, articleSize(), res))
+                _log(line);
+            if (res.recommendedCons <= 0)
+                ++_speedTestFailures;
+            test->deleteLater();
+            (*runNext)(idx + 1);
+        });
+        test->start();
+    };
+    (*runNext)(0);
 }
 
 int NgPost::nbOldPostsMissing() const

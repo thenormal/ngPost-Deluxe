@@ -63,11 +63,13 @@ public:
 
 signals:
     void changed(); //!< a parameter has been modified by the user
+    void articleSizeAdvised(qint64 size); //!< the advice of a speed test was applied
 
 private slots:
     void onCurrentRowChanged(int row);
     void onItemChanged(QListWidgetItem *item);
     void onFormEdited();
+    void onSpeedTest();
     void onSslToggled(bool checked);
     void onAdd();
     void onDuplicate();
@@ -100,6 +102,7 @@ private:
     QSpinBox       *_consSB;
     QCheckBox      *_nzbCheckCB;
     QCheckBox      *_backupCB = nullptr;
+    QPushButton    *_speedButton = nullptr;
     QPushButton    *_testButton;
     QLabel         *_testLbl;
     QLabel         *_hostLbl, *_portLbl, *_userLbl, *_passLbl, *_consLbl;

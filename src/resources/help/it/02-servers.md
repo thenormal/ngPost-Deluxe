@@ -15,6 +15,12 @@ Un server è il tuo provider Usenet. Puoi inserirne diversi: i post vengono cari
 
 Premi **Prova connessione** prima di postare. Il test si collega, fa il login e ti dice se l'host, la porta, l'impostazione SSL o le credenziali sono sbagliati.
 
+## Test di velocità
+
+**Test di velocità...** misura la velocità di upload del server: vengono postati articoli di dati casuali in `alt.binaries.test` (il gruppo fatto per le prove) con 1, 2, 4, 8... connessioni, fino al massimo che scegli, pochi secondi ciascuno (al massimo 50 MB ciascuno). Misura anche il tempo di connessione e l'andata e ritorno. Conta nella tua quota se il tuo abbonamento ne ha una.
+
+Il consiglio: il **numero di connessioni** è il più piccolo che raggiunge il 90 % della velocità migliore (più connessioni non vanno più veloci e caricano il server), la **dimensione degli articoli** sale oltre 700 KiB solo quando l'andata e ritorno è lunga (al massimo 900 KiB, sotto il limite di 1 MB di alcuni provider). **Applica il consiglio** cambia il server e la dimensione degli articoli nelle impostazioni. Se il server rifiuta connessioni, il test si ferma lì: è il limite del tuo provider.
+
 ## Errori comuni
 
 - *Impossibile connettersi*: host o porta sbagliati, internet assente, oppure un firewall o una VPN blocca la connessione.

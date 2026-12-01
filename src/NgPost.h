@@ -41,6 +41,7 @@
 #include "utils/PostProfile.h"
 #include "utils/PostRequest.h"
 #include "RepostInfo.h"
+#include "SpeedTest.h"
 #include "utils/NfoWriter.h"
 #include "utils/QueueOrder.h"
 #include "utils/SettingsTransfer.h"
@@ -268,7 +269,9 @@ private:
     bool        _checkOld     = false; //!< check again the old posts from time to time (key "check_old_posts")
     int         _checkOldDays = 7;     //!< days between two checks of the same post (key "check_old_days")
     int         _checkOldSample = 200; //!< Articles asked for each post, 0: all (key "check_old_sample")
-    bool        _checkOldOnce = false; //!< (command line --check_old) one pass, then exit
+    bool        _checkOldOnce = false;
+    bool        _speedTestOnce = false; //!< (command line --speed_test)
+    int         _speedTestFailures = 0; //!< (command line --check_old) one pass, then exit
     AvailabilityMonitor *_availability = nullptr;  //!< post again by itself what is missing (key "verify_repost")
     bool        _checkDuplicates = true; //!< warn (GUI) / skip (auto, command line) a post already in the history (key "warn_duplicates", --allow_repost turns it off)
     bool        _limitSpeed = false;     //!< limit the upload speed of all the posts (key "limit_speed", --max_speed)
@@ -591,6 +594,11 @@ public:
     inline bool nzbCheck() const;
     int nbMissingArticles() const;
     bool checkOldOnce() const { return _checkOldOnce; }
+    bool speedTestOnce() const { return _speedTestOnce; }
+    int  speedTestFailures() const { return _speedTestFailures; }
+    void _runSpeedTests(); //!< (--speed_test) every enabled server, one after the other, then exit
+    //! the result of a speed test in lines of text (command line, log)
+    static QStringList speedTestReport(const QString &host, int currentCons, qint64 currentArticle, const SpeedTest::Result &res);
     int  nbOldPostsMissing() const; //!< (--check_old) posts with missing Articles
 
     inline QString par2ProgramName() const;

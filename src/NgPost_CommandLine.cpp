@@ -31,6 +31,7 @@
 #include "FileUploader.h"
 #include "NzbCheck.h"
 #include "AvailabilityMonitor.h"
+#include "SpeedTest.h"
 #include <QTimer>
 #ifdef __USE_HMI__
   #include "hmi/MainWindow.h"
@@ -225,6 +226,12 @@ bool NgPost::parseCommandLine(int argc, char *argv[])
 
     if (parser.isSet("resume_queue"))
         _resumeQueue = true;
+    if (parser.isSet("speed_test"))
+    {
+        _speedTestOnce = true;
+        QTimer::singleShot(0, this, [this]() { _runSpeedTests(); });
+        return true;
+    }
     if (parser.isSet("check_old"))
     {   // one check of the old posts of the history, then exit
         _checkOldOnce = true;

@@ -7,6 +7,7 @@ import glob
 import hashlib
 import shutil
 import os
+import re
 import urllib.parse
 import subprocess
 import sys
@@ -755,6 +756,39 @@ def test_backup_server(work):
     finally:
         main.stop()
         backup.stop()
+
+
+def test_speed_test(work):
+    # --speed_test: posts random Articles in alt.binaries.test with 1, 2, 4, 8 connections; a server that sends
+    # 300 KB/s per connection and 900 KB/s in all is full with 4 connections (8 bring nothing): 4 is the advice
+    stub = NntpStub(rate=300_000, total_rate=900_000).start()
+    try:
+        cmd, env = ngpost_conf_cmd([stub], work, [], None, conns=8, extra=["--speed_test"],
+                                   env_extra={"NGPOST_SPEEDTEST_STEP_MS": "2000"})
+        r = subprocess.run(cmd, env=env, cwd=work, capture_output=True, text=True, timeout=120)
+        out = r.stdout + r.stderr
+        check(r.returncode == 0, "exit code %d\n%s" % (r.returncode, out))
+        speeds = {int(c): float(v.replace(",", ".")) for c, v in re.findall(r"(\d+) connection\(s\): ([\d.,]+) MB/s", out)}
+        check(sorted(speeds) == [1, 2, 4, 8], "steps: %s\n%s" % (speeds, out))
+        check(speeds[1] < speeds[2] < speeds[4] and speeds[8] < speeds[4] * 1.15, "speeds: %s" % speeds)
+        check("advice: 4 connection(s) (now 8)" in out, "advice:\n" + out)
+        check(stub.accepted and all(a.groups == "alt.binaries.test" for a in stub.accepted.values()),
+              "Articles posted elsewhere than alt.binaries.test")
+        check(all(not a.errors for a in stub.accepted.values()), "invalid yEnc Articles: %s" % [a.errors for a in stub.accepted.values()][:3])
+    finally:
+        stub.stop()
+
+    # a server that accepts only 3 connections: the test stops there and says so
+    stub = NntpStub(max_conns=3).start()
+    try:
+        cmd, env = ngpost_conf_cmd([stub], work, [], None, conns=8, extra=["--speed_test"],
+                                   env_extra={"NGPOST_SPEEDTEST_STEP_MS": "500"})
+        r = subprocess.run(cmd, env=env, cwd=work, capture_output=True, text=True, timeout=120)
+        out = r.stdout + r.stderr
+        check("the server accepted only 3 connection(s)" in out and "8 connection(s):" not in out, "limit not seen:\n" + out)
+        check("advice:" in out, "no advice:\n" + out)
+    finally:
+        stub.stop()
 
 
 def test_queue_file_gone(work):
@@ -2118,6 +2152,24 @@ def test_settings_transfer_unit(work):
     check(r.returncode == 0, "unit test failed\n" + r.stdout + r.stderr)
 
 
+
+def test_speed_tuner_unit(work):
+    # SpeedTuner: the number of connections and the Article size advised from the measures of a speed test
+    qmake = shutil.which("qmake") or shutil.which("qmake-qt5")
+    if not qmake:
+        print("      (qmake not found: this test is skipped)")
+        return
+    here = os.path.dirname(os.path.abspath(__file__))
+    build = os.path.join(work, "unit_speed_tuner")
+    os.makedirs(build)
+    r = subprocess.run([qmake, os.path.join(here, "unit", "speed_tuner_test.pro")], cwd=build, capture_output=True, text=True)
+    check(r.returncode == 0, "qmake failed\n" + r.stdout + r.stderr)
+    r = subprocess.run(["make", "-j4"], cwd=build, capture_output=True, text=True)
+    check(r.returncode == 0, "build failed\n" + r.stdout[-2000:] + r.stderr[-2000:])
+    r = subprocess.run([os.path.join(build, "speed_tuner_test")], capture_output=True, text=True)
+    check(r.returncode == 0, "unit test failed\n" + r.stdout + r.stderr)
+
+
 def test_export_import_settings(work):
     # --export_settings / --import_settings: no password in the file, the new servers are off, the old config is kept, nothing is posted
     nzbdir = os.path.join(work, "nzb")
@@ -2210,7 +2262,7 @@ TESTS = [test_single_file, test_several_files_and_folder, test_obfuscation,
          test_other_server_used, test_second_round, test_too_many_failures,
          test_repost_missing, test_repost_nothing_to_do, test_repost_still_failing,
          test_originals_kept_when_articles_failed, test_repost_cleans_and_deletes_originals,
-         test_queue_resume_after_crash, test_queue_continue_after_crash, test_queue_continue_compressed, test_backup_server, test_queue_file_gone, test_queue_missing_articles,
+         test_queue_resume_after_crash, test_queue_continue_after_crash, test_queue_continue_compressed, test_backup_server, test_speed_test, test_speed_tuner_unit, test_queue_file_gone, test_queue_missing_articles,
          test_queue_used_by_another_ngpost, test_phase_durations, test_progress_line_has_eta, test_groups_are_cleaned,
          test_help_pages, test_latency_is_measured, test_feedback_forms,
          test_duplicate_is_skipped, test_history_columns, test_verify_ok, test_verify_missing_is_posted_again, test_verify_on_another_server,
