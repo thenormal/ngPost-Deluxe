@@ -1144,6 +1144,34 @@ Each finished post will appear here.</source>
         <translation>打开 NZB 所在文件夹</translation>
     </message>
     <message>
+        <source>Post again</source>
+        <translation>再次发布</translation>
+    </message>
+    <message>
+        <source>Write the NFO file again</source>
+        <translation>重新写入 NFO 文件</translation>
+    </message>
+    <message>
+        <source>Posts made before version 1.6 don&apos;t remember their files</source>
+        <translation>1.6 版之前的发布没有记录其文件</translation>
+    </message>
+    <message>
+        <source>These files or folders are not there any more:
+
+%1</source>
+        <translation>这些文件或文件夹已不存在：
+
+%1</translation>
+    </message>
+    <message>
+        <source>NFO file written: %1</source>
+        <translation>NFO 文件已写入：%1</translation>
+    </message>
+    <message>
+        <source>Couldn&apos;t write the NFO file</source>
+        <translation>无法写入 NFO 文件</translation>
+    </message>
+    <message>
         <location filename="../hmi/HistoryWidget.cpp" line="425"/>
         <source>NZB folder</source>
         <translation>NZB 文件夹</translation>
@@ -3798,6 +3826,10 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
     <message>
         <source>bytes</source>
         <translation>字节</translation>
+    </message>
+    <message>
+        <source>source</source>
+        <translation>来源</translation>
     </message>
     <message>
         <source>limit the upload speed to this number of MB/s for all the connections (0: no limit)</source>

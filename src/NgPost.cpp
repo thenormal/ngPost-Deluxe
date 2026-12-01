@@ -1313,6 +1313,8 @@ qDebug() << "[MB_TRACE][Issue#82][NgPost::onPostingJobFinished] job: " << job
                        << _historyFieldSeparator << historyProfile(_activeJob)
                        << _historyFieldSeparator << historyKind(_activeJob)
                        << _historyFieldSeparator << _activeJob->_totalSize // exact size (the size column is rounded)
+                       // column added in 1.6: the original files, to post again or to write the NFO file again
+                       << _historyFieldSeparator << encodeHistoryPaths(_activeJob->originalFiles(), _historyFieldSeparator)
                        << "\n" << MB_FLUSH;
                 hist.close();
             }

@@ -4,6 +4,11 @@ What changed in each version of ngPost Deluxe, in more detail than the [release 
 
 Newest first.
 
+## Version 1.6 - Verification and resume (in progress, not released yet)
+
+- **History**: right-click menu with **Post again** (the files go to Quick Post, ready to be posted) and **Write the NFO file again** (next to the NZB, with the style chosen now). The history keeps the original files of each post in a new last column (older lines stay valid, but can't use the two actions)
+- **History**: the colors of the column Status follow the theme at once, without restarting the program
+
 ## Version 1.5 - One list and profiles
 
 Goal: one place for all the posts, profiles that keep everything, and a program that is easy to move to another computer.
