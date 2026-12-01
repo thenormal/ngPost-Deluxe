@@ -33,6 +33,7 @@ SOURCES += \
     hmi/ServersWidget.cpp \
     hmi/HistoryWidget.cpp \
     hmi/NzbCheckDialog.cpp \
+    hmi/SpeedTestDialog.cpp \
     hmi/PostsWidget.cpp \
     hmi/StatsWidget.cpp \
     hmi/MainWindow.cpp
@@ -56,6 +57,7 @@ HEADERS += \
     hmi/ServersWidget.h \
     hmi/HistoryWidget.h \
     hmi/NzbCheckDialog.h \
+    hmi/SpeedTestDialog.h \
     hmi/PostsWidget.h \
     hmi/StatsWidget.h \
     hmi/MainWindow.h

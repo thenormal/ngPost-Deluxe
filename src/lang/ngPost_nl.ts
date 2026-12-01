@@ -4272,6 +4272,42 @@ Gebruik --par2_pct of stel PAR2_PCT of PAR2_ARGS in het configuratiebestand in.<
         <source>## backup = true: used only if the connections to the other servers are lost (in the order of the list)</source>
         <translation>## backup = true: alleen gebruikt als de verbindingen met de andere servers verbroken zijn (in de volgorde van de lijst)</translation>
     </message>
+    <message>
+        <source>speed test of each enabled server: posts Articles of random data in alt.binaries.test with 1, 2, 4... connections (up to the connections of the server), then gives the number of connections and the Article size to use, and exits</source>
+        <translation>snelheidstest van elke ingeschakelde server: post artikelen met willekeurige gegevens in alt.binaries.test met 1, 2, 4... verbindingen (tot de verbindingen van de server), geeft dan het aantal verbindingen en de artikelgrootte om te gebruiken, en sluit af</translation>
+    </message>
+    <message>
+        <source>Speed test of %1:</source>
+        <translation>Snelheidstest van %1:</translation>
+    </message>
+    <message>
+        <source>  %1 connection(s): %2 MB/s</source>
+        <translation>  %1 verbinding(en): %2 MB/s</translation>
+    </message>
+    <message>
+        <source>  time to connect: %1 ms, round trip: %2 ms</source>
+        <translation>  verbindingstijd: %1 ms, heen en terug: %2 ms</translation>
+    </message>
+    <message>
+        <source>  the server accepted only %1 connection(s)</source>
+        <translation>  de server accepteerde maar %1 verbinding(en)</translation>
+    </message>
+    <message>
+        <source>  advice: %1 connection(s) (now %2), Article size %3 bytes (now %4)</source>
+        <translation>  advies: %1 verbinding(en) (nu %2), artikelgrootte %3 bytes (nu %4)</translation>
+    </message>
+    <message>
+        <source>  no advice: nothing could be posted</source>
+        <translation>  geen advies: er kon niets worden gepost</translation>
+    </message>
+    <message>
+        <source>No enabled server to test</source>
+        <translation>Geen ingeschakelde server om te testen</translation>
+    </message>
+    <message>
+        <source>Speed test of %1: up to %2 connection(s), at most %3 of random data posted in %4</source>
+        <translation>Snelheidstest van %1: tot %2 verbinding(en), hooguit %3 willekeurige gegevens gepost in %4</translation>
+    </message>
 </context>
 <context>
     <name>NntpCheckCon</name>
@@ -5603,6 +5639,14 @@ Klik op ‘Toevoegen’ om je Usenet-provider in te stellen.</translation>
     <message>
         <source>backup: used only if the connections to the other servers are lost</source>
         <translation>reserve: alleen gebruikt als de verbindingen met de andere servers verbroken zijn</translation>
+    </message>
+    <message>
+        <source>Speed test...</source>
+        <translation>Snelheidstest...</translation>
+    </message>
+    <message>
+        <source>Measure the upload speed with 1, 2, 4... connections and get the number of connections and the Article size to use</source>
+        <translation>De uploadsnelheid meten met 1, 2, 4... verbindingen en het aantal verbindingen en de artikelgrootte krijgen om te gebruiken</translation>
     </message>
 </context>
 <context>
@@ -7600,6 +7644,131 @@ Voorbeeld: {name} [{date}]. Leeg: de naam van het bestand of de map.</translatio
     <message>
         <source>There is no server to ask: add one in Servers.</source>
         <translation>Er is geen server om te vragen: voeg er een toe bij Servers.</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedTestCon</name>
+    <message>
+        <source>connection error with %1:%2: %3</source>
+        <translation>verbindingsfout met %1:%2: %3</translation>
+    </message>
+    <message>
+        <source>the server %1 refused the connection: %2</source>
+        <translation>de server %1 weigerde de verbinding: %2</translation>
+    </message>
+    <message>
+        <source>the server %1 refused the user: %2</source>
+        <translation>de server %1 weigerde de gebruiker: %2</translation>
+    </message>
+    <message>
+        <source>the server %1 refused the login: %2</source>
+        <translation>de server %1 weigerde de aanmelding: %2</translation>
+    </message>
+    <message>
+        <source>the server %1 doesn&apos;t accept the post: %2</source>
+        <translation>de server %1 accepteert de post niet: %2</translation>
+    </message>
+    <message>
+        <source>Article refused by %1: %2</source>
+        <translation>Artikel geweigerd door %1: %2</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedTest</name>
+    <message>
+        <source>No connection could log in to %1</source>
+        <translation>Geen enkele verbinding kon zich aanmelden bij %1</translation>
+    </message>
+    <message>
+        <source>No connection could post on %1</source>
+        <translation>Geen enkele verbinding kon posten op %1</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedTestDialog</name>
+    <message>
+        <source>Speed test of %1</source>
+        <translation>Snelheidstest van %1</translation>
+    </message>
+    <message>
+        <source>Maximum connections to try:</source>
+        <translation>Maximaal aantal verbindingen om te testen:</translation>
+    </message>
+    <message>
+        <source>Your provider has a limit: going over it, the server refuses the connections (the test stops there).</source>
+        <translation>Uw provider heeft een limiet: daarboven weigert de server de verbindingen (de test stopt daar).</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Starten</translation>
+    </message>
+    <message>
+        <source>Apply the advice</source>
+        <translation>Advies toepassen</translation>
+    </message>
+    <message>
+        <source>Applied</source>
+        <translation>Toegepast</translation>
+    </message>
+    <message>
+        <source>Articles of random data are posted in %1 (the group made for the tests) with %2 connection(s), a few seconds each. At most %3 MB are sent: it counts in your quota if your plan has one.</source>
+        <translation>Artikelen met willekeurige gegevens worden gepost in %1 (de groep voor tests) met %2 verbinding(en), telkens een paar seconden. Er wordt hooguit %3 MB verstuurd: dat telt mee in uw quotum als uw abonnement er een heeft.</translation>
+    </message>
+    <message>
+        <source>%1 MB/s</source>
+        <translation>%1 MB/s</translation>
+    </message>
+    <message>
+        <source>Test with %1 connection(s)...</source>
+        <translation>Test met %1 verbinding(en)...</translation>
+    </message>
+    <message>
+        <source>Test with %1 connection(s): %2</source>
+        <translation>Test met %1 verbinding(en): %2</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>Opnieuw starten</translation>
+    </message>
+    <message>
+        <source>Test stopped.</source>
+        <translation>Test gestopt.</translation>
+    </message>
+    <message>
+        <source>Test finished: %1 MB posted.</source>
+        <translation>Test klaar: %1 MB gepost.</translation>
+    </message>
+    <message>
+        <source>Time to connect: %1 ms, round trip: %2 ms.</source>
+        <translation>Verbindingstijd: %1 ms, heen en terug: %2 ms.</translation>
+    </message>
+    <message>
+        <source>The server accepted only %1 connection(s): it is the limit of your provider.</source>
+        <translation>De server accepteerde maar %1 verbinding(en): dat is de limiet van uw provider.</translation>
+    </message>
+    <message>
+        <source>Advice: %1 connection(s) (now %2) and Articles of %3 bytes (now %4). More connections don&apos;t make it faster: %1 reach at least 90 % of the best speed.</source>
+        <translation>Advies: %1 verbinding(en) (nu %2) en artikelen van %3 bytes (nu %4). Meer verbindingen maken het niet sneller: %1 halen minstens 90 % van de beste snelheid.</translation>
+    </message>
+    <message>
+        <source>No advice: nothing could be posted.</source>
+        <translation>Geen advies: er kon niets worden gepost.</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Sluiten</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Verbindingen</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Snelheid</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stoppen</translation>
     </message>
 </context>
 </TS>

@@ -674,6 +674,11 @@ void MainWindow::_initServerBox()
         servers << srv;
     _servers->setServers(servers);
     connect(_servers, &ServersWidget::changed, this, &MainWindow::scheduleAutoSave);
+    connect(_servers, &ServersWidget::articleSizeAdvised, this, [this](qint64 size) {
+        _ui->articleSizeEdit->setText(QString::number(size));
+        updateParams();
+        scheduleAutoSave();
+    });
     connect(_servers, &ServersWidget::changed, this, &MainWindow::updateFirstSteps);
 }
 

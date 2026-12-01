@@ -19,6 +19,8 @@
 //========================================================================
 
 #include "ServersWidget.h"
+#include "SpeedTestDialog.h"
+#include "NgPost.h"
 
 #include <QAction>
 #include <QCheckBox>
@@ -264,7 +266,9 @@ ServersWidget::ServersWidget(QWidget *parent) :
     _testLbl = new QLabel(formPage);
     _testLbl->setWordWrap(false);
     _testLbl->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    _speedButton = new QPushButton(formPage);
     testLayout->addWidget(_testButton);
+    testLayout->addWidget(_speedButton);
     testLayout->addWidget(_testLbl, 1);
     _form->addRow(QString(), testLayout);
 
@@ -278,6 +282,7 @@ ServersWidget::ServersWidget(QWidget *parent) :
     connect(_dupButton, &QAbstractButton::clicked,  this, &ServersWidget::onDuplicate);
     connect(_delButton, &QAbstractButton::clicked,  this, &ServersWidget::onRemove);
     connect(_testButton, &QAbstractButton::clicked, this, &ServersWidget::onTest);
+    connect(_speedButton, &QAbstractButton::clicked, this, &ServersWidget::onSpeedTest);
     connect(_showPassAction, &QAction::triggered,   this, &ServersWidget::onTogglePassword);
     connect(_sslCB, &QAbstractButton::toggled,      this, &ServersWidget::onSslToggled);
 
@@ -324,6 +329,8 @@ void ServersWidget::retranslate()
                                "provider to see that a post has spread; disable it to use it only to verify."));
     _testButton->setText(tr("Test connection"));
     _testButton->setToolTip(tr("Connect to the server and check the username and password"));
+    _speedButton->setText(tr("Speed test..."));
+    _speedButton->setToolTip(tr("Measure the upload speed with 1, 2, 4... connections and get the number of connections and the Article size to use"));
     for (int row = 0; row < _entries.size(); ++row)
         _refreshItem(row);
     if (_list->currentRow() >= 0)
@@ -595,6 +602,35 @@ void ServersWidget::onTest()
     params.host = params.host.trimmed();
     params.auth = !params.user.empty();
     _tester->start(params);
+}
+
+void ServersWidget::onSpeedTest()
+{
+    int row = _list->currentRow();
+    if (row < 0 || row >= _entries.size() || _entries.at(row).params.host.trimmed().isEmpty())
+        return;
+    _loadForm(row);
+    NntpServerParams params = _entries.at(row).params;
+    params.host = params.host.trimmed();
+    params.auth = !params.user.empty();
+    SpeedTestDialog *dlg = new SpeedTestDialog(params, NgPost::articleSize(), palette().color(QPalette::Window).lightness() < 128, this);
+    dlg->setAttribute(Qt::WA_DeleteOnClose);
+    const QString host = params.host;
+    connect(dlg, &SpeedTestDialog::apply, this, [this, host](int connections, qint64 articleSize) {
+        for (int i = 0; i < _entries.size(); ++i)
+        {
+            if (_entries.at(i).params.host.trimmed() != host)
+                continue;
+            _entries[i].params.nbCons = connections;
+            _refreshItem(i);
+            if (_list->currentRow() == i)
+                _loadForm(i);
+            break;
+        }
+        emit changed();
+        emit articleSizeAdvised(articleSize);
+    });
+    dlg->show();
 }
 
 void ServersWidget::onTestFinished(bool ok, const QString &msg)

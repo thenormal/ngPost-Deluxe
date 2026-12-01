@@ -15,6 +15,12 @@ Un serveur est votre fournisseur Usenet. Vous pouvez en saisir plusieurs : les e
 
 Cliquez sur **Tester la connexion** avant de poster. Le test se connecte et s'identifie, et vous dit si l'hôte, le port, le réglage SSL ou les identifiants sont incorrects.
 
+## Test de vitesse
+
+**Test de vitesse...** mesure la vitesse d'envoi du serveur : des articles de données aléatoires sont postés dans `alt.binaries.test` (le groupe fait pour les tests) avec 1, 2, 4, 8... connexions, jusqu'au maximum choisi, quelques secondes chacun (au plus 50 Mo chacun). Il mesure aussi le temps de connexion et l'aller-retour. Cela compte dans votre quota si votre abonnement en a un.
+
+Le conseil : le **nombre de connexions** est le plus petit qui atteint 90 % de la meilleure vitesse (plus de connexions ne vont pas plus vite et chargent le serveur), la **taille des articles** dépasse 700 Kio seulement quand l'aller-retour est long (au plus 900 Kio, sous la limite de 1 Mo de certains fournisseurs). **Appliquer le conseil** change le serveur et la taille des articles des paramètres. Si le serveur refuse des connexions, le test s'arrête là : c'est la limite de votre fournisseur.
+
 ## Erreurs courantes
 
 - *Connexion impossible* : hôte ou port incorrect, pas d'internet, ou un pare-feu ou un VPN bloque la connexion.

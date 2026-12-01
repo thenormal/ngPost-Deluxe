@@ -15,6 +15,12 @@ A server is your Usenet provider. You can enter several: the posts are uploaded 
 
 Press **Test connection** before posting. The test connects and logs in, and tells you if the host, the port, the SSL setting or the credentials are wrong.
 
+## Speed test
+
+**Speed test...** measures the upload speed of the server: articles of random data are posted in `alt.binaries.test` (the group made for the tests) with 1, 2, 4, 8... connections, up to the maximum you choose, a few seconds each (at most 50 MB each). It also measures the time to connect and the round trip. It counts in your quota if your plan has one.
+
+The advice: the **number of connections** is the smallest one that reaches 90 % of the best speed (more connections don't make it faster and load the server), the **Article size** grows over 700 KiB only when the round trip is long (at most 900 KiB, under the limit of 1 MB of some providers). **Apply the advice** changes the server and the Article size of the settings. If the server refuses connections, the test stops there: it is the limit of your provider.
+
 ## Common errors
 
 - *Cannot connect*: wrong host or port, no internet, or a firewall or VPN blocks the connection.

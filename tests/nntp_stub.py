@@ -107,7 +107,7 @@ class NntpStub:
     it tells the phases of a post apart (first round: 0, second round: 1, post again the missing articles: 2)."""
 
     def __init__(self, user="user", password="pass", policy=None, refuse_logins=0, die_after=None, post_delay=0,
-                 lost=None, nzbcheck=False, enabled=True, backup=False):
+                 lost=None, nzbcheck=False, enabled=True, backup=False, rate=None, total_rate=None, max_conns=None):
         self.user, self.password = user, password
         self.post_delay = post_delay         # seconds the server waits before answering 340 (a far server)
         self.refuse_logins = refuse_logins   # the first N logins are refused (like a connection limit)
@@ -130,6 +130,10 @@ class NntpStub:
         self.nzbcheck = nzbcheck    # (config written by the tests) nzbCheck = true
         self.enabled = enabled      # (config written by the tests) enabled = false: only to check
         self.backup = backup        # (config written by the tests) backup = true
+        self.rate = rate            # bytes per second of each connection (None: no limit)
+        self.total_rate = total_rate  # bytes per second of the whole server (None: no limit)
+        self._next_total = 0.0      # when the shared line is free again
+        self.max_conns = max_conns  # more connections at the same time are refused (502)
         self.peers = []             # other stubs whose articles this one "has" too (propagation)
         stub = self
 
@@ -152,6 +156,10 @@ class NntpStub:
                 with stub._lock:
                     stub._nconn += 1
                     me = stub._nconn
+                    too_many = stub.max_conns is not None and stub._open > stub.max_conns
+                if too_many:
+                    w.write(b"502 too many connections\r\n")
+                    return
                 def ev(text):
                     stub.events.append((round(__import__('time').time() - stub._t0, 3), me, text))
                 ev('connected')
@@ -190,6 +198,17 @@ class NntpStub:
                             if not d or d == b".\r\n":
                                 break
                             raw.append(d)
+                        if stub.rate or stub.total_rate:
+                            import time as _t
+                            n = sum(len(x) for x in raw)
+                            now = _t.time()
+                            with stub._lock:
+                                start = max(now, stub._next_total)
+                                end = start + (n / stub.total_rate if stub.total_rate else 0)
+                                stub._next_total = end
+                            end = max(end, now + (n / stub.rate if stub.rate else 0))
+                            if end > now:
+                                _t.sleep(end - now)
                         art = parse_article(raw)
                         with stub._lock:
                             key = (art.name, art.part)

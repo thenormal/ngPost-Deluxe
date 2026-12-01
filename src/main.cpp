@@ -106,6 +106,8 @@ int main(int argc, char *argv[])
                 exitCode = app->nbMissingArticles();
             else if (app->checkOldOnce())
                 exitCode = app->nbOldPostsMissing();
+            else if (app->speedTestOnce())
+                exitCode = app->speedTestFailures();
         }
 #ifdef __DEBUG__
         std::cout << app->appName() << " closed properly!\n";

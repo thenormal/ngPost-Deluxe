@@ -15,6 +15,12 @@ Ein Server ist Ihr Usenet-Anbieter. Sie können mehrere eintragen: Die Posts wer
 
 Klicken Sie vor dem Posten auf **Verbindung testen**. Der Test verbindet sich und meldet sich an und sagt Ihnen, ob Host, Port, SSL-Einstellung oder Zugangsdaten falsch sind.
 
+## Geschwindigkeitstest
+
+**Geschwindigkeitstest...** misst die Upload-Geschwindigkeit des Servers: Artikel mit Zufallsdaten werden in `alt.binaries.test` (der Gruppe für Tests) mit 1, 2, 4, 8... Verbindungen gepostet, bis zum gewählten Maximum, je einige Sekunden (je höchstens 50 MB). Er misst auch die Verbindungszeit und die Umlaufzeit. Das zählt zu Ihrem Kontingent, falls Ihr Tarif eines hat.
+
+Die Empfehlung: die **Zahl der Verbindungen** ist die kleinste, die 90 % der besten Geschwindigkeit erreicht (mehr Verbindungen sind nicht schneller und belasten den Server), die **Artikelgröße** steigt nur bei langer Umlaufzeit über 700 KiB (höchstens 900 KiB, unter der 1-MB-Grenze mancher Anbieter). **Empfehlung übernehmen** ändert den Server und die Artikelgröße der Einstellungen. Lehnt der Server Verbindungen ab, stoppt der Test dort: das ist die Grenze Ihres Anbieters.
+
 ## Häufige Fehler
 
 - *Verbindung nicht möglich*: falscher Host oder Port, kein Internet, oder eine Firewall oder ein VPN blockiert die Verbindung.

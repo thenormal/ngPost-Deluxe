@@ -4266,6 +4266,42 @@ OU use --par2_pct ou coloque PAR2_PCT ou PAR2_ARGS na configuração de arquivo.
         <source>## backup = true: used only if the connections to the other servers are lost (in the order of the list)</source>
         <translation>## backup = true: só é usado se as ligações aos outros servidores se perderem (pela ordem da lista)</translation>
     </message>
+    <message>
+        <source>speed test of each enabled server: posts Articles of random data in alt.binaries.test with 1, 2, 4... connections (up to the connections of the server), then gives the number of connections and the Article size to use, and exits</source>
+        <translation>teste de velocidade de cada servidor ativo: publica artigos de dados aleatórios em alt.binaries.test com 1, 2, 4... ligações (até às ligações do servidor), depois indica o número de ligações e o tamanho dos artigos a usar, e sai</translation>
+    </message>
+    <message>
+        <source>Speed test of %1:</source>
+        <translation>Teste de velocidade de %1:</translation>
+    </message>
+    <message>
+        <source>  %1 connection(s): %2 MB/s</source>
+        <translation>  %1 ligação(ões): %2 MB/s</translation>
+    </message>
+    <message>
+        <source>  time to connect: %1 ms, round trip: %2 ms</source>
+        <translation>  tempo de ligação: %1 ms, ida e volta: %2 ms</translation>
+    </message>
+    <message>
+        <source>  the server accepted only %1 connection(s)</source>
+        <translation>  o servidor só aceitou %1 ligação(ões)</translation>
+    </message>
+    <message>
+        <source>  advice: %1 connection(s) (now %2), Article size %3 bytes (now %4)</source>
+        <translation>  conselho: %1 ligação(ões) (agora %2), tamanho dos artigos %3 bytes (agora %4)</translation>
+    </message>
+    <message>
+        <source>  no advice: nothing could be posted</source>
+        <translation>  sem conselho: não foi possível publicar nada</translation>
+    </message>
+    <message>
+        <source>No enabled server to test</source>
+        <translation>Nenhum servidor ativo para testar</translation>
+    </message>
+    <message>
+        <source>Speed test of %1: up to %2 connection(s), at most %3 of random data posted in %4</source>
+        <translation>Teste de velocidade de %1: até %2 ligação(ões), no máximo %3 de dados aleatórios publicados em %4</translation>
+    </message>
 </context>
 <context>
     <name>NntpCheckCon</name>
@@ -5597,6 +5633,14 @@ Clique em «Adicionar» para configurar o seu fornecedor Usenet.</translation>
     <message>
         <source>backup: used only if the connections to the other servers are lost</source>
         <translation>reserva: só é usado se as ligações aos outros servidores se perderem</translation>
+    </message>
+    <message>
+        <source>Speed test...</source>
+        <translation>Teste de velocidade...</translation>
+    </message>
+    <message>
+        <source>Measure the upload speed with 1, 2, 4... connections and get the number of connections and the Article size to use</source>
+        <translation>Medir a velocidade de upload com 1, 2, 4... ligações e obter o número de ligações e o tamanho dos artigos a usar</translation>
     </message>
 </context>
 <context>
@@ -7594,6 +7638,131 @@ Exemplo: {name} [{date}]. Vazio: o nome do ficheiro ou pasta.</translation>
     <message>
         <source>There is no server to ask: add one in Servers.</source>
         <translation>Não há nenhum servidor a quem perguntar: adicione um em Servidores.</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedTestCon</name>
+    <message>
+        <source>connection error with %1:%2: %3</source>
+        <translation>erro de ligação com %1:%2: %3</translation>
+    </message>
+    <message>
+        <source>the server %1 refused the connection: %2</source>
+        <translation>o servidor %1 recusou a ligação: %2</translation>
+    </message>
+    <message>
+        <source>the server %1 refused the user: %2</source>
+        <translation>o servidor %1 recusou o utilizador: %2</translation>
+    </message>
+    <message>
+        <source>the server %1 refused the login: %2</source>
+        <translation>o servidor %1 recusou o início de sessão: %2</translation>
+    </message>
+    <message>
+        <source>the server %1 doesn&apos;t accept the post: %2</source>
+        <translation>o servidor %1 não aceita a publicação: %2</translation>
+    </message>
+    <message>
+        <source>Article refused by %1: %2</source>
+        <translation>Artigo recusado por %1: %2</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedTest</name>
+    <message>
+        <source>No connection could log in to %1</source>
+        <translation>Nenhuma ligação conseguiu iniciar sessão em %1</translation>
+    </message>
+    <message>
+        <source>No connection could post on %1</source>
+        <translation>Nenhuma ligação conseguiu publicar em %1</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedTestDialog</name>
+    <message>
+        <source>Speed test of %1</source>
+        <translation>Teste de velocidade de %1</translation>
+    </message>
+    <message>
+        <source>Maximum connections to try:</source>
+        <translation>Ligações máximas a testar:</translation>
+    </message>
+    <message>
+        <source>Your provider has a limit: going over it, the server refuses the connections (the test stops there).</source>
+        <translation>O seu fornecedor tem um limite: acima dele, o servidor recusa as ligações (o teste para aí).</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Iniciar</translation>
+    </message>
+    <message>
+        <source>Apply the advice</source>
+        <translation>Aplicar o conselho</translation>
+    </message>
+    <message>
+        <source>Applied</source>
+        <translation>Aplicado</translation>
+    </message>
+    <message>
+        <source>Articles of random data are posted in %1 (the group made for the tests) with %2 connection(s), a few seconds each. At most %3 MB are sent: it counts in your quota if your plan has one.</source>
+        <translation>São publicados artigos de dados aleatórios em %1 (o grupo feito para testes) com %2 ligação(ões), alguns segundos cada. São enviados no máximo %3 MB: contam na sua quota se o seu plano tiver uma.</translation>
+    </message>
+    <message>
+        <source>%1 MB/s</source>
+        <translation>%1 MB/s</translation>
+    </message>
+    <message>
+        <source>Test with %1 connection(s)...</source>
+        <translation>Teste com %1 ligação(ões)...</translation>
+    </message>
+    <message>
+        <source>Test with %1 connection(s): %2</source>
+        <translation>Teste com %1 ligação(ões): %2</translation>
+    </message>
+    <message>
+        <source>Start again</source>
+        <translation>Iniciar de novo</translation>
+    </message>
+    <message>
+        <source>Test stopped.</source>
+        <translation>Teste parado.</translation>
+    </message>
+    <message>
+        <source>Test finished: %1 MB posted.</source>
+        <translation>Teste terminado: %1 MB publicados.</translation>
+    </message>
+    <message>
+        <source>Time to connect: %1 ms, round trip: %2 ms.</source>
+        <translation>Tempo de ligação: %1 ms, ida e volta: %2 ms.</translation>
+    </message>
+    <message>
+        <source>The server accepted only %1 connection(s): it is the limit of your provider.</source>
+        <translation>O servidor só aceitou %1 ligação(ões): é o limite do seu fornecedor.</translation>
+    </message>
+    <message>
+        <source>Advice: %1 connection(s) (now %2) and Articles of %3 bytes (now %4). More connections don&apos;t make it faster: %1 reach at least 90 % of the best speed.</source>
+        <translation>Conselho: %1 ligação(ões) (agora %2) e artigos de %3 bytes (agora %4). Mais ligações não tornam mais rápido: %1 atingem pelo menos 90 % da melhor velocidade.</translation>
+    </message>
+    <message>
+        <source>No advice: nothing could be posted.</source>
+        <translation>Sem conselho: não foi possível publicar nada.</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Ligações</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Velocidade</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Parar</translation>
     </message>
 </context>
 </TS>

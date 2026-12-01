@@ -15,6 +15,12 @@ Een server is uw Usenet-provider. U kunt er meerdere invoeren: de posts worden n
 
 Klik op **Verbinding testen** voordat u post. De test maakt verbinding en logt in, en vertelt u of de host, de poort, de SSL-instelling of de inloggegevens onjuist zijn.
 
+## Snelheidstest
+
+**Snelheidstest...** meet de uploadsnelheid van de server: artikelen met willekeurige gegevens worden gepost in `alt.binaries.test` (de groep voor tests) met 1, 2, 4, 8... verbindingen, tot het gekozen maximum, telkens een paar seconden (telkens hooguit 50 MB). Hij meet ook de verbindingstijd en de tijd heen en terug. Dat telt mee in uw quotum als uw abonnement er een heeft.
+
+Het advies: het **aantal verbindingen** is het kleinste dat 90 % van de beste snelheid haalt (meer verbindingen gaan niet sneller en belasten de server), de **artikelgrootte** gaat alleen boven 700 KiB als de tijd heen en terug lang is (hooguit 900 KiB, onder de limiet van 1 MB van sommige providers). **Advies toepassen** wijzigt de server en de artikelgrootte in de instellingen. Als de server verbindingen weigert, stopt de test daar: dat is de limiet van uw provider.
+
 ## Veelvoorkomende fouten
 
 - *Kan geen verbinding maken*: onjuiste host of poort, geen internet, of een firewall of VPN blokkeert de verbinding.

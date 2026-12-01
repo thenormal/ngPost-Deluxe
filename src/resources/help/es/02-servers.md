@@ -15,6 +15,12 @@ Un servidor es tu proveedor de Usenet. Puedes introducir varios: las publicacion
 
 Pulsa **Probar conexión** antes de publicar. La prueba se conecta e inicia sesión, y te dice si el host, el puerto, el ajuste SSL o las credenciales son incorrectos.
 
+## Prueba de velocidad
+
+**Prueba de velocidad...** mide la velocidad de subida del servidor: se publican artículos de datos aleatorios en `alt.binaries.test` (el grupo hecho para pruebas) con 1, 2, 4, 8... conexiones, hasta el máximo que elijas, unos segundos cada vez (como mucho 50 MB cada vez). También mide el tiempo de conexión y la ida y vuelta. Cuenta en tu cuota si tu plan tiene una.
+
+El consejo: el **número de conexiones** es el menor que alcanza el 90 % de la mejor velocidad (más conexiones no van más rápido y cargan el servidor), el **tamaño de artículo** supera los 700 KiB solo cuando la ida y vuelta es larga (como mucho 900 KiB, por debajo del límite de 1 MB de algunos proveedores). **Aplicar el consejo** cambia el servidor y el tamaño de artículo de los ajustes. Si el servidor rechaza conexiones, la prueba se detiene ahí: es el límite de tu proveedor.
+
 ## Errores comunes
 
 - *No se puede conectar*: host o puerto incorrectos, sin internet, o un cortafuegos o una VPN bloquea la conexión.

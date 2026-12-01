@@ -15,6 +15,12 @@ Um servidor é o seu fornecedor de Usenet. Pode introduzir vários: as publicaç
 
 Carregue em **Testar ligação** antes de publicar. O teste liga-se e inicia sessão, e diz-lhe se o host, a porta, a definição SSL ou as credenciais estão errados.
 
+## Teste de velocidade
+
+**Teste de velocidade...** mede a velocidade de upload do servidor: são publicados artigos de dados aleatórios em `alt.binaries.test` (o grupo feito para testes) com 1, 2, 4, 8... ligações, até ao máximo que escolher, alguns segundos cada (no máximo 50 MB cada). Também mede o tempo de ligação e a ida e volta. Conta na sua quota se o seu plano tiver uma.
+
+O conselho: o **número de ligações** é o menor que atinge 90 % da melhor velocidade (mais ligações não são mais rápidas e carregam o servidor), o **tamanho dos artigos** só passa de 700 KiB quando a ida e volta é longa (no máximo 900 KiB, abaixo do limite de 1 MB de alguns fornecedores). **Aplicar o conselho** altera o servidor e o tamanho dos artigos nas definições. Se o servidor recusar ligações, o teste para aí: é o limite do seu fornecedor.
+
 ## Erros comuns
 
 - *Não é possível ligar*: host ou porta errados, sem internet, ou uma firewall ou uma VPN bloqueia a ligação.
