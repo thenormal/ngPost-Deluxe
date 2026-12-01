@@ -18,13 +18,13 @@
 //========================================================================
 
 #include "NntpCheckCon.h"
-#include "NzbCheck.h"
+#include "ArticleChecker.h"
 #include "nntp/Nntp.h"
 #include <QSslSocket>
 
-NntpCheckCon::NntpCheckCon(NzbCheck *nzbCheck, int id, const NntpServerParams &srvParams)
+NntpCheckCon::NntpCheckCon(ArticleChecker *checker, int id, const NntpServerParams &srvParams)
     : QObject(),
-      _nzbCheck(nzbCheck), _id(id), _srvParams(srvParams),
+      _checker(checker), _id(id), _srvParams(srvParams),
       _socket(nullptr), _isConnected(false),
       _postingState(PostingState::NOT_CONNECTED),
       _currentArticle()
@@ -35,15 +35,19 @@ NntpCheckCon::NntpCheckCon(NzbCheck *nzbCheck, int id, const NntpServerParams &s
 
 NntpCheckCon::~NntpCheckCon()
 {
+    abortNow();
+}
+
+void NntpCheckCon::abortNow()
+{
     if (_socket)
     {
-        disconnect(_socket, &QAbstractSocket::disconnected, this, &NntpCheckCon::onDisconnected);
-        disconnect(_socket, &QIODevice::readyRead,          this, &NntpCheckCon::onReadyRead);
-        _socket->disconnectFromHost();
-        if (_socket->state() != QAbstractSocket::UnconnectedState)
-            _socket->waitForDisconnected();
+        disconnect(_socket, nullptr, this, nullptr);
+        _socket->abort();
         _socket->deleteLater();
+        _socket = nullptr;
     }
+    _isConnected = false;
 }
 
 void NntpCheckCon::onStartConnection()
@@ -95,8 +99,8 @@ void NntpCheckCon::onConnected()
     }
     else
     {
-        if (_nzbCheck->debugMode())
-            _nzbCheck->log(tr("[Con #%1] Connected").arg(_id));
+        if (_checker->debugMode())
+            _checker->log(tr("[Con #%1] Connected").arg(_id));
 
         _postingState = PostingState::CONNECTED;
         // We should receive the Hello Message
@@ -105,8 +109,8 @@ void NntpCheckCon::onConnected()
 
 void NntpCheckCon::onEncrypted()
 {
-    if (_nzbCheck->debugMode())
-        _nzbCheck->log(tr("[Con #%1] Connected").arg(_id));
+    if (_checker->debugMode())
+        _checker->log(tr("[Con #%1] Connected").arg(_id));
 
     _postingState = PostingState::CONNECTED;
     // We should receive the Hello Message
@@ -132,10 +136,8 @@ void NntpCheckCon::onReadyRead()
 
         if (_postingState == PostingState::CHECKING_ARTICLE)
         {
-            if(strncmp(line.constData(), Nntp::getResponse(430), 3) == 0)
-                _nzbCheck->missingArticle(_currentArticle);
-
-            _nzbCheck->articleChecked();
+            // 223: the Article is there, 430: it is not, anything else: we don't know (never "found")
+            _checker->articleAnswered(_currentArticle, line.left(3).toInt());
             _postingState = PostingState::IDLE;
             _checkNextArticle();
         }
@@ -143,8 +145,7 @@ void NntpCheckCon::onReadyRead()
         {
             // Check welcome message
             if(strncmp(line.constData(), Nntp::getResponse(200), 3) != 0){
-                emit errorConnecting(tr("[Connection #%1] Error connecting to server %2:%3").arg(
-                                         _id).arg(_srvParams.host).arg(_srvParams.port));
+                emit errorConnecting(tr("Error connecting to the server %1:%2").arg(_srvParams.host).arg(_srvParams.port));
                 _closeConnection();
             }
             else
@@ -170,8 +171,8 @@ void NntpCheckCon::onReadyRead()
         {
             // validate the reply
             if(strncmp(line.constData(), Nntp::getResponse(381), 2) != 0){
-                emit errorConnecting(tr("[Connection #%1] Error sending user '%4' to server %2:%3").arg(
-                                         _id).arg(_srvParams.host).arg(_srvParams.port).arg(_srvParams.user.c_str()));
+                emit errorConnecting(tr("The server %1:%2 refused the user '%3'").arg(
+                                         _srvParams.host).arg(_srvParams.port).arg(_srvParams.user.c_str()));
                 _closeConnection();
             }
             else
@@ -188,9 +189,8 @@ void NntpCheckCon::onReadyRead()
         else if (_postingState == PostingState::AUTH_PASS)
         {
             if(strncmp(line.constData(), Nntp::getResponse(281), 2) != 0){
-                emit errorConnecting(tr("[Connection #%1] Error authentication to server %2:%3 with user '%4' and pass '%5'").arg(
-                                         _id).arg(_srvParams.host).arg(_srvParams.port).arg(
-                                         _srvParams.user.c_str()).arg(_srvParams.pass.c_str()));
+                emit errorConnecting(tr("Authentication refused by the server %1:%2 (user '%3')").arg(
+                                         _srvParams.host).arg(_srvParams.port).arg(_srvParams.user.c_str()));
                 _closeConnection();
             }
             else
@@ -204,17 +204,19 @@ void NntpCheckCon::onReadyRead()
 
 void NntpCheckCon::onSslErrors(const QList<QSslError> &errors)
 {
-    QString err("Error SSL Socket:\n");
-    for(int i = 0 ; i< errors.size() ; ++i)
-        err += QString("\t- %1\n").arg(errors[i].errorString());
-    _nzbCheck->error(err);
+    QStringList errs;
+    for (const QSslError &e : errors)
+        errs << e.errorString();
+    _checker->error(tr("SSL error with %1:%2: %3").arg(_srvParams.host).arg(_srvParams.port).arg(errs.join(", ")));
     _closeConnection();
 
 }
 
 void NntpCheckCon::onErrors(QAbstractSocket::SocketError)
 {
-    _nzbCheck->error(QString("Error Socket: %1").arg(_socket->errorString()));
+    if (!_socket)
+        return;
+    _checker->error(tr("Connection error with %1:%2: %3").arg(_srvParams.host).arg(_srvParams.port).arg(_socket->errorString()));
     _closeConnection();
 }
 
@@ -236,20 +238,20 @@ void NntpCheckCon::_closeConnection()
 
 void NntpCheckCon::_checkNextArticle()
 {
-    _currentArticle = _nzbCheck->getNextArticle();
+    _currentArticle = _checker->nextArticle();
 
     if (!_currentArticle.isNull())
     {
-        if (_nzbCheck->debugMode())
-            _nzbCheck->log(tr("[Con #%1] Checking article %2").arg(_id).arg(_currentArticle));
+        if (_checker->debugMode())
+            _checker->log(tr("[Con #%1] Checking article %2").arg(_id).arg(_currentArticle));
 
         _postingState = PostingState::CHECKING_ARTICLE;
         _socket->write(QString("%1 %2\r\n").arg(Nntp::STAT).arg(_currentArticle).toLocal8Bit());
     }
     else
     {
-        if (_nzbCheck->debugMode())
-            _nzbCheck->log(tr("[Con #%1] No more Article").arg(_id));
+        if (_checker->debugMode())
+            _checker->log(tr("[Con #%1] No more Article").arg(_id));
 
         _postingState = PostingState::IDLE;
         _closeConnection();

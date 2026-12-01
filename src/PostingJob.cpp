@@ -33,6 +33,8 @@
 #include <QDirIterator>
 #include "nntp/NntpFile.h"
 #include "nntp/NntpArticle.h"
+#include "ArticleChecker.h"
+#include "NzbCheck.h"
 #ifdef __USE_HMI__
   #include "hmi/PostingWidget.h"
 #endif
@@ -493,6 +495,11 @@ void PostingJob::_postFiles()
 
 void PostingJob::onStopPosting()
 {
+    if (_verifying)
+    {   // the upload is done: stop the verification, the post ends as "not checked"
+        _verifier->abort();
+        return;
+    }
     if (_extProc)
     {
         _log(tr("killing external process..."));
@@ -785,6 +792,13 @@ void PostingJob::onNntpFilePosted()
         RepostFile repostFile;
         if (nntpFile->collectRepost(repostFile))
             _repostInfo.files.append(repostFile);
+        // and every posted Article, to verify them at the end
+        if (_ngPost->_verifyPosts)
+        {
+            RepostFile posted;
+            if (nntpFile->collectPosted(posted))
+                _verifyFiles.append(posted);
+        }
     }
     _filesInProgress.remove(nntpFile);
     emit nntpFile->scheduleDeletion();
@@ -799,7 +813,8 @@ void PostingJob::onNntpFilePosted()
         _postFinished = true;
         _finishPosting();
 
-        emit postingFinished();
+        if (!_verifying) // else postingFinished comes at the end of the verification
+            emit postingFinished();
     }
 }
 
@@ -824,7 +839,8 @@ void PostingJob::onNntpErrorReading()
         _postFinished = true;
         _finishPosting();
 
-        emit postingFinished();
+        if (!_verifying) // else postingFinished comes at the end of the verification
+            emit postingFinished();
     }
 }
 
@@ -853,7 +869,7 @@ double PostingJob::avgSpeedBytes() const
 {
     if (!_timeStart.isValid())
         return 0.;
-    double sec = (_timeStart.elapsed() - _pauseDuration) / 1000.;
+    double sec = _uploadMs() / 1000.;
     return sec > 0. ? static_cast<double>(_uploadedSize) / sec : 0.;
 }
 
@@ -1283,7 +1299,10 @@ qDebug() << "[MB_TRACE][PostingJob::_finishPosting]";
 
     // 1.: print stats
     if (_timeStart.isValid())
+    {
         _printStats();
+        _uploadEndMs = _timeStart.elapsed() - _pauseDuration;
+    }
 
 
     for (NntpConnection *con : _nntpConnections)
@@ -1341,10 +1360,26 @@ qDebug() << "[MB_TRACE][PostingJob::_finishPosting]";
         }
         _error(tr("you can try to repost only those and concatenate the nzb with the current one ;)"));
     }
-    else if (_postFinished && MB_LoadAtomic(_delFilesAfterPost) && !_isRepost)
+
+    // the Articles are verified before the files are deleted or moved (the history line is written when it starts)
+    if (_startVerification())
+        return; // _onVerified continues
+
+    _finishPostingEnd();
+}
+
+void PostingJob::_finishPostingEnd()
+{
+    // (files not posted at all were listed by _finishPosting: nothing is deleted then)
+    int nbPendingFiles = _filesToUpload.size() + _filesInProgress.size() + _filesFailed.size();
+    if (!nbPendingFiles && _postFinished && MB_LoadAtomic(_delFilesAfterPost) && !_isRepost)
     {
         if (_nbArticlesFailed == 0 && _repostInfo.isEmpty())
             _delOriginalFiles();
+        else if (_nbArticlesFailed == 0 && _verifyNbMissing)
+            _logAs(NgPost::LOG_WARN, _movePostedTo.isEmpty()
+                   ? tr("The original files have NOT been deleted because some Articles are missing on the server.")
+                   : tr("The original files have NOT been moved because some Articles are missing on the server."));
         else
             _logAs(NgPost::LOG_WARN, _movePostedTo.isEmpty()
                    ? tr("The original files have NOT been deleted because some Articles couldn't be posted.")
@@ -1355,6 +1390,141 @@ qDebug() << "[MB_TRACE][PostingJob::_finishPosting]";
         _applyRepost();
 
     _ngPost->queueJobEnded(this);
+}
+
+QList<NntpServerParams*> PostingJob::verifyServers() const
+{
+    QList<NntpServerParams*> marked, ofPost;
+    for (NntpServerParams *srv : _ngPost->_nntpServers)
+    {
+        if (srv->nzbCheck) // even if it is disabled: a server can be used only to check
+            marked << srv;
+        if (_serverKeys.isEmpty() ? srv->enabled : _serverKeys.contains(NgPost::serverKey(*srv)))
+            ofPost << srv;
+    }
+    return marked.isEmpty() ? ofPost : marked;
+}
+
+int PostingJob::verifyDone() const { return _verifier ? _verifier->nbDone() : 0; }
+int PostingJob::verifyTotal() const { return _verifier ? _verifier->nbToDo() : 0; }
+bool PostingJob::verifyWaiting() const { return _verifier && _verifier->isWaiting(); }
+
+bool PostingJob::_startVerification()
+{
+    if (!_ngPost->_verifyPosts || !_postFinished || _verifying || _verifier)
+        return false;
+    QStringList ids;
+    if (_isRepost)
+    {
+        for (const QPair<QString, QString> &id : _repostIds)
+            ids << id.second;
+    }
+    else
+    {
+        for (const RepostFile &file : _verifyFiles)
+            for (const RepostPart &part : file.parts)
+                ids << part.oldMsgId;
+    }
+    if (ids.isEmpty())
+        return false;
+
+    _verifier = new ArticleChecker(this);
+    _verifier->setServers(verifyServers());
+    _verifier->setDebug(_ngPost->debugMode());
+    _verifier->setTries(_ngPost->_verifyTries, _ngPost->_verifyWait * 1000);
+    if (!_verifier->hasServers())
+    {
+        _verifyResult = QString("NOT CHECKED (%1/%1)").arg(ids.size());
+        _logAs(NgPost::LOG_WARN, tr("The Articles are not verified: no server can be used to check them"));
+        return false;
+    }
+    connect(_verifier, &ArticleChecker::logMessage, this, [this](const QString &msg) { _logAs(NgPost::LOG_WARN, msg); });
+    connect(_verifier, &ArticleChecker::waiting, this, [this](int sec) {
+        if (sec > 0)
+            _log(tr("Verification: waiting %1 s so that the Articles reach the server...").arg(sec));
+    });
+    connect(_verifier, &ArticleChecker::finished, this, &PostingJob::_onVerified, Qt::QueuedConnection);
+    _verifying = true;
+    _phase     = Phase::VERIFYING;
+    // closed during the verification: the post is not started again at the next start, and it is in the history
+    _ngPost->queueJobUploaded(this);
+    _ngPost->writeHistoryLine(this, QString("NOT CHECKED (%1/%1)").arg(ids.size()));
+    _logAs(NgPost::LOG_PHASE, tr("Verification of %1 Articles on %2").arg(ids.size()).arg(_verifier->serverNames()));
+    _verifier->start(ids);
+    return true;
+}
+
+void PostingJob::_onVerified()
+{
+    const ArticleChecker::Result &res = _verifier->result();
+    const int total = res.total;
+    if (res.missing.isEmpty() && res.unchecked.isEmpty() && !res.aborted)
+    {
+        _verifyResult = "OK";
+        _logAs(NgPost::LOG_OK, tr("Verification done: the %1 Articles are on the server").arg(total));
+    }
+    else if (!res.missing.isEmpty())
+    {
+        _verifyResult = QString("MISSING (%1/%2)").arg(res.missing.size()).arg(total);
+        _error(tr("Verification: %1 Article(s) on %2 are missing on the server").arg(res.missing.size()).arg(total));
+    }
+    else
+    {
+        _verifyResult = QString("NOT CHECKED (%1/%2)").arg(res.unchecked.size()).arg(total);
+        _logAs(NgPost::LOG_WARN, res.aborted ? tr("Verification stopped: %1 Article(s) on %2 not checked").arg(res.unchecked.size()).arg(total)
+                                             : tr("Verification: %1 Article(s) on %2 could not be checked").arg(res.unchecked.size()).arg(total));
+    }
+    if (!res.missing.isEmpty() && !res.unchecked.isEmpty())
+        _logAs(NgPost::LOG_WARN, tr("Verification: %1 more Article(s) could not be checked").arg(res.unchecked.size()));
+
+    QSet<QString> missing;
+    for (const QString &id : res.missing)
+        missing.insert(id);
+    _verifyNbMissing = missing.size();
+    if (_isRepost)
+    {   // an Article posted again that the server doesn't have: the nzb keeps the old one, it is still missing
+        QVector<QPair<QString, QString>> kept;
+        for (const QPair<QString, QString> &id : _repostIds)
+            if (!missing.contains(id.second))
+                kept << id;
+        _repostIds = kept;
+    }
+    else if (!missing.isEmpty())
+    {   // the missing Articles join the failed ones: they can be posted again (button, queue, or automatically)
+        for (const RepostFile &posted : _verifyFiles)
+        {
+            QVector<RepostPart> parts;
+            for (const RepostPart &part : posted.parts)
+                if (missing.contains(part.oldMsgId))
+                    parts << part;
+            if (parts.isEmpty())
+                continue;
+            bool merged = false;
+            for (RepostFile &failed : _repostInfo.files)
+            {
+                if (failed.path == posted.path)
+                {
+                    failed.parts += parts;
+                    std::sort(failed.parts.begin(), failed.parts.end(),
+                              [](const RepostPart &a, const RepostPart &b){ return a.part < b.part; });
+                    merged = true;
+                    break;
+                }
+            }
+            if (!merged)
+            {
+                RepostFile file = posted;
+                file.parts = parts;
+                _repostInfo.files.append(file);
+            }
+        }
+        _fillRepostMeta();
+    }
+    _verifyFiles.clear();
+    _verifying = false;
+    _phase     = Phase::DONE;
+    _finishPostingEnd();
+    emit postingFinished();
 }
 
 PostingJob *PostingJob::createRepostJob(NgPost *ngPost, const RepostInfo &info, PostingWidget *postWidget)

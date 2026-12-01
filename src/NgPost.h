@@ -258,6 +258,10 @@ private:
     QString     _nfoText;              //!< free text added to the NFO (key "nfo_text", --nfo_text file)
     QString     _nfoStyle     = NfoWriter::styleKey(NfoWriter::DEFAULT_STYLE); //!< look of the NFO: classic, clean, box, scene, elegant, retro (key "nfo_style", --nfo_style)
     bool        _nfoAscii     = false; //!< only ASCII characters in the NFO (key "nfo_ascii", --nfo_ascii)
+    bool        _verifyPosts  = false; //!< check that the Articles are on the server once a post is uploaded (key "verify_posts", --verify)
+    int         _verifyWait   = 30;    //!< seconds before the check, and between the tries (key "verify_wait")
+    int         _verifyTries  = 3;     //!< times a missing Article is looked for before it is declared missing (key "verify_tries")
+    bool        _verifyRepost = true;  //!< post again by itself what is missing (key "verify_repost")
     bool        _checkDuplicates = true; //!< warn (GUI) / skip (auto, command line) a post already in the history (key "warn_duplicates", --allow_repost turns it off)
     bool        _limitSpeed = false;     //!< limit the upload speed of all the posts (key "limit_speed", --max_speed)
     double      _maxSpeed   = 10.;       //!< the limit in MB/s (1 MB = 1024 KB, like the speeds shown) (key "max_speed")
@@ -442,6 +446,8 @@ public:
     QString queueFile() const;
     void queueSaveJob(PostingJob *job);  //!< (re)write the entry of the job (if it has one)
     void queueJobEnded(PostingJob *job); //!< remove the entry, keep it, or turn it into "missing Articles"
+    void writeHistoryLine(PostingJob *job, const QString &verified); //!< (once per post) its line in the history file
+    void queueJobUploaded(PostingJob *job); //!< the upload is done, the verification follows: a restart must not post it again
     int  resumeQueue();                  //!< command line: post again the posts of the queue, returns the number of jobs
     //! why the missing Articles of the queue can't be posted again (empty if they can): nzb or files gone or modified
     static QString queueProblemMissing(const RepostInfo &info);
@@ -454,6 +460,9 @@ public:
     //! field separator and the line breaks written as %XX (a path can have any of them)
     static QString encodeHistoryPaths(const QFileInfoList &files, const QString &fieldSeparator);
     static QString encodeHistoryPaths(const QStringList &files, const QString &fieldSeparator);
+    //! changes the column "verified" of a line of the history (the line of \a nzbPath written at \a date,
+    //! or its last line if \a date is empty); \a value gets the old value. False if the line is not found
+    bool setHistoryVerified(const QString &nzbPath, const QString &date, const std::function<QString(const QString &)> &value);
     static QStringList decodeHistoryPaths(const QString &field);
 
     QString historyProfile(const PostingJob *job) const; //!< options of the post as keys that are not translated: compress, password, par2:10, keep (or none)

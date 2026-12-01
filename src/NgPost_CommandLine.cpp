@@ -223,6 +223,8 @@ bool NgPost::parseCommandLine(int argc, char *argv[])
 
     if (parser.isSet("resume_queue"))
         _resumeQueue = true;
+    if (parser.isSet("verify"))
+        _verifyPosts = true;
     if (parser.isSet("allow_repost"))
         _checkDuplicates = false;
     if (parser.isSet("max_speed"))

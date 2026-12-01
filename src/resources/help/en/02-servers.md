@@ -8,6 +8,7 @@ A server is your Usenet provider. You can enter several: the posts are uploaded 
 - **SSL**: use it whenever your provider offers it. It encrypts the connection.
 - **User name** and **Password**: your account.
 - **Connections**: how many connections are opened in parallel. More connections can be faster, but your provider has a limit (often 20 to 50). Going over the limit gives errors.
+- **use to verify**: the server is asked to [verify the posts](07-failed-articles.md) and to check NZB files. Choose a server of another provider; disable it if it must only verify (it is then not used to upload).
 
 ## Test connection
 

@@ -21,6 +21,7 @@
 #define POSTINGJOB_H
 #include "utils/Macros.h"
 #include "RepostInfo.h"
+class ArticleChecker;
 #include "utils/NfoWriter.h"
 
 #include <QFileInfoList>
@@ -115,7 +116,7 @@ private:
     QElapsedTimer _timeStart; //!< to get some stats (upload time and avg speed)
     QElapsedTimer _jobTimer;  //!< whole duration of the post (compression, par2 and upload) for the history
 public:
-    enum class Phase {WAITING, COMPRESSING, PAR2, UPLOADING, DONE};
+    enum class Phase {WAITING, COMPRESSING, PAR2, UPLOADING, VERIFYING, DONE};
 private:
     Phase   _phase = Phase::WAITING;
     quint64 _plannedSize  = 0;  //!< bytes to post (known when the Articles are prepared, unlike _totalSize)
@@ -200,6 +201,16 @@ private:
     bool _isActiveJob;
 
     // ---- post again the Articles that failed (and fix the nzb)
+    // ---- verification of the Articles once they are posted (1.6)
+    ArticleChecker      *_verifier = nullptr;
+    QVector<RepostFile>  _verifyFiles;        //!< every posted Article (to post again the ones the server doesn't have)
+    bool                 _verifying = false;
+    QString              _verifyResult;       //!< for the history: empty (not verified), OK, MISSING (n/N), NOT CHECKED (n/N)
+    int                  _verifyNbMissing = 0;
+    QString              _historyDate;        //!< date of its line in the history (empty: not written yet)
+    qint64               _uploadEndMs = -1;   //!< time of the upload, frozen at its end (the verification is not in the speed)
+    qint64 _uploadMs() const { return _uploadEndMs >= 0 ? _uploadEndMs : _timeStart.elapsed() - _pauseDuration; }
+
     bool       _isRepost = false;      //!< this job only posts again the missing Articles of an earlier post
     RepostInfo _repostSource;          //!< (repost job) what we have to post again
     QVector<QPair<QString, QString>> _repostIds; //!< (repost job) old Message-ID => new Message-ID of the Articles posted
@@ -333,6 +344,15 @@ public:
     inline bool hasRarPass() const { return !_rarPass.isEmpty(); }
     //! Articles that couldn't be posted (valid once the job is finished)
     inline const RepostInfo &repostInfo() const { return _repostInfo; }
+    inline const QString &verifyResult() const { return _verifyResult; } //!< empty: not verified
+    inline int repostSourceNbArticles() const { return _repostSource.nbArticles(); }
+    inline int  verifyNbMissing() const { return _verifyNbMissing; }
+    inline bool isVerifying() const { return _verifying; }
+    int  verifyDone() const;   //!< (verification) Articles answered in the current round
+    int  verifyTotal() const;  //!< (verification) Articles of the current round
+    bool verifyWaiting() const;
+    //! the servers that verify the posts: the ones marked "check" (nzbCheck), else the servers of the post
+    QList<NntpServerParams*> verifyServers() const;
     inline bool isRepostApplied() const { return _repostApplied; }
 
     // persistent queue
@@ -425,6 +445,9 @@ private:
     void _collectRepostIds(NntpFile *nntpFile); //!< (repost job) keeps the new Message-IDs of a file
     void _applyRepost();                       //!< (repost job) fixes the nzb and cleans when everything is posted
     bool _patchNzb(const QVector<QPair<QString, QString>> &ids, QSet<QString> &fixed);
+    bool _startVerification();          //!< true if the verification runs (it ends in _onVerified)
+    void _onVerified();
+    void _finishPostingEnd();           //!< second half of _finishPosting (after the verification)
     bool _startSecondRoundIfNeeded();   //!< all the connections are done: post again the failed Articles (once)
     void _failRecoveryArticles();       //!< give up the Articles still waiting for a recovery
     void _restartConnectionsForSecondRound();
@@ -465,7 +488,7 @@ QString PostingJob::avgSpeed() const
 
     if (_timeStart.isValid())
     {
-        double sec = (_timeStart.elapsed()-_pauseDuration)/1000.;
+        double sec = _uploadMs()/1000.;
         bandwidth = _uploadedSize / sec;
 
         if (bandwidth > 1024)
@@ -557,7 +580,7 @@ inline bool PostingJob::hasPacking() const { return _doCompress || _doPar2; }
 bool PostingJob::isPacked() const { return _packed; }
 bool PostingJob::hasPostStarted() const { return _postStarted; }
 bool PostingJob::hasPostFinished() const { return _postFinished; }
-bool PostingJob::hasPostFinishedSuccessfully() const { return _postFinished && !_nbArticlesFailed; }
+bool PostingJob::hasPostFinishedSuccessfully() const { return _postFinished && !_nbArticlesFailed && !_verifyNbMissing; }
 
 
 QString PostingJob::getFirstOriginalFile() const

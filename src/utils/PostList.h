@@ -28,7 +28,7 @@
 //! state of one post, as the user sees it (it doesn't depend on the classes that do the posting)
 struct PostEntry
 {
-    enum class State {WAITING, COMPRESSING, PAR2, UPLOADING, PAUSED, DONE, DONE_WITH_ERRORS, STOPPED, CANCELLED};
+    enum class State {WAITING, COMPRESSING, PAR2, UPLOADING, PAUSED, VERIFYING, DONE, DONE_WITH_ERRORS, STOPPED, CANCELLED};
     //! level of a line of the log (same values as NgPost::LOG_LEVEL, plus the errors)
     enum LogLevel {LOG_INFO = 0, LOG_PHASE, LOG_OK, LOG_WARN, LOG_DEBUG, LOG_ERROR};
 

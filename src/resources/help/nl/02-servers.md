@@ -8,6 +8,7 @@ Een server is uw Usenet-provider. U kunt er meerdere invoeren: de posts worden n
 - **SSL**: gebruik het altijd als uw provider het aanbiedt. Het versleutelt de verbinding.
 - **Gebruikersnaam** en **Wachtwoord**: uw account.
 - **Verbindingen**: hoeveel verbindingen er parallel worden geopend. Meer verbindingen kunnen sneller zijn, maar uw provider heeft een limiet (vaak 20 tot 50). Wordt die overschreden, dan geeft dat fouten.
+- **gebruiken om te controleren**: de server wordt gevraagd om [de posts te controleren](07-failed-articles.md) en NZB-bestanden te controleren. Kies een server van een andere provider; schakel hem uit als hij alleen moet controleren (dan wordt hij niet gebruikt om te uploaden).
 
 ## Verbinding testen
 

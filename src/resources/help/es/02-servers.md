@@ -8,6 +8,7 @@ Un servidor es tu proveedor de Usenet. Puedes introducir varios: las publicacion
 - **SSL**: úsalo siempre que tu proveedor lo ofrezca. Cifra la conexión.
 - **Usuario** y **Contraseña**: tu cuenta.
 - **Conexiones**: cuántas conexiones se abren en paralelo. Más conexiones pueden ser más rápidas, pero tu proveedor tiene un límite (a menudo de 20 a 50). Superarlo causa errores.
+- **usar para verificar**: se pregunta al servidor para [verificar las publicaciones](07-failed-articles.md) y comprobar archivos NZB. Elige un servidor de otro proveedor; desactívalo si solo debe verificar (así no se usa para subir).
 
 ## Probar conexión
 

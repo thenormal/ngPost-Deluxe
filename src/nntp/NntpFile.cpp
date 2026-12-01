@@ -193,6 +193,33 @@ bool NntpFile::collectRepost(RepostFile &out) const
     return !out.parts.isEmpty();
 }
 
+bool NntpFile::collectPosted(RepostFile &out) const
+{
+    out.path       = path();
+    out.num        = _num;
+    out.nbFiles    = _nbFiles;
+    out.padding    = _padding;
+    out.groups     = _grpList;
+    out.nbArticles = _nbAticles;
+    QFileInfo current(path());
+    out.size       = current.size();
+    out.mtimeMs    = current.lastModified().toMSecsSinceEpoch();
+    out.parts.clear();
+    for (const NntpArticle *article : _articles)
+    {
+        if (_posted.contains(article->_part) && !article->_msgId.isEmpty())
+        {
+            RepostPart part;
+            part.part     = article->_part;
+            part.pos      = article->_filePos;
+            part.bytes    = article->_fileBytes;
+            part.oldMsgId = article->_msgId;
+            out.parts.append(part);
+        }
+    }
+    return !out.parts.isEmpty();
+}
+
 void NntpFile::postedMsgIds(QHash<uint, QString> &out) const
 {
     for (const NntpArticle *article : _articles)

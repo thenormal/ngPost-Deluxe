@@ -16,11 +16,15 @@ Der Ordner wird unter **Einstellungen**, Kategorie **NZB-Dateien** festgelegt. D
 
 In der Kommandozeile prüft `--check`, ob die Artikel einer NZB noch auf dem Server verfügbar sind.
 
+Im **Verlauf** mit der rechten Maustaste auf einen Post klicken und **Erneut prüfen** wählen: dieselbe Prüfung, mit den Servern, die mit **zum Prüfen verwenden** markiert sind (oder den aktivierten Servern); das Ergebnis kommt in die Spalte **Geprüft**.
+
 ## Verlauf
 
 Die Seite **Verlauf** listet Ihre früheren Uploads auf (Datum, Name, Größe, Geschwindigkeit, Archiv, Passwort, Gruppen). Sie können den Verlauf in den Einstellungen abschalten. Das Passwort wird im Klartext gespeichert.
 
 Die Ansicht **Statistiken** dieser Seite (der Umschalter neben **Liste**) macht aus dem Verlauf Summen und Diagramme: siehe [Statistiken](09b-statistics.md).
+
+Die Spalte **Geprüft** zeigt das Ergebnis der [Prüfung](07-failed-articles.md) jedes Posts: OK, die Zahl der fehlenden Artikel oder nicht geprüft (*-* für einen Post, der nicht geprüft wurde). Rechtsklick auf einen Post für weitere Aktionen: Passwort, Namen oder Archivnamen kopieren, den NZB-Ordner öffnen, **Erneut posten** (seine Dateien kommen in Quick Post, bereit zum Posten), **NFO-Datei erneut schreiben** (neben der NZB, mit dem jetzt gewählten Stil) und **Erneut prüfen**. Posts von vor Version 1.6 kennen ihre Dateien nicht: Erneut posten und NFO-Datei erneut schreiben sind für sie nicht verfügbar.
 
 ### Posts, die schon im Verlauf stehen
 

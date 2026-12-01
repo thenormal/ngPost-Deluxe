@@ -16,11 +16,15 @@ The folder is set in **Settings**, category **NZB files**. The file takes the na
 
 On the command line, `--check` verifies that the articles of an NZB are still available on the server.
 
+In the **History**, right click on a post and choose **Check again**: the same check, with the servers marked **use to verify** (or the enabled servers); the result goes in the column **Verified**.
+
 ## History
 
 The **History** page lists your past uploads (date, name, size, speed, archive, password, groups). You can turn the history off in Settings. The password is saved in clear text.
 
 The **Statistics** view of this page (the switch next to **List**) turns the history into totals and charts: see [Statistics](09b-statistics.md).
+
+The column **Verified** shows the result of the [verification](07-failed-articles.md) of each post: OK, the number of articles missing, or not checked (*-* for a post that was not verified). Right click on a post for more actions: copy the password, the name or the archive name, open the NZB folder, **Post again** (its files go to Quick Post, ready to be posted), **Write the NFO file again** (next to the NZB, with the style chosen now) and **Check again**. The posts made before version 1.6 don't remember their files: Post again and Write the NFO file again are not available for them.
 
 ### Posts already in the history
 

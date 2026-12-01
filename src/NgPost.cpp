@@ -228,6 +228,7 @@ const QList<QCommandLineOption> NgPost::sCmdOptions = {
     { "mediainfo_path",                       tr("path of the MediaInfo program (default: automatic)"), "mediainfo_path"},
     { "nfo_text",                             tr("text file whose content is added at the end of the NFO file"), "nfo_text"},
     { "allow_repost",                         tr("post again the files that are already in the history (by default they are skipped)")},
+    { "verify",                               tr("once the post is uploaded, check that its Articles are on the server (servers with nzbCheck = true, else the servers of the post) and post again what is missing")},
     { "max_speed",                            tr("limit the upload speed to this number of MB/s for all the connections (0: no limit)"), "MB/s"},
 
 // quick posting (several files/folders)
@@ -677,6 +678,12 @@ ProgressInfo NgPost::progressInfo() const
     case PostingJob::Phase::COMPRESSING: info.phase = ProgressInfo::COMPRESSING; break;
     case PostingJob::Phase::PAR2:        info.phase = ProgressInfo::PAR2;        break;
     case PostingJob::Phase::UPLOADING:   info.phase = ProgressInfo::UPLOADING;   break;
+    case PostingJob::Phase::VERIFYING:
+        info.phase        = ProgressInfo::VERIFYING;
+        info.verifyDone   = job->verifyDone();
+        info.verifyTotal  = job->verifyTotal();
+        info.verifyWaiting = job->verifyWaiting();
+        break;
     case PostingJob::Phase::DONE:
         info.phase = job->uploadFinished() ? ProgressInfo::DONE : ProgressInfo::ABORTED;
         break;
@@ -705,6 +712,12 @@ QStringList NgPost::progressParts(const ProgressInfo &info)
     case ProgressInfo::COMPRESSING: parts << tr("Compression"); break;
     case ProgressInfo::PAR2:        parts << tr("par2"); break;
     case ProgressInfo::UPLOADING:   parts << (info.paused ? tr("Paused") : tr("Upload")); break;
+    case ProgressInfo::VERIFYING:
+        if (info.verifyWaiting || info.verifyTotal <= 0)
+            parts << tr("Verification: waiting for the server");
+        else
+            parts << tr("Verification %1/%2").arg(info.verifyDone).arg(info.verifyTotal);
+        break;
     case ProgressInfo::DONE:
         parts << (info.nbFailed ? tr("Completed, %1 Article(s) failed").arg(info.nbFailed) : tr("Completed"));
         break;
@@ -1240,6 +1253,60 @@ void NgPost::_refreshPost(PostingJob *job)
     queueSaveJob(job);
 }
 
+void NgPost::writeHistoryLine(PostingJob *job, const QString &verified)
+{
+    QString historyPath = historyFile();
+    if (historyPath.isEmpty() || job->isRepost() || !job->_historyDate.isEmpty())
+        return;
+    QFile hist(historyPath);
+    bool newFile = !hist.exists() || hist.size() == 0;
+    if (hist.open(QIODevice::WriteOnly|QIODevice::Append|QIODevice::Text))
+    {
+        QTextStream stream(&hist);
+        if (newFile)
+            stream << historyHeader().join(_historyFieldSeparator) << "\n";
+        qint64 sec = job->jobDurationMs() / 1000;
+        job->_historyDate = QDateTime::currentDateTime().toString("yyyy/MM/dd hh:mm:ss");
+        stream << job->_historyDate
+               << _historyFieldSeparator << job->nzbName()
+               << _historyFieldSeparator << job->postSize()
+               << _historyFieldSeparator << job->avgSpeed().trimmed();
+        if (job->hasCompressed())
+            stream << _historyFieldSeparator << job->rarName()
+                   << _historyFieldSeparator << job->rarPass();
+        else
+            stream << _historyFieldSeparator << _historyFieldSeparator;
+
+        stream << _historyFieldSeparator << job->groups()
+               << _historyFieldSeparator << job->from()
+               // columns added by ngPost Deluxe (at the end so the old lines stay valid)
+               << _historyFieldSeparator << (job->nbArticlesFailed() == 0 ?
+                                                 QString("OK") :
+                                                 QString("ERRORS (%1)").arg(job->nbArticlesFailed()))
+               << _historyFieldSeparator << job->nbOriginalFiles()
+               << _historyFieldSeparator << QString("%1:%2:%3").arg(sec / 3600, 2, 10, QChar('0'))
+                                                             .arg((sec / 60) % 60, 2, 10, QChar('0'))
+                                                             .arg(sec % 60, 2, 10, QChar('0'))
+               << _historyFieldSeparator << QDir::toNativeSeparators(job->nzbFilePath())
+               << _historyFieldSeparator << inputSize(job->originalFiles()) // to recognize the same post later
+               // columns added in 1.4 for the statistics: servers used, options, how it was posted
+               << _historyFieldSeparator << job->serverHosts()
+               << _historyFieldSeparator << historyProfile(job)
+               << _historyFieldSeparator << historyKind(job)
+               << _historyFieldSeparator << job->_totalSize // exact size (the size column is rounded)
+               // column added in 1.6: the original files, to post again or to write the NFO file again
+               << _historyFieldSeparator << encodeHistoryPaths(job->originalFiles(), _historyFieldSeparator)
+               // column added in 1.6: result of the verification (empty: not verified)
+               << _historyFieldSeparator << verified
+               << "\n" << MB_FLUSH;
+        hist.close();
+    }
+#ifdef __USE_HMI__
+    if (_hmi)
+        _hmi->onHistoryUpdated();
+#endif
+}
+
 void NgPost::onPostingJobFinished()
 {
     PostingJob *job = static_cast<PostingJob*>(sender());
@@ -1278,46 +1345,32 @@ qDebug() << "[MB_TRACE][Issue#82][NgPost::onPostingJobFinished] job: " << job
         QString historyPath = historyFile();
         if (_activeJob->hasPostFinished() && !_activeJob->isRepost() && !historyPath.isEmpty())
         {
-            QFile hist(historyPath);
-            bool newFile = !hist.exists() || hist.size() == 0;
-            if (hist.open(QIODevice::WriteOnly|QIODevice::Append|QIODevice::Text))
-            {
-                QTextStream stream(&hist);
-                if (newFile)
-                    stream << historyHeader().join(_historyFieldSeparator) << "\n";
-                qint64 sec = _activeJob->jobDurationMs() / 1000;
-                stream << QDateTime::currentDateTime().toString("yyyy/MM/dd hh:mm:ss")
-                       << _historyFieldSeparator << _activeJob->nzbName()
-                       << _historyFieldSeparator << _activeJob->postSize()
-                       << _historyFieldSeparator << _activeJob->avgSpeed().trimmed();
-                if (_activeJob->hasCompressed())
-                    stream << _historyFieldSeparator << _activeJob->rarName()
-                           << _historyFieldSeparator << _activeJob->rarPass();
-                else
-                    stream << _historyFieldSeparator << _historyFieldSeparator;
-
-                stream << _historyFieldSeparator << _activeJob->groups()
-                       << _historyFieldSeparator << _activeJob->from()
-                       // columns added by ngPost Deluxe (at the end so the old lines stay valid)
-                       << _historyFieldSeparator << (_activeJob->nbArticlesFailed() == 0 ?
-                                                         QString("OK") :
-                                                         QString("ERRORS (%1)").arg(_activeJob->nbArticlesFailed()))
-                       << _historyFieldSeparator << _activeJob->nbOriginalFiles()
-                       << _historyFieldSeparator << QString("%1:%2:%3").arg(sec / 3600, 2, 10, QChar('0'))
-                                                                     .arg((sec / 60) % 60, 2, 10, QChar('0'))
-                                                                     .arg(sec % 60, 2, 10, QChar('0'))
-                       << _historyFieldSeparator << QDir::toNativeSeparators(_activeJob->nzbFilePath())
-                       << _historyFieldSeparator << inputSize(_activeJob->originalFiles()) // to recognize the same post later
-                       // columns added in 1.4 for the statistics: servers used, options, how it was posted
-                       << _historyFieldSeparator << _activeJob->serverHosts()
-                       << _historyFieldSeparator << historyProfile(_activeJob)
-                       << _historyFieldSeparator << historyKind(_activeJob)
-                       << _historyFieldSeparator << _activeJob->_totalSize // exact size (the size column is rounded)
-                       // column added in 1.6: the original files, to post again or to write the NFO file again
-                       << _historyFieldSeparator << encodeHistoryPaths(_activeJob->originalFiles(), _historyFieldSeparator)
-                       << "\n" << MB_FLUSH;
-                hist.close();
+            if (_activeJob->_historyDate.isEmpty())
+                writeHistoryLine(_activeJob, _activeJob->verifyResult());
+            else
+            {   // written when the upload ended (the verification followed): its result goes in the line
+                const QString verified = _activeJob->verifyResult();
+                setHistoryVerified(_activeJob->nzbFilePath(), _activeJob->_historyDate,
+                                   [verified](const QString &) { return verified; });
+#ifdef __USE_HMI__
+                if (_hmi)
+                    _hmi->onHistoryUpdated();
+#endif
             }
+        }
+        else if (_activeJob->isRepost() && _activeJob->hasPostFinished() && !_activeJob->verifyResult().isEmpty()
+                 && !historyPath.isEmpty())
+        {   // the missing Articles were posted again and verified: the line of the post tells it
+            const int left   = _activeJob->repostInfo().nbArticles();
+            const int posted = _activeJob->repostSourceNbArticles() - left;
+            setHistoryVerified(_activeJob->nzbFilePath(), QString(), [left, posted](const QString &old) {
+                if (left == 0)
+                    return QString("OK (%1 posted again)").arg(posted);
+                static const QRegularExpression total("/(\\d+)\\)");
+                QRegularExpressionMatch m = total.match(old);
+                return m.hasMatch() ? QString("MISSING (%1/%2)").arg(left).arg(m.captured(1))
+                                    : QString("MISSING (%1)").arg(left);
+            });
 #ifdef __USE_HMI__
             if (_hmi)
                 _hmi->onHistoryUpdated();
@@ -1346,10 +1399,17 @@ qDebug() << "[MB_TRACE][Issue#82][NgPost::onPostingJobFinished] job: " << job
                                                        .arg(sec % 60, 2, 10, QChar('0'));
         }
 
+        // post again by itself what is missing: after a verification (option verify_repost),
+        // or on the command line with NGPOST_REPOST_MISSING (used by the tests, the GUI has a button)
         PostingJob *repostJob = nullptr;
-        if (!_activeJob->fromGuiForm() && !_activeJob->isRepost() && !_activeJob->repostInfo().isEmpty()
-                && !qgetenv("NGPOST_REPOST_MISSING").isEmpty())
+        if (!_activeJob->isRepost() && _activeJob->hasPostFinished() && !_activeJob->repostInfo().isEmpty()
+                && ((_verifyRepost && !_activeJob->verifyResult().isEmpty())
+                    || (!_activeJob->fromGuiForm() && !qgetenv("NGPOST_REPOST_MISSING").isEmpty())))
+        {
             repostJob = PostingJob::createRepostJob(this, _activeJob->repostInfo(), nullptr);
+            _log(tr("Posting again the %1 missing Article(s) of %2").arg(_activeJob->repostInfo().nbArticles()).arg(_activeJob->nzbName()));
+            _missingOfPost.remove(_activeJob->postId()); // no button: it is done now
+        }
 
         _activeJob->deleteLater();
         _activeJob = nullptr;

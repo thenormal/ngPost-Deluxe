@@ -18,7 +18,6 @@
 //========================================================================
 
 #include "NzbCheck.h"
-#include "NntpCheckCon.h"
 #include "nntp/NntpServerParams.h"
 #include <cmath>
 
@@ -29,189 +28,144 @@
 #include <QRegularExpression>
 #include <QTime>
 
-const QRegularExpression NzbCheck::sNntpArticleYencSubjectRegExp = QRegularExpression(sNntpArticleYencSubjectStrRegExp);
-
-void NzbCheck::onDisconnected(NntpCheckCon *con)
+NzbCheck::NzbCheck() : QObject(), _cout(stdout), _cerr(stderr)
 {
-    _connections.remove(con);
-    if (_connections.isEmpty())
-    {
-        if (_dispProgressBar)
-        {
-            disconnect(&_progressbarTimer, &QTimer::timeout, this, &NzbCheck::onRefreshprogressbarBar);
-            onRefreshprogressbarBar();
-            _cout << "\n" << MB_FLUSH;
-        }
-
-        if (!_quietMode)
-        {
-            qint64 duration = _timeStart.elapsed();
-            _cout << tr("Nb Missing Article(s): %1/%2 (check done in %3 (%4 sec) using %5 connections on %6 server(s))").arg(
-                         _nbMissingArticles).arg(
-                         _nbTotalArticles).arg(
-                         QTime::fromMSecsSinceStartOfDay(static_cast<int>(duration)).toString("hh:mm:ss.zzz")).arg(
-                         std::round(1.*duration/1000)).arg(
-                         _nbCons).arg(
-                         nbCheckingServers()) << "\n" << MB_FLUSH;
-        }
-        qApp->quit();
-    }
+    connect(&_checker, &ArticleChecker::finished, this, &NzbCheck::onFinished);
+    connect(&_checker, &ArticleChecker::logMessage, this, [this](const QString &msg) {
+        _cerr << (_dispProgressBar ? "\n" : "") << msg << "\n" << MB_FLUSH;
+    });
+    connect(&_progressTimer, &QTimer::timeout, this, &NzbCheck::onRefreshProgressBar);
 }
-
-void NzbCheck::onRefreshprogressbarBar()
-{
-    float progressbar = static_cast<float>(_nbCheckedArticles);
-    progressbar /= _nbTotalArticles;
-
-    _cout << "\r[";
-    int pos = static_cast<int>(std::floor(progressbar * sprogressbarBarWidth));
-    for (int i = 0; i < sprogressbarBarWidth; ++i) {
-        if (i < pos) _cout << "=";
-        else if (i == pos) _cout << ">";
-        else _cout << " ";
-    }
-    _cout << "] " << int(progressbar * 100) << " %"
-              << " (" << _nbCheckedArticles << " / " << _nbTotalArticles << ")"
-              << tr(" missing: ") << _nbMissingArticles;
-    _cout.flush();
-
-    if (_nbCheckedArticles < _nbTotalArticles)
-        _progressbarTimer.start(_refreshRate);
-}
-
-NzbCheck::NzbCheck():QObject(),
-    _nzbPath(), _articles(),
-    _cout(stdout), _cerr(stderr),
-    _nbTotalArticles(0),  _nbMissingArticles(0), _nbCheckedArticles(0),
-    _nntpServers(),
-    _debug(0), _connections(),
-    _dispProgressBar(false), _progressbarTimer(), _refreshRate(sDefaultRefreshRate),
-    _quietMode(false)
-{}
 
 NzbCheck::~NzbCheck()
 {
-    if (_dispProgressBar)
-        _progressbarTimer.stop();
+    _progressTimer.stop();
 }
 
-int NzbCheck::parseNzb()
+bool NzbCheck::readNzb(const QString &nzbPath, QStringList &msgIds, int &missingInNzb, QString &error, QStringList *problems)
 {
-    QFile file(_nzbPath);
-    if (file.open(QIODevice::ReadOnly|QIODevice::Text))
+    static const QRegularExpression yencSubject("^\\[\\d+/\\d+\\]\\s+.+\\(\\d+/(\\d+)\\)$");
+    msgIds.clear();
+    missingInNzb = 0;
+    QFile file(nzbPath);
+    if (!file.open(QIODevice::ReadOnly|QIODevice::Text))
     {
-        QXmlStreamReader xmlReader(&file);
-        while ( !xmlReader.atEnd() )
+        error = tr("Can't open the nzb file %1").arg(nzbPath);
+        return false;
+    }
+    QXmlStreamReader xml(&file);
+    while (!xml.atEnd())
+    {
+        if (xml.readNext() != QXmlStreamReader::StartElement || xml.name().compare(QLatin1String("file")) != 0)
+            continue;
+        QString subject = xml.attributes().value("subject").toString();
+        QRegularExpressionMatch match = yencSubject.match(subject);
+        int nbArticles = 0, nbExpected = match.hasMatch() ? match.captured(1).toInt() : 0;
+        while (!xml.atEnd())
         {
-            QXmlStreamReader::TokenType type = xmlReader.readNext();
-            if (type == QXmlStreamReader::TokenType::StartElement
-                    && xmlReader.name().compare(QLatin1String("file")) == 0)
+            QXmlStreamReader::TokenType type = xml.readNext();
+            if (type == QXmlStreamReader::EndElement && xml.name().compare(QLatin1String("file")) == 0)
+                break;
+            if (type == QXmlStreamReader::StartElement && xml.name().compare(QLatin1String("segment")) == 0)
             {
-                QString subject = xmlReader.attributes().value("subject").toString();
-                QRegularExpressionMatch match = sNntpArticleYencSubjectRegExp.match(subject);
-                int nbArticles = 0, nbExpectedArticles = 0;
-                if (match.hasMatch())
-                    nbExpectedArticles = match.captured(1).toInt();
-                while ( !xmlReader.atEnd() )
-                {
-                    QXmlStreamReader::TokenType type = xmlReader.readNext();
-                    if (type == QXmlStreamReader::TokenType::EndElement
-                            && xmlReader.name().compare(QLatin1String("file")) == 0)
-                    {
-                        if (debugMode())
-                            _cout << tr("The file '%1' has %2 articles in the nzb (expected: %3)").arg(
-                                         subject).arg(nbArticles).arg(nbExpectedArticles) << "\n" << MB_FLUSH;
-                        if (nbArticles < nbExpectedArticles)
-                        {
-                            if (!_quietMode)
-                                _cout << tr("- %1 missing Article(s) in nzb for '%2'").arg(
-                                         nbExpectedArticles - nbArticles).arg(subject) << "\n" << MB_FLUSH;
-
-                            _nbMissingArticles += nbExpectedArticles - nbArticles;
-                        }
-
-                        break;
-                    }
-                    else if (type == QXmlStreamReader::TokenType::StartElement
-                            && xmlReader.name().compare(QLatin1String("segment")) == 0)
-                    {
-                        ++nbArticles;
-                        xmlReader.readNext();
-                        _articles.push(QString("<%1>").arg(xmlReader.text().toString()));
-                    }
-                }
+                ++nbArticles;
+                QString id = xml.readElementText().trimmed();
+                if (!id.isEmpty())
+                    msgIds << id;
             }
         }
-
-        if (xmlReader.hasError()) {
-            _cerr << "parsing error: " << xmlReader.errorString()
-                      << " at line: " << xmlReader.lineNumber() << "\n" << MB_FLUSH;
-            return -2;
+        if (nbArticles < nbExpected)
+        {
+            missingInNzb += nbExpected - nbArticles;
+            if (problems)
+                *problems << tr("%1 missing Article(s) in the nzb for '%2'").arg(nbExpected - nbArticles).arg(subject);
         }
-        _nbTotalArticles = _articles.size();
-        if (!_quietMode)
-            _cout << tr("%1 has %2 articles").arg(QFileInfo(_nzbPath).fileName()).arg(_nbTotalArticles) << "\n" << MB_FLUSH;
-        return _nbTotalArticles;
     }
-    else
+    if (xml.hasError())
     {
-        _cerr << tr("Error opening nzb file...") << "\n" << MB_FLUSH;
+        error = tr("The nzb file can't be read: %1 (line %2)").arg(xml.errorString()).arg(xml.lineNumber());
+        return false;
+    }
+    return true;
+}
+
+QList<NntpServerParams*> NzbCheck::checkServers(const QList<NntpServerParams*> &servers)
+{
+    QList<NntpServerParams*> marked, enabled;
+    for (NntpServerParams *srv : servers)
+    {
+        if (srv->nzbCheck) // even if it is disabled: a server can be used only to check
+            marked << srv;
+        if (srv->enabled)
+            enabled << srv;
+    }
+    return marked.isEmpty() ? enabled : marked;
+}
+
+int NzbCheck::parseNzb(const QString &nzbPath)
+{
+    _nzbPath = nzbPath;
+    QString error;
+    QStringList problems;
+    if (!readNzb(nzbPath, _msgIds, _nbMissingInNzb, error, &problems))
+    {
+        _cerr << error << "\n" << MB_FLUSH;
         return -1;
     }
-
+    if (!_quietMode)
+    {
+        for (const QString &p : problems)
+            _cout << "- " << p << "\n";
+        _cout << tr("%1 has %2 articles").arg(QFileInfo(_nzbPath).fileName()).arg(_msgIds.size()) << "\n" << MB_FLUSH;
+    }
+    return _msgIds.size();
 }
 
-void NzbCheck::checkPost()
+void NzbCheck::checkPost(const QList<NntpServerParams*> &nntpServers)
 {
     _timeStart.start();
-
-    _nbCons = 0;
-    for (NntpServerParams *srvParam : _nntpServers)
-    {
-        if (srvParam->nzbCheck)
-            _nbCons += srvParam->nbCons;
-    }
-
-    _nbCons = std::min(_nbTotalArticles, _nbCons);
-
-    int nb = 0;
-    for (NntpServerParams *srvParam : _nntpServers)
-    {
-        if (srvParam->nzbCheck)
-        {
-            for (int i = 1 ; i <= srvParam->nbCons; ++i)
-            {
-                NntpCheckCon *con = new NntpCheckCon(this, i, *srvParam);
-                connect(con, &NntpCheckCon::disconnected, this, &NzbCheck::onDisconnected, Qt::DirectConnection);
-                emit con->startConnection();
-
-                _connections.insert(con);
-
-                if (++nb == _nbCons)
-                    break;
-            }
-            if (nb == _nbCons)
-                break;
-        }
-    }
-
-    if (debugMode())
-        _cout << tr("Using %1 Connections").arg(_nbCons) << "\n" << MB_FLUSH;
-
+    _checker.setDebug(_debug != 0);
+    _checker.setServers(checkServers(nntpServers));
     if (_dispProgressBar)
-    {
-        connect(&_progressbarTimer, &QTimer::timeout, this, &NzbCheck::onRefreshprogressbarBar, Qt::DirectConnection);
-        _progressbarTimer.start(_refreshRate);
-    }
+        _progressTimer.start(sRefreshRate);
+    _checker.start(_msgIds);
 }
 
-int NzbCheck::nbCheckingServers()
+void NzbCheck::onRefreshProgressBar()
 {
-    int nb = 0;
-    for (NntpServerParams *srvParam : _nntpServers)
+    int total = qMax(1, _checker.nbToDo());
+    int done  = _checker.nbDone();
+    float ratio = static_cast<float>(done) / total;
+    int pos = static_cast<int>(std::floor(ratio * sProgressWidth));
+    _cout << "\r[";
+    for (int i = 0; i < sProgressWidth; ++i)
+        _cout << (i < pos ? "=" : i == pos ? ">" : " ");
+    _cout << "] " << int(ratio * 100) << " %" << " (" << done << " / " << _checker.nbToDo() << ")" << MB_FLUSH;
+}
+
+void NzbCheck::onFinished()
+{
+    if (_dispProgressBar)
     {
-        if (srvParam->nzbCheck)
-            ++nb;
+        _progressTimer.stop();
+        onRefreshProgressBar();
+        _cout << "\n" << MB_FLUSH;
     }
-    return nb;
+    const ArticleChecker::Result &res = _checker.result();
+    _nbMissing   = res.missing.size();
+    _nbUnchecked = res.unchecked.size();
+    if (!_quietMode)
+    {
+        for (const QString &id : res.missing)
+            _cout << tr("+ Missing Article on server: ") << "<" << id << ">\n";
+        qint64 duration = _timeStart.elapsed();
+        _cout << tr("Nb Missing Article(s): %1/%2 (check done in %3 (%4 sec) on %5)").arg(
+                     _nbMissingInNzb + _nbMissing).arg(_msgIds.size() + _nbMissingInNzb).arg(
+                     QTime::fromMSecsSinceStartOfDay(static_cast<int>(duration)).toString("hh:mm:ss.zzz")).arg(
+                     std::round(1. * duration / 1000)).arg(_checker.serverNames()) << "\n";
+        if (_nbUnchecked)
+            _cout << tr("Article(s) that could not be checked: %1").arg(_nbUnchecked) << "\n";
+        _cout << MB_FLUSH;
+    }
+    qApp->quit();
 }

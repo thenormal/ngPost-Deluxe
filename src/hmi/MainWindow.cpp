@@ -218,6 +218,28 @@ void MainWindow::init(NgPost *ngPost)
     _historyCB->setChecked(_ngPost->_historyEnabled);
     _updateHistorySettings();
     connect(_historyCB,         &QAbstractButton::toggled, this, &MainWindow::onHistoryToggled);
+    _verifyCB->setChecked(_ngPost->_verifyPosts);
+    _verifyWaitSB->setValue(_ngPost->_verifyWait);
+    _verifyTriesSB->setValue(_ngPost->_verifyTries);
+    _verifyRepostCB->setChecked(_ngPost->_verifyRepost);
+    _updateVerifyWidgets();
+    connect(_verifyCB, &QAbstractButton::toggled, this, [this](bool checked) {
+        _ngPost->_verifyPosts = checked;
+        _updateVerifyWidgets();
+        scheduleAutoSave();
+    });
+    connect(_verifyRepostCB, &QAbstractButton::toggled, this, [this](bool checked) {
+        _ngPost->_verifyRepost = checked;
+        scheduleAutoSave();
+    });
+    connect(_verifyWaitSB, QOverload<int>::of(&QSpinBox::valueChanged), this, [this](int sec) {
+        _ngPost->_verifyWait = sec;
+        scheduleAutoSave();
+    });
+    connect(_verifyTriesSB, QOverload<int>::of(&QSpinBox::valueChanged), this, [this](int nb) {
+        _ngPost->_verifyTries = nb;
+        scheduleAutoSave();
+    });
     _duplicatesCB->setChecked(_ngPost->_checkDuplicates);
     connect(_duplicatesCB,      &QAbstractButton::toggled, this, [this](bool checked){ _ngPost->_checkDuplicates = checked; });
     _limitSpeedCB->setChecked(_ngPost->_limitSpeed);
@@ -947,6 +969,13 @@ void MainWindow::onDebugValue(int value)
     _ngPost->setDebug(static_cast<ushort>(value));
 }
 
+
+void MainWindow::_updateVerifyWidgets()
+{
+    const bool on = _verifyCB->isChecked();
+    for (QWidget *w : std::initializer_list<QWidget*>{_verifyWaitLbl, _verifyWaitSB, _verifyTriesLbl, _verifyTriesSB, _verifyRepostCB})
+        w->setEnabled(on);
+}
 
 void MainWindow::scheduleAutoSave()
 {
@@ -1805,6 +1834,34 @@ QWidget *MainWindow::_buildSettingsPage()
     g->addWidget(_ui->obfuscateFileNameCB, 1, 0);
     put(CAT_POST, privacy);
 
+    // verification of the Articles once a post is uploaded
+    QFrame *verify = _card("verify", g);
+    _verifyCB       = new QCheckBox(verify);
+    _verifyCB->setObjectName("verifyCB");
+    _verifyWaitLbl  = new QLabel(verify);
+    _verifyWaitSB   = new QSpinBox(verify);
+    _verifyWaitSB->setObjectName("verifyWaitSB");
+    _verifyWaitSB->setRange(0, 3600);
+    _verifyWaitSB->setMinimumWidth(80);
+    _verifyTriesLbl = new QLabel(verify);
+    _verifyTriesSB  = new QSpinBox(verify);
+    _verifyTriesSB->setObjectName("verifyTriesSB");
+    _verifyTriesSB->setRange(1, 10);
+    _verifyTriesSB->setMinimumWidth(80);
+    _verifyRepostCB = new QCheckBox(verify);
+    _verifyRepostCB->setObjectName("verifyRepostCB");
+    _verifyHint = newLabel("hint", verify);
+    _verifyHint->setWordWrap(true);
+    g->addWidget(_verifyCB, 0, 0, 1, 3);
+    g->addWidget(_verifyWaitLbl, 1, 0);
+    g->addWidget(_verifyWaitSB, 1, 1);
+    g->addWidget(_verifyTriesLbl, 2, 0);
+    g->addWidget(_verifyTriesSB, 2, 1);
+    g->addWidget(_verifyRepostCB, 3, 0, 1, 3);
+    g->addWidget(_verifyHint, 4, 0, 1, 3);
+    g->setColumnStretch(2, 1);
+    put(CAT_POST, verify);
+
     // history of the uploads
     QFrame *history = _card("history", g);
     _historyCB = new QCheckBox(history);
@@ -2016,6 +2073,17 @@ void MainWindow::_retranslateShell()
     _cardTitles["upload"]->setText(tr("Upload"));
     _cardTitles["nzb"]->setText(tr("NZB files"));
     _cardTitles["privacy"]->setText(tr("Privacy"));
+    _cardTitles["verify"]->setText(tr("Verification of the posts"));
+    _verifyCB->setText(tr("Verify each post: check that its Articles are on the server"));
+    _verifyCB->setToolTip(tr("Once the upload is finished, the server is asked for every Article (it is quick: nothing is downloaded)."));
+    _verifyWaitLbl->setText(tr("Wait before checking (seconds):"));
+    _verifyWaitSB->setToolTip(tr("A new post can take some time to reach a server, especially the server of another provider. "
+                                 "This wait is also made before each new try."));
+    _verifyTriesLbl->setText(tr("Tries before an Article is declared missing:"));
+    _verifyRepostCB->setText(tr("Post again by itself what is missing (and fix the NZB)"));
+    _verifyHint->setText(tr("The servers marked \"use to verify\" in Servers are asked: a server of another provider shows that the post "
+                            "has really spread (it can be disabled, to be used only to verify). If none is marked, the servers of the post "
+                            "are asked. The files are deleted or moved only after the verification."));
     _cardTitles["interface"]->setText(tr("Interface"));
     _cardTitles["history"]->setText(tr("History of the uploads"));
     _cardTitles["notify"]->setText(tr("Notifications"));

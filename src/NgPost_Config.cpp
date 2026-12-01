@@ -452,6 +452,34 @@ QString NgPost::_parseConfig(const QString &configPath)
                         _limitSpeed = (val == "on" || val == "true" || val == "1" || val == "yes");
                         _limitSpeedKey = true;
                     }
+                    else if (opt == "verify_posts")
+                    {
+                        val = val.toLower();
+                        _verifyPosts = (val == "on" || val == "true" || val == "1" || val == "yes");
+                    }
+                    else if (opt == "verify_repost")
+                    {
+                        val = val.toLower();
+                        _verifyRepost = !(val == "off" || val == "false" || val == "0" || val == "no");
+                    }
+                    else if (opt == "verify_wait")
+                    {
+                        bool ok = false;
+                        int nb = val.toInt(&ok);
+                        if (ok && nb >= 0 && nb <= 3600)
+                            _verifyWait = nb;
+                        else
+                            _error(tr("verify_wait must be a number of seconds between 0 and 3600"));
+                    }
+                    else if (opt == "verify_tries")
+                    {
+                        bool ok = false;
+                        int nb = val.toInt(&ok);
+                        if (ok && nb >= 1 && nb <= 10)
+                            _verifyTries = nb;
+                        else
+                            _error(tr("verify_tries must be a number between 1 and 10"));
+                    }
                     else if (opt == "warn_duplicates")
                     {
                         val = val.toLower();
@@ -1066,6 +1094,16 @@ void NgPost::saveConfig(bool quiet)
                << tr("## Speed limit: maximum upload speed in MB/s for all the connections together (limit_speed ON or OFF, same as --max_speed)") << "\n"
                << "limit_speed = " << (_limitSpeed ? "ON" : "OFF") << "\n"
                << "max_speed = " << QString::number(_maxSpeed, 'g', 6) << "\n"
+               << "\n"
+               << tr("## Verification: once a post is uploaded, check that its Articles are on the server (ON or OFF, same as --verify).") << "\n"
+               << tr("## The servers with nzbCheck = true are asked (a server of another provider shows that the post has spread),") << "\n"
+               << tr("## else the servers of the post. The files are deleted or moved only after the verification.") << "\n"
+               << "verify_posts = " << (_verifyPosts ? "ON" : "OFF") << "\n"
+               << tr("## seconds to wait before the check and between the tries, and number of tries before an Article is declared missing") << "\n"
+               << "verify_wait = " << _verifyWait << "\n"
+               << "verify_tries = " << _verifyTries << "\n"
+               << tr("## post again by itself what is missing, and fix the nzb (ON or OFF)") << "\n"
+               << "verify_repost = " << (_verifyRepost ? "ON" : "OFF") << "\n"
                << "\n"
                << tr("## Warn when a post is already in the history (same name and size): the GUI asks, the auto posting and the command line skip it (ON or OFF)") << "\n"
                << "warn_duplicates = " << (_checkDuplicates ? "ON" : "OFF") << "\n"

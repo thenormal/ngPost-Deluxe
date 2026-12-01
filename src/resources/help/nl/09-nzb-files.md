@@ -16,11 +16,15 @@ De map wordt ingesteld bij **Instellingen**, categorie **NZB-bestanden**. Het be
 
 Op de opdrachtregel controleert `--check` of de artikelen van een NZB nog beschikbaar zijn op de server.
 
+Klik in de **Geschiedenis** met de rechtermuisknop op een post en kies **Opnieuw controleren**: dezelfde controle, met de servers die zijn aangevinkt met **gebruiken om te controleren** (of de ingeschakelde servers); het resultaat komt in de kolom **Gecontroleerd**.
+
 ## Geschiedenis
 
 De pagina **Geschiedenis** somt uw eerdere uploads op (datum, naam, grootte, snelheid, archief, wachtwoord, groepen). U kunt de geschiedenis uitzetten in de Instellingen. Het wachtwoord wordt in leesbare tekst opgeslagen.
 
 De weergave **Statistieken** van deze pagina (de schakelaar naast **Lijst**) maakt van de geschiedenis totalen en grafieken: zie [Statistieken](09b-statistics.md).
+
+De kolom **Gecontroleerd** toont het resultaat van de [controle](07-failed-articles.md) van elke post: OK, het aantal ontbrekende artikelen, of niet gecontroleerd (*-* voor een post die niet is gecontroleerd). Klik met de rechtermuisknop op een post voor meer acties: het wachtwoord, de naam of de archiefnaam kopiëren, de NZB-map openen, **Opnieuw posten** (de bestanden gaan naar Quick Post, klaar om te posten), **NFO-bestand opnieuw schrijven** (naast de NZB, met de nu gekozen stijl) en **Opnieuw controleren**. Posts van vóór versie 1.6 onthouden hun bestanden niet: Opnieuw posten en NFO-bestand opnieuw schrijven zijn voor hen niet beschikbaar.
 
 ### Posts die al in de geschiedenis staan
 

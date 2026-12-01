@@ -48,6 +48,10 @@
 #include <QMessageBox>
 #include <QRegularExpression>
 #include <QDirIterator>
+#include <QProgressDialog>
+#include <QEventLoop>
+#include "ArticleChecker.h"
+#include "NzbCheck.h"
 #include "utils/NfoWriter.h"
 #include <algorithm>
 
@@ -224,7 +228,7 @@ void HistoryWidget::retranslate()
     _exportButton->setToolTip(tr("Save the uploads shown in the list in a CSV file"));
     _openButton->setText(tr("Open the file"));
     _openButton->setToolTip(tr("Open the history file with the default program (Excel...)"));
-    _table->setHorizontalHeaderLabels({tr("Date"), tr("Name"), tr("Size"), tr("Speed"), tr("Status"), tr("Files"),
+    _table->setHorizontalHeaderLabels({tr("Date"), tr("Name"), tr("Size"), tr("Speed"), tr("Status"), tr("Verified"), tr("Files"),
                                        tr("Duration"), tr("Archive"), tr("Password"), tr("Groups"), tr("Poster")});
     _table->setToolTip(tr("Right click for more actions, double click on a password to copy it"));
     reload();
@@ -324,6 +328,7 @@ void HistoryWidget::reload()
             e.kind      = f.value(15).trimmed();
             e.exactBytes = f.value(16).trimmed();
             e.source     = NgPost::decodeHistoryPaths(f.value(17));
+            e.verified   = f.value(18).trimmed();
             bool exactOk = false;
             const double exact = e.exactBytes.toDouble(&exactOk);
             if (exactOk && exact > 0)
@@ -404,6 +409,16 @@ void HistoryWidget::_fillTable()
             statusItem->setForeground(_ngPost->isDarkTheme() ? QColor("#ff99a4") : QColor("#c42b1c"));
         _table->setItem(row, COL_STATUS, statusItem);
 
+        SortItem *verifiedItem = new SortItem(_verifiedText(e.verified), e.verified);
+        const bool dark = _ngPost->isDarkTheme();
+        if (e.verified.startsWith("OK"))
+            verifiedItem->setForeground(dark ? QColor("#6ccb5f") : QColor("#107c10"));
+        else if (e.verified.startsWith("MISSING"))
+            verifiedItem->setForeground(dark ? QColor("#ff99a4") : QColor("#c42b1c"));
+        else if (e.verified.startsWith("NOT CHECKED"))
+            verifiedItem->setForeground(dark ? QColor("#fce100") : QColor("#9d5d00"));
+        _table->setItem(row, COL_VERIFIED, verifiedItem);
+
         _table->setItem(row, COL_FILES, new SortItem(e.nbFiles >= 0 ? QString::number(e.nbFiles) : QString("-"), e.nbFiles));
         _table->setItem(row, COL_DURATION, new SortItem(e.duration.isEmpty() ? QString("-") : e.duration, e.durationSec));
         _table->setItem(row, COL_ARCHIVE, new SortItem(e.archive, e.archive));
@@ -460,6 +475,26 @@ const HistoryWidget::Entry *HistoryWidget::_entryAt(int row) const
     return idx >= 0 && idx < _entries.size() ? &_entries.at(idx) : nullptr;
 }
 
+QString HistoryWidget::_verifiedText(const QString &verified) const
+{
+    static const QRegularExpression re("^([A-Z ]+?)\\s*(?:\\((.*)\\))?$");
+    QRegularExpressionMatch m = re.match(verified);
+    if (verified.isEmpty() || !m.hasMatch())
+        return verified.isEmpty() ? QString("-") : verified;
+    const QString key = m.captured(1), detail = m.captured(2);
+    if (key == "OK")
+    {
+        static const QRegularExpression again("^(\\d+) posted again$");
+        QRegularExpressionMatch a = again.match(detail);
+        return a.hasMatch() ? tr("OK (%1 posted again)").arg(a.captured(1)) : tr("OK");
+    }
+    if (key == "MISSING")
+        return tr("%1 missing").arg(detail);
+    if (key == "NOT CHECKED")
+        return tr("%1 not checked").arg(detail);
+    return verified;
+}
+
 void HistoryWidget::refreshColors()
 {
     _fillTable();
@@ -496,6 +531,9 @@ void HistoryWidget::onContextMenu(const QPoint &pos)
     QAction *actPostAgain = menu.addAction(tr("Post again"));
     actPostAgain->setEnabled(!entry.source.isEmpty());
     QAction *nfoAgain = menu.addAction(tr("Write the NFO file again"));
+    QAction *checkAgain = menu.addAction(tr("Check again"));
+    checkAgain->setToolTip(tr("Ask the server whether all the Articles of the NZB are still there"));
+    checkAgain->setEnabled(QFileInfo(QDir::fromNativeSeparators(entry.nzbPath)).isFile());
     nfoAgain->setEnabled(!entry.source.isEmpty() && !entry.nzbPath.isEmpty());
     if (entry.source.isEmpty())
     {
@@ -527,6 +565,8 @@ void HistoryWidget::onContextMenu(const QPoint &pos)
     }
     else if (res == nfoAgain)
         _writeNfoAgain(entry);
+    else if (res == checkAgain)
+        _checkAgain(entry);
     else if (res == openFolder)
     {
         QString folder;
@@ -611,6 +651,87 @@ void HistoryWidget::_writeNfoAgain(const Entry &entry)
         QMessageBox::warning(this, tr("Write the NFO file again"), tr("Couldn't write the NFO file"));
 }
 
+//! asks the servers (the ones marked "use to verify", else the enabled ones) for every Article of the NZB,
+//! shows the result and writes it in the column "verified" of the line
+void HistoryWidget::_checkAgain(const Entry &entry)
+{
+    const QString nzb = QDir::fromNativeSeparators(entry.nzbPath);
+    QStringList ids;
+    int missingInNzb = 0;
+    QString error;
+    if (!NzbCheck::readNzb(nzb, ids, missingInNzb, error))
+    {
+        QMessageBox::warning(this, tr("Check again"), error);
+        return;
+    }
+    if (ids.isEmpty())
+    {
+        QMessageBox::warning(this, tr("Check again"), tr("This NZB has no Article."));
+        return;
+    }
+    ArticleChecker checker;
+    checker.setServers(NzbCheck::checkServers(_ngPost->_nntpServers));
+    checker.setDebug(_ngPost->debugMode());
+    if (!checker.hasServers())
+    {
+        QMessageBox::warning(this, tr("Check again"), tr("There is no server to ask: add one in Servers."));
+        return;
+    }
+    QProgressDialog progress(tr("Asking %1 for %2 Articles...").arg(checker.serverNames()).arg(ids.size()),
+                             tr("Stop"), 0, ids.size(), this);
+    progress.setWindowTitle(tr("Check again"));
+    progress.setWindowModality(Qt::WindowModal);
+    progress.setMinimumDuration(0);
+    progress.setValue(0);
+    QEventLoop loop;
+    connect(&checker, &ArticleChecker::progress, &progress, [&progress](int done, int total, int) {
+        progress.setMaximum(total);
+        progress.setValue(qMin(done, total - 1)); // the dialog closes itself at the maximum: it is closed at the end
+    });
+    connect(&progress, &QProgressDialog::canceled, &checker, &ArticleChecker::abort);
+    connect(&checker, &ArticleChecker::finished, &loop, &QEventLoop::quit);
+    checker.start(ids);
+    if (checker.isRunning())
+        loop.exec();
+    progress.reset();
+
+    const ArticleChecker::Result &res = checker.result();
+    const int total = res.total + missingInNzb;
+    const int nbMissing = res.missing.size() + missingInNzb;
+    QString verified, text;
+    if (nbMissing)
+    {
+        verified = QString("MISSING (%1/%2)").arg(nbMissing).arg(total);
+        text = tr("%1 Article(s) on %2 are missing on the server.").arg(nbMissing).arg(total);
+        if (!entry.source.isEmpty())
+            text += "\n" + tr("If the files are still there, \"Post again\" makes a new post.");
+    }
+    else if (!res.unchecked.isEmpty())
+    {
+        verified = QString("NOT CHECKED (%1/%2)").arg(res.unchecked.size()).arg(total);
+        text = res.aborted ? tr("Check stopped: %1 Article(s) on %2 not checked.").arg(res.unchecked.size()).arg(total)
+                           : tr("%1 Article(s) on %2 could not be checked.").arg(res.unchecked.size()).arg(total);
+    }
+    else
+    {
+        verified = "OK";
+        text = tr("The %1 Articles are on the server.").arg(total);
+    }
+    if (!res.missing.isEmpty() && !res.unchecked.isEmpty())
+        text += "\n" + tr("%1 more Article(s) could not be checked.").arg(res.unchecked.size());
+    if (!res.errors.isEmpty())
+        text += "\n\n" + res.errors.mid(0, 5).join("\n");
+
+    // a check stopped by the user doesn't change the history
+    if (!res.aborted)
+        _ngPost->setHistoryVerified(nzb, entry.date.toString("yyyy/MM/dd hh:mm:ss"), [verified](const QString &) { return verified; });
+    if (nbMissing)
+        QMessageBox::warning(this, tr("Check again"), text);
+    else
+        QMessageBox::information(this, tr("Check again"), text);
+    reload();
+}
+
 void HistoryWidget::onExport()
 {
     QString path = QFileDialog::getSaveFileName(this, tr("Export the history"),
@@ -638,7 +759,7 @@ void HistoryWidget::onExport()
                << sep << (e->nbFiles >= 0 ? QString::number(e->nbFiles) : QString()) << sep << e->duration
                << sep << e->nzbPath << sep << e->inputSize
                << sep << e->servers << sep << e->options << sep << e->kind << sep << e->exactBytes
-               << sep << NgPost::encodeHistoryPaths(e->source, sep) << "\n";
+               << sep << NgPost::encodeHistoryPaths(e->source, sep) << sep << e->verified << "\n";
     }
     stream.flush();
     if (!file.commit())

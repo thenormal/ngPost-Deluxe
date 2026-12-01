@@ -77,7 +77,7 @@ QStringList NgPost::historyHeader()
 {
     return {tr("date"), tr("nzb name"), tr("size"), tr("avg. speed"), tr("archive name"), tr("archive pass"),
             tr("groups"), tr("from"), tr("status"), tr("files"), tr("duration"), tr("nzb file"), tr("input size"),
-            tr("servers"), tr("options"), tr("kind"), tr("bytes"), tr("source")};
+            tr("servers"), tr("options"), tr("kind"), tr("bytes"), tr("source"), tr("verified")};
 }
 
 QString NgPost::encodeHistoryPaths(const QFileInfoList &files, const QString &fieldSeparator)
@@ -104,6 +104,36 @@ QString NgPost::encodeHistoryPaths(const QStringList &files, const QString &fiel
         paths << out;
     }
     return paths.join('|');
+}
+
+bool NgPost::setHistoryVerified(const QString &nzbPath, const QString &date, const std::function<QString(const QString &)> &value)
+{
+    static const int COL_DATE = 0, COL_NZB = 11, COL_VERIFIED = 18;
+    const QString path = historyFile();
+    QFile file(path);
+    if (path.isEmpty() || !file.open(QIODevice::ReadOnly | QIODevice::Text))
+        return false;
+    QStringList lines = QString::fromUtf8(file.readAll()).split('\n');
+    file.close();
+    const QString nzb = QDir::toNativeSeparators(nzbPath);
+    for (int i = lines.size() - 1; i >= 0; --i)
+    {
+        QStringList f = lines.at(i).split(_historyFieldSeparator);
+        if (f.size() <= COL_NZB || f.at(COL_NZB).trimmed() != nzb)
+            continue;
+        if (!date.isEmpty() && f.at(COL_DATE).trimmed() != date)
+            continue;
+        while (f.size() <= COL_VERIFIED)
+            f << QString();
+        f[COL_VERIFIED] = value(f.at(COL_VERIFIED).trimmed());
+        lines[i] = f.join(_historyFieldSeparator);
+        QSaveFile out(path);
+        if (!out.open(QIODevice::WriteOnly | QIODevice::Text))
+            return false;
+        out.write(lines.join('\n').toUtf8());
+        return out.commit();
+    }
+    return false;
 }
 
 QStringList NgPost::decodeHistoryPaths(const QString &field)
@@ -225,6 +255,25 @@ void NgPost::queueJobEnded(PostingJob *job)
         _postQueue->remove(id); // posted, stopped by the user, or failed (compression error...)
 
     job->setQueueId(QString()); // handled only once
+}
+
+void NgPost::queueJobUploaded(PostingJob *job)
+{
+    // only the entry changes: queueJobEnded still runs at the end of the verification
+    const QString id = job->queueId();
+    if (id.isEmpty() || !_postQueue || job->isRepost())
+        return; // (a repost keeps its "missing" entry until the nzb is fixed)
+    if (job->repostInfo().isEmpty())
+        _postQueue->remove(id);
+    else
+    {
+        QJsonObject entry;
+        entry.insert("id", id);
+        entry.insert("state", PostQueue::sStateMissing);
+        entry.insert("added", QDateTime::currentDateTime().toString(Qt::ISODate));
+        entry.insert("missing", PostQueue::repostToJson(job->repostInfo()));
+        _postQueue->put(entry);
+    }
 }
 
 QString NgPost::queueProblemMissing(const RepostInfo &info)

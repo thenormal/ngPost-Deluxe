@@ -1200,6 +1200,70 @@ Chaque post terminé apparaîtra ici.</translation>
         <source>Statistics</source>
         <translation>Statistiques</translation>
     </message>
+    <message>
+        <source>Verified</source>
+        <translation>Vérifié</translation>
+    </message>
+    <message>
+        <source>OK (%1 posted again)</source>
+        <translation>OK (%1 repostés)</translation>
+    </message>
+    <message>
+        <source>%1 missing</source>
+        <translation>%1 manquants</translation>
+    </message>
+    <message>
+        <source>%1 not checked</source>
+        <translation>%1 non vérifiés</translation>
+    </message>
+    <message>
+        <source>Check again</source>
+        <translation>Vérifier à nouveau</translation>
+    </message>
+    <message>
+        <source>Ask the server whether all the Articles of the NZB are still there</source>
+        <translation>Demander au serveur si tous les Articles du NZB sont toujours là</translation>
+    </message>
+    <message>
+        <source>This NZB has no Article.</source>
+        <translation>Ce NZB n&apos;a aucun Article.</translation>
+    </message>
+    <message>
+        <source>There is no server to ask: add one in Servers.</source>
+        <translation>Il n&apos;y a aucun serveur à interroger : ajoutez-en un dans Serveurs.</translation>
+    </message>
+    <message>
+        <source>Asking %1 for %2 Articles...</source>
+        <translation>Interrogation de %1 pour %2 Articles...</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Arrêter</translation>
+    </message>
+    <message>
+        <source>%1 Article(s) on %2 are missing on the server.</source>
+        <translation>%1 Article(s) sur %2 manquent sur le serveur.</translation>
+    </message>
+    <message>
+        <source>If the files are still there, &quot;Post again&quot; makes a new post.</source>
+        <translation>Si les fichiers sont toujours là, « Reposter » fait un nouveau post.</translation>
+    </message>
+    <message>
+        <source>Check stopped: %1 Article(s) on %2 not checked.</source>
+        <translation>Vérification arrêtée : %1 Article(s) sur %2 non vérifié(s).</translation>
+    </message>
+    <message>
+        <source>%1 Article(s) on %2 could not be checked.</source>
+        <translation>%1 Article(s) sur %2 n&apos;ont pas pu être vérifiés.</translation>
+    </message>
+    <message>
+        <source>The %1 Articles are on the server.</source>
+        <translation>Les %1 Articles sont sur le serveur.</translation>
+    </message>
+    <message>
+        <source>%1 more Article(s) could not be checked.</source>
+        <translation>%1 autre(s) Article(s) n&apos;ont pas pu être vérifiés.</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>
@@ -2241,6 +2305,38 @@ Décider plus tard : ils restent dans la file et seront proposés de nouveau au 
     <message>
         <source>The message has the same text as the other channels (never the password or the names of the files). The password of the mail server is saved in clear text in the configuration file: with Gmail and similar use an application password.</source>
         <translation>Le message a le même texte que les autres canaux (jamais le mot de passe ni les noms des fichiers). Le mot de passe du serveur de messagerie est enregistré en clair dans le fichier de configuration : avec Gmail et similaires, utilisez un mot de passe d&apos;application.</translation>
+    </message>
+    <message>
+        <source>Verification of the posts</source>
+        <translation>Vérification des posts</translation>
+    </message>
+    <message>
+        <source>Verify each post: check that its Articles are on the server</source>
+        <translation>Vérifier chaque post : contrôler que ses Articles sont sur le serveur</translation>
+    </message>
+    <message>
+        <source>Once the upload is finished, the server is asked for every Article (it is quick: nothing is downloaded).</source>
+        <translation>Une fois l&apos;envoi terminé, le serveur est interrogé pour chaque Article (c&apos;est rapide : rien n&apos;est téléchargé).</translation>
+    </message>
+    <message>
+        <source>Wait before checking (seconds):</source>
+        <translation>Attente avant la vérification (secondes) :</translation>
+    </message>
+    <message>
+        <source>A new post can take some time to reach a server, especially the server of another provider. This wait is also made before each new try.</source>
+        <translation>Un nouveau post peut mettre du temps à arriver sur un serveur, surtout celui d&apos;un autre fournisseur. Cette attente est aussi faite avant chaque nouvel essai.</translation>
+    </message>
+    <message>
+        <source>Tries before an Article is declared missing:</source>
+        <translation>Essais avant qu&apos;un Article soit déclaré manquant :</translation>
+    </message>
+    <message>
+        <source>Post again by itself what is missing (and fix the NZB)</source>
+        <translation>Reposter automatiquement ce qui manque (et corriger le NZB)</translation>
+    </message>
+    <message>
+        <source>The servers marked &quot;use to verify&quot; in Servers are asked: a server of another provider shows that the post has really spread (it can be disabled, to be used only to verify). If none is marked, the servers of the post are asked. The files are deleted or moved only after the verification.</source>
+        <translation>Les serveurs cochés « utiliser pour vérifier » dans Serveurs sont interrogés : un serveur d&apos;un autre fournisseur montre que le post s&apos;est vraiment propagé (il peut être désactivé, pour servir seulement à vérifier). Si aucun n&apos;est coché, les serveurs du post sont interrogés. Les fichiers sont supprimés ou déplacés seulement après la vérification.</translation>
     </message>
 </context>
 <context>
@@ -4001,6 +4097,54 @@ Soit utilisez --par2_pct, soit renseignez PAR2_PCT ou PAR2_ARGS dans le fichier 
         <source>Folders watched by Auto Posting when the program was closed (offered again at the next start), one line each</source>
         <translation>Dossiers surveillés par la Publication auto à la fermeture du programme (proposés à nouveau au prochain démarrage), une ligne chacun</translation>
     </message>
+    <message>
+        <source>once the post is uploaded, check that its Articles are on the server (servers with nzbCheck = true, else the servers of the post) and post again what is missing</source>
+        <translation>une fois le post envoyé, vérifier que ses Articles sont sur le serveur (serveurs avec nzbCheck = true, sinon les serveurs du post) et reposter ce qui manque</translation>
+    </message>
+    <message>
+        <source>Verification: waiting for the server</source>
+        <translation>Vérification : attente du serveur</translation>
+    </message>
+    <message>
+        <source>Verification %1/%2</source>
+        <translation>Vérification %1/%2</translation>
+    </message>
+    <message>
+        <source>Posting again the %1 missing Article(s) of %2</source>
+        <translation>Nouvel envoi des %1 Article(s) manquant(s) de %2</translation>
+    </message>
+    <message>
+        <source>verify_wait must be a number of seconds between 0 and 3600</source>
+        <translation>verify_wait doit être un nombre de secondes entre 0 et 3600</translation>
+    </message>
+    <message>
+        <source>verify_tries must be a number between 1 and 10</source>
+        <translation>verify_tries doit être un nombre entre 1 et 10</translation>
+    </message>
+    <message>
+        <source>## Verification: once a post is uploaded, check that its Articles are on the server (ON or OFF, same as --verify).</source>
+        <translation>## Vérification : une fois un post envoyé, vérifier que ses Articles sont sur le serveur (ON ou OFF, comme --verify).</translation>
+    </message>
+    <message>
+        <source>## The servers with nzbCheck = true are asked (a server of another provider shows that the post has spread),</source>
+        <translation>## Les serveurs avec nzbCheck = true sont interrogés (un serveur d&apos;un autre fournisseur montre que le post s&apos;est propagé),</translation>
+    </message>
+    <message>
+        <source>## else the servers of the post. The files are deleted or moved only after the verification.</source>
+        <translation>## sinon les serveurs du post. Les fichiers sont supprimés ou déplacés seulement après la vérification.</translation>
+    </message>
+    <message>
+        <source>## seconds to wait before the check and between the tries, and number of tries before an Article is declared missing</source>
+        <translation>## secondes d&apos;attente avant la vérification et entre les essais, et nombre d&apos;essais avant qu&apos;un Article soit déclaré manquant</translation>
+    </message>
+    <message>
+        <source>## post again by itself what is missing, and fix the nzb (ON or OFF)</source>
+        <translation>## reposter automatiquement ce qui manque et corriger le nzb (ON ou OFF)</translation>
+    </message>
+    <message>
+        <source>verified</source>
+        <translation>vérifié</translation>
+    </message>
 </context>
 <context>
     <name>NntpCheckCon</name>
@@ -4011,21 +4155,6 @@ Soit utilisez --par2_pct, soit renseignez PAR2_PCT ou PAR2_ARGS dans le fichier 
         <translation>[Con #%1] Connecté</translation>
     </message>
     <message>
-        <location filename="../NntpCheckCon.cpp" line="146"/>
-        <source>[Connection #%1] Error connecting to server %2:%3</source>
-        <translation>[Connexion #%1] Erreur de connexion au serveur %2:%3</translation>
-    </message>
-    <message>
-        <location filename="../NntpCheckCon.cpp" line="173"/>
-        <source>[Connection #%1] Error sending user &apos;%4&apos; to server %2:%3</source>
-        <translation>[Connexion #%1] Erreur sur l&apos;evoi du login &apos;%4&apos; au serveur %2:%3</translation>
-    </message>
-    <message>
-        <location filename="../NntpCheckCon.cpp" line="191"/>
-        <source>[Connection #%1] Error authentication to server %2:%3 with user &apos;%4&apos; and pass &apos;%5&apos;</source>
-        <translation>[Connexion #%1] Erreur d&apos;authentification sur le serveur %2:%3 avec l&apos;utilisateur &apos;%4&apos; et le mot de passe &apos;%5&apos;</translation>
-    </message>
-    <message>
         <location filename="../NntpCheckCon.cpp" line="244"/>
         <source>[Con #%1] Checking article %2</source>
         <translation>[Con #%1] Test de l&apos;article %2</translation>
@@ -4034,6 +4163,26 @@ Soit utilisez --par2_pct, soit renseignez PAR2_PCT ou PAR2_ARGS dans le fichier 
         <location filename="../NntpCheckCon.cpp" line="252"/>
         <source>[Con #%1] No more Article</source>
         <translation>[Con #%1] plus aucun article</translation>
+    </message>
+    <message>
+        <source>Error connecting to the server %1:%2</source>
+        <translation>Erreur de connexion au serveur %1:%2</translation>
+    </message>
+    <message>
+        <source>The server %1:%2 refused the user &apos;%3&apos;</source>
+        <translation>Le serveur %1:%2 a refusé l&apos;utilisateur &apos;%3&apos;</translation>
+    </message>
+    <message>
+        <source>Authentication refused by the server %1:%2 (user &apos;%3&apos;)</source>
+        <translation>Authentification refusée par le serveur %1:%2 (utilisateur &apos;%3&apos;)</translation>
+    </message>
+    <message>
+        <source>SSL error with %1:%2: %3</source>
+        <translation>Erreur SSL avec %1:%2 : %3</translation>
+    </message>
+    <message>
+        <source>Connection error with %1:%2: %3</source>
+        <translation>Erreur de connexion avec %1:%2 : %3</translation>
     </message>
 </context>
 <context>
@@ -4127,44 +4276,34 @@ Soit utilisez --par2_pct, soit renseignez PAR2_PCT ou PAR2_ARGS dans le fichier 
 <context>
     <name>NzbCheck</name>
     <message>
-        <location filename="../NzbCheck.cpp" line="49"/>
-        <source>Nb Missing Article(s): %1/%2 (check done in %3 (%4 sec) using %5 connections on %6 server(s))</source>
-        <translation>Nombre d&apos;articles manquant: %1/%2 (test effectué en %3 (%4 sec) avec %5 connexions sur %6 server(s))</translation>
-    </message>
-    <message>
-        <location filename="../NzbCheck.cpp" line="75"/>
-        <source> missing: </source>
-        <translation> manquant: </translation>
-    </message>
-    <message>
-        <location filename="../NzbCheck.cpp" line="122"/>
-        <source>The file &apos;%1&apos; has %2 articles in the nzb (expected: %3)</source>
-        <translation>Le fichier &apos;%1&apos; a %2 articles dans le nzb (%3 attendus)</translation>
-    </message>
-    <message>
-        <location filename="../NzbCheck.cpp" line="127"/>
-        <source>- %1 missing Article(s) in nzb for &apos;%2&apos;</source>
-        <translation>- %1 article(s) manquant dans le nzb pour &apos;%2&apos;</translation>
-    </message>
-    <message>
         <location filename="../NzbCheck.cpp" line="153"/>
         <source>%1 has %2 articles</source>
         <translation>%1 a %2 articles</translation>
     </message>
     <message>
-        <location filename="../NzbCheck.cpp" line="158"/>
-        <source>Error opening nzb file...</source>
-        <translation>Erreur d&apos;ouverture du fichier nzb...</translation>
-    </message>
-    <message>
-        <location filename="../NzbCheck.cpp" line="199"/>
-        <source>Using %1 Connections</source>
-        <translation>Utilisation de %1 connexions</translation>
-    </message>
-    <message>
         <location filename="../NzbCheck.h" line="134"/>
         <source>+ Missing Article on server: </source>
         <translation>+ Article manquant sur le serveur: </translation>
+    </message>
+    <message>
+        <source>Can&apos;t open the nzb file %1</source>
+        <translation>Impossible d&apos;ouvrir le fichier nzb %1</translation>
+    </message>
+    <message>
+        <source>%1 missing Article(s) in the nzb for &apos;%2&apos;</source>
+        <translation>%1 Article(s) manquant(s) dans le nzb pour &apos;%2&apos;</translation>
+    </message>
+    <message>
+        <source>The nzb file can&apos;t be read: %1 (line %2)</source>
+        <translation>Le fichier nzb ne peut pas être lu : %1 (ligne %2)</translation>
+    </message>
+    <message>
+        <source>Nb Missing Article(s): %1/%2 (check done in %3 (%4 sec) on %5)</source>
+        <translation>Articles manquants : %1/%2 (vérification faite en %3 (%4 s) sur %5)</translation>
+    </message>
+    <message>
+        <source>Article(s) that could not be checked: %1</source>
+        <translation>Article(s) qui n&apos;ont pas pu être vérifiés : %1</translation>
     </message>
 </context>
 <context>
@@ -4615,6 +4754,46 @@ Soit utilisez --par2_pct, soit renseignez PAR2_PCT ou PAR2_ARGS dans le fichier 
     <message>
         <source>The servers chosen for this post are not in the list of servers anymore (%1): the enabled servers are used</source>
         <translation>Les serveurs choisis pour ce post ne sont plus dans la liste (%1) : les serveurs activés sont utilisés</translation>
+    </message>
+    <message>
+        <source>The original files have NOT been deleted because some Articles are missing on the server.</source>
+        <translation>Les fichiers originaux n&apos;ont PAS été supprimés car certains Articles manquent sur le serveur.</translation>
+    </message>
+    <message>
+        <source>The original files have NOT been moved because some Articles are missing on the server.</source>
+        <translation>Les fichiers originaux n&apos;ont PAS été déplacés car certains Articles manquent sur le serveur.</translation>
+    </message>
+    <message>
+        <source>The Articles are not verified: no server can be used to check them</source>
+        <translation>Les Articles ne sont pas vérifiés : aucun serveur ne peut servir à les vérifier</translation>
+    </message>
+    <message>
+        <source>Verification: waiting %1 s so that the Articles reach the server...</source>
+        <translation>Vérification : attente de %1 s pour que les Articles arrivent sur le serveur...</translation>
+    </message>
+    <message>
+        <source>Verification of %1 Articles on %2</source>
+        <translation>Vérification de %1 Articles sur %2</translation>
+    </message>
+    <message>
+        <source>Verification done: the %1 Articles are on the server</source>
+        <translation>Vérification faite : les %1 Articles sont sur le serveur</translation>
+    </message>
+    <message>
+        <source>Verification: %1 Article(s) on %2 are missing on the server</source>
+        <translation>Vérification : %1 Article(s) sur %2 manquent sur le serveur</translation>
+    </message>
+    <message>
+        <source>Verification stopped: %1 Article(s) on %2 not checked</source>
+        <translation>Vérification arrêtée : %1 Article(s) sur %2 non vérifié(s)</translation>
+    </message>
+    <message>
+        <source>Verification: %1 Article(s) on %2 could not be checked</source>
+        <translation>Vérification : %1 Article(s) sur %2 n&apos;ont pas pu être vérifiés</translation>
+    </message>
+    <message>
+        <source>Verification: %1 more Article(s) could not be checked</source>
+        <translation>Vérification : %1 autre(s) Article(s) n&apos;ont pas pu être vérifiés</translation>
     </message>
 </context>
 <context>
@@ -5256,6 +5435,14 @@ Cliquez sur « Ajouter » pour configurer votre fournisseur Usenet.</translation
         <location filename="../hmi/ServersWidget.cpp" line="568"/>
         <source>the host is empty</source>
         <translation>l&apos;hôte est vide</translation>
+    </message>
+    <message>
+        <source>use to verify</source>
+        <translation>utiliser pour vérifier</translation>
+    </message>
+    <message>
+        <source>Server asked to verify the posts and to check the NZB files (--check). Choose a server of another provider to see that a post has spread; disable it to use it only to verify.</source>
+        <translation>Serveur interrogé pour vérifier les posts et les fichiers NZB (--check). Choisissez un serveur d&apos;un autre fournisseur pour voir qu&apos;un post s&apos;est propagé ; désactivez-le pour l&apos;utiliser seulement pour vérifier.</translation>
     </message>
 </context>
 <context>
@@ -6859,6 +7046,16 @@ Les garder dans la liste ?</translation>
         <source>Last %1/s - best %2/s - average %3/s</source>
         <translation>Dernier %1/s - maximum %2/s - moyenne %3/s</translation>
     </message>
+    <message>
+        <source>Verifying</source>
+        <translation>Vérification</translation>
+    </message>
+    <message>
+        <source>Stop the verification of %1?
+The post is uploaded: its Articles will be shown as not checked.</source>
+        <translation>Arrêter la vérification de %1 ?
+Le post est envoyé : ses Articles seront indiqués comme non vérifiés.</translation>
+    </message>
 </context>
 <context>
     <name>PostTargetsBox</name>
@@ -7084,6 +7281,25 @@ Exemple : {name} [{date}]. Vide : le nom du fichier ou du dossier.</translation>
     <message>
         <source>the mail server refused the message</source>
         <translation>le serveur de messagerie a refusé le message</translation>
+    </message>
+</context>
+<context>
+    <name>ArticleChecker</name>
+    <message>
+        <source>No server to check the Articles</source>
+        <translation>Aucun serveur pour vérifier les Articles</translation>
+    </message>
+    <message>
+        <source>Unexpected answer to STAT: %1</source>
+        <translation>Réponse inattendue à STAT : %1</translation>
+    </message>
+    <message>
+        <source>The server doesn&apos;t answer any more</source>
+        <translation>Le serveur ne répond plus</translation>
+    </message>
+    <message>
+        <source>%1 Article(s) not found yet: new check in %2 s (try %3 of %4)</source>
+        <translation>%1 Article(s) pas encore trouvé(s) : nouvelle vérification dans %2 s (essai %3 sur %4)</translation>
     </message>
 </context>
 </TS>

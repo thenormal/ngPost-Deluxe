@@ -6,7 +6,7 @@
 //! what the progress bar (GUI) and the progress line (command line) show about the active post
 struct ProgressInfo
 {
-    enum Phase {IDLE = 0, COMPRESSING, PAR2, UPLOADING, DONE, ABORTED};
+    enum Phase {IDLE = 0, COMPRESSING, PAR2, UPLOADING, VERIFYING, DONE, ABORTED};
 
     Phase   phase       = IDLE;
     bool    paused      = false;
@@ -18,6 +18,9 @@ struct ProgressInfo
     qint64  etaSec      = -1;  //!< estimated remaining time (-1: not known yet)
     QString avgSpeed;
     QString immediateSpeed;
+    int     verifyDone    = 0;     //!< (verification) Articles answered
+    int     verifyTotal   = 0;
+    bool    verifyWaiting = false; //!< (verification) waiting before a try
 };
 
 #endif // PROGRESSINFO_H

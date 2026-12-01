@@ -8,6 +8,16 @@ Quando alguns artigos falharam, selecione a publicação na página **Publicaç�
 
 A nova publicação aparece como uma linha nova na lista; se terminar sem erros, já não falta nada.
 
+## Verificação das publicações
+
+Em **Definições**, categoria **Publicações**, cartão **Verificação das publicações**, ative **Verificar cada publicação**. Terminado o upload, o ngPost pergunta ao servidor por cada artigo (é rápido: nada é transferido). A publicação mostra **A verificar** na página **Publicações** e o Histórico recebe o resultado na coluna **Verificado**.
+
+- **Que servidor**: os servidores marcados **usar para verificar** em **Servidores**. Um servidor de outro fornecedor mostra que a publicação se propagou mesmo; pode estar desativado, para ser usado apenas para verificar. Se nenhum servidor estiver marcado, são consultados os servidores da publicação.
+- **Espera e tentativas**: uma nova publicação pode demorar a chegar a outro servidor. O ngPost espera antes de verificar (30 segundos por predefinição) e procura de novo os artigos em falta (3 tentativas por predefinição) antes de os declarar em falta.
+- **Publicar de novo o que falta**: ativo por predefinição. Os artigos em falta são publicados de novo automaticamente e o NZB é corrigido, como com o botão acima. O Histórico mostra então *OK (n publicados de novo)*.
+- Os ficheiros originais só são apagados ou movidos (opção da Postagem Automática) depois da verificação, e só se nada faltar.
+- Um artigo que não pôde ser verificado (servidor em baixo, sem resposta) aparece como **não verificado**, nunca como OK. **Parar** na página **Publicações** para a verificação: a publicação fica enviada.
+
 ## Dicas
 
 - Se falharem muitos artigos, a causa costuma ser a ligação. Diminua o número de ligações, ou verifique os limites do fornecedor.
