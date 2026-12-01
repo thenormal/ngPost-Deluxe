@@ -18,6 +18,8 @@ Da riga di comando, `--check` verifica che gli articoli di un NZB siano ancora d
 
 Nella **Cronologia**, clic destro su un post e scegli **Controlla di nuovo**: lo stesso controllo, con i server segnati **usa per verificare** (o i server attivi); il risultato va nella colonna **Verificato**.
 
+Nella pagina **Cronologia**, il pulsante **Controlla un NZB...** (o un file NZB trascinato sulla pagina) apre una finestra che controlla qualsiasi NZB, tuo o no: quanti articoli ci sono ancora, file per file. **Controllo rapido** chiede solo 200 articoli distribuiti sul post: molto più veloce, la percentuale è allora una stima.
+
 ## Cronologia
 
 La pagina **Cronologia** elenca i tuoi upload passati (data, nome, dimensione, velocità, archivio, password, gruppi). Puoi disattivare la cronologia nelle Impostazioni. La password è salvata in chiaro.
@@ -29,6 +31,12 @@ La colonna **Verificato** mostra il risultato della [verifica](07-failed-article
 ### Post già presenti nella cronologia
 
 Prima che un post parta, ngPost cerca nella cronologia un post riuscito con lo stesso nome NZB e la stessa dimensione totale dei file. In **Quick Post** una finestra chiede se postarlo di nuovo (**Pubblica comunque** o **Annulla**). In **Post automatico** e da riga di comando il post viene saltato e una riga nel log lo segnala. Per postarlo comunque, usa l'opzione `--allow_repost` oppure disattiva l'avviso in **Impostazioni**, categoria **Cronologia e coda** (scheda Cronologia degli upload). Il controllo richiede che la cronologia sia attiva e guarda solo il nome e la dimensione: una cartella rinominata non viene riconosciuta.
+
+## Disponibilità dei vecchi post
+
+In **Impostazioni**, categoria **Cronologia e coda**, scheda **Disponibilità dei vecchi post**, attiva **Ricontrolla ogni tanto che i vecchi post siano ancora sui server**. Una volta all'ora, quando non si sta postando nulla, ngPost ricontrolla fino a 10 post della Cronologia non controllati da 7 giorni (modificabile), con un campione di 200 articoli ciascuno (0: tutti), usando i server segnati **usa per verificare** (altrimenti i server attivi). Il risultato va nelle colonne **Verificato** e **Ultimo controllo** della Cronologia. Un post che inizia a sparire, o perde altri articoli, viene scritto nel log e notificato se le notifiche degli errori sono attive. Il controllo si ferma appena parte un post. **Controlla ora** controlla subito tutti i post della Cronologia.
+
+Funziona mentre la finestra è aperta, o con le cartelle monitorate (Docker). Da riga di comando, `--check_old` controlla una volta i post dovuti ed esce (per un'operazione pianificata).
 
 ## File NFO
 

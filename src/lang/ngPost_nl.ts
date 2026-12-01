@@ -1274,6 +1274,18 @@ Elke voltooide post verschijnt hier.</translation>
         <source>%1 more Article(s) could not be checked.</source>
         <translation>Nog %1 artikel(en) konden niet worden gecontroleerd.</translation>
     </message>
+    <message>
+        <source>Check an NZB...</source>
+        <translation>Een NZB controleren...</translation>
+    </message>
+    <message>
+        <source>Last check</source>
+        <translation>Laatste controle</translation>
+    </message>
+    <message>
+        <source>See how much of any NZB is still on the servers (you can also drop an NZB file on this page)</source>
+        <translation>Zien hoeveel van een NZB nog op de servers staat (u kunt ook een NZB-bestand op deze pagina neerzetten)</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>
@@ -2349,6 +2361,58 @@ Later beslissen: ze blijven in de wachtrij en worden bij de volgende start opnie
     <message>
         <source>The servers marked &quot;use to verify&quot; in Servers are asked: a server of another provider shows that the post has really spread (it can be disabled, to be used only to verify). If none is marked, the servers of the post are asked. The files are deleted or moved only after the verification.</source>
         <translation>De servers die bij Servers zijn aangevinkt met &quot;gebruiken om te controleren&quot; worden gevraagd: een server van een andere provider laat zien dat de post zich echt verspreid heeft (hij mag uitgeschakeld zijn, om alleen te controleren). Is er geen aangevinkt, dan worden de servers van de post gevraagd. De bestanden worden pas na de controle verwijderd of verplaatst.</translation>
+    </message>
+    <message>
+        <source>%1 checked (%2 with missing Articles so far)</source>
+        <translation>%1 gecontroleerd (tot nu toe %2 met ontbrekende artikelen)</translation>
+    </message>
+    <message>
+        <source>A sample spread over the whole post is enough to see that it starts to disappear, and is much lighter for the server.</source>
+        <translation>Een steekproef verspreid over de hele post is genoeg om te zien dat hij begint te verdwijnen, en is veel lichter voor de server.</translation>
+    </message>
+    <message>
+        <source>Articles asked for each post (0: all):</source>
+        <translation>Gevraagde artikelen per post (0: alle):</translation>
+    </message>
+    <message>
+        <source>Availability of the old posts</source>
+        <translation>Beschikbaarheid van de oude posts</translation>
+    </message>
+    <message>
+        <source>Check again from time to time that the old posts are still on the servers</source>
+        <translation>Af en toe controleren of de oude posts nog op de servers staan</translation>
+    </message>
+    <message>
+        <source>Check each post again after (days):</source>
+        <translation>Elke post opnieuw controleren na (dagen):</translation>
+    </message>
+    <message>
+        <source>Check now</source>
+        <translation>Nu controleren</translation>
+    </message>
+    <message>
+        <source>Checking %1 post(s)...</source>
+        <translation>%1 post(s) worden gecontroleerd...</translation>
+    </message>
+    <message>
+        <source>Last check: %1 post(s), %2 with missing Articles (see the History)</source>
+        <translation>Laatste controle: %1 post(s), %2 met ontbrekende artikelen (zie de Geschiedenis)</translation>
+    </message>
+    <message>
+        <source>No post to check: the History has no NZB file that still exists.</source>
+        <translation>Geen post om te controleren: de Geschiedenis heeft geen NZB-bestand dat nog bestaat.</translation>
+    </message>
+    <message>
+        <source>Not now: a post is being uploaded.</source>
+        <translation>Niet nu: er wordt een post geüpload.</translation>
+    </message>
+    <message>
+        <source>Once an hour, when nothing is being posted, up to %1 posts of the History are checked with the servers marked &quot;use to verify&quot; (else the enabled servers). The result goes in the History; a post that starts to disappear is notified (Notifications, &quot;post has errors&quot;). It stops when a post starts.</source>
+        <translation>Eén keer per uur, als er niets wordt gepost, worden tot %1 posts van de Geschiedenis gecontroleerd met de servers die zijn aangevinkt met &quot;gebruiken om te controleren&quot; (anders de ingeschakelde servers). Het resultaat komt in de Geschiedenis; een post die begint te verdwijnen wordt gemeld (Meldingen, &quot;post met fouten&quot;). Het stopt als er een post begint.</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stoppen</translation>
     </message>
 </context>
 <context>
@@ -4159,6 +4223,38 @@ Gebruik --par2_pct of stel PAR2_PCT of PAR2_ARGS in het configuratiebestand in.<
     <message>
         <source>verified</source>
         <translation>gecontroleerd</translation>
+    </message>
+    <message>
+        <source>check again that the old posts of the history are still on the servers (the ones not checked for check_old_days days, check_old_sample Articles each), then exit; the exit code is the number of posts with missing Articles</source>
+        <translation>opnieuw controleren of de oude posts van de geschiedenis nog op de servers staan (die sinds check_old_days dagen niet gecontroleerd zijn, check_old_sample artikelen per post), daarna afsluiten; de exitcode is het aantal posts met ontbrekende artikelen</translation>
+    </message>
+    <message>
+        <source>check_old_days must be a number of days between 0 and 365</source>
+        <translation>check_old_days moet een aantal dagen tussen 0 en 365 zijn</translation>
+    </message>
+    <message>
+        <source>check_old_sample must be a number of Articles (0: all)</source>
+        <translation>check_old_sample moet een aantal artikelen zijn (0: alle)</translation>
+    </message>
+    <message>
+        <source>## Availability of the old posts: check again from time to time that the posts of the history are still there</source>
+        <translation>## Beschikbaarheid van de oude posts: af en toe controleren of de posts van de geschiedenis er nog zijn</translation>
+    </message>
+    <message>
+        <source>## (ON or OFF; with the window or watched folders, when nothing is posted; --check_old for one check).</source>
+        <translation>## (ON of OFF; met het venster of gevolgde mappen, als er niets wordt gepost; --check_old voor één controle).</translation>
+    </message>
+    <message>
+        <source>## A post is checked again after check_old_days days, with check_old_sample Articles (0: all of them)</source>
+        <translation>## Een post wordt na check_old_days dagen opnieuw gecontroleerd, met check_old_sample artikelen (0: alle)</translation>
+    </message>
+    <message>
+        <source>last check</source>
+        <translation>laatste controle</translation>
+    </message>
+    <message>
+        <source>Availability of the old posts: no post to check (history off, no NZB file, or all checked less than %1 day(s) ago)</source>
+        <translation>Beschikbaarheid van de oude posts: geen post om te controleren (geschiedenis uit, geen NZB-bestand, of alle minder dan %1 dag(en) geleden gecontroleerd)</translation>
     </message>
 </context>
 <context>
@@ -7318,6 +7414,144 @@ Voorbeeld: {name} [{date}]. Leeg: de naam van het bestand of de map.</translatio
     <message>
         <source>%1 Article(s) not found yet: new check in %2 s (try %3 of %4)</source>
         <translation>%1 artikel(en) nog niet gevonden: nieuwe controle over %2 s (poging %3 van %4)</translation>
+    </message>
+</context>
+<context>
+    <name>AvailabilityMonitor</name>
+    <message>
+        <source>%1: %2 of %3 Articles checked are missing</source>
+        <translation>%1: %2 van de %3 gecontroleerde artikelen ontbreken</translation>
+    </message>
+    <message>
+        <source>Availability of %1</source>
+        <translation>Beschikbaarheid van %1</translation>
+    </message>
+    <message>
+        <source>Availability of %1: %2 Article(s) on %3 could not be checked</source>
+        <translation>Beschikbaarheid van %1: %2 van %3 artikelen konden niet worden gecontroleerd</translation>
+    </message>
+    <message>
+        <source>Availability of %1: %2</source>
+        <translation>Beschikbaarheid van %1: %2</translation>
+    </message>
+    <message>
+        <source>Availability of %1: the %2 Articles checked are on the server</source>
+        <translation>Beschikbaarheid van %1: de %2 gecontroleerde artikelen staan op de server</translation>
+    </message>
+    <message>
+        <source>Availability of the old posts: %1 post(s) checked, %2 with missing Articles</source>
+        <translation>Beschikbaarheid van de oude posts: %1 post(s) gecontroleerd, %2 met ontbrekende artikelen</translation>
+    </message>
+    <message>
+        <source>Availability of the old posts: %1 post(s) to check</source>
+        <translation>Beschikbaarheid van de oude posts: %1 post(s) te controleren</translation>
+    </message>
+    <message>
+        <source>Availability of the old posts: no server to ask</source>
+        <translation>Beschikbaarheid van de oude posts: geen server om te vragen</translation>
+    </message>
+    <message>
+        <source>Availability of the old posts: stopped, a post starts</source>
+        <translation>Beschikbaarheid van de oude posts: gestopt, er begint een post</translation>
+    </message>
+    <message>
+        <source>Posts disappearing from the servers</source>
+        <translation>Posts die van de servers verdwijnen</translation>
+    </message>
+    <message>
+        <source>the NZB has no Article</source>
+        <translation>de NZB bevat geen artikelen</translation>
+    </message>
+</context>
+<context>
+    <name>NzbCheckDialog</name>
+    <message>
+        <source>%1 Article(s) are not even listed in the NZB.</source>
+        <translation>%1 artikel(en) staan niet eens in de NZB.</translation>
+    </message>
+    <message>
+        <source>%1 Article(s) could not be checked.</source>
+        <translation>%1 artikel(en) konden niet worden gecontroleerd.</translation>
+    </message>
+    <message>
+        <source>%1 available: %2 of %3 Articles checked are missing</source>
+        <translation>%1 beschikbaar: %2 van de %3 gecontroleerde artikelen ontbreken</translation>
+    </message>
+    <message>
+        <source>%1 file(s), %2 Articles</source>
+        <translation>%1 bestand(en), %2 artikelen</translation>
+    </message>
+    <message>
+        <source>Articles</source>
+        <translation>Artikelen</translation>
+    </message>
+    <message>
+        <source>Asking %1 for %2 Articles...</source>
+        <translation>%1 wordt gevraagd naar %2 artikelen...</translation>
+    </message>
+    <message>
+        <source>Available</source>
+        <translation>Beschikbaar</translation>
+    </message>
+    <message>
+        <source>Check an NZB</source>
+        <translation>Een NZB controleren</translation>
+    </message>
+    <message>
+        <source>Check stopped: %1 Article(s) not checked.</source>
+        <translation>Controle gestopt: %1 artikel(en) niet gecontroleerd.</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Controleren</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>Gecontroleerd</translation>
+    </message>
+    <message>
+        <source>Choose an NZB file, or drop it on this window.</source>
+        <translation>Kies een NZB-bestand, of zet het neer op dit venster.</translation>
+    </message>
+    <message>
+        <source>Choose...</source>
+        <translation>Kiezen...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Sluiten</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Bestand</translation>
+    </message>
+    <message>
+        <source>Missing</source>
+        <translation>Ontbrekend</translation>
+    </message>
+    <message>
+        <source>Much faster for big posts; the percentage is then an estimate.</source>
+        <translation>Veel sneller voor grote posts; het percentage is dan een schatting.</translation>
+    </message>
+    <message>
+        <source>NZB files (*.nzb)</source>
+        <translation>NZB-bestanden (*.nzb)</translation>
+    </message>
+    <message>
+        <source>Quick check: a sample of the Articles, the percentage is an estimate.</source>
+        <translation>Snelle controle: een steekproef van de artikelen, het percentage is een schatting.</translation>
+    </message>
+    <message>
+        <source>Quick check: only %1 Articles spread over the whole post</source>
+        <translation>Snelle controle: alleen %1 artikelen verspreid over de hele post</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stoppen</translation>
+    </message>
+    <message>
+        <source>There is no server to ask: add one in Servers.</source>
+        <translation>Er is geen server om te vragen: voeg er een toe bij Servers.</translation>
     </message>
 </context>
 </TS>

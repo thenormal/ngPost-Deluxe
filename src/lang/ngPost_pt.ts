@@ -1271,6 +1271,18 @@ Cada post terminado aparecerá aqui.</translation>
         <source>%1 more Article(s) could not be checked.</source>
         <translation>Mais %1 artigo(s) não puderam ser verificados.</translation>
     </message>
+    <message>
+        <source>Check an NZB...</source>
+        <translation>Verificar um NZB...</translation>
+    </message>
+    <message>
+        <source>Last check</source>
+        <translation>Última verificação</translation>
+    </message>
+    <message>
+        <source>See how much of any NZB is still on the servers (you can also drop an NZB file on this page)</source>
+        <translation>Ver quanto de qualquer NZB ainda está nos servidores (também pode largar um ficheiro NZB nesta página)</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>
@@ -2346,6 +2358,58 @@ Decidir depois: permanecem na fila e serão oferecidos novamente na próxima ini
     <message>
         <source>The servers marked &quot;use to verify&quot; in Servers are asked: a server of another provider shows that the post has really spread (it can be disabled, to be used only to verify). If none is marked, the servers of the post are asked. The files are deleted or moved only after the verification.</source>
         <translation>São consultados os servidores marcados &quot;usar para verificar&quot; em Servidores: um servidor de outro fornecedor mostra que a publicação se propagou mesmo (pode estar desativado, para ser usado apenas para verificar). Se nenhum estiver marcado, são consultados os servidores da publicação. Os arquivos só são apagados ou movidos depois da verificação.</translation>
+    </message>
+    <message>
+        <source>%1 checked (%2 with missing Articles so far)</source>
+        <translation>%1 verificada (%2 com artigos em falta até agora)</translation>
+    </message>
+    <message>
+        <source>A sample spread over the whole post is enough to see that it starts to disappear, and is much lighter for the server.</source>
+        <translation>Uma amostra distribuída por toda a publicação basta para ver que começa a desaparecer, e é muito mais leve para o servidor.</translation>
+    </message>
+    <message>
+        <source>Articles asked for each post (0: all):</source>
+        <translation>Artigos consultados por publicação (0: todos):</translation>
+    </message>
+    <message>
+        <source>Availability of the old posts</source>
+        <translation>Disponibilidade das publicações antigas</translation>
+    </message>
+    <message>
+        <source>Check again from time to time that the old posts are still on the servers</source>
+        <translation>Verificar de vez em quando se as publicações antigas ainda estão nos servidores</translation>
+    </message>
+    <message>
+        <source>Check each post again after (days):</source>
+        <translation>Verificar de novo cada publicação após (dias):</translation>
+    </message>
+    <message>
+        <source>Check now</source>
+        <translation>Verificar agora</translation>
+    </message>
+    <message>
+        <source>Checking %1 post(s)...</source>
+        <translation>A verificar %1 publicação(ões)...</translation>
+    </message>
+    <message>
+        <source>Last check: %1 post(s), %2 with missing Articles (see the History)</source>
+        <translation>Última verificação: %1 publicação(ões), %2 com artigos em falta (ver o Histórico)</translation>
+    </message>
+    <message>
+        <source>No post to check: the History has no NZB file that still exists.</source>
+        <translation>Nenhuma publicação a verificar: o Histórico não tem nenhum ficheiro NZB que ainda exista.</translation>
+    </message>
+    <message>
+        <source>Not now: a post is being uploaded.</source>
+        <translation>Agora não: está a ser enviada uma publicação.</translation>
+    </message>
+    <message>
+        <source>Once an hour, when nothing is being posted, up to %1 posts of the History are checked with the servers marked &quot;use to verify&quot; (else the enabled servers). The result goes in the History; a post that starts to disappear is notified (Notifications, &quot;post has errors&quot;). It stops when a post starts.</source>
+        <translation>Uma vez por hora, quando nada está a ser publicado, até %1 publicações do Histórico são verificadas com os servidores marcados &quot;usar para verificar&quot; (senão os servidores ativos). O resultado vai para o Histórico; uma publicação que começa a desaparecer é notificada (Notificações, &quot;publicação com erros&quot;). Para quando começa uma publicação.</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Parar</translation>
     </message>
 </context>
 <context>
@@ -4153,6 +4217,38 @@ OU use --par2_pct ou coloque PAR2_PCT ou PAR2_ARGS na configuração de arquivo.
     <message>
         <source>verified</source>
         <translation>verificado</translation>
+    </message>
+    <message>
+        <source>check again that the old posts of the history are still on the servers (the ones not checked for check_old_days days, check_old_sample Articles each), then exit; the exit code is the number of posts with missing Articles</source>
+        <translation>verificar de novo se as publicações antigas do histórico ainda estão nos servidores (as não verificadas há check_old_days dias, check_old_sample artigos cada), e sair; o código de saída é o número de publicações com artigos em falta</translation>
+    </message>
+    <message>
+        <source>check_old_days must be a number of days between 0 and 365</source>
+        <translation>check_old_days deve ser um número de dias entre 0 e 365</translation>
+    </message>
+    <message>
+        <source>check_old_sample must be a number of Articles (0: all)</source>
+        <translation>check_old_sample deve ser um número de artigos (0: todos)</translation>
+    </message>
+    <message>
+        <source>## Availability of the old posts: check again from time to time that the posts of the history are still there</source>
+        <translation>## Disponibilidade das publicações antigas: verificar de vez em quando se as do histórico ainda lá estão</translation>
+    </message>
+    <message>
+        <source>## (ON or OFF; with the window or watched folders, when nothing is posted; --check_old for one check).</source>
+        <translation>## (ON ou OFF; com a janela ou pastas vigiadas, quando nada é publicado; --check_old para uma só verificação).</translation>
+    </message>
+    <message>
+        <source>## A post is checked again after check_old_days days, with check_old_sample Articles (0: all of them)</source>
+        <translation>## Uma publicação é verificada de novo após check_old_days dias, com check_old_sample artigos (0: todos)</translation>
+    </message>
+    <message>
+        <source>last check</source>
+        <translation>última verificação</translation>
+    </message>
+    <message>
+        <source>Availability of the old posts: no post to check (history off, no NZB file, or all checked less than %1 day(s) ago)</source>
+        <translation>Disponibilidade das publicações antigas: nenhuma a verificar (histórico desligado, nenhum ficheiro NZB, ou todas verificadas há menos de %1 dia(s))</translation>
     </message>
 </context>
 <context>
@@ -7312,6 +7408,144 @@ Exemplo: {name} [{date}]. Vazio: o nome do ficheiro ou pasta.</translation>
     <message>
         <source>%1 Article(s) not found yet: new check in %2 s (try %3 of %4)</source>
         <translation>%1 artigo(s) ainda não encontrado(s): nova verificação em %2 s (tentativa %3 de %4)</translation>
+    </message>
+</context>
+<context>
+    <name>AvailabilityMonitor</name>
+    <message>
+        <source>%1: %2 of %3 Articles checked are missing</source>
+        <translation>%1: faltam %2 dos %3 artigos verificados</translation>
+    </message>
+    <message>
+        <source>Availability of %1</source>
+        <translation>Disponibilidade de %1</translation>
+    </message>
+    <message>
+        <source>Availability of %1: %2 Article(s) on %3 could not be checked</source>
+        <translation>Disponibilidade de %1: %2 artigo(s) de %3 não puderam ser verificados</translation>
+    </message>
+    <message>
+        <source>Availability of %1: %2</source>
+        <translation>Disponibilidade de %1: %2</translation>
+    </message>
+    <message>
+        <source>Availability of %1: the %2 Articles checked are on the server</source>
+        <translation>Disponibilidade de %1: os %2 artigos verificados estão no servidor</translation>
+    </message>
+    <message>
+        <source>Availability of the old posts: %1 post(s) checked, %2 with missing Articles</source>
+        <translation>Disponibilidade das publicações antigas: %1 verificada(s), %2 com artigos em falta</translation>
+    </message>
+    <message>
+        <source>Availability of the old posts: %1 post(s) to check</source>
+        <translation>Disponibilidade das publicações antigas: %1 por verificar</translation>
+    </message>
+    <message>
+        <source>Availability of the old posts: no server to ask</source>
+        <translation>Disponibilidade das publicações antigas: nenhum servidor a quem perguntar</translation>
+    </message>
+    <message>
+        <source>Availability of the old posts: stopped, a post starts</source>
+        <translation>Disponibilidade das publicações antigas: parada, começa uma publicação</translation>
+    </message>
+    <message>
+        <source>Posts disappearing from the servers</source>
+        <translation>Publicações que desaparecem dos servidores</translation>
+    </message>
+    <message>
+        <source>the NZB has no Article</source>
+        <translation>o NZB não tem nenhum artigo</translation>
+    </message>
+</context>
+<context>
+    <name>NzbCheckDialog</name>
+    <message>
+        <source>%1 Article(s) are not even listed in the NZB.</source>
+        <translation>%1 artigo(s) nem sequer constam do NZB.</translation>
+    </message>
+    <message>
+        <source>%1 Article(s) could not be checked.</source>
+        <translation>%1 artigo(s) não puderam ser verificados.</translation>
+    </message>
+    <message>
+        <source>%1 available: %2 of %3 Articles checked are missing</source>
+        <translation>%1 disponível: faltam %2 dos %3 artigos verificados</translation>
+    </message>
+    <message>
+        <source>%1 file(s), %2 Articles</source>
+        <translation>%1 ficheiro(s), %2 artigos</translation>
+    </message>
+    <message>
+        <source>Articles</source>
+        <translation>Artigos</translation>
+    </message>
+    <message>
+        <source>Asking %1 for %2 Articles...</source>
+        <translation>A perguntar a %1 por %2 artigos...</translation>
+    </message>
+    <message>
+        <source>Available</source>
+        <translation>Disponível</translation>
+    </message>
+    <message>
+        <source>Check an NZB</source>
+        <translation>Verificar um NZB</translation>
+    </message>
+    <message>
+        <source>Check stopped: %1 Article(s) not checked.</source>
+        <translation>Verificação parada: %1 artigo(s) não verificado(s).</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Verificar</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>Verificados</translation>
+    </message>
+    <message>
+        <source>Choose an NZB file, or drop it on this window.</source>
+        <translation>Escolha um ficheiro NZB, ou largue-o nesta janela.</translation>
+    </message>
+    <message>
+        <source>Choose...</source>
+        <translation>Escolher...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>Ficheiro</translation>
+    </message>
+    <message>
+        <source>Missing</source>
+        <translation>Em falta</translation>
+    </message>
+    <message>
+        <source>Much faster for big posts; the percentage is then an estimate.</source>
+        <translation>Muito mais rápido para publicações grandes; a percentagem é então uma estimativa.</translation>
+    </message>
+    <message>
+        <source>NZB files (*.nzb)</source>
+        <translation>Ficheiros NZB (*.nzb)</translation>
+    </message>
+    <message>
+        <source>Quick check: a sample of the Articles, the percentage is an estimate.</source>
+        <translation>Verificação rápida: uma amostra dos artigos, a percentagem é uma estimativa.</translation>
+    </message>
+    <message>
+        <source>Quick check: only %1 Articles spread over the whole post</source>
+        <translation>Verificação rápida: apenas %1 artigos distribuídos por toda a publicação</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Parar</translation>
+    </message>
+    <message>
+        <source>There is no server to ask: add one in Servers.</source>
+        <translation>Não há nenhum servidor a quem perguntar: adicione um em Servidores.</translation>
     </message>
 </context>
 </TS>

@@ -18,6 +18,7 @@
 //========================================================================
 
 #include <QUrl>
+#include "AvailabilityMonitor.h"
 #include "NgPost.h"
 #include "utils/SpeedLimiter.h"
 #include "utils/PostedMover.h"
@@ -77,7 +78,7 @@ QStringList NgPost::historyHeader()
 {
     return {tr("date"), tr("nzb name"), tr("size"), tr("avg. speed"), tr("archive name"), tr("archive pass"),
             tr("groups"), tr("from"), tr("status"), tr("files"), tr("duration"), tr("nzb file"), tr("input size"),
-            tr("servers"), tr("options"), tr("kind"), tr("bytes"), tr("source"), tr("verified")};
+            tr("servers"), tr("options"), tr("kind"), tr("bytes"), tr("source"), tr("verified"), tr("last check")};
 }
 
 QString NgPost::encodeHistoryPaths(const QFileInfoList &files, const QString &fieldSeparator)
@@ -106,9 +107,8 @@ QString NgPost::encodeHistoryPaths(const QStringList &files, const QString &fiel
     return paths.join('|');
 }
 
-bool NgPost::setHistoryVerified(const QString &nzbPath, const QString &date, const std::function<QString(const QString &)> &value)
+bool NgPost::updateHistoryLine(const QString &nzbPath, const QString &date, const std::function<void(QStringList &)> &edit)
 {
-    static const int COL_DATE = 0, COL_NZB = 11, COL_VERIFIED = 18;
     const QString path = historyFile();
     QFile file(path);
     if (path.isEmpty() || !file.open(QIODevice::ReadOnly | QIODevice::Text))
@@ -119,13 +119,13 @@ bool NgPost::setHistoryVerified(const QString &nzbPath, const QString &date, con
     for (int i = lines.size() - 1; i >= 0; --i)
     {
         QStringList f = lines.at(i).split(_historyFieldSeparator);
-        if (f.size() <= COL_NZB || f.at(COL_NZB).trimmed() != nzb)
+        if (f.size() <= HISTORY_COL_NZB || f.at(HISTORY_COL_NZB).trimmed() != nzb)
             continue;
-        if (!date.isEmpty() && f.at(COL_DATE).trimmed() != date)
+        if (!date.isEmpty() && f.at(HISTORY_COL_DATE).trimmed() != date)
             continue;
-        while (f.size() <= COL_VERIFIED)
+        while (f.size() <= HISTORY_COL_LAST_CHECK)
             f << QString();
-        f[COL_VERIFIED] = value(f.at(COL_VERIFIED).trimmed());
+        edit(f);
         lines[i] = f.join(_historyFieldSeparator);
         QSaveFile out(path);
         if (!out.open(QIODevice::WriteOnly | QIODevice::Text))
@@ -134,6 +134,50 @@ bool NgPost::setHistoryVerified(const QString &nzbPath, const QString &date, con
         return out.commit();
     }
     return false;
+}
+
+bool NgPost::setHistoryVerified(const QString &nzbPath, const QString &date, const std::function<QString(const QString &)> &value)
+{
+    return updateHistoryLine(nzbPath, date, [&value](QStringList &f) {
+        f[HISTORY_COL_VERIFIED] = value(f.at(HISTORY_COL_VERIFIED).trimmed());
+    });
+}
+
+bool NgPost::setHistoryCheck(const QString &nzbPath, const QString &date, const QString &verified, const QString &checkDate)
+{
+    return updateHistoryLine(nzbPath, date, [&](QStringList &f) {
+        f[HISTORY_COL_VERIFIED]   = verified;
+        f[HISTORY_COL_LAST_CHECK] = checkDate;
+    });
+}
+
+void NgPost::historyChangedOutside()
+{
+#ifdef __USE_HMI__
+    if (_hmi)
+        _hmi->onHistoryUpdated();
+#endif
+}
+
+AvailabilityMonitor *NgPost::availability()
+{
+    if (!_availability)
+        _availability = new AvailabilityMonitor(this);
+    return _availability;
+}
+
+void NgPost::updateAvailabilityMonitor()
+{
+    // from time to time only in the programs that stay open: the window, or watched folders
+#ifdef __USE_HMI__
+    const bool longLived = _hmi || _folderMonitor;
+#else
+    const bool longLived = _folderMonitor != nullptr;
+#endif
+    if (_checkOld && longLived)
+        availability()->setPeriodic(true);
+    else if (_availability)
+        _availability->setPeriodic(false);
 }
 
 QStringList NgPost::decodeHistoryPaths(const QString &field)

@@ -86,6 +86,7 @@ SOURCES += \
         NgPost_PostList.cpp \
         NgPost_QueueHistory.cpp \
         ArticleChecker.cpp \
+        AvailabilityMonitor.cpp \
         NntpCheckCon.cpp \
         NntpConnection.cpp \
         NzbCheck.cpp \
@@ -127,6 +128,7 @@ HEADERS += \
     FoldersMonitorForNewFiles.h \
     NgPost.h \
     ArticleChecker.h \
+    AvailabilityMonitor.h \
     NntpCheckCon.h \
     NntpConnection.h \
     NzbCheck.h \

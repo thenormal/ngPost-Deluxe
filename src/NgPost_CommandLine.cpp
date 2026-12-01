@@ -30,6 +30,8 @@
 #include "nntp/NntpServerParams.h"
 #include "FileUploader.h"
 #include "NzbCheck.h"
+#include "AvailabilityMonitor.h"
+#include <QTimer>
 #ifdef __USE_HMI__
   #include "hmi/MainWindow.h"
   #include "hmi/PostingWidget.h"
@@ -223,6 +225,22 @@ bool NgPost::parseCommandLine(int argc, char *argv[])
 
     if (parser.isSet("resume_queue"))
         _resumeQueue = true;
+    if (parser.isSet("check_old"))
+    {   // one check of the old posts of the history, then exit
+        _checkOldOnce = true;
+        connect(availability(), &AvailabilityMonitor::passFinished, this, [this](int, int) {
+            _whenNotificationsSent([](){ qApp->quit(); });
+        });
+        QTimer::singleShot(0, this, [this]() {
+            if (!availability()->runNow(false))
+            {
+                _log(tr("Availability of the old posts: no post to check (history off, no NZB file, or all checked less than %1 day(s) ago)")
+                     .arg(_checkOldDays));
+                qApp->quit();
+            }
+        });
+        return true;
+    }
     if (parser.isSet("verify"))
         _verifyPosts = true;
     if (parser.isSet("allow_repost"))

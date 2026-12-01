@@ -24,7 +24,7 @@ Details of each version: [CHANGELOG.md](CHANGELOG.md).
 ## Version 1.6 - Verification and resume (in progress)
 
 - ~~**A post is finished when it is verified**~~ (done): check that the Articles are on the server (button, optional automatic), also **on a different server** from the one used for the upload, show the result in the history, and post again by itself what is missing
-- **Availability check** of the old NZB files, by itself and from time to time (warns when a post starts to disappear from the servers), and a **"Check an NZB" tool**: drop any NZB and see the percentage that is still available
+- ~~**Availability check** of the old NZB files, by itself and from time to time (warns when a post starts to disappear from the servers), and a **"Check an NZB" tool**: drop any NZB and see the percentage that is still available~~ (done)
 - A post that stops **continues from the last Article sent** instead of starting again
 - **Backup servers and priority**: if a server fails, the posts continue on another one by themselves (it extends the second round of Articles, which already tries another server)
 - **Speed test for each server** and **automatic tuning** of the number of connections and of the Article size, from the measures of the speed and the latency

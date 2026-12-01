@@ -18,6 +18,8 @@ Op de opdrachtregel controleert `--check` of de artikelen van een NZB nog beschi
 
 Klik in de **Geschiedenis** met de rechtermuisknop op een post en kies **Opnieuw controleren**: dezelfde controle, met de servers die zijn aangevinkt met **gebruiken om te controleren** (of de ingeschakelde servers); het resultaat komt in de kolom **Gecontroleerd**.
 
+Op de pagina **Geschiedenis** opent de knop **Een NZB controleren...** (of een NZB-bestand dat op de pagina wordt neergezet) een venster dat elke NZB controleert, van u of niet: hoeveel artikelen er nog zijn, bestand voor bestand. **Snelle controle** vraagt alleen naar 200 artikelen verspreid over de post: veel sneller, het percentage is dan een schatting.
+
 ## Geschiedenis
 
 De pagina **Geschiedenis** somt uw eerdere uploads op (datum, naam, grootte, snelheid, archief, wachtwoord, groepen). U kunt de geschiedenis uitzetten in de Instellingen. Het wachtwoord wordt in leesbare tekst opgeslagen.
@@ -29,6 +31,12 @@ De kolom **Gecontroleerd** toont het resultaat van de [controle](07-failed-artic
 ### Posts die al in de geschiedenis staan
 
 Voordat een post start, zoekt ngPost in de geschiedenis naar een geslaagde post met dezelfde NZB-naam en dezelfde totale grootte van de bestanden. In **Quick Post** vraagt een venster of u hem opnieuw wilt posten (**Toch posten** of **Annuleren**). In **Auto Posting** en op de opdrachtregel wordt de post overgeslagen en vermeldt een regel in het logboek dat. Om hem toch opnieuw te posten, gebruikt u de optie `--allow_repost` of zet u de waarschuwing uit bij **Instellingen**, categorie **Geschiedenis en wachtrij** (kaart Geschiedenis van de uploads). De controle vereist dat de geschiedenis aan staat en kijkt alleen naar de naam en de grootte: een hernoemde map wordt niet herkend.
+
+## Beschikbaarheid van de oude posts
+
+Zet in **Instellingen**, categorie **Geschiedenis en wachtrij**, kaart **Beschikbaarheid van de oude posts**, **Af en toe controleren of de oude posts nog op de servers staan** aan. Eén keer per uur, als er niets wordt gepost, controleert ngPost opnieuw tot 10 posts van de Geschiedenis die sinds 7 dagen (aanpasbaar) niet gecontroleerd zijn, met een steekproef van 200 artikelen per post (0: alle), met de servers die zijn aangevinkt met **gebruiken om te controleren** (anders de ingeschakelde servers). Het resultaat komt in de kolommen **Gecontroleerd** en **Laatste controle** van de Geschiedenis. Een post die begint te verdwijnen, of meer artikelen verliest, wordt in het log geschreven en gemeld als de meldingen van fouten aan staan. De controle stopt zodra er een post begint. **Nu controleren** controleert meteen alle posts van de Geschiedenis.
+
+Het werkt zolang het venster open is, of met gevolgde mappen (Docker). Op de opdrachtregel controleert `--check_old` één keer de posts die aan de beurt zijn en sluit dan af (voor een geplande taak).
 
 ## NFO-bestand
 

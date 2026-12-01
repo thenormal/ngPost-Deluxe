@@ -18,6 +18,8 @@ En la línea de comandos, `--check` verifica que los artículos de un NZB siguen
 
 En el **Historial**, haz clic derecho en una publicación y elige **Comprobar de nuevo**: la misma comprobación, con los servidores marcados **usar para verificar** (o los servidores activados); el resultado va a la columna **Verificado**.
 
+En la página **Historial**, el botón **Comprobar un NZB...** (o un archivo NZB soltado en la página) abre una ventana que comprueba cualquier NZB, tuyo o no: cuántos artículos siguen ahí, archivo por archivo. **Comprobación rápida** solo pregunta por 200 artículos repartidos por la publicación: mucho más rápido, el porcentaje es entonces una estimación.
+
 ## Historial
 
 La página **Historial** lista tus subidas pasadas (fecha, nombre, tamaño, velocidad, archivo comprimido, contraseña, grupos). Puedes desactivar el historial en Ajustes. La contraseña se guarda en texto claro.
@@ -29,6 +31,12 @@ La columna **Verificado** muestra el resultado de la [verificación](07-failed-a
 ### Publicaciones que ya están en el historial
 
 Antes de que empiece una publicación, ngPost busca en el historial una publicación correcta con el mismo nombre de NZB y el mismo tamaño total de los archivos. En **Publicación Rápida** una ventana pregunta si publicarla de nuevo (**Publicar igualmente** o **Cancelar**). En **Publicación Automática** y en la línea de comandos la publicación se omite y una línea del registro lo indica. Para publicarla de todos modos, usa la opción `--allow_repost` o desactiva el aviso en **Ajustes**, categoría **Historial y cola** (tarjeta Historial de las subidas). La comprobación necesita que el historial esté activado y solo mira el nombre y el tamaño: una carpeta renombrada no se reconoce.
+
+## Disponibilidad de las publicaciones antiguas
+
+En **Ajustes**, categoría **Historial y cola**, tarjeta **Disponibilidad de las publicaciones antiguas**, activa **Comprobar de vez en cuando que las publicaciones antiguas siguen en los servidores**. Una vez por hora, cuando no se publica nada, ngPost vuelve a comprobar hasta 10 publicaciones del Historial no comprobadas desde hace 7 días (se puede cambiar), con una muestra de 200 artículos cada una (0: todos), usando los servidores marcados **usar para verificar** (si no, los servidores activados). El resultado va a las columnas **Verificado** y **Última comprobación** del Historial. Una publicación que empieza a desaparecer, o pierde más artículos, se escribe en el registro y se notifica si las notificaciones de errores están activadas. La comprobación se detiene en cuanto empieza una publicación. **Comprobar ahora** comprueba enseguida todas las publicaciones del Historial.
+
+Funciona mientras la ventana está abierta, o con carpetas vigiladas (Docker). En la línea de comandos, `--check_old` comprueba una vez las publicaciones pendientes y sale (para una tarea programada).
 
 ## Archivo NFO
 

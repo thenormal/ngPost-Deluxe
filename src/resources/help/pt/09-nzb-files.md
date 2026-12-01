@@ -18,6 +18,8 @@ Na linha de comandos, `--check` verifica se os artigos de um NZB ainda estão di
 
 No **Histórico**, clique com o botão direito numa publicação e escolha **Verificar de novo**: a mesma verificação, com os servidores marcados **usar para verificar** (ou os servidores ativos); o resultado vai para a coluna **Verificado**.
 
+Na página **Histórico**, o botão **Verificar um NZB...** (ou um ficheiro NZB largado na página) abre uma janela que verifica qualquer NZB, seu ou não: quantos artigos ainda lá estão, ficheiro a ficheiro. **Verificação rápida** só pergunta por 200 artigos distribuídos pela publicação: muito mais rápido, a percentagem é então uma estimativa.
+
 ## Histórico
 
 A página **Histórico** lista os seus envios passados (data, nome, tamanho, velocidade, arquivo, palavra-passe, grupos). Pode desativar o histórico nas Definições. A palavra-passe é guardada em texto simples.
@@ -29,6 +31,12 @@ A coluna **Verificado** mostra o resultado da [verificação](07-failed-articles
 ### Publicações já presentes no histórico
 
 Antes de uma publicação começar, o ngPost procura no histórico uma publicação bem-sucedida com o mesmo nome de NZB e o mesmo tamanho total dos ficheiros. Na **Postagem Rápida** uma janela pergunta se a quer publicar de novo (**Postar mesmo assim** ou **Cancelar**). Na **Postagem Automática** e na linha de comandos a publicação é ignorada e uma linha no registo di-lo. Para a publicar mesmo assim, use a opção `--allow_repost` ou desative o aviso em **Definições**, categoria **Histórico e fila** (cartão Histórico dos envios). A verificação precisa de o histórico estar ativado e só olha para o nome e o tamanho: uma pasta renomeada não é reconhecida.
+
+## Disponibilidade das publicações antigas
+
+Em **Definições**, categoria **Histórico e fila**, cartão **Disponibilidade das publicações antigas**, ative **Verificar de vez em quando se as publicações antigas ainda estão nos servidores**. Uma vez por hora, quando nada está a ser publicado, o ngPost verifica de novo até 10 publicações do Histórico não verificadas há 7 dias (pode ser alterado), com uma amostra de 200 artigos cada (0: todos), com os servidores marcados **usar para verificar** (senão os servidores ativos). O resultado vai para as colunas **Verificado** e **Última verificação** do Histórico. Uma publicação que começa a desaparecer, ou perde mais artigos, é escrita no registo e notificada se as notificações de erros estiverem ativas. A verificação para assim que começa uma publicação. **Verificar agora** verifica logo todas as publicações do Histórico.
+
+Funciona enquanto a janela está aberta, ou com pastas vigiadas (Docker). Na linha de comandos, `--check_old` verifica uma vez as publicações pendentes e sai (para uma tarefa agendada).
 
 ## Ficheiro NFO
 

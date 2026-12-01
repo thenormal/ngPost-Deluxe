@@ -42,11 +42,18 @@ NzbCheck::~NzbCheck()
     _progressTimer.stop();
 }
 
-bool NzbCheck::readNzb(const QString &nzbPath, QStringList &msgIds, int &missingInNzb, QString &error, QStringList *problems)
+QString NzbCheck::NzbFile::name() const
+{
+    // yEnc subjects: [1/3] - "name.ext" yEnc (1/12)
+    static const QRegularExpression quoted("\"([^\"]+)\"");
+    QRegularExpressionMatch m = quoted.match(subject);
+    return m.hasMatch() ? m.captured(1) : subject;
+}
+
+bool NzbCheck::readNzbFiles(const QString &nzbPath, QList<NzbFile> &files, QString &error)
 {
     static const QRegularExpression yencSubject("^\\[\\d+/\\d+\\]\\s+.+\\(\\d+/(\\d+)\\)$");
-    msgIds.clear();
-    missingInNzb = 0;
+    files.clear();
     QFile file(nzbPath);
     if (!file.open(QIODevice::ReadOnly|QIODevice::Text))
     {
@@ -58,8 +65,9 @@ bool NzbCheck::readNzb(const QString &nzbPath, QStringList &msgIds, int &missing
     {
         if (xml.readNext() != QXmlStreamReader::StartElement || xml.name().compare(QLatin1String("file")) != 0)
             continue;
-        QString subject = xml.attributes().value("subject").toString();
-        QRegularExpressionMatch match = yencSubject.match(subject);
+        NzbFile f;
+        f.subject = xml.attributes().value("subject").toString();
+        QRegularExpressionMatch match = yencSubject.match(f.subject);
         int nbArticles = 0, nbExpected = match.hasMatch() ? match.captured(1).toInt() : 0;
         while (!xml.atEnd())
         {
@@ -71,20 +79,34 @@ bool NzbCheck::readNzb(const QString &nzbPath, QStringList &msgIds, int &missing
                 ++nbArticles;
                 QString id = xml.readElementText().trimmed();
                 if (!id.isEmpty())
-                    msgIds << id;
+                    f.msgIds << id;
             }
         }
         if (nbArticles < nbExpected)
-        {
-            missingInNzb += nbExpected - nbArticles;
-            if (problems)
-                *problems << tr("%1 missing Article(s) in the nzb for '%2'").arg(nbExpected - nbArticles).arg(subject);
-        }
+            f.missingInNzb = nbExpected - nbArticles;
+        files << f;
     }
     if (xml.hasError())
     {
         error = tr("The nzb file can't be read: %1 (line %2)").arg(xml.errorString()).arg(xml.lineNumber());
         return false;
+    }
+    return true;
+}
+
+bool NzbCheck::readNzb(const QString &nzbPath, QStringList &msgIds, int &missingInNzb, QString &error, QStringList *problems)
+{
+    msgIds.clear();
+    missingInNzb = 0;
+    QList<NzbFile> files;
+    if (!readNzbFiles(nzbPath, files, error))
+        return false;
+    for (const NzbFile &f : files)
+    {
+        msgIds += f.msgIds;
+        missingInNzb += f.missingInNzb;
+        if (f.missingInNzb && problems)
+            *problems << tr("%1 missing Article(s) in the nzb for '%2'").arg(f.missingInNzb).arg(f.subject);
     }
     return true;
 }

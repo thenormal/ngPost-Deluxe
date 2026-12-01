@@ -1271,6 +1271,18 @@ Each finished post will appear here.</source>
         <source>%1 more Article(s) could not be checked.</source>
         <translation>另有 %1 篇文章无法检查。</translation>
     </message>
+    <message>
+        <source>Check an NZB...</source>
+        <translation>检查 NZB...</translation>
+    </message>
+    <message>
+        <source>Last check</source>
+        <translation>上次检查</translation>
+    </message>
+    <message>
+        <source>See how much of any NZB is still on the servers (you can also drop an NZB file on this page)</source>
+        <translation>查看任意 NZB 还有多少在服务器上（也可以把 NZB 文件拖到此页面）</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>
@@ -2347,6 +2359,58 @@ Decide later: they stay in the queue and will be offered again at the next start
     <message>
         <source>The servers marked &quot;use to verify&quot; in Servers are asked: a server of another provider shows that the post has really spread (it can be disabled, to be used only to verify). If none is marked, the servers of the post are asked. The files are deleted or moved only after the verification.</source>
         <translation>将询问在“服务器”中勾选了“用于验证”的服务器：其他提供商的服务器可以证明发布确实已传播（它可以处于禁用状态，仅用于验证）。如果没有勾选任何服务器，则询问本次发布的服务器。文件只在验证之后才会被删除或移动。</translation>
+    </message>
+    <message>
+        <source>%1 checked (%2 with missing Articles so far)</source>
+        <translation>已检查 %1（目前有 %2 个缺失文章）</translation>
+    </message>
+    <message>
+        <source>A sample spread over the whole post is enough to see that it starts to disappear, and is much lighter for the server.</source>
+        <translation>分布在整个发布中的样本足以看出它是否开始消失，而且对服务器的负担小得多。</translation>
+    </message>
+    <message>
+        <source>Articles asked for each post (0: all):</source>
+        <translation>每个发布查询的文章数（0：全部）：</translation>
+    </message>
+    <message>
+        <source>Availability of the old posts</source>
+        <translation>旧发布的可用性</translation>
+    </message>
+    <message>
+        <source>Check again from time to time that the old posts are still on the servers</source>
+        <translation>不时检查旧发布是否仍在服务器上</translation>
+    </message>
+    <message>
+        <source>Check each post again after (days):</source>
+        <translation>每个发布再次检查的间隔（天）：</translation>
+    </message>
+    <message>
+        <source>Check now</source>
+        <translation>立即检查</translation>
+    </message>
+    <message>
+        <source>Checking %1 post(s)...</source>
+        <translation>正在检查 %1 个发布...</translation>
+    </message>
+    <message>
+        <source>Last check: %1 post(s), %2 with missing Articles (see the History)</source>
+        <translation>上次检查：%1 个发布，其中 %2 个缺失文章（见历史记录）</translation>
+    </message>
+    <message>
+        <source>No post to check: the History has no NZB file that still exists.</source>
+        <translation>没有可检查的发布：历史记录中没有仍然存在的 NZB 文件。</translation>
+    </message>
+    <message>
+        <source>Not now: a post is being uploaded.</source>
+        <translation>现在不行：有发布正在上传。</translation>
+    </message>
+    <message>
+        <source>Once an hour, when nothing is being posted, up to %1 posts of the History are checked with the servers marked &quot;use to verify&quot; (else the enabled servers). The result goes in the History; a post that starts to disappear is notified (Notifications, &quot;post has errors&quot;). It stops when a post starts.</source>
+        <translation>每小时一次，在没有发布进行时，用勾选了“用于验证”的服务器（否则为已启用的服务器）检查历史记录中最多 %1 个发布。结果写入历史记录；开始消失的发布会被通知（通知，“发布有错误”）。有发布开始时会停止。</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
     </message>
 </context>
 <context>
@@ -4154,6 +4218,38 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
     <message>
         <source>verified</source>
         <translation>已验证</translation>
+    </message>
+    <message>
+        <source>check again that the old posts of the history are still on the servers (the ones not checked for check_old_days days, check_old_sample Articles each), then exit; the exit code is the number of posts with missing Articles</source>
+        <translation>再次检查历史记录中的旧发布是否仍在服务器上（超过 check_old_days 天未检查的发布，每个检查 check_old_sample 篇文章），然后退出；退出码为缺失文章的发布数量</translation>
+    </message>
+    <message>
+        <source>check_old_days must be a number of days between 0 and 365</source>
+        <translation>check_old_days 必须是 0 到 365 之间的天数</translation>
+    </message>
+    <message>
+        <source>check_old_sample must be a number of Articles (0: all)</source>
+        <translation>check_old_sample 必须是文章数量（0：全部）</translation>
+    </message>
+    <message>
+        <source>## Availability of the old posts: check again from time to time that the posts of the history are still there</source>
+        <translation>## 旧发布的可用性：不时检查历史记录中的发布是否仍然存在</translation>
+    </message>
+    <message>
+        <source>## (ON or OFF; with the window or watched folders, when nothing is posted; --check_old for one check).</source>
+        <translation>## （ON 或 OFF；在有窗口或监视文件夹时、没有发布进行时运行；--check_old 只检查一次）。</translation>
+    </message>
+    <message>
+        <source>## A post is checked again after check_old_days days, with check_old_sample Articles (0: all of them)</source>
+        <translation>## 每个发布在 check_old_days 天后再次检查，检查 check_old_sample 篇文章（0：全部）</translation>
+    </message>
+    <message>
+        <source>last check</source>
+        <translation>上次检查</translation>
+    </message>
+    <message>
+        <source>Availability of the old posts: no post to check (history off, no NZB file, or all checked less than %1 day(s) ago)</source>
+        <translation>旧发布的可用性：没有需要检查的发布（历史记录关闭、没有 NZB 文件，或全部在 %1 天内检查过）</translation>
     </message>
 </context>
 <context>
@@ -7313,6 +7409,144 @@ Example: {name} [{date}]. Empty: the name of the file or folder.</source>
     <message>
         <source>%1 Article(s) not found yet: new check in %2 s (try %3 of %4)</source>
         <translation>尚有 %1 篇文章未找到：%2 秒后重新检查（第 %3 次，共 %4 次）</translation>
+    </message>
+</context>
+<context>
+    <name>AvailabilityMonitor</name>
+    <message>
+        <source>%1: %2 of %3 Articles checked are missing</source>
+        <translation>%1：检查的 %3 篇文章中缺失 %2 篇</translation>
+    </message>
+    <message>
+        <source>Availability of %1</source>
+        <translation>%1 的可用性</translation>
+    </message>
+    <message>
+        <source>Availability of %1: %2 Article(s) on %3 could not be checked</source>
+        <translation>%1 的可用性：%3 篇文章中有 %2 篇无法检查</translation>
+    </message>
+    <message>
+        <source>Availability of %1: %2</source>
+        <translation>%1 的可用性：%2</translation>
+    </message>
+    <message>
+        <source>Availability of %1: the %2 Articles checked are on the server</source>
+        <translation>%1 的可用性：检查的 %2 篇文章都在服务器上</translation>
+    </message>
+    <message>
+        <source>Availability of the old posts: %1 post(s) checked, %2 with missing Articles</source>
+        <translation>旧发布的可用性：已检查 %1 个发布，其中 %2 个缺失文章</translation>
+    </message>
+    <message>
+        <source>Availability of the old posts: %1 post(s) to check</source>
+        <translation>旧发布的可用性：有 %1 个发布需要检查</translation>
+    </message>
+    <message>
+        <source>Availability of the old posts: no server to ask</source>
+        <translation>旧发布的可用性：没有可询问的服务器</translation>
+    </message>
+    <message>
+        <source>Availability of the old posts: stopped, a post starts</source>
+        <translation>旧发布的可用性：已停止，有发布开始</translation>
+    </message>
+    <message>
+        <source>Posts disappearing from the servers</source>
+        <translation>正在从服务器消失的发布</translation>
+    </message>
+    <message>
+        <source>the NZB has no Article</source>
+        <translation>该 NZB 不含任何文章</translation>
+    </message>
+</context>
+<context>
+    <name>NzbCheckDialog</name>
+    <message>
+        <source>%1 Article(s) are not even listed in the NZB.</source>
+        <translation>有 %1 篇文章甚至没有列在 NZB 中。</translation>
+    </message>
+    <message>
+        <source>%1 Article(s) could not be checked.</source>
+        <translation>%1 篇文章无法检查。</translation>
+    </message>
+    <message>
+        <source>%1 available: %2 of %3 Articles checked are missing</source>
+        <translation>可用 %1：检查的 %3 篇文章中缺失 %2 篇</translation>
+    </message>
+    <message>
+        <source>%1 file(s), %2 Articles</source>
+        <translation>%1 个文件，%2 篇文章</translation>
+    </message>
+    <message>
+        <source>Articles</source>
+        <translation>文章</translation>
+    </message>
+    <message>
+        <source>Asking %1 for %2 Articles...</source>
+        <translation>正在向 %1 查询 %2 篇文章...</translation>
+    </message>
+    <message>
+        <source>Available</source>
+        <translation>可用</translation>
+    </message>
+    <message>
+        <source>Check an NZB</source>
+        <translation>检查 NZB</translation>
+    </message>
+    <message>
+        <source>Check stopped: %1 Article(s) not checked.</source>
+        <translation>检查已停止：%1 篇文章未检查。</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>检查</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>已检查</translation>
+    </message>
+    <message>
+        <source>Choose an NZB file, or drop it on this window.</source>
+        <translation>选择一个 NZB 文件，或将其拖到此窗口。</translation>
+    </message>
+    <message>
+        <source>Choose...</source>
+        <translation>选择...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation>文件</translation>
+    </message>
+    <message>
+        <source>Missing</source>
+        <translation>缺失</translation>
+    </message>
+    <message>
+        <source>Much faster for big posts; the percentage is then an estimate.</source>
+        <translation>对大型发布快得多；此时百分比为估计值。</translation>
+    </message>
+    <message>
+        <source>NZB files (*.nzb)</source>
+        <translation>NZB 文件 (*.nzb)</translation>
+    </message>
+    <message>
+        <source>Quick check: a sample of the Articles, the percentage is an estimate.</source>
+        <translation>快速检查：仅检查部分文章，百分比为估计值。</translation>
+    </message>
+    <message>
+        <source>Quick check: only %1 Articles spread over the whole post</source>
+        <translation>快速检查：只检查分布在整个发布中的 %1 篇文章</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>There is no server to ask: add one in Servers.</source>
+        <translation>没有可询问的服务器：请在“服务器”中添加一个。</translation>
     </message>
 </context>
 </TS>

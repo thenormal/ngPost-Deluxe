@@ -95,6 +95,8 @@ public:
 
     //! a post has ended; allDone: no other post is waiting
     void jobEnded(const Result &result, bool allDone);
+    //! a warning that is not the end of a post (old posts that disappear): sent if the errors are notified
+    void sendAlert(const QString &title, const QString &text);
     //! sends a test message to every channel configured, returns what was done
     QString sendTest(const QString &appName);
     //! number of messages being sent

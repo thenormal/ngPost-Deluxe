@@ -18,6 +18,8 @@ In der Kommandozeile prüft `--check`, ob die Artikel einer NZB noch auf dem Ser
 
 Im **Verlauf** mit der rechten Maustaste auf einen Post klicken und **Erneut prüfen** wählen: dieselbe Prüfung, mit den Servern, die mit **zum Prüfen verwenden** markiert sind (oder den aktivierten Servern); das Ergebnis kommt in die Spalte **Geprüft**.
 
+Auf der Seite **Verlauf** öffnet die Schaltfläche **Eine NZB prüfen...** (oder eine auf die Seite gezogene NZB-Datei) ein Fenster, das jede NZB prüft, ob Ihre oder nicht: wie viele Artikel noch da sind, Datei für Datei. **Schnelle Prüfung** fragt nur 200 über den Post verteilte Artikel: viel schneller, der Prozentsatz ist dann eine Schätzung.
+
 ## Verlauf
 
 Die Seite **Verlauf** listet Ihre früheren Uploads auf (Datum, Name, Größe, Geschwindigkeit, Archiv, Passwort, Gruppen). Sie können den Verlauf in den Einstellungen abschalten. Das Passwort wird im Klartext gespeichert.
@@ -29,6 +31,12 @@ Die Spalte **Geprüft** zeigt das Ergebnis der [Prüfung](07-failed-articles.md)
 ### Posts, die schon im Verlauf stehen
 
 Bevor ein Post startet, sucht ngPost im Verlauf nach einem erfolgreichen Post mit demselben NZB-Namen und derselben Gesamtgröße der Dateien. In **Quick Post** fragt ein Fenster, ob er erneut gepostet werden soll (**Trotzdem posten** oder **Abbrechen**). In **Auto Posting** und in der Kommandozeile wird der Post übersprungen und eine Zeile im Protokoll sagt das. Um ihn dennoch erneut zu posten, verwenden Sie die Option `--allow_repost` oder schalten Sie die Warnung unter **Einstellungen**, Kategorie **Verlauf und Warteschlange** (Karte Verlauf der Uploads) ab. Die Prüfung setzt voraus, dass der Verlauf aktiv ist, und sie betrachtet nur Name und Größe: Ein umbenannter Ordner wird nicht erkannt.
+
+## Verfügbarkeit der alten Posts
+
+Schalten Sie in **Einstellungen**, Kategorie **Verlauf und Warteschlange**, Karte **Verfügbarkeit der alten Posts**, **Von Zeit zu Zeit prüfen, ob die alten Posts noch auf den Servern sind** ein. Einmal pro Stunde, wenn nichts gepostet wird, prüft ngPost bis zu 10 Posts des Verlaufs, die seit 7 Tagen (änderbar) nicht geprüft wurden, mit einer Stichprobe von je 200 Artikeln (0: alle), mit den Servern, die mit **zum Prüfen verwenden** markiert sind (sonst den aktivierten Servern). Das Ergebnis kommt in die Spalten **Geprüft** und **Letzte Prüfung** des Verlaufs. Ein Post, der zu verschwinden beginnt oder weitere Artikel verliert, wird ins Log geschrieben und gemeldet, wenn die Benachrichtigungen bei Fehlern an sind. Die Prüfung stoppt, sobald ein Post beginnt. **Jetzt prüfen** prüft sofort alle Posts des Verlaufs.
+
+Das funktioniert, solange das Fenster offen ist, oder mit überwachten Ordnern (Docker). In der Kommandozeile prüft `--check_old` die fälligen Posts einmal und beendet sich (für eine geplante Aufgabe).
 
 ## NFO-Datei
 

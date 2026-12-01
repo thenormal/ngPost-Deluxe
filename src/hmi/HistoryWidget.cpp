@@ -52,6 +52,10 @@
 #include <QEventLoop>
 #include "ArticleChecker.h"
 #include "NzbCheck.h"
+#include "NzbCheckDialog.h"
+#include <QMimeData>
+#include <QDragEnterEvent>
+#include <QDropEvent>
 #include "utils/NfoWriter.h"
 #include <algorithm>
 
@@ -143,12 +147,14 @@ HistoryWidget::HistoryWidget(NgPost *ngPost, QWidget *parent) :
     _passButton->setIcon(QIcon(":/icons/eye.png"));
     _exportButton = new QPushButton(this);
     _openButton   = new QPushButton(this);
+    _checkNzbButton = new QPushButton(this);
     bar->addWidget(_search, 1);
     bar->addWidget(_period);
     bar->addStretch();
     bar->addWidget(_passButton);
     bar->addWidget(_exportButton);
     bar->addWidget(_openButton);
+    bar->addWidget(_checkNzbButton);
     listLayout->addLayout(bar);
     listLayout->addSpacing(6);
 
@@ -198,6 +204,8 @@ HistoryWidget::HistoryWidget(NgPost *ngPost, QWidget *parent) :
     connect(_passButton,   &QAbstractButton::toggled, this, &HistoryWidget::onShowPasswords);
     connect(_exportButton, &QAbstractButton::clicked, this, &HistoryWidget::onExport);
     connect(_openButton,   &QAbstractButton::clicked, this, &HistoryWidget::onOpenFile);
+    connect(_checkNzbButton, &QAbstractButton::clicked, this, [this]() { onCheckNzb(); });
+    setAcceptDrops(true); // an NZB dropped on the page is checked
     connect(_table, &QWidget::customContextMenuRequested, this, &HistoryWidget::onContextMenu);
     connect(_table, &QTableWidget::cellDoubleClicked, this, [this](int row, int col){
         if (col == COL_PASS)
@@ -228,7 +236,9 @@ void HistoryWidget::retranslate()
     _exportButton->setToolTip(tr("Save the uploads shown in the list in a CSV file"));
     _openButton->setText(tr("Open the file"));
     _openButton->setToolTip(tr("Open the history file with the default program (Excel...)"));
-    _table->setHorizontalHeaderLabels({tr("Date"), tr("Name"), tr("Size"), tr("Speed"), tr("Status"), tr("Verified"), tr("Files"),
+    _checkNzbButton->setText(tr("Check an NZB..."));
+    _checkNzbButton->setToolTip(tr("See how much of any NZB is still on the servers (you can also drop an NZB file on this page)"));
+    _table->setHorizontalHeaderLabels({tr("Date"), tr("Name"), tr("Size"), tr("Speed"), tr("Status"), tr("Verified"), tr("Last check"), tr("Files"),
                                        tr("Duration"), tr("Archive"), tr("Password"), tr("Groups"), tr("Poster")});
     _table->setToolTip(tr("Right click for more actions, double click on a password to copy it"));
     reload();
@@ -329,6 +339,7 @@ void HistoryWidget::reload()
             e.exactBytes = f.value(16).trimmed();
             e.source     = NgPost::decodeHistoryPaths(f.value(17));
             e.verified   = f.value(18).trimmed();
+            e.lastCheck  = QDateTime::fromString(f.value(19).trimmed(), "yyyy/MM/dd hh:mm:ss");
             bool exactOk = false;
             const double exact = e.exactBytes.toDouble(&exactOk);
             if (exactOk && exact > 0)
@@ -418,6 +429,8 @@ void HistoryWidget::_fillTable()
         else if (e.verified.startsWith("NOT CHECKED"))
             verifiedItem->setForeground(dark ? QColor("#fce100") : QColor("#9d5d00"));
         _table->setItem(row, COL_VERIFIED, verifiedItem);
+        _table->setItem(row, COL_LAST_CHECK, new SortItem(e.lastCheck.isValid() ? e.lastCheck.toString("yyyy-MM-dd  hh:mm") : QString("-"),
+                                                          e.lastCheck));
 
         _table->setItem(row, COL_FILES, new SortItem(e.nbFiles >= 0 ? QString::number(e.nbFiles) : QString("-"), e.nbFiles));
         _table->setItem(row, COL_DURATION, new SortItem(e.duration.isEmpty() ? QString("-") : e.duration, e.durationSec));
@@ -434,6 +447,9 @@ void HistoryWidget::_fillTable()
 
     _table->setSortingEnabled(true);
     _table->sortByColumn(sortColumn, order);
+    // their content changes after the checks: they follow it
+    _table->resizeColumnToContents(COL_VERIFIED);
+    _table->resizeColumnToContents(COL_LAST_CHECK);
 
     static bool firstFill = true;
     if (firstFill && !visible.isEmpty())
@@ -724,12 +740,39 @@ void HistoryWidget::_checkAgain(const Entry &entry)
 
     // a check stopped by the user doesn't change the history
     if (!res.aborted)
-        _ngPost->setHistoryVerified(nzb, entry.date.toString("yyyy/MM/dd hh:mm:ss"), [verified](const QString &) { return verified; });
+        _ngPost->setHistoryCheck(nzb, entry.date.toString("yyyy/MM/dd hh:mm:ss"), verified,
+                                 QDateTime::currentDateTime().toString("yyyy/MM/dd hh:mm:ss"));
     if (nbMissing)
         QMessageBox::warning(this, tr("Check again"), text);
     else
         QMessageBox::information(this, tr("Check again"), text);
     reload();
+}
+
+void HistoryWidget::onCheckNzb(const QString &path)
+{
+    NzbCheckDialog *dlg = new NzbCheckDialog(_ngPost, this);
+    dlg->setAttribute(Qt::WA_DeleteOnClose);
+    dlg->show();
+    if (!path.isEmpty())
+        dlg->setNzb(path);
+}
+
+void HistoryWidget::dragEnterEvent(QDragEnterEvent *e)
+{
+    for (const QUrl &url : e->mimeData()->urls())
+        if (url.isLocalFile() && url.toLocalFile().endsWith(".nzb", Qt::CaseInsensitive))
+        {
+            e->acceptProposedAction();
+            return;
+        }
+}
+
+void HistoryWidget::dropEvent(QDropEvent *e)
+{
+    for (const QUrl &url : e->mimeData()->urls())
+        if (url.isLocalFile() && url.toLocalFile().endsWith(".nzb", Qt::CaseInsensitive))
+            onCheckNzb(url.toLocalFile());
 }
 
 void HistoryWidget::onExport()
@@ -759,7 +802,8 @@ void HistoryWidget::onExport()
                << sep << (e->nbFiles >= 0 ? QString::number(e->nbFiles) : QString()) << sep << e->duration
                << sep << e->nzbPath << sep << e->inputSize
                << sep << e->servers << sep << e->options << sep << e->kind << sep << e->exactBytes
-               << sep << NgPost::encodeHistoryPaths(e->source, sep) << sep << e->verified << "\n";
+               << sep << NgPost::encodeHistoryPaths(e->source, sep) << sep << e->verified
+               << sep << (e->lastCheck.isValid() ? e->lastCheck.toString("yyyy/MM/dd hh:mm:ss") : QString()) << "\n";
     }
     stream.flush();
     if (!file.commit())

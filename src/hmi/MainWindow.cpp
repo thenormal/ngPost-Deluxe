@@ -46,6 +46,7 @@
 #include <QPlainTextEdit>
 #include <QSystemTrayIcon>
 #include <QSpinBox>
+#include "AvailabilityMonitor.h"
 #include <QComboBox>
 #include <QFileDialog>
 #include <QStorageInfo>
@@ -240,6 +241,43 @@ void MainWindow::init(NgPost *ngPost)
         _ngPost->_verifyTries = nb;
         scheduleAutoSave();
     });
+    _checkOldCB->setChecked(_ngPost->_checkOld);
+    _checkOldDaysSB->setValue(qMax(1, _ngPost->_checkOldDays));
+    _checkOldSampleSB->setValue(_ngPost->_checkOldSample);
+    connect(_checkOldCB, &QAbstractButton::toggled, this, [this](bool checked) {
+        _ngPost->_checkOld = checked;
+        _ngPost->updateAvailabilityMonitor();
+        scheduleAutoSave();
+    });
+    connect(_checkOldDaysSB, QOverload<int>::of(&QSpinBox::valueChanged), this, [this](int days) {
+        _ngPost->_checkOldDays = days;
+        scheduleAutoSave();
+    });
+    connect(_checkOldSampleSB, QOverload<int>::of(&QSpinBox::valueChanged), this, [this](int nb) {
+        _ngPost->_checkOldSample = nb;
+        scheduleAutoSave();
+    });
+    {
+        AvailabilityMonitor *mon = _ngPost->availability();
+        connect(_checkOldNowButton, &QPushButton::clicked, this, [this, mon]() {
+            if (mon->isRunning())
+                mon->abort();
+            else if (!mon->runNow(true)) // every post of the History, even the ones checked recently
+                _checkOldStatus->setText(_ngPost->isPosting() ? tr("Not now: a post is being uploaded.")
+                                                              : tr("No post to check: the History has no NZB file that still exists."));
+        });
+        connect(mon, &AvailabilityMonitor::passStarted, this, [this](int nb) {
+            _checkOldNowButton->setText(tr("Stop"));
+            _checkOldStatus->setText(tr("Checking %1 post(s)...").arg(nb));
+        });
+        connect(mon, &AvailabilityMonitor::postChecked, this, [this, mon](const QString &name, const QString &) {
+            _checkOldStatus->setText(tr("%1 checked (%2 with missing Articles so far)").arg(name).arg(mon->nbWithMissing()));
+        });
+        connect(mon, &AvailabilityMonitor::passFinished, this, [this](int nb, int nbMissing) {
+            _checkOldNowButton->setText(tr("Check now"));
+            _checkOldStatus->setText(tr("Last check: %1 post(s), %2 with missing Articles (see the History)").arg(nb).arg(nbMissing));
+        });
+    }
     _duplicatesCB->setChecked(_ngPost->_checkDuplicates);
     connect(_duplicatesCB,      &QAbstractButton::toggled, this, [this](bool checked){ _ngPost->_checkDuplicates = checked; });
     _limitSpeedCB->setChecked(_ngPost->_limitSpeed);
@@ -1881,6 +1919,42 @@ QWidget *MainWindow::_buildSettingsPage()
     g->setColumnStretch(1, 1);
     put(CAT_HISTORY, history);
 
+    // availability of the old posts
+    QFrame *avail = _card("availability", g);
+    _checkOldCB = new QCheckBox(avail);
+    _checkOldCB->setObjectName("checkOldCB");
+    _checkOldDaysLbl = new QLabel(avail);
+    _checkOldDaysSB  = new QSpinBox(avail);
+    _checkOldDaysSB->setObjectName("checkOldDaysSB");
+    _checkOldDaysSB->setRange(1, 365);
+    _checkOldDaysSB->setMinimumWidth(80);
+    _checkOldSampleLbl = new QLabel(avail);
+    _checkOldSampleSB  = new QSpinBox(avail);
+    _checkOldSampleSB->setObjectName("checkOldSampleSB");
+    _checkOldSampleSB->setRange(0, 100000);
+    _checkOldSampleSB->setSingleStep(50);
+    _checkOldSampleSB->setMinimumWidth(80);
+    _checkOldNowButton = new QPushButton(avail);
+    _checkOldNowButton->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+    _checkOldStatus = newLabel("hint", avail);
+    _checkOldStatus->setWordWrap(true);
+    _checkOldHint = newLabel("hint", avail);
+    _checkOldHint->setWordWrap(true);
+    g->addWidget(_checkOldCB, 0, 0, 1, 3);
+    g->addWidget(_checkOldDaysLbl, 1, 0);
+    g->addWidget(_checkOldDaysSB, 1, 1);
+    g->addWidget(_checkOldSampleLbl, 2, 0);
+    g->addWidget(_checkOldSampleSB, 2, 1);
+    g->addWidget(_checkOldHint, 3, 0, 1, 3);
+    {
+        QHBoxLayout *row = new QHBoxLayout;
+        row->addWidget(_checkOldNowButton);
+        row->addWidget(_checkOldStatus, 1);
+        g->addLayout(row, 4, 0, 1, 3);
+    }
+    g->setColumnStretch(2, 1);
+    put(CAT_HISTORY, avail);
+
 
     // notifications
     QFrame *notif = _card("notify", g);
@@ -2074,6 +2148,16 @@ void MainWindow::_retranslateShell()
     _cardTitles["nzb"]->setText(tr("NZB files"));
     _cardTitles["privacy"]->setText(tr("Privacy"));
     _cardTitles["verify"]->setText(tr("Verification of the posts"));
+    _cardTitles["availability"]->setText(tr("Availability of the old posts"));
+    _checkOldCB->setText(tr("Check again from time to time that the old posts are still on the servers"));
+    _checkOldDaysLbl->setText(tr("Check each post again after (days):"));
+    _checkOldSampleLbl->setText(tr("Articles asked for each post (0: all):"));
+    _checkOldSampleSB->setToolTip(tr("A sample spread over the whole post is enough to see that it starts to disappear, and is much lighter for the server."));
+    _checkOldHint->setText(tr("Once an hour, when nothing is being posted, up to %1 posts of the History are checked with the servers marked \"use to verify\" "
+                              "(else the enabled servers). The result goes in the History; a post that starts to disappear is notified "
+                              "(Notifications, \"post has errors\"). It stops when a post starts.").arg(AvailabilityMonitor::MAX_POSTS_PER_PASS));
+    if (!_ngPost->availability()->isRunning())
+        _checkOldNowButton->setText(tr("Check now"));
     _verifyCB->setText(tr("Verify each post: check that its Articles are on the server"));
     _verifyCB->setToolTip(tr("Once the upload is finished, the server is asked for every Article (it is quick: nothing is downloaded)."));
     _verifyWaitLbl->setText(tr("Wait before checking (seconds):"));

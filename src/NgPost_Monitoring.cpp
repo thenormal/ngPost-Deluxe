@@ -81,6 +81,7 @@ void NgPost::_startMonitoring(const QString &folderPath)
     _folderMonitor->moveToThread(_monitorThread);
     connect(_folderMonitor, &FoldersMonitorForNewFiles::newFileToProcess, this, &NgPost::onNewFileToProcess, Qt::QueuedConnection);
     _monitorThread->start();
+    updateAvailabilityMonitor(); // a program that stays open: the old posts can be checked from time to time
 }
 
 void NgPost::_stopMonitoring()
