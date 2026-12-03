@@ -31,17 +31,32 @@ Details of each version: [CHANGELOG.md](CHANGELOG.md).
 - ~~**Actions from the history**: post again, write the NFO file again, check again~~ (done, in the right-click menu; the history now also keeps the original files of each post, so posts made before 1.6 can't post again nor write the NFO file again)
 - ~~**History colors follow the theme**~~ (done): when the theme is changed while the History is open, the column Status keeps the colors of the old theme (light green on the light theme, hard to read) until the program is restarted; the colors should change at once
 
-## Version 1.7 - Web panel and automation (not started)
+## Version 1.7 - Search and NZB (not started)
+
+- **Search on Usenet with indexers**: a page "Search" in the side bar, to find what other people posted and prepare the NZB file ready to download. It uses the **Newznab API**, the standard that Sonarr, Radarr and SABnzbd also use, so any indexer that supports it works; you need your own account (API key) on at least one indexer. ngPost only searches and prepares the NZB: it does not download (the NZB is sent to SABnzbd or NZBGet, or saved). In three steps, one pull request each:
+  1. **Base**: settings of the indexers (name, address, API key, connection test), search by text and category, table of the results, **save the NZB**
+  2. **Filters and comfort**: size, age, newsgroup and number of files; search on all the indexers together (results merged, duplicates removed, sortable); the number of requests left for the day is shown; **availability check before the download** with the servers of the program
+  3. **After the search** (decided after step 2): send the NZB to SABnzbd or NZBGet, saved searches with a notice when something new appears, history of the searches
+- **NZB tools**: see the content of an NZB, merge, split, remove duplicate files, change the title and the password in the metadata
+- **After the post**: send the NZB to a folder, to an address (URL) or to SABnzbd / NZBGet (the same code is used by the Search page)
+- **Search of newsgroups on the server**: type a part of a name and the program asks the server only for the groups that match (no download of the whole list; if the provider does not support it, the program says so)
+
+## Version 1.8 - Automation and web panel (not started)
 
 - **Web panel for Docker and NAS**: queue, progress, history and pause from a browser (access with password, local network only by default), with a **REST API, a health check and metrics** (for Grafana, Uptime Kuma and similar)
-- **VPN guard**: pause the posts when the VPN connection drops (the real kill-switch stays in the firewall or in the VPN application)
+- **VPN guard** and **SOCKS5 proxy in the Settings** (it exists today only in the configuration file and on the command line): a test button, and if the proxy or the VPN drops the posts stop instead of connecting directly (the real kill-switch stays in the firewall or in the VPN application)
 - **Schedule**: post only at some hours or days, with a speed limit by **time slots** (for example full speed at night, limited during the day) and a limit for each server or each post
+- **Pause by itself** when the computer runs on battery or when chosen programs are running (games, video calls), and start again after
 - **Rules for each folder** in Auto Posting: another profile or newsgroups for each folder or extension, wait until the file is complete
-- **Search of newsgroups on the server**: type a part of a name and the program asks the server only for the groups that match (no download of the whole list; if the provider does not support it, the program says so)
-- **After the post**: send the NZB to a folder, to an address (URL) or to SABnzbd / NZBGet
+- **Command before the post** (next to NZB_POST_CMD, which runs after) and **JSON output** on the command line, for scripts and Docker
 - **Temporary files in RAM**: easier on Windows, and chosen automatically when there is room
 
-## Version 1.8 - Safety and reach (not started)
+## Version 1.9 - Self-repairing posts (not started)
+
+- **Posts that repair themselves**: when the availability check finds missing Articles and the files are still there, the program posts them again and fixes the NZB; if they are not, it warns. An archive with a random password and the par2 files can't be rebuilt identical from the original files, so this needs a choice first: **keeping the packed files** for some time (an option, with the disk space shown)
+- **"Already posted?" by content**: a fingerprint of the files in the history, to find also the files that were renamed
+
+## Version 2.0 - Safety and reach (not started)
 
 - **History with encrypted passwords** (from a main password) and the passwords of the servers in the credential store of the system, instead of clear text in the files
 - **More checks before posting**: free disk space, test of the archive, and a "simulate" that shows archive, parts and time
@@ -49,11 +64,14 @@ Details of each version: [CHANGELOG.md](CHANGELOG.md).
 - **More languages**, with a simple way for the community to translate
 - **Contextual help and search** in the Help section (it works in every language)
 - **Digitally signed Windows installer** (Windows would stop warning about an unknown program)
+- **macOS version** (Qt supports it and GitHub can build it); it needs someone with a Mac to test it, otherwise it is dropped
+- **AppImage for Linux** (one file that starts on almost every distribution) and **winget and Scoop** for Windows (install with one command)
 
-## Version 1.9 - Update from inside the program (not started)
+## Version 2.1 - Update and remote control (not started)
 
-- **Update from inside the program**: the check for a new version exists since 1.3; this would download the new version, check its checksum and ask before anything is installed. After the signed installer of 1.8
+- **Update from inside the program**: the check for a new version exists since 1.3; this would download the new version, check its checksum and ask before anything is installed. After the signed installer of 2.0
+- **The graphical program controls another ngPost** (on a NAS or in Docker) through the API of 1.8: the same windows for the posts that run somewhere else
 
-## Version 2.0 - Qt 6 (not started)
+## Version 2.2 - Qt 6 (not started)
 
 - **Move to Qt 6**, a version of its own because it changes the base of the program (it would also allow a newer OpenSSL on Windows). To decide when the time comes: Qt 6 may not support Windows 32 bit and older Windows versions, and for now the 32 bit version stays
