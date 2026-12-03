@@ -29,6 +29,7 @@ Details of each version: [CHANGELOG.md](CHANGELOG.md).
 - ~~**Backup servers and priority**: if a server fails, the posts continue on another one by themselves (it extends the second round of Articles, which already tries another server)~~ (done)
 - ~~**Speed test for each server** and **automatic tuning** of the number of connections and of the Article size, from the measures of the speed and the latency~~ (done: the advice of the speed test is applied with one click)
 - ~~**Actions from the history**: post again, write the NFO file again, check again~~ (done, in the right-click menu; the history now also keeps the original files of each post, so posts made before 1.6 can't post again nor write the NFO file again)
+- ~~**Faster yEnc encoding**~~ (done): the yEnc encoding and the CRC32 of the Articles use the fastest instructions of the CPU (rapidyenc, the library of Nyuu): 13 to 27 times faster on one core, much less CPU while posting
 - ~~**History colors follow the theme**~~ (done): when the theme is changed while the History is open, the column Status keeps the colors of the old theme (light green on the light theme, hard to read) until the program is restarted; the colors should change at once
 
 ## Version 1.7 - Web panel and automation (not started)

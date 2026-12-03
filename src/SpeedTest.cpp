@@ -245,8 +245,8 @@ void SpeedTest::start()
     QRandomGenerator *rnd = QRandomGenerator::global();
     for (int i = 0; i < data.size(); ++i)
         data[i] = static_cast<char>(rnd->bounded(256));
-    quint32 crc32 = 0xFFFFFFFF;
-    QByteArray yenc(static_cast<int>(_articleSize * 2 + _articleSize / 32 + 16), '\0');
+    quint32 crc32 = 0;
+    QByteArray yenc(static_cast<int>(Yenc::maxEncodedSize(_articleSize)), '\0');
     Yenc::encode(data.constData(), _articleSize, reinterpret_cast<uchar*>(yenc.data()), crc32);
     const QString name = QUuid::createUuid().toString(QUuid::Id128).left(20);
     _body = QString("=ybegin part=1 total=1 line=128 size=%1 name=%2\r\n=ypart begin=1 end=%1\r\n")

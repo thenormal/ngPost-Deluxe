@@ -62,6 +62,7 @@
 #include <QStackedWidget>
 #include "utils/Diagnostics.h"
 #include "utils/LatencyStats.h"
+#include "utils/Yenc.h"
 #include "utils/MediaInfoReader.h"
 #include <QDirIterator>
 #include "PostingJob.h"
@@ -1225,6 +1226,7 @@ QString MainWindow::_diagnosticReport() const
         << "OS:        " << QSysInfo::prettyProductName() << " (kernel " << QSysInfo::kernelVersion()
         << ", " << QSysInfo::currentCpuArchitecture() << ")\n"
         << "CPU cores: " << QThread::idealThreadCount() << "\n"
+        << "encoding:  " << Yenc::kernels() << "\n"
         << "Qt:        " << qVersion() << "\n"
         << "SSL:       " << PostingJob::sslSupportInfo() << "\n"
         << "log file:  " << diag.mask(diag.logFilePath()) << "\n";

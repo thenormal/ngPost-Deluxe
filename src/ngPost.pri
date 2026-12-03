@@ -3,6 +3,9 @@ QT += core network
 DEFINES += "APP_VERSION=\"1.5\""
 
 INCLUDEPATH += $$PWD
+
+# fast yEnc encoding and CRC32 (SIMD)
+include(3rdparty/rapidyenc/rapidyenc.pri)
 TARGET = ngPost
 win32: TARGET = ngPostDeluxe
 TEMPLATE = app

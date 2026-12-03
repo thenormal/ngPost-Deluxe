@@ -20,16 +20,35 @@
 #ifndef YENC_H
 #define YENC_H
 #include <QtGlobal>
+#include <QString>
 #include "PureStaticClass.h"
 
-#include <string>
+//! yEnc encoding and CRC32 of the Articles, done by rapidyenc (src/3rdparty/rapidyenc):
+//! it uses the fastest instructions of the CPU (SSE2, AVX2, AVX-512, NEON...),
+//! chosen when the program starts, and the generic code on the other CPUs.
+//! Lines of 128 characters, with the escapes of the yEnc 1.3 specification
+//! (also a space or tab at the start or at the end of any line, and a dot at the start of a line).
 class Yenc : public PureStaticClass
 {
 public:
+    //! size that encbuffer must have to encode dataSize bytes (final '\0' included)
+    static qint64 maxEncodedSize(qint64 dataSize);
+
+    //! encodes data in encbuffer (at least maxEncodedSize(dataSize) bytes), followed by a '\0'
+    //! and gives the CRC32 of data
+    //! \return the size written in encbuffer, the final '\0' included
     static qint64 encode(const char data[], qint64 dataSize, uchar encbuffer[], quint32 &crc32);
 
+    //! CRC32 of data
+    static quint32 crc32(const char data[], qint64 dataSize);
+
+    //! instructions used by the CPU for the encoding and the CRC32 (for the diagnostic report)
+    static QString kernels();
+
+    static constexpr int LINE_SIZE = 128;
+
 private:
-    static quint32 crc32_tab[];
+    static void _init();
 };
 
 #endif // YENC_H
