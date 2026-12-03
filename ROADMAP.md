@@ -32,8 +32,16 @@ Details of each version: [CHANGELOG.md](CHANGELOG.md).
 - ~~**Faster yEnc encoding**~~ (done): the yEnc encoding and the CRC32 of the Articles use the fastest instructions of the CPU (rapidyenc, the library of Nyuu): 13 to 27 times faster on one core, much less CPU while posting
 - ~~**History colors follow the theme**~~ (done): when the theme is changed while the History is open, the column Status keeps the colors of the old theme (light green on the light theme, hard to read) until the program is restarted; the colors should change at once
 
-## Version 1.7 - Search and NZB (not started)
+## Version 1.7 - New look, Search and NZB (not started)
 
+The version starts with the new look, then comes the Search page, so the Search is built inside the new interface and does not need to be done twice. A preview of the screens (light and dark theme) was drawn and approved before the work starts.
+
+- **New look**: in steps, one pull request each, each step usable by itself:
+  1. **Base**: new side bar with icons and badges (number of running posts), and the **Home page**, now the page the program opens on (a check box "Always open on the Home" in the Settings; if it is off, the program opens on Posts): numbers of the day, graph of the total speed, notices (missing Articles with the buttons "Check again" and "Post again"), running posts, last posts. **Light theme** by default; the dark theme stays as a choice, with also "Follow Windows"
+  2. **Posts page**: filters by state, colored progress bar for each post, **side panel with the details of the post** (servers, speed, NZB file, buttons Pause, Open NZB, Open folder, Cancel), drag and drop of files and folders on any page
+  3. **First start guide**: when no server is set, the Home shows three steps (add the server, speed test, drop the files) instead of empty cards, and a button to import an existing configuration
+  4. **Notifications and tray**: Windows notifications at the end of a post and of a verification (a click opens the post), an icon in the notification area with the speed and "Pause all", and a choice to stay there when the window is closed; the posts go on
+  5. **Quick search with Ctrl+K** to jump to a page, a post or an action, short animations with the choice **"Reduce animations"**, and a **log with filters** (errors, warnings) and a button "Copy to report a problem"
 - **Search on Usenet with indexers**: a page "Search" in the side bar, to find what other people posted and prepare the NZB file ready to download. It uses the **Newznab API**, the standard that Sonarr, Radarr and SABnzbd also use, so any indexer that supports it works; you need your own account (API key) on at least one indexer. ngPost only searches and prepares the NZB: it does not download (the NZB is sent to SABnzbd or NZBGet, or saved). In three steps, one pull request each:
   1. **Base**: settings of the indexers (name, address, API key, connection test), search by text and category, table of the results, **save the NZB**
   2. **Filters and comfort**: size, age, newsgroup and number of files; search on all the indexers together (results merged, duplicates removed, sortable); the number of requests left for the day is shown; **availability check before the download** with the servers of the program
