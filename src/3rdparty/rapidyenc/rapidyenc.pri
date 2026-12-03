@@ -110,7 +110,7 @@ for(group, RY_GROUPS) {
     $${ry_compiler}.input = RY_SOURCES_$${group}
     $${ry_compiler}.dependency_type = TYPE_C
     $${ry_compiler}.variable_out = OBJECTS
-    $${ry_compiler}.output = ${QMAKE_VAR_OBJECTS_DIR}ry_${QMAKE_FILE_IN_BASE}$$first(QMAKE_EXT_OBJ)
+    $${ry_compiler}.output = ry_${QMAKE_FILE_IN_BASE}$$first(QMAKE_EXT_OBJ)
     msvc: $${ry_compiler}.commands = $$QMAKE_CXX -c $(CXXFLAGS) $$ry_flags $(INCPATH) -Fo${QMAKE_FILE_OUT} ${QMAKE_FILE_IN}
     else: $${ry_compiler}.commands = $$QMAKE_CXX -c $(CXXFLAGS) $$ry_flags $(INCPATH) ${QMAKE_FILE_IN} -o ${QMAKE_FILE_OUT}
     QMAKE_EXTRA_COMPILERS += $$ry_compiler
