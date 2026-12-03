@@ -25,6 +25,8 @@
 #include "utils/Yenc.h"
 #include <cstring>
 #include <sstream>
+#include <cstdio>
+#include <vector>
 
 ushort NntpArticle::sNbMaxTrySending = 5;
 
@@ -56,28 +58,33 @@ NntpArticle::NntpArticle(NntpFile *file, uint part, qint64 pos, qint64 bytes,
 
 void NntpArticle::yEncBody(const char data[])
 {
-    // do the yEnc encoding
-    quint32 crc32    = 0xFFFFFFFF;
-    // Worst case for the yEnc output: every byte is escaped (2 chars each) and, as the
-    // escape chars count in the 128 columns, a line break (2 chars) every 64 source bytes,
-    // plus the final '\0'. So 2*N + N/32 + margin is always enough (2*N alone can overflow).
-    uchar  *yencBody = new uchar[_fileBytes*2 + _fileBytes/32 + 16];
-    Yenc::encode(data, _fileBytes, yencBody, crc32);
+    // the yEnc encoding goes in a buffer kept by each builder thread (no allocation for each Article),
+    // then the body is written once at its exact size: header, encoded data, footer
+    thread_local std::vector<uchar> encoded;
+    const size_t maxSize = static_cast<size_t>(Yenc::maxEncodedSize(_fileBytes));
+    if (encoded.size() < maxSize)
+        encoded.resize(maxSize);
+    quint32 crc32 = 0;
+    const size_t encSize = static_cast<size_t>(Yenc::encode(data, _fileBytes, encoded.data(), crc32)) - 1; // without the '\0'
 
-    // format the body
     std::stringstream ss;
-    ss << "=ybegin part=" << _part << " total=" << _nntpFile->nbArticles() << " line=128"
+    ss << "=ybegin part=" << _part << " total=" << _nntpFile->nbArticles() << " line=" << Yenc::LINE_SIZE
        << " size=" << _nntpFile->fileSize() << " name=" << _nntpFile->fileName() << Nntp::ENDLINE
-       << "=ypart begin=" << _filePos + 1 << " end=" << _filePos + _fileBytes << Nntp::ENDLINE
-       << yencBody << Nntp::ENDLINE
-       << "=yend size=" << _fileBytes << " pcrc32=" << std::hex << crc32 << Nntp::ENDLINE
-       << "." << Nntp::ENDLINE;
+       << "=ypart begin=" << _filePos + 1 << " end=" << _filePos + _fileBytes << Nntp::ENDLINE;
+    const std::string header = ss.str();
 
-    delete[] yencBody;
+    char footer[96];
+    const int footerSize = std::snprintf(footer, sizeof(footer), "%s=yend size=%lld part=%u pcrc32=%08x%s.%s",
+                                         Nntp::ENDLINE, static_cast<long long>(_fileBytes), _part,
+                                         static_cast<unsigned int>(crc32), Nntp::ENDLINE, Nntp::ENDLINE);
 
-    std::string body = ss.str();
-    _body = new char[body.length()+1];
-    std::strcpy(_body, body.c_str());
+    _body = new char[header.size() + encSize + static_cast<size_t>(footerSize) + 1];
+    char *pos = _body;
+    std::memcpy(pos, header.data(), header.size());
+    pos += header.size();
+    std::memcpy(pos, encoded.data(), encSize);
+    pos += encSize;
+    std::memcpy(pos, footer, static_cast<size_t>(footerSize) + 1); // with the '\0'
 }
 
 NntpArticle::~NntpArticle()
