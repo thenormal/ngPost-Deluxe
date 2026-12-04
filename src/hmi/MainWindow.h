@@ -47,6 +47,7 @@ class QDoubleSpinBox;
 class QPlainTextEdit;
 class QSystemTrayIcon;
 class HistoryWidget;
+class HomeWidget;
 class PostsWidget;
 class HelpWidget;
 class GuidedPostWidget;
@@ -78,12 +79,15 @@ private:
     static constexpr int sAutoSaveDelayMs = 1000;
 
     // new layout of ngPost Deluxe: side bar + pages
-    enum Page {PAGE_POSTS = 0, PAGE_SERVERS, PAGE_SETTINGS, PAGE_HISTORY, PAGE_HELP, PAGE_GUIDED, PAGE_LIST}; //!< PAGE_POSTS: Quick Post and Auto Posting, PAGE_LIST: the page Posts
-    enum Nav  {NAV_GUIDED = 0, NAV_QUICK, NAV_AUTO, NAV_LIST, NAV_SERVERS, NAV_SETTINGS, NAV_HISTORY, NAV_HELP, NB_NAV};
+    enum Page {PAGE_POSTS = 0, PAGE_SERVERS, PAGE_SETTINGS, PAGE_HISTORY, PAGE_HELP, PAGE_GUIDED, PAGE_LIST, PAGE_HOME}; //!< PAGE_POSTS: Quick Post and Auto Posting, PAGE_LIST: the page Posts
+    enum Nav  {NAV_HOME = 0, NAV_GUIDED, NAV_QUICK, NAV_AUTO, NAV_LIST, NAV_SERVERS, NAV_SETTINGS, NAV_HISTORY, NAV_HELP, NB_NAV};
     QStackedWidget *_pages;
     QButtonGroup   *_nav;
     QPushButton    *_navButtons[NB_NAV];
     HistoryWidget  *_history;
+    HomeWidget     *_home = nullptr;        //!< the page Home
+    QLabel         *_postsBadge = nullptr;  //!< side bar: number of posts that are not finished, on the entry Posts
+    QCheckBox      *_homeStartCB = nullptr; //!< Settings, General: start on the Home
     HelpWidget     *_help;
     GuidedPostWidget *_guided = nullptr; //!< Guided Post wizard
     PostsWidget    *_posts = nullptr;  //!< page Posts: all the posts of the session

@@ -98,6 +98,7 @@ class NgPost : public QObject, public CmdOrGuiApp
     friend class GuidedPostWidget;
     friend class StatsWidget;
     friend class HistoryWidget;
+    friend class HomeWidget;
     friend class AvailabilityMonitor;
     friend class NzbCheckDialog;
 
@@ -235,6 +236,7 @@ private:
     Notifier    _notifier;             //!< notifications at the end of the posts (keys notify_*)
     UpdateChecker _updateChecker;      //!< looks for a newer release on GitHub (GUI only, once a day)
     bool        _checkUpdates = true;  //!< key check_updates
+    bool        _homeStart = true;     //!< key home_start: the program starts on the page Home (else on the page Posts)
     QString     _updateLastCheck;      //!< key update_last_check (day of the last valid answer)
     PostRequest _guidedChoices;        //!< Guided Post: last choices (key guided_post, the files are not kept)
     bool        _guidedHasChoices = false;

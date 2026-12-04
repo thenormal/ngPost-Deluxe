@@ -70,6 +70,9 @@ public:
     HistoryWidget(NgPost *ngPost, QWidget *parent = nullptr);
 
     void reload();       //!< read the history file again
+    static QList<Entry> readEntries(NgPost *ngPost); //!< the entries of the history file (oldest first, as written)
+    void openCheckNzb() { onCheckNzb(); }           //!< the window "Check an NZB"
+    void checkAgain(const Entry &entry);             //!< asks the servers for the Articles of an entry again (same as the right click)
     void retranslate();
     void refreshColors(); //!< the theme changed: the colors of the Status column follow it
 
@@ -78,6 +81,7 @@ public:
 
 signals:
     void postAgain(const QStringList &paths); //!< "Post again": the files of an entry go to Quick Post
+    void reloaded();                          //!< the file was read again (a check changed a line...)
 
 private slots:
     void onFilter();

@@ -18,12 +18,12 @@ Legend: **Done**, **In progress**, **Not started**.
 
 Details of each version: [CHANGELOG.md](CHANGELOG.md).
 
-## Version 1.7 - New look, Search and NZB (not started)
+## Version 1.7 - New look, Search and NZB (in progress)
 
 The version starts with the new look, then comes the Search page, so the Search is built inside the new interface and does not need to be done twice. A preview of the screens (light and dark theme) was drawn and approved before the work starts.
 
 - **New look**: in steps, one pull request each, each step usable by itself:
-  1. **Base**: new side bar with icons and badges (number of running posts), and the **Home page**, now the page the program opens on (a check box "Always open on the Home" in the Settings; if it is off, the program opens on Posts): numbers of the day, graph of the total speed, notices (missing Articles with the buttons "Check again" and "Post again"), running posts, last posts. **Light theme** by default; the dark theme stays as a choice, with also "Follow Windows"
+  1. **Base** (done, waiting for the release): new side bar with icons and badges (number of running posts), and the **Home page**, now the page the program opens on (a check box "Always open on the Home" in the Settings; if it is off, the program opens on Posts): numbers of the day, graph of the total speed, notices (missing Articles with the buttons "Check again" and "Post again"), running posts, last posts. **Light theme** by default; the dark theme stays as a choice, with also "Follow Windows"
   2. **Posts page**: filters by state, colored progress bar for each post, **side panel with the details of the post** (servers, speed, NZB file, buttons Pause, Open NZB, Open folder, Cancel), drag and drop of files and folders on any page
   3. **First start guide**: when no server is set, the Home shows three steps (add the server, speed test, drop the files) instead of empty cards, and a button to import an existing configuration
   4. **Notifications and tray**: Windows notifications at the end of a post and of a verification (a click opens the post), an icon in the notification area with the speed and "Pause all", and a choice to stay there when the window is closed; the posts go on
