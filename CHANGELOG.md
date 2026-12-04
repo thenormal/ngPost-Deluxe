@@ -4,7 +4,7 @@ What changed in each version of ngPost Deluxe, in more detail than the [release 
 
 Newest first.
 
-## Version 1.6 - Verification and resume (ready, not released yet)
+## Version 1.6 - Verification and resume
 
 - **History**: right-click menu with **Post again** (the files go to Quick Post, ready to be posted) and **Write the NFO file again** (next to the NZB, with the style chosen now). The history keeps the original files of each post in a new last column (older lines stay valid, but can't use the two actions)
 - **History**: the colors of the column Status follow the theme at once, without restarting the program
@@ -19,6 +19,7 @@ Newest first.
 - **Availability of the old posts** (Settings > History and queue, off by default; `check_old_posts`, `check_old_days`, `check_old_sample`): once an hour, when nothing is posted, up to 10 posts of the History not checked for 7 days are checked again with a sample of 200 Articles. The result goes in the columns Verified and **Last check** (new last column of the history file); a post that starts to disappear, or gets worse, is notified (as an error). It stops when a post starts; **Check now** checks every post at once. Works with the window and with watched folders (Docker); `--check_old` checks the due posts once and exits with the number of posts with missing Articles
 - **Much faster yEnc encoding and CRC32** with [rapidyenc](https://github.com/animetosho/rapidyenc) (public domain, the library of Nyuu): it uses the fastest instructions of the CPU (SSE2 to AVX-512, NEON on ARM), chosen when the program starts. On one core the encoding goes from about 330 MB/s to 4,000-9,000 MB/s: less CPU while posting (about 65 % less for the whole post in the tests) and no limit from the encoding on fast lines, NAS and weak CPUs. The body of each Article is now written once, without the two copies of before
 - yEnc: a space or tab at the very end of an Article is now escaped too (before, about 1 Article in 130 ended with one, which a server could remove, making the CRC32 wrong); `pcrc32` always has 8 digits and `=yend` has the `part`, as in the yEnc 1.3 specification. The diagnostic report shows the instructions used (for example "yEnc AVX2, CRC32 PCLMUL")
+- Internal: the biggest source file, `NgPost.cpp`, was split into smaller files (`NgPost_Config.cpp`, `NgPost_CommandLine.cpp`, `NgPost_PostList.cpp`, `NgPost_Monitoring.cpp`, `NgPost_QueueHistory.cpp`), without changing what the program does
 
 ## Version 1.5 - One list and profiles
 
