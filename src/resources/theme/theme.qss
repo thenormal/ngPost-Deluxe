@@ -215,6 +215,21 @@ QPushButton#accentButton:disabled {
     border-color: @border@;
 }
 
+QPushButton#filterChip {
+    border-radius: 6px;
+    padding: 4px 14px;
+    background: transparent;
+    border: 1px solid @border@;
+}
+QPushButton#filterChip:hover {
+    background: @navHover@;
+}
+QPushButton#filterChip:checked {
+    background: @accent@;
+    color: @accentText@;
+    border-color: @accent@;
+    font-weight: 600;
+}
 QPushButton#linkButton {
     background: transparent;
     border: none;

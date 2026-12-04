@@ -82,6 +82,7 @@ void NgPost::_postListAdd(PostingJob *job)
     e.archiveName = job->hasCompressed() ? job->rarName() : QString();
     e.password    = job->rarPass();
     e.groups      = job->groups();
+    e.servers     = job->serverHosts();
     for (const QFileInfo &fi : job->originalFiles())
         e.files << QDir::toNativeSeparators(fi.absoluteFilePath());
     e.isRepost    = job->isRepost();
@@ -128,6 +129,7 @@ void NgPost::_postListRefresh(PostingJob *job)
     s.priority    = job->priority();
     s.paused      = job->isHeld() || job->isPaused() || job->isPauseRequested();
     s.name        = job->nzbName();
+    s.servers     = job->serverHosts();
     s.nzbPath     = job->nzbFilePath();
     if (job->hasCompressed())
         s.archiveName = job->rarName();

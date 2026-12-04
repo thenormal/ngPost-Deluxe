@@ -24,6 +24,7 @@
 #include "StatsWidget.h"
 
 #include <QApplication>
+#include <QButtonGroup>
 #include <QCheckBox>
 #include <QClipboard>
 #include <QLineEdit>
@@ -301,6 +302,25 @@ PostsWidget::PostsWidget(NgPost *ngPost, MainWindow *hmi, QWidget *parent) :
     _summary->setObjectName("cardTitle");
     root->addWidget(_summary);
     root->addSpacing(4);
+
+    // filters by state
+    QHBoxLayout *chips = new QHBoxLayout();
+    chips->setSpacing(6);
+    _filterGroup = new QButtonGroup(this);
+    for (int i = 0; i < 5; ++i)
+    {
+        _filterButtons[i] = new QPushButton(this);
+        _filterButtons[i]->setObjectName("filterChip");
+        _filterButtons[i]->setCheckable(true);
+        _filterButtons[i]->setCursor(Qt::PointingHandCursor);
+        _filterGroup->addButton(_filterButtons[i], i);
+        chips->addWidget(_filterButtons[i]);
+    }
+    _filterButtons[0]->setChecked(true);
+    chips->addStretch();
+    root->addLayout(chips);
+    root->addSpacing(4);
+    connect(_filterGroup, QOverload<int>::of(&QButtonGroup::buttonClicked), this, [this](int id){ _filter = id; _applyFilter(); });
 
     _splitter = new QSplitter(Qt::Vertical, this);
     _splitter->setChildrenCollapsible(false);
@@ -609,6 +629,7 @@ void PostsWidget::_fillRow(int row, const PostEntry &e)
     if (shown.endsWith(".nzb", Qt::CaseInsensitive))
         shown.chop(4);
     name->setText(shown);
+    _table->setRowHidden(row, !_matchesFilter(e));
     name->setToolTip(e.nzbPath.isEmpty() ? e.name : QDir::toNativeSeparators(e.nzbPath));
     QString icon = e.state == PostEntry::State::DONE ? ":/icons/ok.png"
                  : e.state == PostEntry::State::DONE_WITH_ERRORS || e.state == PostEntry::State::STOPPED
@@ -696,6 +717,10 @@ void PostsWidget::_updateEmpty()
         else
             ++errors;
     }
+    const int counts[5] = {_list->count(), running, waiting, done, errors};
+    const QString labels[5] = {tr("All"), tr("Running"), tr("Waiting"), tr("Done"), tr("With problems")};
+    for (int i = 0; i < 5; ++i)
+        _filterButtons[i]->setText(QString("%1  %2").arg(labels[i]).arg(counts[i]));
     const QString sep = QString::fromUtf8("  ·  ");
     QStringList parts({tr("%1 post(s)").arg(_list->count()), tr("%1 running").arg(running),
                        tr("%1 waiting").arg(waiting)});
@@ -704,6 +729,25 @@ void PostsWidget::_updateEmpty()
     parts << tr("%1 done").arg(done) << tr("%1 with problems").arg(errors);
     _summary->setText(parts.join(sep));
     _clearButton->setEnabled(done + errors > 0);
+}
+
+bool PostsWidget::_matchesFilter(const PostEntry &e) const
+{
+    switch (_filter)
+    {
+    case 1:  return !e.isFinished() && e.state != PostEntry::State::WAITING;
+    case 2:  return e.state == PostEntry::State::WAITING;
+    case 3:  return e.state == PostEntry::State::DONE;
+    case 4:  return e.isFinished() && e.state != PostEntry::State::DONE;
+    default: return true;
+    }
+}
+
+void PostsWidget::_applyFilter()
+{
+    for (int row = 0; row < _table->rowCount(); ++row)
+        if (const PostEntry *e = _list->entry(_rowId(row)))
+            _table->setRowHidden(row, !_matchesFilter(*e));
 }
 
 void PostsWidget::onSelectionChanged()
@@ -735,6 +779,8 @@ void PostsWidget::_showDetails()
     html += row(tr("Password"), e->password.isEmpty() ? tr("none") : QString(8, QChar(0x2022)));
     if (!e->groups.isEmpty())
         html += row(tr("Newsgroups"), e->groups);
+    if (!e->servers.isEmpty())
+        html += row(tr("Servers"), e->servers.split(',').join(", "));
     if (!e->files.isEmpty())
     {
         QStringList names;
