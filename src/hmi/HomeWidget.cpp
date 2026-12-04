@@ -104,6 +104,60 @@ HomeWidget::HomeWidget(NgPost *ngPost, QWidget *parent) :
     connect(_checkNzbButton, &QAbstractButton::clicked, this, &HomeWidget::checkNzbRequested);
     connect(_newPostButton,  &QAbstractButton::clicked, this, &HomeWidget::newPostRequested);
 
+    // first start guide: three steps, shown while a server or a newsgroup is missing
+    _guide = new QFrame(content);
+    _guide->setObjectName("card");
+    QVBoxLayout *gv = new QVBoxLayout(_guide);
+    gv->setContentsMargins(18, 14, 18, 14);
+    gv->setSpacing(10);
+    _guideTitle = new QLabel(_guide);
+    _guideTitle->setObjectName("cardTitle");
+    _guideText = new QLabel(_guide);
+    _guideText->setObjectName("hint");
+    _guideText->setWordWrap(true);
+    gv->addWidget(_guideTitle);
+    gv->addWidget(_guideText);
+    for (int i = 0; i < 3; ++i)
+    {
+        QHBoxLayout *sh = new QHBoxLayout();
+        sh->setSpacing(12);
+        _stepMark[i] = new QLabel(_guide);
+        _stepMark[i]->setFixedWidth(28);
+        _stepMark[i]->setAlignment(Qt::AlignCenter);
+        QVBoxLayout *sv = new QVBoxLayout();
+        sv->setSpacing(1);
+        _stepTitle[i] = new QLabel(_guide);
+        QFont f = _stepTitle[i]->font();
+        f.setBold(true);
+        _stepTitle[i]->setFont(f);
+        _stepHint[i] = new QLabel(_guide);
+        _stepHint[i]->setObjectName("hint");
+        _stepHint[i]->setWordWrap(true);
+        sv->addWidget(_stepTitle[i]);
+        sv->addWidget(_stepHint[i]);
+        _stepButton[i] = new QPushButton(_guide);
+        _stepButton[i]->setCursor(Qt::PointingHandCursor);
+        sh->addWidget(_stepMark[i]);
+        sh->addLayout(sv, 1);
+        sh->addWidget(_stepButton[i], 0, Qt::AlignVCenter);
+        gv->addLayout(sh);
+    }
+    _importButton = new QPushButton(_guide);
+    _importButton->setCursor(Qt::PointingHandCursor);
+    gv->addWidget(_importButton, 0, Qt::AlignLeft);
+    root->addWidget(_guide);
+    connect(_stepButton[0], &QAbstractButton::clicked, this, &HomeWidget::addServerRequested);
+    connect(_stepButton[1], &QAbstractButton::clicked, this, &HomeWidget::addGroupRequested);
+    connect(_stepButton[2], &QAbstractButton::clicked, this, &HomeWidget::newPostRequested);
+    connect(_importButton,  &QAbstractButton::clicked, this, &HomeWidget::importRequested);
+
+    // the rest of the page: hidden while the guide is shown
+    _dashboard = new QWidget(content);
+    QVBoxLayout *dash = new QVBoxLayout(_dashboard);
+    dash->setContentsMargins(0, 0, 0, 0);
+    dash->setSpacing(14);
+    root->addWidget(_dashboard);
+
     // four numbers
     QGridLayout *tiles = new QGridLayout();
     tiles->setSpacing(10);
@@ -130,7 +184,7 @@ HomeWidget::HomeWidget(NgPost *ngPost, QWidget *parent) :
         v->addWidget(_tileSub[i]);
         tiles->addWidget(card, 0, i);
     }
-    root->addLayout(tiles);
+    dash->addLayout(tiles);
 
     // speed graph and notices
     QHBoxLayout *mid = new QHBoxLayout();
@@ -165,7 +219,7 @@ HomeWidget::HomeWidget(NgPost *ngPost, QWidget *parent) :
     av->addLayout(_alertsLayout);
     av->addStretch();
     mid->addWidget(alertCard, 1);
-    root->addLayout(mid);
+    dash->addLayout(mid);
 
     // running posts and last posts
     QHBoxLayout *low = new QHBoxLayout();
@@ -209,7 +263,7 @@ HomeWidget::HomeWidget(NgPost *ngPost, QWidget *parent) :
     cv->addLayout(_recentLayout);
     cv->addStretch();
     low->addWidget(recentCard, 1);
-    root->addLayout(low);
+    dash->addLayout(low);
     root->addStretch();
     connect(_postsLink,   &QAbstractButton::clicked, this, &HomeWidget::showPostsRequested);
     connect(_historyLink, &QAbstractButton::clicked, this, &HomeWidget::showHistoryRequested);
@@ -288,10 +342,45 @@ void HomeWidget::retranslate()
     _recentTitle->setText(tr("Last posts"));
     _postsLink->setText(tr("All the posts"));
     _historyLink->setText(tr("History"));
+    _guideTitle->setText(tr("Welcome! Three steps and you can post"));
+    _guideText->setText(tr("Everything you need is one click away. You can come back to this page at any time."));
+    _stepTitle[0]->setText(tr("Add your Usenet server"));
+    _stepHint[0]->setText(tr("The place where your files are uploaded: host, port, user and password from your provider. In the Servers page you can also test its speed."));
+    _stepButton[0]->setText(tr("Add a server"));
+    _stepTitle[1]->setText(tr("Choose a newsgroup"));
+    _stepHint[1]->setText(tr("The place where your files are posted, for example alt.binaries.test."));
+    _stepButton[1]->setText(tr("Open Settings"));
+    _stepTitle[2]->setText(tr("Drop the files and post"));
+    _stepHint[2]->setText(tr("Drag files or folders anywhere in the window, or use Quick Post or Guided Post."));
+    _stepButton[2]->setText(tr("Quick Post"));
+    _importButton->setText(tr("I already use ngPost: import a configuration..."));
     _runningSig.clear();
     _showAlerts();
     _showRecent();
     refresh();
+    setGuide(_hasServer, _hasGroups);
+}
+
+void HomeWidget::setGuide(bool hasServer, bool hasGroups)
+{
+    _hasServer = hasServer;
+    _hasGroups = hasGroups;
+    const bool ready = hasServer && hasGroups;
+    _guide->setVisible(!ready);
+    _dashboard->setVisible(ready);
+    _newPostButton->setEnabled(ready);
+    if (ready)
+        return;
+    const bool done[3] = {hasServer, hasGroups, false};
+    for (int i = 0; i < 3; ++i)
+    {
+        const bool current = !done[i] && (i == 0 || (done[0] && (i < 2 || done[1])));
+        const QColor c = _color(done[i] ? 1 : (current ? 0 : 4));
+        _stepMark[i]->setText(done[i] ? QString::fromUtf8("\xE2\x9C\x93") : QString::number(i + 1));
+        _stepMark[i]->setStyleSheet(QString("border-radius: 14px; min-height: 28px; max-height: 28px; font-weight: 700; color: %1; background: rgba(%2, %3, %4, 38);")
+                                    .arg(c.name()).arg(c.red()).arg(c.green()).arg(c.blue()));
+        _stepButton[i]->setEnabled(current);
+    }
 }
 
 void HomeWidget::_clear(QVBoxLayout *layout)

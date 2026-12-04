@@ -10,6 +10,7 @@ Newest first.
 - **Side bar**: the entry Posts shows a badge with the number of posts not finished
 - **Posts page**: filters by state above the list (All, Running, Waiting, Done, With problems, each with its number); the details of a post show the **servers** it uses. The colored progress bars, the side details with the log filters and the buttons Pause, Stop/Cancel and Open NZB folder were already there
 - **Drag and drop on any page**: files and folders dropped on Home, Posts, Servers, Settings... go to Quick Post, ready to be posted (an NZB dropped on History is still checked)
+- **First start guide** on the Home: while there is no server or no newsgroup, the Home shows three steps (add the server, choose a newsgroup, post) with a button for each, and a button to import an existing configuration, instead of empty cards. When everything is set, the usual Home appears
 - **Light theme by default** for a new configuration (the theme "Follow Windows" and the dark theme stay as choices; an existing configuration keeps its choice)
 
 ## Version 1.6 - Verification and resume

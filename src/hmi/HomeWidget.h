@@ -44,6 +44,7 @@ public:
     void retranslate();
     void reloadHistory();   //!< reads the history file again and shows it
     void refresh();         //!< shows the posts of the session and the speed
+    void setGuide(bool hasServer, bool hasGroups);  //!< first start guide: shown until a server and a newsgroup are set
     void refreshColors();   //!< the theme changed
 
 signals:
@@ -53,6 +54,9 @@ signals:
     void showHistoryRequested();
     void checkAgainRequested(const HistoryWidget::Entry &entry);
     void postAgainRequested(const QStringList &paths);
+    void addServerRequested();      //!< first start guide, step 1
+    void addGroupRequested();       //!< first start guide, step 2
+    void importRequested();         //!< first start guide: import a configuration
 
 protected:
     void showEvent(QShowEvent *event) override;
@@ -78,6 +82,11 @@ private:
 
     QLabel      *_title, *_subtitle;
     QPushButton *_checkNzbButton, *_newPostButton;
+    QWidget     *_dashboard = nullptr;       //!< the numbers, the graph and the lists
+    QFrame      *_guide = nullptr;           //!< the first start guide
+    QLabel      *_guideTitle = nullptr, *_guideText = nullptr, *_stepMark[3], *_stepTitle[3], *_stepHint[3];
+    QPushButton *_stepButton[3], *_importButton = nullptr;
+    bool         _hasServer = true, _hasGroups = true;
     QLabel      *_tileValue[4], *_tileLabel[4], *_tileSub[4];
     QLabel      *_speedTitle, *_speedHint, *_alertsTitle, *_runningTitle, *_recentTitle;
     QPushButton *_postsLink, *_historyLink;
