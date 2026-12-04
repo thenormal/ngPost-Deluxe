@@ -230,6 +230,9 @@ void MainWindow::init(NgPost *ngPost)
         _navButtons[NAV_QUICK]->click();
         _quickJobTab->addPaths(paths);
     });
+    connect(_home, &HomeWidget::addServerRequested, this, &MainWindow::showServersPage);
+    connect(_home, &HomeWidget::addGroupRequested, this, [this](){ showSettingsPage(CAT_POST); });
+    connect(_home, &HomeWidget::importRequested, this, &MainWindow::onImportSettings);
     connect(_history, &HistoryWidget::reloaded, _home, &HomeWidget::reloadHistory);
     // side bar: how many posts are not finished, on the entry Posts
     if (_ngPost->postList())
@@ -2374,6 +2377,8 @@ void MainWindow::updateFirstSteps()
     else
         _firstStepsAction = -1;
     _firstSteps->setVisible(_firstStepsAction >= 0);
+    if (_home)
+        _home->setGuide(nbEnabled > 0, hasGroups());
 }
 
 bool MainWindow::checkGroups()
