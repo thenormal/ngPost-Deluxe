@@ -600,10 +600,24 @@ void MainWindow::dropEvent(QDropEvent *e)
         return;
     }
     int currentTabIdx = _ui->postTabWidget->currentIndex();
-    if (currentTabIdx == 1)
-        _autoPostTab->handleDropEvent(e);
-    else if (currentTabIdx == 0 && _pages->currentIndex() == PAGE_POSTS)
-        _quickJobTab->handleDropEvent(e);
+    if (_pages->currentIndex() == PAGE_POSTS)
+    {
+        if (currentTabIdx == 1)
+            _autoPostTab->handleDropEvent(e);
+        else if (currentTabIdx == 0)
+            _quickJobTab->handleDropEvent(e);
+        return;
+    }
+    // any other page (Home, Posts, Servers, Settings...): the files go to Quick Post, ready to be posted
+    // (an NZB dropped on the History page is checked by the page itself)
+    bool hasFiles = false;
+    for (const QUrl &url : e->mimeData()->urls())
+        hasFiles = hasFiles || url.isLocalFile();
+    if (!hasFiles)
+        return;
+    _navButtons[NAV_QUICK]->click();
+    _ui->postTabWidget->setCurrentIndex(0);
+    _quickJobTab->handleDropEvent(e);
 }
 
 

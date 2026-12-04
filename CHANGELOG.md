@@ -8,6 +8,8 @@ Newest first.
 
 - **Home page**, new first entry of the side bar and the page the program opens on (Settings > General: "Always start on the Home"; `home_start`, on by default; when it is off the program opens on Posts). It shows four numbers (active posts, speed now, sent today, percentage of posts verified in the last 30 days), the graph of the total speed of the last 5 minutes, the notices (posts with missing Articles, with the buttons **Check again** and **Post again**, and the last verification completed), the running posts with their progress bar and the last 5 posts with the result of the verification. The buttons **New post** and **Check an NZB...** are at the top
 - **Side bar**: the entry Posts shows a badge with the number of posts not finished
+- **Posts page**: filters by state above the list (All, Running, Waiting, Done, With problems, each with its number); the details of a post show the **servers** it uses. The colored progress bars, the side details with the log filters and the buttons Pause, Stop/Cancel and Open NZB folder were already there
+- **Drag and drop on any page**: files and folders dropped on Home, Posts, Servers, Settings... go to Quick Post, ready to be posted (an NZB dropped on History is still checked)
 - **Light theme by default** for a new configuration (the theme "Follow Windows" and the dark theme stay as choices; an existing configuration keeps its choice)
 
 ## Version 1.6 - Verification and resume

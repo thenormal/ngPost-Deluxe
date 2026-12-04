@@ -150,7 +150,8 @@ bool PostList::update(const PostEntry &s)
             || e->etaSec != s.etaSec || qAbs(e->speed - s.speed) > 0.5
             || e->priority != s.priority || e->paused != s.paused || e->prepared != s.prepared
             || (!s.name.isEmpty() && e->name != s.name) || (!s.nzbPath.isEmpty() && e->nzbPath != s.nzbPath)
-            || (!s.archiveName.isEmpty() && e->archiveName != s.archiveName);
+            || (!s.archiveName.isEmpty() && e->archiveName != s.archiveName)
+            || (!s.servers.isEmpty() && e->servers != s.servers);
     if (e->state == PostEntry::State::WAITING && s.state != PostEntry::State::WAITING && !e->started.isValid())
         e->started = QDateTime::currentDateTime();
     if (_sampleSpeed(*e, s))
@@ -170,6 +171,7 @@ bool PostList::update(const PostEntry &s)
     if (!s.name.isEmpty())        e->name        = s.name;
     if (!s.nzbPath.isEmpty())     e->nzbPath     = s.nzbPath;
     if (!s.archiveName.isEmpty()) e->archiveName = s.archiveName;
+    if (!s.servers.isEmpty())     e->servers     = s.servers;
     if (changed)
         emit postChanged(e->id);
     return true;

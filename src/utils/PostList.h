@@ -45,6 +45,7 @@ struct PostEntry
     QString     archiveName;    //!< empty: no compression
     QString     password;       //!< archive password (empty: none)
     QString     groups;
+    QString     servers;        //!< hosts of the servers used by the post (comma separated)
     QStringList files;          //!< files and folders given to post
     QString     origin;         //!< quick, choose, scan, watch, guided, cli, queue
     bool        isRepost = false;

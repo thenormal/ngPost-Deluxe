@@ -35,6 +35,7 @@ class QCheckBox;
 class ChartWidget;
 class QSplitter;
 class QMenu;
+class QButtonGroup;
 
 //! page Posts: one list of all the posts of the session (waiting, running, finished),
 //! with the details and the log of the selected post
@@ -96,6 +97,8 @@ protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
 private:
     void _updateEmpty();
+    bool _matchesFilter(const PostEntry &e) const;   //!< the post is shown with the chosen filter
+    void _applyFilter();                              //!< hides the rows that do not match
     QString _logHtml(const PostEntry::LogLine &line) const;
 
     NgPost       *_ngPost;
@@ -105,6 +108,9 @@ private:
     QLabel       *_title;
     QLabel       *_subtitle;
     QLabel       *_summary;
+    QButtonGroup *_filterGroup;                      //!< chips: all, running, waiting, done, problems
+    QPushButton  *_filterButtons[5];
+    int           _filter = 0;
     QPushButton  *_stopButton;
     QPushButton  *_pauseButton;
     QPushButton  *_priorityButton;
