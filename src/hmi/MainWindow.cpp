@@ -26,6 +26,7 @@
 #include "HistoryWidget.h"
 #include "HelpWidget.h"
 #include "PostsWidget.h"
+#include "HomeWidget.h"
 #include "utils/PostList.h"
 #include "NgPost.h"
 #include "nntp/NntpServerParams.h"
@@ -217,6 +218,32 @@ void MainWindow::init(NgPost *ngPost)
     // page Posts: all the posts of the session
     _posts = new PostsWidget(_ngPost, this, _pages);
     _pages->insertWidget(PAGE_LIST, _posts);
+    // page Home: the numbers of the day, the speed, the notices and the posts
+    _home = new HomeWidget(_ngPost, _pages);
+    _pages->insertWidget(PAGE_HOME, _home);
+    connect(_home, &HomeWidget::newPostRequested, this, [this](){ _navButtons[NAV_QUICK]->click(); });
+    connect(_home, &HomeWidget::checkNzbRequested, this, [this](){ _navButtons[NAV_HISTORY]->click(); _history->openCheckNzb(); });
+    connect(_home, &HomeWidget::showPostsRequested, this, [this](){ _navButtons[NAV_LIST]->click(); });
+    connect(_home, &HomeWidget::showHistoryRequested, this, [this](){ _navButtons[NAV_HISTORY]->click(); });
+    connect(_home, &HomeWidget::checkAgainRequested, this, [this](const HistoryWidget::Entry &entry){ _history->checkAgain(entry); });
+    connect(_home, &HomeWidget::postAgainRequested, this, [this](const QStringList &paths){
+        _navButtons[NAV_QUICK]->click();
+        _quickJobTab->addPaths(paths);
+    });
+    connect(_history, &HistoryWidget::reloaded, _home, &HomeWidget::reloadHistory);
+    // side bar: how many posts are not finished, on the entry Posts
+    if (_ngPost->postList())
+    {
+        auto updateBadge = [this](){
+            const int n = _ngPost->postList()->countActive();
+            _postsBadge->setText(QString::number(n));
+            _postsBadge->setVisible(n > 0);
+        };
+        connect(_ngPost->postList(), &PostList::postAdded,   this, updateBadge);
+        connect(_ngPost->postList(), &PostList::postChanged, this, updateBadge);
+        connect(_ngPost->postList(), &PostList::postRemoved, this, updateBadge);
+        updateBadge();
+    }
     connect(_quickJobTab, &PostingWidget::postQueued, this, [this](int postId){ showPostsPage(postId); });
     _historyCB->setChecked(_ngPost->_historyEnabled);
     _updateHistorySettings();
@@ -352,11 +379,14 @@ void MainWindow::init(NgPost *ngPost)
     connect(_importSettingsButton, &QAbstractButton::clicked, this, &MainWindow::onImportSettings);
     _queueCB->setChecked(_ngPost->_queueEnabled);
     connect(_queueCB,           &QAbstractButton::toggled, this, &MainWindow::onQueueToggled);
+    _navButtons[_ngPost->_homeStart ? NAV_HOME : NAV_LIST]->click(); // the page shown at the start
     QTimer::singleShot(1500, this, [this](){ // after the windows of the start, one question after the other
         _offerQueue();
         _autoPostTab->offerResumeWatching();
     });
     // new versions: only an announcement (button in the sidebar), once a day
+    _homeStartCB->setChecked(_ngPost->_homeStart);
+    connect(_homeStartCB, &QAbstractButton::toggled, this, [this](bool on){ _ngPost->_homeStart = on; scheduleAutoSave(); });
     _updateCheckCB->setChecked(_ngPost->_checkUpdates);
     connect(_updateCheckCB, &QAbstractButton::toggled, this, [this](bool on){ _ngPost->_checkUpdates = on; scheduleAutoSave(); });
     connect(&_ngPost->_updateChecker, &UpdateChecker::answered, this, [this](){
@@ -1591,6 +1621,16 @@ void MainWindow::_buildShell()
         _navButtons[i] = b;
     }
     _navButtons[NAV_QUICK]->setChecked(true);
+    {
+        QHBoxLayout *bl = new QHBoxLayout(_navButtons[NAV_LIST]);
+        bl->setContentsMargins(0, 0, 10, 0);
+        bl->addStretch();
+        _postsBadge = new QLabel(_navButtons[NAV_LIST]);
+        _postsBadge->setObjectName("navBadge");
+        _postsBadge->setAttribute(Qt::WA_TransparentForMouseEvents);
+        _postsBadge->hide();
+        bl->addWidget(_postsBadge);
+    }
 #if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
     connect(_nav, QOverload<int>::of(&QButtonGroup::buttonClicked), this, &MainWindow::onNavClicked);
 #else
@@ -2091,6 +2131,8 @@ QWidget *MainWindow::_buildSettingsPage()
     g->addWidget(_themeCB, 1, 1);
     _updateCheckCB = new QCheckBox(gui);
     g->addWidget(_updateCheckCB, 2, 0, 1, 3);
+    _homeStartCB = new QCheckBox(gui);
+    g->addWidget(_homeStartCB, 3, 0, 1, 3);
     g->setColumnStretch(2, 1);
     _autoSaveHint->setParent(content);
     _autoSaveHint->setMaximumWidth(190);
@@ -2119,6 +2161,9 @@ void MainWindow::_retranslateShell()
     if (!_pages)
         return;
     // same names as the tabs
+    _navButtons[NAV_HOME]->setText(tr("Home"));
+    if (_home)
+        _home->retranslate();
     _navButtons[NAV_GUIDED]->setText(tr("Guided Post"));
     if (_guided)
         _guided->retranslate();
@@ -2141,6 +2186,8 @@ void MainWindow::_retranslateShell()
     _settingsCats[2]->setText(tr("NZB files"));
     _settingsCats[3]->setText(tr("Notifications"));
     _settingsCats[4]->setText(tr("History and queue"));
+    _homeStartCB->setText(tr("Always start on the Home"));
+    _homeStartCB->setToolTip(tr("When it is off, the program starts on the page Posts."));
     _updateCheckCB->setText(tr("Look for a new version when the program starts"));
     _updateCheckCB->setToolTip(tr("Once a day, asks GitHub (it only sees your IP address) whether a newer release exists, and tells you. "
                                   "Nothing is downloaded or installed."));
@@ -2246,7 +2293,7 @@ void MainWindow::_retranslateShell()
     _ui->langLbl->setText(tr("Language"));
     _ui->nzbPathLbl->setText(tr("Folder"));
     _themeLbl->setText(tr("Theme"));
-    _themeCB->setItemText(0, tr("Automatic (like Windows)"));
+    _themeCB->setItemText(0, tr("Follow Windows"));
     _themeCB->setItemText(1, tr("Light"));
     _themeCB->setItemText(2, tr("Dark"));
     _autoSaveHint->setText(tr("The settings are saved automatically after each change."));
@@ -2345,10 +2392,12 @@ void MainWindow::onThemeApplied()
         return;
     if (_history)
         _history->refreshColors();
+    if (_home)
+        _home->refreshColors();
     bool dark = _ngPost->isDarkTheme();
     QColor normal  = dark ? QColor("#d6d6d6") : QColor("#3b3b3b");
     QColor checked = dark ? QColor("#4cc2ff") : QColor("#0067c0");
-    static const char *icons[NB_NAV] = {":/icons/nav_guided.png", ":/icons/nav_quick.png", ":/icons/nav_auto.png", ":/icons/nav_posts.png",
+    static const char *icons[NB_NAV] = {":/icons/nav_home.png", ":/icons/nav_guided.png", ":/icons/nav_quick.png", ":/icons/nav_auto.png", ":/icons/nav_posts.png",
                                         ":/icons/nav_servers.png", ":/icons/nav_settings.png",
                                         ":/icons/nav_history.png", ":/icons/nav_help.png"};
     for (int i = 0; i < NB_NAV; ++i)
@@ -2365,6 +2414,9 @@ void MainWindow::onNavClicked(int id)
 {
     switch (id)
     {
+    case NAV_HOME:
+        _pages->setCurrentIndex(PAGE_HOME);
+        break;
     case NAV_GUIDED:
         _pages->setCurrentIndex(PAGE_GUIDED);
         break;

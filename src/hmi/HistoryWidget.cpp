@@ -285,20 +285,14 @@ static QDateTime parseDate(const QString &str)
     return QDateTime::fromString(str, Qt::ISODate);
 }
 
-void HistoryWidget::reload()
+QList<HistoryWidget::Entry> HistoryWidget::readEntries(NgPost *ngPost)
 {
-    _entries.clear();
-    QString path = _ngPost->historyFile();
-    if (path.isEmpty())
-        _subtitle->setText(tr("The history is turned off (Settings)."));
-    else
-        _subtitle->setText(tr("File: %1").arg(QDir::toNativeSeparators(path)));
-    _openButton->setEnabled(!path.isEmpty() && QFileInfo::exists(path));
-
+    QList<Entry> entries;
+    const QString path = ngPost->historyFile();
     QFile file(path);
     if (!path.isEmpty() && file.open(QIODevice::ReadOnly | QIODevice::Text))
     {
-        QString sep = _ngPost->historyFieldSeparator();
+        QString sep = ngPost->historyFieldSeparator();
         QTextStream stream(&file);
         stream.setCodec("UTF-8");
         while (!stream.atEnd())
@@ -344,11 +338,29 @@ void HistoryWidget::reload()
             const double exact = e.exactBytes.toDouble(&exactOk);
             if (exactOk && exact > 0)
                 e.bytes = exact;
-            _entries << e;
+            entries << e;
         }
     }
+    return entries;
+}
+
+void HistoryWidget::reload()
+{
+    QString path = _ngPost->historyFile();
+    if (path.isEmpty())
+        _subtitle->setText(tr("The history is turned off (Settings)."));
+    else
+        _subtitle->setText(tr("File: %1").arg(QDir::toNativeSeparators(path)));
+    _openButton->setEnabled(!path.isEmpty() && QFileInfo::exists(path));
+    _entries = readEntries(_ngPost);
     _fillTable();
     _stats->setEntries(_entries, !path.isEmpty());
+    emit reloaded();
+}
+
+void HistoryWidget::checkAgain(const Entry &entry)
+{
+    _checkAgain(entry);
 }
 
 QList<int> HistoryWidget::_visibleEntries() const

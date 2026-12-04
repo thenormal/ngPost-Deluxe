@@ -342,7 +342,7 @@ NgPost::NgPost(int &argc, char *argv[]):
     _delAuto(false),
     _monitor_nzb_folders(false), _monitorExtensions(), _monitorIgnoreDir(false), _monitorSecDelayScan(1),
     _keepRar(false), _packAuto(false), _packAutoKeywords(),
-    _lang("en"), _theme("auto"), _darkTheme(false), _translators(),
+    _lang("en"), _theme("light"), _darkTheme(false), _translators(),
     _netMgr(), _urlNzbUpload(nullptr), _urlNzbUploadStr(),
     _doShutdownWhenDone(false), _shutdownProc(nullptr),
 #if defined(WIN32) || defined(__MINGW64__)

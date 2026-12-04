@@ -334,6 +334,11 @@ QString NgPost::_parseConfig(const QString &configPath)
                         val = val.toLower();
                         _checkUpdates = !(val == "off" || val == "false" || val == "0" || val == "no");
                     }
+                    else if (opt == "home_start")
+                    {
+                        val = val.toLower();
+                        _homeStart = !(val == "off" || val == "false" || val == "0" || val == "no");
+                    }
                     else if (opt == "update_last_check")
                         _updateLastCheck = val.trimmed();
                     else if (opt == "notify_when")
@@ -1081,6 +1086,9 @@ void NgPost::saveConfig(bool quiet)
                << tr("## New versions: the GUI looks once a day for a newer release on GitHub and only tells you (nothing is downloaded)") << "\n"
                << "check_updates = " << (_checkUpdates ? "ON" : "OFF") << "\n"
                << (_updateLastCheck.isEmpty() ? "#" : "") << "update_last_check = " << _updateLastCheck << "\n"
+               << "\n"
+               << tr("## Page shown when the program starts: ON the Home, OFF the page Posts") << "\n"
+               << "home_start = " << (_homeStart ? "ON" : "OFF") << "\n"
                << "\n"
                << tr("## Guided Post: the last choices (kind of post, options, what happens after the post) and whether to skip the step \"Where to post\" when everything is set") << "\n"
                << (_guidedHasChoices ? "" : "#") << "guided_post = " << (_guidedHasChoices ? _guidedChoices.choicesLine() : QString()) << "\n"
