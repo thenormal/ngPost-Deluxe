@@ -1,32 +1,38 @@
-## ngPost Deluxe 1.5
+## ngPost Deluxe 1.6
 
-Sixth release of **ngPost Deluxe**, a revisited and redesigned version of the Usenet poster [ngPost](https://github.com/mbruel/ngPost) by Matthieu Bruel (GPL v3). The theme of this version is **one list and profiles**: all your posts in one place, profiles that keep everything, and settings you can carry to another computer.
+Seventh release of **ngPost Deluxe**, a revisited and redesigned version of the Usenet poster [ngPost](https://github.com/mbruel/ngPost) by Matthieu Bruel (GPL v3). The theme of this version is **verification and resume**: know that your post is really on the servers, never start again from zero, and post faster with less CPU.
 
 ### What's new
-- **One list of the posts**: the new page **Posts** shows all the posts together (state, progress bar, graph of the speed, size, remaining time, NZB, password) instead of one tab for each post, with a **log for each post** (time of each line, filters, search, copy). Each post has a **priority**, can be **paused** and **reordered** (buttons, right click, drag and drop), and the queue is kept after a restart. Quick Post is now a form that is empty again after each post.
-- **Complete profiles**: a profile also keeps the **name template** (`{name}`, `{date}`, `{time}`, `{n}`), the **newsgroups**, the **servers** and the **NZB folder**; old profiles work as before. Newsgroups and servers can be chosen **for each post** in Quick Post and Auto Posting (also for the watched folders), and your most used newsgroups can be marked as **favorites**.
-- **NFO file in six styles** (Scene, Clean, Box, Elegant, Retro and the old Classic) with a banner of the program, a **preview** of an example post to choose the style, and an option for only ASCII characters (`--nfo_style`, `--nfo_ascii`). Scene is the new default.
-- **More notifications**: **email** (SMTP with STARTTLS, SSL/TLS or no encryption), **ntfy**, **Gotify**, **Pushover** and **Slack**, next to the system notification, Discord, Telegram and the webhook. One message at the end or one for each post, never the passwords.
-- **Export and import of the settings**: Settings, History and queue, or `--export_settings` and `--import_settings`. The file has the settings, profiles, favorite newsgroups, notifications chosen and, if you want, the servers. It never has passwords, tokens, notification addresses or folders of the computer; imported servers stay off until you type their password, and your old configuration is kept as `.before-import`.
-- **Watched folders are remembered**: if the program is closed while Auto Posting watches folders, the next start offers to watch them again.
-- The Auto Posting page in Watch mode now fits a 1280 px window.
-- **Less scrolling in Quick Post and Auto Posting**: the Log and the NFO card are now one line each ("▸ Log", "▸ NFO file: on, style Scene") that open with a click; the Log also opens by itself when an error arrives. They are closed at each start.
+- **Verification of the posts**: when the upload ends, ngPost asks the server for every Article (STAT) and tells you if the post is complete. It can use a server of **another provider**, to show that the post has spread, and it **posts again by itself** the Articles that are missing and fixes the NZB. Off by default (Settings, Posts, or `--verify`). The original files are deleted or moved only after the verification.
+- **A post continues where it stopped**: after a restart, a crash or lost connections, the post uses the archives and par2 files already prepared and sends only the Articles that are not on the server yet. If the files changed, it starts again from the beginning, as before.
+- **Check an NZB**: History page, button or drop of an NZB file: shows the percentage of the Articles still available, file by file, with a quick check of 200 Articles. `--check` is now exact: a server that does not answer gives "not checked", not "0 missing".
+- **Availability of the old posts**: once an hour, when nothing is posted, the program checks again the posts of the History and warns you when one starts to disappear from the servers (off by default; `--check_old` does it once from the command line).
+- **Actions in the History**: right click on a post: **Post again**, **Write the NFO file again**, **Check again**. New columns **Verified** and **Last check**.
+- **Backup servers**: a server marked "backup" is used only when all the other connections are lost or refused, so the post goes on by itself.
+- **Speed test of a server** (Servers, "Speed test..."): tries 1, 2, 4, 8... connections, measures speed and round trip, advises the **number of connections** and the **Article size**, and applies them with one click.
+- **Much faster encoding**: the yEnc encoding and the CRC32 use the fastest instructions of the CPU ([rapidyenc](https://github.com/animetosho/rapidyenc), the library of Nyuu): 13 to 27 times faster on one core, and about 65 % less CPU for the whole post in our tests. This also fixes a rare error: a space or tab at the very end of an Article was not escaped (about 1 Article in 130), and a server could remove it.
+- The History colors follow the theme at once, and the average speed of a post no longer counts the time of its verification.
 
 ### Download
 | File | For |
 |---|---|
-| `ngPostDeluxe-v1.5-win64-setup.exe` | **Installer** for Windows 64 bit (Windows 10 / 11), 7-Zip included |
-| `ngPostDeluxe-v1.5-win32-setup.exe` | **Installer** for Windows 32 bit (par2cmdline instead of ParPar), 7-Zip included |
-| `ngPostDeluxe-v1.5-win64.zip` / `ngPostDeluxe-v1.5-win32.zip` | Portable version, no installation |
+| `ngPostDeluxe-v1.6-win64-setup.exe` | **Installer** for Windows 64 bit (Windows 10 / 11), 7-Zip included |
+| `ngPostDeluxe-v1.6-win32-setup.exe` | **Installer** for Windows 32 bit (par2cmdline instead of ParPar), 7-Zip included |
+| `ngPostDeluxe-v1.6-win64.zip` / `ngPostDeluxe-v1.6-win32.zip` | Portable version, no installation |
 | `ghcr.io/thenormal/ngpost-deluxe` | **Docker** image (Linux amd64), see [docker/README.md](https://github.com/thenormal/ngPost-Deluxe/blob/master/docker/README.md) |
 
-**Updating from 1.4, 1.3, 1.2, 1.1 or 1.0**: run the new installer, it replaces the old version. Your settings and history stay in `%APPDATA%\ngPost Deluxe`.
+**Updating from 1.5, 1.4, 1.3, 1.2, 1.1 or 1.0**: run the new installer, it replaces the old version. Your settings and history stay in `%APPDATA%\ngPost Deluxe`.
 
 Windows may show "Windows protected your PC" because the installer is not digitally signed: click **More info**, then **Run anyway**.
 
-**Known limits**: a post resumed after a restart starts again from the beginning, the email notifications were tested with a test server but not yet with a real mail provider, and the 32 bit version has not been tested on a real computer. See the Help page for more.
+**Known limits**: the verification and the checks need a server that answers the STAT command, and some providers limit how many requests you can make, so a check can be slower there; an old post can be checked only while the provider still has it. The 32 bit version has not been tested on a real computer. See the Help page for more.
 
 Please test it and report what does not work, or suggest improvements, on the [GitHub page](https://github.com/thenormal/ngPost-Deluxe/issues). If you like the program, there is also a small optional [Ko-fi](https://ko-fi.com/thenormal) page.
+
+### Also in versions 1.5 and 1.4
+**1.5**: one list of all the posts (page Posts) with a log for each post, priority, pause and reordering, complete profiles, newsgroups and servers for each post, favorite newsgroups, NFO file in six styles, more notifications (email, ntfy, Gotify, Pushover, Slack), export and import of the settings.
+
+**1.4**: Guided Post, Statistics, bandwidth limit, remembered last choices.
 
 ### Also in versions 1.3, 1.2, 1.1 and 1.0
 **1.3**: redesigned Auto Posting, profiles, checks before posting, already-posted warning, NFO file with MediaInfo, notifications (system, Discord, Telegram, webhook), first start help, new version notice, help in 8 languages, feedback entry.

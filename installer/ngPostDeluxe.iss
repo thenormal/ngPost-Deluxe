@@ -1,7 +1,7 @@
 ﻿; Inno Setup script of the ngPost Deluxe installer (built by the GitHub workflow, see .github/workflows/build-windows.yml)
-;   ISCC /DAppVersion=1.5 /DArch=x64 /DSourceDir=..\dist /DOutName=ngPostDeluxe-v1.5-win64-setup installer\ngPostDeluxe.iss
+;   ISCC /DAppVersion=1.6 /DArch=x64 /DSourceDir=..\dist /DOutName=ngPostDeluxe-v1.6-win64-setup installer\ngPostDeluxe.iss
 #ifndef AppVersion
-  #define AppVersion "1.5"
+  #define AppVersion "1.6"
 #endif
 #ifndef Arch
   #define Arch "x64"
