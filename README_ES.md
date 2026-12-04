@@ -81,11 +81,17 @@ Es un fork de [mbruel/ngPost](https://github.com/mbruel/ngPost) (v4.16, licencia
 -   **Carpetas vigiladas recordadas**: si el programa se cierra mientras la Publicación automática vigila carpetas, el siguiente inicio propone vigilarlas de nuevo
 -   **Contraseña incorrecta**: la publicación se detiene, con un mensaje claro, cuando el servidor rechaza el inicio de sesión en todas las conexiones
 -   **Problemas más claros**: un aviso cuando la carpeta temporal está sincronizada (OneDrive y similares), un mensaje cuando los archivos de origen se leen despacio y un error claro con el nombre del archivo o carpeta movidos antes de la compresión (7-Zip ya no los busca en todos los discos)
+-   **Verificación**: cuando termina la subida, ngPost pregunta al servidor por cada artículo (STAT) y dice si la publicación está completa, también en un servidor de otro proveedor; los artículos que faltan se vuelven a publicar solos y se corrige el NZB (desactivada por defecto; Ajustes, Publicaciones, o `--verify` en la línea de comandos). Los archivos originales solo se borran o se mueven después de la verificación
+-   **Una publicación continúa donde se quedó**: tras un reinicio, un fallo o conexiones perdidas se usan los archivos comprimidos y los par2 ya preparados y solo se envían los artículos que aún no están en el servidor
+-   **Servidores de reserva**: un servidor marcado como «backup» solo se usa cuando se pierden o se rechazan todas las demás conexiones, así la publicación sigue sola
+-   **Disponibilidad de las publicaciones**: **Comprobar un NZB** (página Historial o `--check`) muestra, archivo por archivo, cuánto de una publicación sigue en los servidores; una vez por hora, cuando no se publica nada, se vuelven a comprobar las publicaciones antiguas del historial y se avisa cuando una empieza a desaparecer (desactivada por defecto; `--check_old`). Clic derecho en el Historial: **Publicar de nuevo**, **Escribir de nuevo el archivo NFO**, **Comprobar de nuevo**
 
 **Rápido y bajo control**
 -   **ParPar** (un generador de par2 mucho más rápido) se incluye para Windows de 64 bits (v0.4.6, dominio público) y se usa automáticamente cuando `parpar.exe` está en la carpeta de ngPost. Se ha quitado par2cmdline de 64 bits del paquete; el de 32 bits se mantiene para Windows de 32 bits
 -   **Compresión más rápida en Windows**: la salida de 7-Zip / rar ahora se lee a medida que llega (un post de 115 MB esperaba 200 s, ahora 1 s)
 -   **Límite de velocidad**: una velocidad máxima de subida en MB/s para todas las conexiones y todas las publicaciones juntas (Ajustes, Publicaciones, Subida; `--max_speed` en la línea de comandos), para que el resto de tu conexión siga siendo usable. Se puede cambiar mientras se publica
+-   **Codificación mucho más rápida**: la codificación yEnc y el CRC32 usan las instrucciones más rápidas de la CPU ([rapidyenc](https://github.com/animetosho/rapidyenc), dominio público): de 13 a 27 veces más rápida en un núcleo y alrededor de un 65 % menos de CPU al publicar
+-   **Prueba de velocidad de un servidor** (página Servidores o `--speed_test`): prueba 1, 2, 4, 8... conexiones, mide la velocidad y el tiempo de respuesta, recomienda el número de conexiones y el tamaño de artículo y los aplica con un clic
 
 **Seguridad**
 -   **Corrección de seguridad**: posible desbordamiento de memoria en el búfer de codificación yEnc (con ciertos datos la salida podía ser mayor que el búfer)

@@ -81,11 +81,17 @@ Du benutzt schon ngPost? Kopiere deine `ngPost.conf` nach `%APPDATA%\ngPost Delu
 -   **Überwachte Ordner werden gemerkt**: Wird das Programm geschlossen, während Auto Posting Ordner überwacht, bietet der nächste Start an, sie erneut zu überwachen
 -   **Falsches Passwort**: der Post wird mit einer klaren Meldung gestoppt, wenn der Server den Login auf allen Verbindungen ablehnt
 -   **Klarere Probleme**: eine Warnung bei synchronisiertem temporärem Ordner (OneDrive und ähnliche), eine Meldung, wenn die Quelldateien langsam gelesen werden, und ein klarer Fehler mit dem Namen einer Datei oder eines Ordners, die vor der Komprimierung verschoben wurden (7-Zip sucht sie nicht mehr auf allen Laufwerken)
+-   **Überprüfung**: Wenn der Upload endet, fragt ngPost den Server nach jedem Artikel (STAT) und sagt, ob der Post vollständig ist, auch auf einem Server eines anderen Anbieters; fehlende Artikel werden von selbst erneut gepostet und die NZB-Datei wird korrigiert (standardmäßig aus; Einstellungen, Posts, oder `--verify` auf der Kommandozeile). Die Originaldateien werden erst nach der Überprüfung gelöscht oder verschoben
+-   **Ein Post macht dort weiter, wo er aufgehört hat**: Nach einem Neustart, einem Absturz oder verlorenen Verbindungen werden die bereits vorbereiteten Archive und par2-Dateien verwendet und nur die Artikel gesendet, die noch nicht auf dem Server sind
+-   **Backup-Server**: Ein als „backup“ markierter Server wird nur benutzt, wenn alle anderen Verbindungen verloren gehen oder abgelehnt werden, so läuft der Post von selbst weiter
+-   **Verfügbarkeit der Posts**: **NZB prüfen** (Seite Verlauf oder `--check`) zeigt Datei für Datei, wie viel eines Posts noch auf den Servern ist; einmal pro Stunde, wenn nichts gepostet wird, werden die alten Posts des Verlaufs erneut geprüft und Sie werden gewarnt, wenn einer zu verschwinden beginnt (standardmäßig aus; `--check_old`). Rechtsklick im Verlauf: **Erneut posten**, **NFO-Datei neu schreiben**, **Erneut prüfen**
 
 **Schnell und unter Kontrolle**
 -   **ParPar** (ein viel schnellerer par2-Generator) wird für Windows 64bit mitgeliefert (v0.4.6, gemeinfrei) und automatisch verwendet, wenn sich `parpar.exe` im ngPost-Ordner befindet. Das 64bit-par2cmdline wurde aus dem Paket entfernt, das 32bit-Programm bleibt für Windows 32bit erhalten
 -   **Schnellere Komprimierung unter Windows**: die Ausgabe von 7-Zip / rar wird jetzt laufend gelesen (ein Post mit 115 MB wartete vorher 200 s, jetzt 1 s)
 -   **Geschwindigkeitsbegrenzung**: eine maximale Upload-Geschwindigkeit in MB/s für alle Verbindungen und alle Posts zusammen (Einstellungen, Posts, Upload; `--max_speed` in der Befehlszeile), damit der Rest Ihrer Internetverbindung nutzbar bleibt. Kann während des Postens geändert werden
+-   **Viel schnellere Kodierung**: Die yEnc-Kodierung und die CRC32 nutzen die schnellsten Befehle der CPU ([rapidyenc](https://github.com/animetosho/rapidyenc), gemeinfrei): auf einem Kern 13- bis 27-mal schneller und etwa 65 % weniger CPU beim Posten
+-   **Geschwindigkeitstest eines Servers** (Seite Server oder `--speed_test`): probiert 1, 2, 4, 8... Verbindungen, misst Geschwindigkeit und Latenz, empfiehlt die Anzahl der Verbindungen und die Artikelgröße und wendet sie mit einem Klick an
 
 **Sicherheit**
 -   **Sicherheitskorrektur**: möglicher Heap-Überlauf im yEnc-Kodierungspuffer (die Ausgabe konnte bei bestimmten Daten größer als der Puffer sein)
