@@ -10,27 +10,13 @@ Legend: **Done**, **In progress**, **Not started**.
 
 | Version | Theme |
 |---|---|
+| 1.6 | Verification and resume: verification of the posts, a post continues where it stopped, backup servers, check of the old posts, speed test, much faster encoding |
 | 1.5 | One list and profiles: page Posts, complete profiles, NFO file in six styles, more notifications, export and import of the settings |
 | 1.4 | Guided and informed: Guided Post, statistics, speed limit, more history data |
 | 1.3 | Easier to use: Auto Posting redesigned, profiles, checks before posting, notifications, Help in 8 languages |
 | 1.2 | Reliability: tests, retry of failed Articles, persistent queue, colored log, Help section |
 
 Details of each version: [CHANGELOG.md](CHANGELOG.md).
-
-## Before 1.6 - Split the biggest source file (done)
-
-- **Split `NgPost.cpp`** (configuration, command line, list of the posts, watched folders, queue and history were all in one file) into smaller files (`NgPost_Config.cpp`, `NgPost_CommandLine.cpp`, `NgPost_PostList.cpp`, `NgPost_Monitoring.cpp`, `NgPost_QueueHistory.cpp`), **without changing what the program does**: easier and safer changes for the next versions. One change only, checked by the automated tests
-
-## Version 1.6 - Verification and resume (ready, not released yet)
-
-- ~~**A post is finished when it is verified**~~ (done): check that the Articles are on the server (button, optional automatic), also **on a different server** from the one used for the upload, show the result in the history, and post again by itself what is missing
-- ~~**Availability check** of the old NZB files, by itself and from time to time (warns when a post starts to disappear from the servers), and a **"Check an NZB" tool**: drop any NZB and see the percentage that is still available~~ (done)
-- ~~A post that stops **continues from the last Article sent** instead of starting again~~ (done)
-- ~~**Backup servers and priority**: if a server fails, the posts continue on another one by themselves (it extends the second round of Articles, which already tries another server)~~ (done)
-- ~~**Speed test for each server** and **automatic tuning** of the number of connections and of the Article size, from the measures of the speed and the latency~~ (done: the advice of the speed test is applied with one click)
-- ~~**Actions from the history**: post again, write the NFO file again, check again~~ (done, in the right-click menu; the history now also keeps the original files of each post, so posts made before 1.6 can't post again nor write the NFO file again)
-- ~~**Faster yEnc encoding**~~ (done): the yEnc encoding and the CRC32 of the Articles use the fastest instructions of the CPU (rapidyenc, the library of Nyuu): 13 to 27 times faster on one core, much less CPU while posting
-- ~~**History colors follow the theme**~~ (done): when the theme is changed while the History is open, the column Status keeps the colors of the old theme (light green on the light theme, hard to read) until the program is restarted; the colors should change at once
 
 ## Version 1.7 - New look, Search and NZB (not started)
 

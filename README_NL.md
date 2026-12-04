@@ -81,11 +81,17 @@ Gebruik je al ngPost? Kopieer je `ngPost.conf` naar `%APPDATA%\ngPost Deluxe` en
 -   **Bewaakte mappen worden onthouden**: als het programma wordt gesloten terwijl Auto Posting mappen bewaakt, stelt de volgende start voor ze opnieuw te bewaken
 -   **Verkeerd wachtwoord**: de post stopt, met een duidelijke melding, als de server het inloggen op alle verbindingen weigert
 -   **Duidelijkere problemen**: een waarschuwing als de tijdelijke map wordt gesynchroniseerd (OneDrive en vergelijkbaar), een melding als de bronbestanden traag te lezen zijn en een duidelijke fout met de naam van een bestand of map die vóór de compressie is verplaatst (7-Zip zoekt die niet meer op alle schijven)
+-   **Controle**: als de upload klaar is, vraagt ngPost de server naar elk artikel (STAT) en meldt of de post compleet is, ook op een server van een andere provider; ontbrekende artikelen worden vanzelf opnieuw gepost en de NZB wordt aangepast (standaard uit; Instellingen, Posts, of `--verify` op de opdrachtregel). De originele bestanden worden pas na de controle verwijderd of verplaatst
+-   **Een post gaat verder waar hij gebleven was**: na een herstart, een crash of verloren verbindingen worden de al voorbereide archieven en par2-bestanden gebruikt en worden alleen de artikelen verstuurd die nog niet op de server staan
+-   **Back-upservers**: een server gemarkeerd als "backup" wordt alleen gebruikt als alle andere verbindingen verloren gaan of worden geweigerd, zo gaat de post vanzelf door
+-   **Beschikbaarheid van posts**: **Een NZB controleren** (pagina Geschiedenis of `--check`) toont per bestand hoeveel van een post nog op de servers staat; één keer per uur, als er niets wordt gepost, worden de oude posts uit de geschiedenis opnieuw gecontroleerd en krijgt u een melding als er een begint te verdwijnen (standaard uit; `--check_old`). Rechtermuisklik in de Geschiedenis: **Opnieuw posten**, **NFO-bestand opnieuw schrijven**, **Opnieuw controleren**
 
 **Snel en onder controle**
 -   **ParPar** (een veel snellere par2-generator) wordt meegeleverd voor Windows 64bit (v0.4.6, publiek domein) en automatisch gebruikt als `parpar.exe` in de ngPost-map staat. De 64bit par2cmdline is uit het pakket verwijderd, de 32bit-versie blijft voor Windows 32bit
 -   **Snellere compressie op Windows**: de uitvoer van 7-Zip / rar wordt nu gelezen zodra die binnenkomt (een post van 115 MB wachtte eerst 200 s, nu 1 s)
 -   **Snelheidslimiet**: een maximale uploadsnelheid in MB/s voor alle verbindingen en alle posts samen (Instellingen, Posts, Upload; `--max_speed` op de opdrachtregel), zodat de rest van uw verbinding bruikbaar blijft. Kan tijdens het posten worden gewijzigd
+-   **Veel snellere codering**: de yEnc-codering en de CRC32 gebruiken de snelste instructies van de processor ([rapidyenc](https://github.com/animetosho/rapidyenc), publiek domein): 13 tot 27 keer sneller op één kern en ongeveer 65 % minder processorgebruik tijdens het posten
+-   **Snelheidstest van een server** (pagina Servers of `--speed_test`): probeert 1, 2, 4, 8... verbindingen, meet snelheid en reactietijd, adviseert het aantal verbindingen en de artikelgrootte en past ze met één klik toe
 
 **Beveiliging**
 -   **Beveiligingsfix**: mogelijke heap-overflow in de yEnc-codeerbuffer (bij bepaalde gegevens kon de uitvoer groter zijn dan de buffer)

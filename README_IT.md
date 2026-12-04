@@ -81,11 +81,17 @@ Usi già ngPost? Copia il tuo `ngPost.conf` in `%APPDATA%\ngPost Deluxe` e ritro
 -   **Cartelle controllate ricordate**: se il programma viene chiuso mentre Post automatico controlla delle cartelle, al successivo avvio propone di controllarle di nuovo
 -   **Password sbagliata**: il post si ferma, con un messaggio chiaro, quando il server rifiuta il login su tutte le connessioni
 -   **Problemi più chiari**: un avviso quando la cartella temporanea è sincronizzata (OneDrive e simili), un messaggio quando i file di origine sono lenti da leggere e un errore chiaro che indica il file o la cartella spostati prima della compressione (7-Zip non li cerca più su tutti i dischi)
+-   **Verifica**: quando l'upload finisce, ngPost chiede al server ogni articolo (STAT) e dice se il post è completo, anche su un server di un altro provider; gli articoli mancanti vengono ripostati da soli e l'NZB viene corretto (disattivata di default; Impostazioni, Post, oppure `--verify` da riga di comando). I file originali vengono cancellati o spostati solo dopo la verifica
+-   **Un post riprende da dove si era fermato**: dopo un riavvio, un crash o connessioni perse vengono usati gli archivi e i file par2 già preparati e si inviano solo gli articoli che non sono ancora sul server
+-   **Server di riserva**: un server segnato come «backup» viene usato solo quando tutte le altre connessioni sono perse o rifiutate, così il post prosegue da solo
+-   **Disponibilità dei post**: **Controlla un NZB** (pagina Cronologia o `--check`) mostra, file per file, quanto di un post è ancora sui server; una volta all'ora, quando non si posta nulla, i vecchi post della cronologia vengono ricontrollati e ricevi un avviso quando uno comincia a sparire (disattivata di default; `--check_old`). Clic destro nella Cronologia: **Posta di nuovo**, **Riscrivi il file NFO**, **Controlla di nuovo**
 
 **Veloce e sotto controllo**
 -   **ParPar** (un generatore di par2 molto più veloce) è incluso per Windows a 64 bit (v0.4.6, pubblico dominio) e usato automaticamente quando `parpar.exe` si trova nella cartella di ngPost. par2cmdline a 64 bit è stato tolto dal pacchetto, quello a 32 bit resta per Windows a 32 bit
 -   **Compressione più veloce su Windows**: l'output di 7-Zip / rar ora viene letto man mano che arriva (un post da 115 MB aspettava 200 s, ora 1 s)
 -   **Limite di velocità**: una velocità massima di upload in MB/s per tutte le connessioni e tutti i post insieme (Impostazioni, Post, Upload; `--max_speed` da riga di comando), così il resto della connessione resta utilizzabile. Si può cambiare mentre si posta
+-   **Codifica molto più veloce**: la codifica yEnc e il CRC32 usano le istruzioni più veloci della CPU ([rapidyenc](https://github.com/animetosho/rapidyenc), pubblico dominio): da 13 a 27 volte più veloce su un core e circa il 65 % di CPU in meno mentre si posta
+-   **Test di velocità di un server** (pagina Server o `--speed_test`): prova 1, 2, 4, 8... connessioni, misura velocità e tempo di risposta, consiglia il numero di connessioni e la dimensione degli articoli e li applica con un clic
 
 **Sicurezza**
 -   **Correzione di sicurezza**: possibile overflow dell'heap nel buffer di codifica yEnc (con certi dati l'output poteva essere più grande del buffer)

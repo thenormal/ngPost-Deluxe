@@ -81,11 +81,17 @@ Already using ngPost? Copy your `ngPost.conf` into `%APPDATA%\ngPost Deluxe` and
 -   **Watched folders are remembered**: if the program is closed while Auto Posting watches folders, the next start offers to watch them again
 -   **Wrong password**: the post stops, with a clear message, when the server refuses the login on every connection
 -   **Clearer problems**: a warning when the temporary folder is synchronized (OneDrive and similar), a message when the source files are slow to read, and a clear error naming a file or folder that was moved before the compression started (7-Zip no longer searches for it on all the drives)
+-   **Verification**: when the upload ends, ngPost asks the server for every Article (STAT) and tells you if the post is complete, also on a server of another provider; the missing Articles are posted again by themselves and the NZB is fixed (off by default; Settings, Posts, or `--verify` on the command line). The original files are deleted or moved only after the verification
+-   **A post continues where it stopped**: after a restart, a crash or lost connections, the archives and par2 files already prepared are used and only the Articles that are not on the server yet are sent
+-   **Backup servers**: a server marked "backup" is used only when all the other connections are lost or refused, so the post goes on by itself
+-   **Availability of the posts**: **Check an NZB** (History page, or `--check`) shows how much of a post is still on the servers, file by file; once an hour, when nothing is posted, the old posts of the history are checked again and you are warned when one starts to disappear (off by default; `--check_old`). Right click in the History: **Post again**, **Write the NFO file again**, **Check again**
 
 **Fast and in control**
 -   **ParPar** (a much faster par2 generator) is shipped for Windows 64bit (v0.4.6, public domain) and used automatically when `parpar.exe` is in the ngPost folder. The 64bit par2cmdline has been removed from the package, the 32bit one is kept for Windows 32bit
 -   **Faster compression on Windows**: the output of 7-Zip / rar is now read as it arrives (a 115 MB post waited 200 s before, 1 s now)
 -   **Speed limit**: a maximum upload speed in MB/s for all the connections and all the posts together (Settings, Posts, Upload; `--max_speed` on the command line), so the rest of your connection stays usable. It can be changed while posting
+-   **Much faster encoding**: the yEnc encoding and the CRC32 use the fastest instructions of the CPU ([rapidyenc](https://github.com/animetosho/rapidyenc), public domain): 13 to 27 times faster on one core and about 65 % less CPU while posting
+-   **Speed test of a server** (Servers page, or `--speed_test`): tries 1, 2, 4, 8... connections, measures speed and round trip, advises the number of connections and the Article size, and applies them with one click
 
 **Security**
 -   **Security fix**: possible heap overflow in the yEnc encoding buffer (the output could be bigger than the buffer with specific data)
