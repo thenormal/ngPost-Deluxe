@@ -43,6 +43,9 @@
 NzbCheckDialog::NzbCheckDialog(NgPost *ngPost, QWidget *parent) : QDialog(parent), _ngPost(ngPost)
 {
     setWindowTitle(tr("Check an NZB"));
+    _baseTitle = windowTitle();
+    _tick.setInterval(1000);
+    connect(&_tick, &QTimer::timeout, this, &NzbCheckDialog::_updateProgress);
     setAcceptDrops(true);
     resize(760, 480);
 
@@ -59,6 +62,7 @@ NzbCheckDialog::NzbCheckDialog(NgPost *ngPost, QWidget *parent) : QDialog(parent
     _progress = new QProgressBar(this);
     _progress->setRange(0, 1);
     _progress->setValue(0);
+    _progress->setTextVisible(true);
     _result = new QLabel(this);
     _result->setWordWrap(true);
     QFont f = _result->font();
@@ -165,9 +169,16 @@ void NzbCheckDialog::onCheck()
     _chooseButton->setEnabled(false);
     _quickCB->setEnabled(false);
     _stopButton->setEnabled(true);
-    _progress->setRange(0, ids.size());
+    _servers = _checker->serverNames();
+    _done    = 0;
+    _total   = ids.size();
+    _progress->setRange(0, qMax(1, _total));
     _progress->setValue(0);
-    _result->setText(tr("Asking %1 for %2 Articles...").arg(_checker->serverNames()).arg(ids.size()));
+    _progress->setFormat(tr("%v / %m Articles  (%p %)"));
+    _result->setText(tr("Asking %1 for %2 Articles...").arg(_servers).arg(ids.size()));
+    _elapsed.start();
+    _sinceAnswer.start();
+    _tick.start();
     _checker->start(ids);
 }
 
@@ -181,6 +192,44 @@ void NzbCheckDialog::onProgress(int done, int total, int)
 {
     _progress->setRange(0, qMax(1, total));
     _progress->setValue(done);
+    if (done != _done)
+        _sinceAnswer.restart();
+    _done  = done;
+    _total = total;
+    _updateProgress();
+}
+
+QString NzbCheckDialog::_duration(qint64 seconds)
+{
+    if (seconds < 60)
+        return tr("%1 s").arg(qMax<qint64>(1, seconds));
+    return tr("%1 min %2 s").arg(seconds / 60).arg(seconds % 60, 2, 10, QLatin1Char('0'));
+}
+
+void NzbCheckDialog::_resetTitle()
+{
+    setWindowTitle(_baseTitle);
+}
+
+void NzbCheckDialog::_updateProgress()
+{
+    if (!_checker || _total <= 0)
+        return;
+    const int percent = static_cast<int>(100. * _done / _total);
+    setWindowTitle(QString("%1 - %2 %").arg(_baseTitle).arg(percent));
+
+    QString text = tr("Asking %1: %2 of %3 Articles (%4 %)")
+                       .arg(_servers).arg(QLocale().toString(_done)).arg(QLocale().toString(_total)).arg(percent);
+    const qint64 secs = _elapsed.elapsed() / 1000;
+    if (_done > 0 && _done < _total && secs >= 5)
+    {   // the time left: from the speed of the whole check
+        const qint64 left = static_cast<qint64>(static_cast<double>(_total - _done) * _elapsed.elapsed() / _done / 1000.);
+        text += "\n" + tr("About %1 left.").arg(_duration(left));
+    }
+    if (_done < _total && _sinceAnswer.elapsed() >= 5000)
+        text += "\n" + tr("Waiting for the server (no answer for %1)... The program is not frozen.")
+                            .arg(_duration(_sinceAnswer.elapsed() / 1000));
+    _result->setText(text);
 }
 
 QString NzbCheckDialog::_percent(int found, int total)
@@ -194,6 +243,9 @@ void NzbCheckDialog::onFinished()
 {
     ArticleChecker *checker = _checker;
     _checker = nullptr;
+    _tick.stop();
+    _resetTitle();
+    _progress->setFormat("%p %");
     checker->deleteLater();
     const ArticleChecker::Result &res = checker->result();
     for (const QString &id : res.missing)
