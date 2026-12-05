@@ -121,13 +121,13 @@ void Notifier::jobEnded(const Result &result, bool allDone)
             return;
         QString title;
         QString text = message(toSend, _appName, &title);
-        _send(title, text);
+        _send(title, text, toSend.size() == 1 ? toSend.first().postId : -1);
     }
     else if (_wanted(result.state))
     {
         QString title;
         QString text = message({result}, _appName, &title);
-        _send(title, text);
+        _send(title, text, result.postId);
     }
 }
 
@@ -137,7 +137,7 @@ QString Notifier::sendTest(const QString &appName)
     const QString title = tr("%1: test").arg(appName), text = tr("This is a test message.");
     if (_settings.tray)
     {
-        emit trayMessage(title, text);
+        emit trayMessage(title, text, -1);
         done << tr("system notification");
     }
     if (_settings.hasRemote())
@@ -161,10 +161,10 @@ void Notifier::sendAlert(const QString &title, const QString &text)
         _send(title, text);
 }
 
-void Notifier::_send(const QString &title, const QString &text)
+void Notifier::_send(const QString &title, const QString &text, int postId)
 {
     if (_settings.tray)
-        emit trayMessage(title, text);
+        emit trayMessage(title, text, postId);
 
     const QString body = title + "\n" + text;
     if (!_settings.discord.isEmpty())

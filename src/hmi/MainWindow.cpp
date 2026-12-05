@@ -27,6 +27,7 @@
 #include "HelpWidget.h"
 #include "PostsWidget.h"
 #include "HomeWidget.h"
+#include "utils/NfoWriter.h"
 #include "utils/PostList.h"
 #include "NgPost.h"
 #include "nntp/NntpServerParams.h"
@@ -41,6 +42,7 @@
 #include <QLabel>
 #include <QScreen>
 #include <QMessageBox>
+#include <QMenu>
 #include <QTimer>
 #include <QLineEdit>
 #include <QCheckBox>
@@ -388,6 +390,11 @@ void MainWindow::init(NgPost *ngPost)
         _autoPostTab->offerResumeWatching();
     });
     // new versions: only an announcement (button in the sidebar), once a day
+    _trayIconCB->setChecked(_ngPost->_trayIcon);
+    _trayOnCloseCB->setChecked(_ngPost->_trayOnClose);
+    connect(_trayIconCB, &QAbstractButton::toggled, this, [this](bool on){ _ngPost->_trayIcon = on; _applyTraySettings(); scheduleAutoSave(); });
+    connect(_trayOnCloseCB, &QAbstractButton::toggled, this, [this](bool on){ _ngPost->_trayOnClose = on; _applyTraySettings(); scheduleAutoSave(); });
+    _applyTraySettings();
     _homeStartCB->setChecked(_ngPost->_homeStart);
     connect(_homeStartCB, &QAbstractButton::toggled, this, [this](bool on){ _ngPost->_homeStart = on; scheduleAutoSave(); });
     _updateCheckCB->setChecked(_ngPost->_checkUpdates);
@@ -631,6 +638,18 @@ void MainWindow::closeEvent(QCloseEvent *event)
         _autoSaveTimer->stop();
         onAutoSave();
     }
+    // the option "keep running in the notification area": the window is hidden, the posts go on
+    if (_ngPost->_trayOnClose && !_quitting && QSystemTrayIcon::isSystemTrayAvailable() && _tray && _tray->isVisible())
+    {
+        hide();
+        if (!_trayHintShown)
+        {
+            _trayHintShown = true;
+            _tray->showMessage(QString::fromUtf8(NgPost::sAppName), tr("The program keeps running here. Right click the icon to quit."), QSystemTrayIcon::Information, 6000);
+        }
+        event->ignore();
+        return;
+    }
     if (_ngPost->hasPostingJobs())
     {
         int res = QMessageBox::question(this,
@@ -649,6 +668,8 @@ void MainWindow::closeEvent(QCloseEvent *event)
     }
     else
         event->accept();
+    if (event->isAccepted() && !qApp->quitOnLastWindowClosed())
+        qApp->quit();
 }
 
 void MainWindow::changeEvent(QEvent *event)
@@ -2150,6 +2171,10 @@ QWidget *MainWindow::_buildSettingsPage()
     g->addWidget(_updateCheckCB, 2, 0, 1, 3);
     _homeStartCB = new QCheckBox(gui);
     g->addWidget(_homeStartCB, 3, 0, 1, 3);
+    _trayIconCB = new QCheckBox(gui);
+    g->addWidget(_trayIconCB, 4, 0, 1, 3);
+    _trayOnCloseCB = new QCheckBox(gui);
+    g->addWidget(_trayOnCloseCB, 5, 0, 1, 3);
     g->setColumnStretch(2, 1);
     _autoSaveHint->setParent(content);
     _autoSaveHint->setMaximumWidth(190);
@@ -2203,6 +2228,9 @@ void MainWindow::_retranslateShell()
     _settingsCats[2]->setText(tr("NZB files"));
     _settingsCats[3]->setText(tr("Notifications"));
     _settingsCats[4]->setText(tr("History and queue"));
+    _trayIconCB->setText(tr("Show an icon in the notification area (menu, speed, Pause all)"));
+    _trayOnCloseCB->setText(tr("When the window is closed, keep running in the notification area"));
+    _trayOnCloseCB->setToolTip(tr("The posts go on. To quit, right click the icon and choose Quit."));
     _homeStartCB->setText(tr("Always start on the Home"));
     _homeStartCB->setToolTip(tr("When it is off, the program starts on the page Posts."));
     _updateCheckCB->setText(tr("Look for a new version when the program starts"));
@@ -2682,17 +2710,117 @@ void MainWindow::_offerQueue()
         showPostsPage(lastId);
 }
 
-void MainWindow::_showTrayMessage(const QString &title, const QString &text)
+void MainWindow::_ensureTray()
+{
+    if (_tray || !QSystemTrayIcon::isSystemTrayAvailable())
+        return;
+    _tray = new QSystemTrayIcon(QIcon(":/icons/ngPost.png"), this);
+    _trayMenu = new QMenu(this);
+    QAction *open = _trayMenu->addAction(tr("Open %1").arg(QString::fromUtf8(NgPost::sAppName)));
+    connect(open, &QAction::triggered, this, [this](){ _showFromTray(); });
+    _trayMenu->addSeparator();
+    _trayPauseAction = _trayMenu->addAction(tr("Pause all"));
+    connect(_trayPauseAction, &QAction::triggered, this, [this](){
+        if (_ngPost->isPaused())
+            _ngPost->resume();
+        else
+            _ngPost->pause();
+        _updateTray();
+    });
+    _trayMenu->addSeparator();
+    QAction *quit = _trayMenu->addAction(tr("Quit"));
+    connect(quit, &QAction::triggered, this, [this](){
+        _quitting = true;
+        _showFromTray();   // the question "close while still posting?" must be seen
+        close();
+        _quitting = false;
+    });
+    connect(_trayMenu, &QMenu::aboutToShow, this, &MainWindow::_updateTray);
+    _tray->setContextMenu(_trayMenu);
+    connect(_tray, &QSystemTrayIcon::messageClicked, this, [this](){ _showFromTray(_trayPostId); });
+    connect(_tray, &QSystemTrayIcon::activated, this, [this](QSystemTrayIcon::ActivationReason reason){
+        if (reason == QSystemTrayIcon::Trigger || reason == QSystemTrayIcon::DoubleClick)
+        {
+            if (isVisible() && !isMinimized() && isActiveWindow() && reason == QSystemTrayIcon::Trigger)
+                hide();
+            else
+                _showFromTray();
+        }
+    });
+    _trayTimer = new QTimer(this);
+    connect(_trayTimer, &QTimer::timeout, this, &MainWindow::_updateTray);
+    _trayTimer->start(2000);
+    _tray->show();
+    _updateTray();
+}
+
+void MainWindow::_updateTray()
+{
+    if (!_tray)
+        return;
+    int nbActive = 0;
+    double speed = 0;
+    if (const PostList *list = _ngPost->postList())
+        for (const PostEntry &e : list->entries())
+        {
+            if (e.isFinished())
+                continue;
+            ++nbActive;
+            if (e.state == PostEntry::State::UPLOADING)
+                speed += e.speed;
+        }
+    QString tip = QString::fromUtf8(NgPost::sAppName);
+    if (nbActive > 0)
+        tip += "\n" + tr("%n active post(s)", "", nbActive);
+    if (speed > 0)
+        tip += QString::fromUtf8(" \xC2\xB7 ") + NfoWriter::humanSize(static_cast<qint64>(speed)) + "/s";
+    if (nbActive == 0)
+        tip += "\n" + tr("Nothing is running");
+    _tray->setToolTip(tip);
+    if (_trayPauseAction)
+    {
+        const bool paused = _ngPost->isPaused();
+        _trayPauseAction->setText(paused ? tr("Resume") : tr("Pause all"));
+        _trayPauseAction->setEnabled(_ngPost->hasPostingJobs());
+    }
+}
+
+void MainWindow::_showFromTray(int postId)
+{
+    showNormal();
+    raise();
+    activateWindow();
+    if (postId >= 0 && _ngPost->postList() && _ngPost->postList()->entry(postId))
+        showPostsPage(postId);
+    else if (postId == -1 && _trayPostId == -2)
+        _navButtons[NAV_LIST]->click();
+}
+
+void MainWindow::_applyTraySettings()
+{
+    // when the window can be hidden, the program must not quit when a dialog closes: the quit is done by closeEvent
+    qApp->setQuitOnLastWindowClosed(!_ngPost->_trayOnClose);
+    if (_ngPost->_trayIcon || _ngPost->_trayOnClose)
+    {
+        _ensureTray();
+        if (_tray)
+            _tray->show();
+    }
+    else if (_tray)
+        _tray->hide();   // (shown again when a system notification comes)
+}
+
+void MainWindow::_showTrayMessage(const QString &title, const QString &text, int postId)
 {
     if (!QSystemTrayIcon::isSystemTrayAvailable())
         return;
     ++_trayShown;
+    _ensureTray();
     if (!_tray)
-    {
-        _tray = new QSystemTrayIcon(QIcon(":/icons/ngPost.png"), this);
-        connect(_tray, &QSystemTrayIcon::messageClicked, this, [this](){ showNormal(); raise(); activateWindow(); });
+        return;
+    if (!_tray->isVisible())
         _tray->show();
-    }
+    _trayPostId = postId < 0 ? -2 : postId;  // -2: no post, the page Posts is shown
     _tray->showMessage(title, text, QSystemTrayIcon::Information, 10000);
 }
 

@@ -85,6 +85,7 @@ public:
         QString speed;
         uint    nbFailed = 0;
         uint    nbTotal  = 0;
+        int     postId   = -1;      //!< the post in the page Posts (a click on the system notification opens it)
     };
 
     explicit Notifier(QObject *parent = nullptr);
@@ -110,7 +111,7 @@ public:
     static QJsonObject discordBody(const QString &text);
 
 signals:
-    void trayMessage(const QString &title, const QString &text);
+    void trayMessage(const QString &title, const QString &text, int postId); //!< postId: -1 for no particular post
     void log(const QString &line);
     void allSent();   //!< nothing is being sent any more
 
@@ -119,7 +120,7 @@ private slots:
 
 private:
     bool _wanted(State state) const;
-    void _send(const QString &title, const QString &text);
+    void _send(const QString &title, const QString &text, int postId = -1);
     void _post(const QString &channel, const QUrl &url, const QByteArray &body, const QByteArray &contentType = "application/json",
                const QList<QPair<QByteArray, QByteArray>> &headers = QList<QPair<QByteArray, QByteArray>>());
     void _sendEmail(const QString &title, const QString &text);
