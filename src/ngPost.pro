@@ -35,6 +35,7 @@ SOURCES += \
     hmi/NzbCheckDialog.cpp \
     hmi/SpeedTestDialog.cpp \
     hmi/HomeWidget.cpp \
+    hmi/QuickSearchDialog.cpp \
     hmi/PostsWidget.cpp \
     hmi/StatsWidget.cpp \
     hmi/MainWindow.cpp
@@ -60,6 +61,7 @@ HEADERS += \
     hmi/NzbCheckDialog.h \
     hmi/SpeedTestDialog.h \
     hmi/HomeWidget.h \
+    hmi/QuickSearchDialog.h \
     hmi/PostsWidget.h \
     hmi/StatsWidget.h \
     hmi/MainWindow.h

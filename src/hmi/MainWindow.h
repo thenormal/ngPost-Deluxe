@@ -48,6 +48,7 @@ class QPlainTextEdit;
 class QSystemTrayIcon;
 class HistoryWidget;
 class HomeWidget;
+class QuickSearchDialog;
 class PostsWidget;
 class HelpWidget;
 class GuidedPostWidget;
@@ -157,6 +158,14 @@ private:
     int             _trayPostId = -1;     //!< the post opened by a click on the notification shown
     bool            _quitting = false;    //!< the user chose Quit in the menu of the icon
     bool            _trayHintShown = false;
+    QCheckBox      *_reduceAnimCB = nullptr;
+    QPushButton    *_searchButton = nullptr;   //!< side bar: quick search (Ctrl+K)
+    QuickSearchDialog *_quickSearch = nullptr;
+    //! the log of Quick Post and Auto Posting, kept to be filtered (all, warnings, errors)
+    struct LogLine { QString html; QString text; int level; }; //!< level: 0 info, 1 warning, 2 error
+    mutable QList<LogLine> _logLines;
+    mutable int     _logFilter = 0;            //!< 0 all, 1 warnings and errors, 2 errors
+    QString         _logSearch;
     QCheckBox      *_trayIconCB = nullptr;
     QCheckBox      *_trayOnCloseCB = nullptr;
     QLabel         *_queueHint;
@@ -285,6 +294,12 @@ private slots:
     void onExportSettings();
     void onImportSettings();
     void _showTrayMessage(const QString &title, const QString &text, int postId = -1);
+    void _openQuickSearch();                  //!< Ctrl+K
+    void _fadeIn(QWidget *page);              //!< short fade when a page is shown (not with "Reduce animations")
+    void _addLogLine(const QString &html, const QString &text, int level, bool partial = false) const;
+    void _rebuildLog() const;                 //!< the log browser shows the lines that match the filter
+    bool _logMatches(const LogLine &l) const;
+    void _copyLogForReport();                 //!< copies the last lines of the log (masked) with the version and the system
     void _ensureTray();                       //!< creates the icon of the notification area with its menu
     void _updateTray();                       //!< tooltip (posts and speed) and text of "Pause all"
     void _showFromTray(int postId = -1);      //!< shows the window (and the post, if any)

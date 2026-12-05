@@ -334,6 +334,11 @@ QString NgPost::_parseConfig(const QString &configPath)
                         val = val.toLower();
                         _checkUpdates = !(val == "off" || val == "false" || val == "0" || val == "no");
                     }
+                    else if (opt == "reduce_animations")
+                    {
+                        val = val.toLower();
+                        _reduceAnimations = !(val == "off" || val == "false" || val == "0" || val == "no");
+                    }
                     else if (opt == "tray_icon" || opt == "tray_on_close")
                     {
                         val = val.toLower();
@@ -1098,6 +1103,9 @@ void NgPost::saveConfig(bool quiet)
                << "\n"
                << tr("## Icon in the notification area (menu, speed, pause all), and keep running there when the window is closed") << "\n"
                << "tray_icon = " << (_trayIcon ? "ON" : "OFF") << "\n"
+               << "\n"
+               << tr("## Reduce animations: no fade between the pages and no animation of the windows") << "\n"
+               << "reduce_animations = " << (_reduceAnimations ? "ON" : "OFF") << "\n"
                << "tray_on_close = " << (_trayOnClose ? "ON" : "OFF") << "\n"
                << "\n"
                << tr("## Guided Post: the last choices (kind of post, options, what happens after the post) and whether to skip the step \"Where to post\" when everything is set") << "\n"

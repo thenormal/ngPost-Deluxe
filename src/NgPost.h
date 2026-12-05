@@ -236,6 +236,7 @@ private:
     Notifier    _notifier;             //!< notifications at the end of the posts (keys notify_*)
     UpdateChecker _updateChecker;      //!< looks for a newer release on GitHub (GUI only, once a day)
     bool        _checkUpdates = true;  //!< key check_updates
+    bool        _reduceAnimations = false; //!< key reduce_animations: no fade between the pages, no animation
     bool        _trayIcon = true;      //!< key tray_icon: icon in the notification area (menu, speed, pause)
     bool        _trayOnClose = false;  //!< key tray_on_close: closing the window keeps the program running in the notification area
     bool        _homeStart = true;     //!< key home_start: the program starts on the page Home (else on the page Posts)
