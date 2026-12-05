@@ -41,6 +41,7 @@
         <file>icons/right.png</file>
         <file>theme/theme.qss</file>
         <file>icons/nav_home.png</file>
+        <file>icons/nav_search.png</file>
         <file>icons/nav_quick.png</file>
         <file>icons/nav_guided.png</file>
         <file>icons/nav_auto.png</file>

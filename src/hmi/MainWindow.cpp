@@ -27,6 +27,7 @@
 #include "HelpWidget.h"
 #include "PostsWidget.h"
 #include "HomeWidget.h"
+#include "QuickSearchDialog.h"
 #include "utils/NfoWriter.h"
 #include "utils/PostList.h"
 #include "NgPost.h"
@@ -43,6 +44,11 @@
 #include <QScreen>
 #include <QMessageBox>
 #include <QMenu>
+#include <QButtonGroup>
+#include <QGraphicsOpacityEffect>
+#include <QPropertyAnimation>
+#include <QShortcut>
+#include <QClipboard>
 #include <QTimer>
 #include <QLineEdit>
 #include <QCheckBox>
@@ -133,7 +139,36 @@ MainWindow::MainWindow(QWidget *parent) :
     setWindowIcon(QIcon(":/icons/ngPost.png"));
     setGeometry((screenSize.width() - width())/2,  (screenSize.height() - height())/2, width(), height());
 
-    connect(_ui->clearLogButton, &QAbstractButton::clicked, _ui->logBrowser, &QTextEdit::clear);
+    connect(_ui->clearLogButton, &QAbstractButton::clicked, this, [this](){ _logLines.clear(); _ui->logBrowser->clear(); });
+    {   // filters of the log: all, warnings, errors, and a search box; a button copies the log to report a problem
+        QHBoxLayout *row = new QHBoxLayout();
+        row->setSpacing(6);
+        QButtonGroup *grp = new QButtonGroup(this);
+        const QStringList names = {tr("All"), tr("Warnings"), tr("Errors")};
+        for (int i = 0; i < 3; ++i)
+        {
+            QPushButton *b = new QPushButton(names.at(i), _ui->logBox);
+            b->setObjectName("filterChip");
+            b->setCheckable(true);
+            b->setChecked(i == 0);
+            b->setCursor(Qt::PointingHandCursor);
+            grp->addButton(b, i);
+            row->addWidget(b);
+        }
+        connect(grp, QOverload<int>::of(&QButtonGroup::buttonClicked), this, [this](int id){ _logFilter = id; _rebuildLog(); });
+        QLineEdit *search = new QLineEdit(_ui->logBox);
+        search->setPlaceholderText(tr("Search in the log"));
+        search->setClearButtonEnabled(true);
+        connect(search, &QLineEdit::textChanged, this, [this](const QString &t){ _logSearch = t.trimmed(); _rebuildLog(); });
+        row->addWidget(search, 1);
+        static_cast<QVBoxLayout *>(_ui->logBox->layout())->insertLayout(0, row);
+        QPushButton *copy = new QPushButton(tr("Copy for a report"), _ui->logBox);
+        copy->setToolTip(tr("Copies the last lines of the log, with the version and the system, to paste in a message about a problem. "
+                            "Passwords, usernames and file names are masked: read it before you share it."));
+        connect(copy, &QAbstractButton::clicked, this, &MainWindow::_copyLogForReport);
+        _ui->horizontalLayout->insertWidget(_ui->horizontalLayout->indexOf(_ui->diagReportButton), copy);
+    }
+    new QShortcut(QKeySequence("Ctrl+K"), this, [this](){ _openQuickSearch(); });
     connect(_ui->debugBox,       &QAbstractButton::toggled, this,            &MainWindow::onDebugToggled);
     connect(_ui->pauseButton,    &QAbstractButton::clicked, this,            &MainWindow::onPauseClicked);
 
@@ -390,6 +425,13 @@ void MainWindow::init(NgPost *ngPost)
         _autoPostTab->offerResumeWatching();
     });
     // new versions: only an announcement (button in the sidebar), once a day
+    _reduceAnimCB->setChecked(_ngPost->_reduceAnimations);
+    connect(_reduceAnimCB, &QAbstractButton::toggled, this, [this](bool on){
+        _ngPost->_reduceAnimations = on;
+        if (_quickSearch) _quickSearch->deleteLater();   // (built again with the new choice)
+        _quickSearch = nullptr;
+        scheduleAutoSave();
+    });
     _trayIconCB->setChecked(_ngPost->_trayIcon);
     _trayOnCloseCB->setChecked(_ngPost->_trayOnClose);
     connect(_trayIconCB, &QAbstractButton::toggled, this, [this](bool on){ _ngPost->_trayIcon = on; _applyTraySettings(); scheduleAutoSave(); });
@@ -508,6 +550,43 @@ void MainWindow::updateProgress(const ProgressInfo &info)
         setWindowTitle(title);
 }
 
+bool MainWindow::_logMatches(const LogLine &l) const
+{
+    if (_logFilter == 1 && l.level < 1)
+        return false;
+    if (_logFilter == 2 && l.level < 2)
+        return false;
+    return _logSearch.isEmpty() || l.text.contains(_logSearch, Qt::CaseInsensitive);
+}
+
+void MainWindow::_addLogLine(const QString &html, const QString &text, int level, bool partial) const
+{
+    if (partial && !_logLines.isEmpty())
+    {   // text written without a new line: it goes at the end of the last line
+        _logLines.last().html += text.toHtmlEscaped();
+        _logLines.last().text += text;
+        if (_logMatches(_logLines.last()))
+        {
+            _ui->logBrowser->insertPlainText(text);
+            _ui->logBrowser->moveCursor(QTextCursor::End);
+        }
+        return;
+    }
+    _logLines.append({html, text, level});
+    while (_logLines.size() > 5000)
+        _logLines.removeFirst();
+    if (_logMatches(_logLines.last()))
+        _ui->logBrowser->append(html);
+}
+
+void MainWindow::_rebuildLog() const
+{
+    _ui->logBrowser->clear();
+    for (const LogLine &l : _logLines)
+        if (_logMatches(l))
+            _ui->logBrowser->append(l.html);
+}
+
 void MainWindow::log(const QString &aMsg, bool newline, int level) const
 {
     if (newline && level != NgPost::LOG_INFO)
@@ -523,22 +602,20 @@ void MainWindow::log(const QString &aMsg, bool newline, int level) const
         case NgPost::LOG_WARN:  color = dark ? "#ffb454" : "#b45f06"; break;
         default:                color = dark ? "#9a9a9a" : "#7a7a7a"; break; // LOG_DEBUG
         }
-        _ui->logBrowser->append(QString("<span style='color:%1;%2'>%3</span>").arg(
-                                    color, bold ? "font-weight:bold;" : "",
-                                    aMsg.toHtmlEscaped().replace("\n", "<br/>")));
+        _addLogLine(QString("<span style='color:%1;%2'>%3</span>").arg(
+                        color, bold ? "font-weight:bold;" : "",
+                        aMsg.toHtmlEscaped().replace("\n", "<br/>")),
+                    aMsg, level == NgPost::LOG_WARN ? 1 : 0);
     }
     else if (newline)
-        _ui->logBrowser->append(aMsg);
+        _addLogLine(aMsg, aMsg, 0);
     else
-    {
-        _ui->logBrowser->insertPlainText(aMsg);
-        _ui->logBrowser->moveCursor(QTextCursor::End);
-    }
+        _addLogLine(QString(), aMsg, 0, true);
 }
 
 void MainWindow::logError(const QString &error)
 {
-    _ui->logBrowser->append(QString("<font color='red'>%1</font><br/>\n").arg(error));
+    _addLogLine(QString("<font color='red'>%1</font><br/>\n").arg(error), error, 2);
     _setLogOpen(true); // an error must not stay hidden
 }
 
@@ -1685,6 +1762,14 @@ void MainWindow::_buildShell()
     connect(_updateButton, &QAbstractButton::clicked, this, [this](){ QDesktopServices::openUrl(QUrl(_updateUrl)); });
     side->addWidget(_updateButton);
 
+    _searchButton = new QPushButton(sideBar);
+    _searchButton->setObjectName("navButton");
+    _searchButton->setCursor(Qt::PointingHandCursor);
+    _searchButton->setIconSize({20, 20});
+    _searchButton->setMinimumHeight(38);
+    connect(_searchButton, &QAbstractButton::clicked, this, &MainWindow::_openQuickSearch);
+    side->addWidget(_searchButton);
+
     _themeButton = new QPushButton(sideBar);
     _themeButton->setObjectName("navButton");
     _themeButton->setCursor(Qt::PointingHandCursor);
@@ -2171,6 +2256,8 @@ QWidget *MainWindow::_buildSettingsPage()
     g->addWidget(_updateCheckCB, 2, 0, 1, 3);
     _homeStartCB = new QCheckBox(gui);
     g->addWidget(_homeStartCB, 3, 0, 1, 3);
+    _reduceAnimCB = new QCheckBox(gui);
+    g->addWidget(_reduceAnimCB, 6, 0, 1, 3);
     _trayIconCB = new QCheckBox(gui);
     g->addWidget(_trayIconCB, 4, 0, 1, 3);
     _trayOnCloseCB = new QCheckBox(gui);
@@ -2203,6 +2290,7 @@ void MainWindow::_retranslateShell()
     if (!_pages)
         return;
     // same names as the tabs
+    _searchButton->setText(tr("Search   Ctrl+K"));
     _navButtons[NAV_HOME]->setText(tr("Home"));
     if (_home)
         _home->retranslate();
@@ -2228,6 +2316,8 @@ void MainWindow::_retranslateShell()
     _settingsCats[2]->setText(tr("NZB files"));
     _settingsCats[3]->setText(tr("Notifications"));
     _settingsCats[4]->setText(tr("History and queue"));
+    _reduceAnimCB->setText(tr("Reduce animations"));
+    _reduceAnimCB->setToolTip(tr("No fade between the pages and no animation of the quick search."));
     _trayIconCB->setText(tr("Show an icon in the notification area (menu, speed, Pause all)"));
     _trayOnCloseCB->setText(tr("When the window is closed, keep running in the notification area"));
     _trayOnCloseCB->setToolTip(tr("The posts go on. To quit, right click the icon and choose Quit."));
@@ -2450,6 +2540,7 @@ void MainWindow::onThemeApplied()
     for (int i = 0; i < NB_NAV; ++i)
         _navButtons[i]->setIcon(_navIcon(icons[i], normal, checked));
     _themeButton->setIcon(_navIcon(":/icons/nav_theme.png", normal, checked));
+    _searchButton->setIcon(_navIcon(":/icons/nav_search.png", normal, checked));
     _adaptIcons();
     _adaptTabIcons();
     _aboutButton->setIcon(_navIcon(":/icons/nav_about.png", normal, checked));
@@ -2459,6 +2550,7 @@ void MainWindow::onThemeApplied()
 
 void MainWindow::onNavClicked(int id)
 {
+    const int pageBefore = _pages->currentIndex();
     switch (id)
     {
     case NAV_HOME:
@@ -2493,6 +2585,8 @@ void MainWindow::onNavClicked(int id)
         break;
     }
     _postsTitle->setText(_navButtons[id == NAV_AUTO ? NAV_AUTO : NAV_QUICK]->text());
+    if (_pages->currentIndex() != pageBefore)
+        _fadeIn(_pages->currentWidget());
 }
 
 void MainWindow::onPostTabChanged(int index)
@@ -2708,6 +2802,86 @@ void MainWindow::_offerQueue()
     }
     if (lastId >= 0)
         showPostsPage(lastId);
+}
+
+void MainWindow::_copyLogForReport()
+{
+    Diagnostics &diag = Diagnostics::instance();
+    for (const NntpServerParams *srv : _ngPost->_nntpServers)
+    {
+        diag.addSecret(QString::fromStdString(srv->pass), "<server password>");
+        diag.addSecret(QString::fromStdString(srv->user), "<server user>");
+    }
+    diag.addSecret(_ngPost->_rarPassFixed, "<fixed archive password>");
+    QStringList lines;
+    const int from = qMax(0, _logLines.size() - 300);
+    for (int i = from; i < _logLines.size(); ++i)
+        if (_logMatches(_logLines.at(i)))
+            lines << _logLines.at(i).text;
+    QString text = QString("%1 v%2 - %3 (%4)\nlast %5 lines of the log:\n\n")
+                       .arg(QString::fromUtf8(NgPost::sAppName), NgPost::versionLabel(), QSysInfo::prettyProductName(),
+                            QSysInfo::currentCpuArchitecture()).arg(lines.size())
+                   + lines.join("\n");
+    QGuiApplication::clipboard()->setText(diag.mask(text));
+    _ui->logBrowser->append(QString("<span style='color:gray'>%1</span>").arg(tr("The log has been copied (passwords, usernames and file names are masked).").toHtmlEscaped()));
+}
+
+void MainWindow::_fadeIn(QWidget *page)
+{
+    if (!page || _ngPost->_reduceAnimations || !isVisible())
+        return;
+    QGraphicsOpacityEffect *fx = new QGraphicsOpacityEffect(page);
+    fx->setOpacity(0.);
+    page->setGraphicsEffect(fx);
+    QPropertyAnimation *a = new QPropertyAnimation(fx, "opacity", fx);
+    a->setDuration(160);
+    a->setStartValue(0.);
+    a->setEndValue(1.);
+    connect(a, &QPropertyAnimation::finished, page, [page](){ page->setGraphicsEffect(nullptr); }); // (the effect is deleted with it)
+    a->start();
+}
+
+void MainWindow::_openQuickSearch()
+{
+    if (!_quickSearch)
+        _quickSearch = new QuickSearchDialog(this, !_ngPost->_reduceAnimations);
+    QList<QuickSearchDialog::Item> items;
+    auto add = [&items](const QString &title, const QString &sub, const QString &group, std::function<void()> run){
+        items.append({title, sub, group, run});
+    };
+    // pages
+    for (int i = 0; i < NB_NAV; ++i)
+        add(_navButtons[i]->text(), QString(), "Page", [this, i](){ _navButtons[i]->click(); });
+    // actions
+    add(tr("New post"), tr("Quick Post"), "Action", [this](){ _navButtons[NAV_QUICK]->click(); });
+    add(tr("Check an NZB..."), tr("History"), "Action", [this](){ _navButtons[NAV_HISTORY]->click(); _history->openCheckNzb(); });
+    if (_ngPost->hasPostingJobs())
+        add(_ngPost->isPaused() ? tr("Resume the posts") : tr("Pause all"), QString(), "Action", [this](){
+            if (_ngPost->isPaused()) _ngPost->resume(); else _ngPost->pause();
+        });
+    add(tr("Change the theme"), _themeButton->text(), "Action", [this](){ _themeButton->click(); });
+    add(_ngPost->_reduceAnimations ? tr("Turn the animations on") : tr("Reduce animations"), QString(), "Action", [this](){
+        _reduceAnimCB->setChecked(!_ngPost->_reduceAnimations);
+    });
+    add(tr("Save a diagnostic report"), QString(), "Action", [this](){ onDiagnosticReport(); });
+    add(tr("Copy the log for a report"), QString(), "Action", [this](){ _copyLogForReport(); });
+    add(tr("Import settings"), QString(), "Action", [this](){ onImportSettings(); });
+    // the posts of the session
+    if (const PostList *list = _ngPost->postList())
+        for (int i = list->entries().size() - 1; i >= 0 && i >= list->entries().size() - 50; --i)
+        {
+            const PostEntry &e = list->entries().at(i);
+            const int id = e.id;
+            add(e.name, PostsWidget::stateText(e.state), "Post", [this, id](){ showPostsPage(id); });
+        }
+    // the history
+    {
+        const QList<HistoryWidget::Entry> entries = HistoryWidget::readEntries(_ngPost);
+        for (int i = entries.size() - 1; i >= 0 && i >= entries.size() - 100; --i)
+            add(entries.at(i).name, QLocale().toString(entries.at(i).date, QLocale::ShortFormat), "History", [this](){ _navButtons[NAV_HISTORY]->click(); });
+    }
+    _quickSearch->setItems(items);
+    _quickSearch->popup();
 }
 
 void MainWindow::_ensureTray()
