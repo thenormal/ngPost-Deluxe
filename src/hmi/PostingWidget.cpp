@@ -81,6 +81,14 @@ PostingWidget::PostingWidget(NgPost *ngPost, MainWindow *hmi, uint jobNumber) :
 
 PostingWidget::~PostingWidget()
 {
+    // closing the window: the list of the files empties its model while the page is being destroyed,
+    // and the functions connected to it must not run any more (crash on macOS, v1.6)
+    if (_ui && _ui->filesList)
+    {
+        _ui->filesList->disconnect(this);
+        if (_ui->filesList->model())
+            _ui->filesList->model()->disconnect(this);
+    }
     delete _ui;
 }
 

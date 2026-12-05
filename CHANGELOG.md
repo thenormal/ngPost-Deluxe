@@ -13,6 +13,10 @@ Newest first.
 - **First start guide** on the Home: while there is no server or no newsgroup, the Home shows three steps (add the server, choose a newsgroup, post) with a button for each, and a button to import an existing configuration, instead of empty cards. When everything is set, the usual Home appears
 - **Light theme by default** for a new configuration (the theme "Follow Windows" and the dark theme stay as choices; an existing configuration keeps its choice)
 
+## Version 1.6.1 - Fix for closing the window
+
+- **Fixed a crash when the window is closed** (reported on macOS, Apple Silicon): the list of files of Quick Post and Auto Posting emptied itself while the page was being destroyed and called functions of a page that no longer existed. These connections are now removed before the page is destroyed. Nothing else changes from 1.6
+
 ## Version 1.6 - Verification and resume
 
 - **History**: right-click menu with **Post again** (the files go to Quick Post, ready to be posted) and **Write the NFO file again** (next to the NZB, with the style chosen now). The history keeps the original files of each post in a new last column (older lines stay valid, but can't use the two actions)
