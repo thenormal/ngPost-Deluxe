@@ -150,7 +150,15 @@ private:
     QComboBox      *_emailSecurityCB = nullptr;
     QLabel         *_emailHint = nullptr;
     QLabel         *_notifyHint = nullptr;
-    QSystemTrayIcon *_tray = nullptr;   //!< created when the first system notification is shown
+    QSystemTrayIcon *_tray = nullptr;   //!< icon in the notification area (created at the start or when the first system notification is shown)
+    QMenu          *_trayMenu = nullptr;
+    QAction        *_trayPauseAction = nullptr;
+    QTimer         *_trayTimer = nullptr; //!< refreshes the tooltip of the icon (speed)
+    int             _trayPostId = -1;     //!< the post opened by a click on the notification shown
+    bool            _quitting = false;    //!< the user chose Quit in the menu of the icon
+    bool            _trayHintShown = false;
+    QCheckBox      *_trayIconCB = nullptr;
+    QCheckBox      *_trayOnCloseCB = nullptr;
     QLabel         *_queueHint;
     QLabel         *_transferHint = nullptr;
     QPushButton    *_exportSettingsButton = nullptr, *_importSettingsButton = nullptr;
@@ -276,7 +284,11 @@ private slots:
     void onDiagnosticReport();
     void onExportSettings();
     void onImportSettings();
-    void _showTrayMessage(const QString &title, const QString &text);
+    void _showTrayMessage(const QString &title, const QString &text, int postId = -1);
+    void _ensureTray();                       //!< creates the icon of the notification area with its menu
+    void _updateTray();                       //!< tooltip (posts and speed) and text of "Pause all"
+    void _showFromTray(int postId = -1);      //!< shows the window (and the post, if any)
+    void _applyTraySettings();                //!< shows or hides the icon, and the behaviour when the window is closed
 
     void onObfucateToggled(bool checked);
 

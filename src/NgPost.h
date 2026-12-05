@@ -236,6 +236,8 @@ private:
     Notifier    _notifier;             //!< notifications at the end of the posts (keys notify_*)
     UpdateChecker _updateChecker;      //!< looks for a newer release on GitHub (GUI only, once a day)
     bool        _checkUpdates = true;  //!< key check_updates
+    bool        _trayIcon = true;      //!< key tray_icon: icon in the notification area (menu, speed, pause)
+    bool        _trayOnClose = false;  //!< key tray_on_close: closing the window keeps the program running in the notification area
     bool        _homeStart = true;     //!< key home_start: the program starts on the page Home (else on the page Posts)
     QString     _updateLastCheck;      //!< key update_last_check (day of the last valid answer)
     PostRequest _guidedChoices;        //!< Guided Post: last choices (key guided_post, the files are not kept)

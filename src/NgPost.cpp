@@ -1470,6 +1470,7 @@ qDebug() << "[MB_TRACE][Issue#82][NgPost::onPostingJobFinished] job: " << job
         notifyResult.speed    = _activeJob->avgSpeed().trimmed();
         notifyResult.nbFailed = _activeJob->nbArticlesFailed();
         notifyResult.nbTotal  = _activeJob->nbArticlesTotal();
+        notifyResult.postId   = _activeJob->postId();
         {
             qint64 sec = _activeJob->jobDurationMs() / 1000;
             notifyResult.duration = QString("%1:%2:%3").arg(sec / 3600, 2, 10, QChar('0'))

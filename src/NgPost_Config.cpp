@@ -334,6 +334,12 @@ QString NgPost::_parseConfig(const QString &configPath)
                         val = val.toLower();
                         _checkUpdates = !(val == "off" || val == "false" || val == "0" || val == "no");
                     }
+                    else if (opt == "tray_icon" || opt == "tray_on_close")
+                    {
+                        val = val.toLower();
+                        const bool on = !(val == "off" || val == "false" || val == "0" || val == "no");
+                        (opt == "tray_icon" ? _trayIcon : _trayOnClose) = on;
+                    }
                     else if (opt == "home_start")
                     {
                         val = val.toLower();
@@ -1089,6 +1095,10 @@ void NgPost::saveConfig(bool quiet)
                << "\n"
                << tr("## Page shown when the program starts: ON the Home, OFF the page Posts") << "\n"
                << "home_start = " << (_homeStart ? "ON" : "OFF") << "\n"
+               << "\n"
+               << tr("## Icon in the notification area (menu, speed, pause all), and keep running there when the window is closed") << "\n"
+               << "tray_icon = " << (_trayIcon ? "ON" : "OFF") << "\n"
+               << "tray_on_close = " << (_trayOnClose ? "ON" : "OFF") << "\n"
                << "\n"
                << tr("## Guided Post: the last choices (kind of post, options, what happens after the post) and whether to skip the step \"Where to post\" when everything is set") << "\n"
                << (_guidedHasChoices ? "" : "#") << "guided_post = " << (_guidedHasChoices ? _guidedChoices.choicesLine() : QString()) << "\n"
