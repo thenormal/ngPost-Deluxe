@@ -65,7 +65,7 @@ QUrl Newznab::capsUrl(const Indexer &indexer)
     return u;
 }
 
-QUrl Newznab::searchUrl(const Indexer &indexer, const QString &query, int category, int offset, int limit)
+QUrl Newznab::searchUrl(const Indexer &indexer, const QString &query, int category, int offset, int limit, const Filters &filters)
 {
     QUrl u = apiUrl(indexer);
     QList<QPair<QString, QString>> items;
@@ -74,12 +74,24 @@ QUrl Newznab::searchUrl(const Indexer &indexer, const QString &query, int catego
         items << qMakePair(QString("q"), query.trimmed());
     if (category > 0)
         items << qMakePair(QString("cat"), QString::number(category));
+    // the indexers that know them return less results; the others ignore them (the results are filtered again)
+    if (filters.maxAgeDays > 0)
+        items << qMakePair(QString("maxage"), QString::number(filters.maxAgeDays));
+    if (filters.minSize > 0)
+        items << qMakePair(QString("minsize"), QString::number(filters.minSize));
+    if (filters.maxSize > 0)
+        items << qMakePair(QString("maxsize"), QString::number(filters.maxSize));
     items << qMakePair(QString("extended"), QString("1"))
           << qMakePair(QString("offset"), QString::number(qMax(0, offset)))
           << qMakePair(QString("limit"), QString::number(limit))
           << qMakePair(QString("apikey"), indexer.apiKey.trimmed());
     u.setQuery(encodeQuery(items), QUrl::StrictMode);
     return u;
+}
+
+QUrl Newznab::searchUrl(const Indexer &indexer, const QString &query, int category, int offset, int limit)
+{
+    return searchUrl(indexer, query, category, offset, limit, Filters());
 }
 
 QUrl Newznab::nzbUrl(const Indexer &indexer, const Result &result)
@@ -178,6 +190,7 @@ QString Newznab::parseError(const QByteArray &data)
 Newznab::Page Newznab::parseSearch(const QByteArray &data, const QString &indexerName)
 {
     Page page;
+    page.indexer = indexerName;
     page.error = parseError(data);
     if (!page.error.isEmpty())
         return page;
@@ -196,6 +209,15 @@ Newznab::Page Newznab::parseSearch(const QByteArray &data, const QString &indexe
             const QString name = localName(xml);
             if (name == QLatin1String("rss"))
                 rss = true;
+            else if (name == QLatin1String("apilimits") && !item)
+            {
+                const QXmlStreamAttributes a = xml.attributes();
+                bool ok = false;
+                int v = a.value("apicurrent").toString().toInt(&ok);   if (ok) page.limits.apiCurrent = v;
+                v = a.value("apimax").toString().toInt(&ok);           if (ok) page.limits.apiMax = v;
+                v = a.value("grabcurrent").toString().toInt(&ok);      if (ok) page.limits.grabCurrent = v;
+                v = a.value("grabmax").toString().toInt(&ok);          if (ok) page.limits.grabMax = v;
+            }
             else if (name == QLatin1String("response") && !item)
             {
                 const QXmlStreamAttributes a = xml.attributes();
@@ -341,6 +363,73 @@ QList<Newznab::Category> Newznab::defaultCategories()
     };
 }
 
+int Newznab::Filters::count() const
+{
+    return (minSize > 0 ? 1 : 0) + (maxSize > 0 ? 1 : 0) + (maxAgeDays > 0 ? 1 : 0) + (group.trimmed().isEmpty() ? 0 : 1) + (minFiles > 0 ? 1 : 0);
+}
+
+bool Newznab::Filters::matches(const Result &r, const QDateTime &now) const
+{
+    // an information that the indexer does not give does not hide the post
+    if (minSize > 0 && r.size > 0 && r.size < minSize)
+        return false;
+    if (maxSize > 0 && r.size > 0 && r.size > maxSize)
+        return false;
+    if (maxAgeDays > 0 && r.date.isValid() && r.date.secsTo(now) > static_cast<qint64>(maxAgeDays) * 86400)
+        return false;
+    if (minFiles > 0 && r.files >= 0 && r.files < minFiles)
+        return false;
+    const QString g = group.trimmed();
+    if (!g.isEmpty() && !r.group.contains(g, Qt::CaseInsensitive))
+        return false;
+    return true;
+}
+
+namespace
+{
+QString simpleTitle(const QString &title)
+{
+    QString t = title.toLower();
+    t.remove(QRegularExpression("[\\s._\\-]+"));
+    return t;
+}
+} // namespace
+
+bool Newznab::isSamePost(const Result &a, const Result &b)
+{
+    if (simpleTitle(a.title) != simpleTitle(b.title))
+        return false;
+    if (a.size <= 0 || b.size <= 0)
+        return true;
+    const qint64 diff = qAbs(a.size - b.size);
+    return diff <= qMax(a.size, b.size) / 50; // 2 %: the indexers do not count the size the same way
+}
+
+int Newznab::mergeResults(QList<Result> &list, const QList<Result> &newOnes)
+{
+    int added = 0;
+    for (const Result &r : newOnes)
+    {
+        bool found = false;
+        for (Result &old : list)
+            if (isSamePost(old, r))
+            {
+                found = true;
+                if (old.indexer != r.indexer && !old.alsoOn.contains(r.indexer))
+                    old.alsoOn << r.indexer;
+                if (old.files < 0) old.files = r.files;
+                if (old.group.isEmpty()) old.group = r.group;
+                break;
+            }
+        if (!found)
+        {
+            list << r;
+            ++added;
+        }
+    }
+    return added;
+}
+
 bool Newznab::looksLikeNzb(const QByteArray &data)
 {
     const QByteArray head = data.left(4096);
@@ -445,10 +534,10 @@ void NewznabClient::caps(const Newznab::Indexer &indexer)
     });
 }
 
-void NewznabClient::search(const Newznab::Indexer &indexer, const QString &query, int category, int offset)
+void NewznabClient::search(const Newznab::Indexer &indexer, const QString &query, int category, int offset, const Newznab::Filters &filters)
 {
     const QString name = indexer.displayName(), key = indexer.apiKey;
-    QNetworkReply *reply = _get(Newznab::searchUrl(indexer, query, category, offset));
+    QNetworkReply *reply = _get(Newznab::searchUrl(indexer, query, category, offset, 100, filters));
     reply->setProperty("search", true);
     connect(reply, &QNetworkReply::finished, this, [this, reply, name, key, offset](){
         reply->deleteLater();
@@ -461,15 +550,16 @@ void NewznabClient::search(const Newznab::Indexer &indexer, const QString &query
             page = Newznab::parseSearch(body, name);
         if (page.offset == 0)
             page.offset = offset;
+        page.indexer = name;
         emit searchDone(page);
     });
 }
 
-void NewznabClient::saveNzb(const Newznab::Indexer &indexer, const Newznab::Result &result, const QString &folder)
+void NewznabClient::saveNzb(const Newznab::Indexer &indexer, const Newznab::Result &result, const QString &folder, const QString &tag)
 {
     const QString key = indexer.apiKey, title = result.title;
     QNetworkReply *reply = _get(Newznab::nzbUrl(indexer, result));
-    connect(reply, &QNetworkReply::finished, this, [this, reply, key, title, folder](){
+    connect(reply, &QNetworkReply::finished, this, [this, reply, key, title, folder, tag](){
         reply->deleteLater();
         const QByteArray body = reply->isOpen() ? reply->readAll() : QByteArray();
         QString error = _networkError(reply, body, key);
@@ -477,23 +567,23 @@ void NewznabClient::saveNzb(const Newznab::Indexer &indexer, const Newznab::Resu
             error = tr("The indexer did not send an NZB file.");
         if (!error.isEmpty())
         {
-            emit nzbSaved(QString(), error);
+            emit nzbSaved(QString(), error, tag);
             return;
         }
         if (!QDir().mkpath(folder))
         {
-            emit nzbSaved(QString(), tr("The folder %1 cannot be created.").arg(QDir::toNativeSeparators(folder)));
+            emit nzbSaved(QString(), tr("The folder %1 cannot be created.").arg(QDir::toNativeSeparators(folder)), tag);
             return;
         }
         const QString path = Newznab::uniquePath(folder, Newznab::safeFileName(title) + ".nzb");
         QFile file(path);
         if (!file.open(QIODevice::WriteOnly) || file.write(body) != body.size())
         {
-            emit nzbSaved(QString(), tr("The file %1 cannot be written.").arg(QDir::toNativeSeparators(path)));
+            emit nzbSaved(QString(), tr("The file %1 cannot be written.").arg(QDir::toNativeSeparators(path)), tag);
             return;
         }
         file.close();
-        emit nzbSaved(path, QString());
+        emit nzbSaved(path, QString(), tag);
     });
 }
 

@@ -1,19 +1,22 @@
 #include "SearchWidget.h"
 #include "NgPost.h"
+#include "hmi/NzbCheckDialog.h"
 #include "utils/NfoWriter.h"
 
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDesktopServices>
 #include <QDir>
+#include <QDoubleSpinBox>
+#include <QFile>
 #include <QFileDialog>
 #include <QHBoxLayout>
 #include <QHeaderView>
-#include <QKeyEvent>
 #include <QLabel>
 #include <QLineEdit>
 #include <QLocale>
 #include <QPushButton>
+#include <QSpinBox>
 #include <QStandardPaths>
 #include <QTableWidget>
 #include <QUrl>
@@ -34,6 +37,11 @@ public:
 private:
     double _value;
 };
+
+const QString sTagSave  = "save";
+const QString sTagCheck = "check";
+const int     sAllIndexers = -1;   //!< data of the first item of the list of the indexers
+const qint64  sGB = 1024LL * 1024 * 1024;
 } // namespace
 
 SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
@@ -80,25 +88,74 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     QHBoxLayout *bar = new QHBoxLayout();
     bar->setSpacing(8);
     _indexerCB = new QComboBox(_main);
-    _indexerCB->setMinimumWidth(150);
+    _indexerCB->setMinimumWidth(160);
     _categoryCB = new QComboBox(_main);
     _categoryCB->setMinimumWidth(150);
     _queryEdit = new QLineEdit(_main);
     _queryEdit->setClearButtonEnabled(true);
+    _filtersButton = new QPushButton(_main);
+    _filtersButton->setObjectName("filterChip");
+    _filtersButton->setCheckable(true);
+    _filtersButton->setCursor(Qt::PointingHandCursor);
     _searchButton = new QPushButton(_main);
     _searchButton->setObjectName("accentButton");
     _searchButton->setCursor(Qt::PointingHandCursor);
     bar->addWidget(_indexerCB);
     bar->addWidget(_categoryCB);
     bar->addWidget(_queryEdit, 1);
+    bar->addWidget(_filtersButton);
     bar->addWidget(_searchButton);
     mv->addLayout(bar);
+
+    // filters: sent to the indexer with the search, and applied at once to the results shown
+    _filtersBox = new QWidget(_main);
+    QHBoxLayout *fl = new QHBoxLayout(_filtersBox);
+    fl->setContentsMargins(0, 0, 0, 0);
+    fl->setSpacing(6);
+    _sizeLbl = new QLabel(_filtersBox);
+    _minSizeSB = new QDoubleSpinBox(_filtersBox);
+    _sizeToLbl = new QLabel(_filtersBox);
+    _maxSizeSB = new QDoubleSpinBox(_filtersBox);
+    for (QDoubleSpinBox *sb : {_minSizeSB, _maxSizeSB})
+    {
+        sb->setRange(0, 10000);
+        sb->setDecimals(1);
+        sb->setSingleStep(0.5);
+        sb->setSuffix(" GB");
+        sb->setMinimumWidth(90);
+    }
+    _ageLbl = new QLabel(_filtersBox);
+    _maxAgeSB = new QSpinBox(_filtersBox);
+    _maxAgeSB->setRange(0, 10000);
+    _maxAgeSB->setMinimumWidth(80);
+    _groupLbl = new QLabel(_filtersBox);
+    _groupEdit = new QLineEdit(_filtersBox);
+    _groupEdit->setClearButtonEnabled(true);
+    _groupEdit->setMaximumWidth(200);
+    _filesLbl = new QLabel(_filtersBox);
+    _minFilesSB = new QSpinBox(_filtersBox);
+    _minFilesSB->setRange(0, 100000);
+    _minFilesSB->setMinimumWidth(70);
+    _clearFiltersButton = new QPushButton(_filtersBox);
+    for (QWidget *w : std::initializer_list<QWidget *>{_sizeLbl, _minSizeSB, _sizeToLbl, _maxSizeSB, _ageLbl, _maxAgeSB,
+                                                      _groupLbl, _groupEdit, _filesLbl, _minFilesSB})
+        fl->addWidget(w);
+    fl->addStretch();
+    fl->addWidget(_clearFiltersButton);
+    _filtersBox->hide();
+    mv->addWidget(_filtersBox);
+
     _status = new QLabel(_main);
     _status->setObjectName("hint");
     _status->setWordWrap(true);
     _status->setTextFormat(Qt::RichText);
     _status->setOpenExternalLinks(true);
     mv->addWidget(_status);
+    _limitsLbl = new QLabel(_main);
+    _limitsLbl->setObjectName("hint");
+    _limitsLbl->setWordWrap(true);
+    _limitsLbl->hide();
+    mv->addWidget(_limitsLbl);
 
     _table = new QTableWidget(0, NB_COLUMNS, _main);
     _table->setSelectionBehavior(QAbstractItemView::SelectRows);
@@ -112,6 +169,7 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     for (int c = COL_SIZE; c < NB_COLUMNS; ++c)
         _table->horizontalHeader()->setSectionResizeMode(c, QHeaderView::ResizeToContents);
     _table->setSortingEnabled(true);
+    _table->sortByColumn(COL_AGE, Qt::AscendingOrder); // the most recent first
     mv->addWidget(_table, 1);
 
     QHBoxLayout *low = new QHBoxLayout();
@@ -123,12 +181,14 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     _folderLbl->setObjectName("hint");
     _folderButton = new QPushButton(_main);
     _openCB = new QCheckBox(_main);
+    _checkButton = new QPushButton(_main);
     _saveButton = new QPushButton(_main);
     _saveButton->setObjectName("accentButton");
     _saveButton->setCursor(Qt::PointingHandCursor);
     low->addWidget(_folderLbl);
     low->addWidget(_folderButton);
     low->addWidget(_openCB);
+    low->addWidget(_checkButton);
     low->addWidget(_saveButton);
     mv->addLayout(low);
     root->insertWidget(root->count() - 1, _main, 1);
@@ -137,9 +197,24 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     connect(_queryEdit, &QLineEdit::returnPressed, this, [this](){ _search(false); });
     connect(_moreButton, &QAbstractButton::clicked, this, [this](){ _search(true); });
     connect(_saveButton, &QAbstractButton::clicked, this, &SearchWidget::_saveSelected);
+    connect(_checkButton, &QAbstractButton::clicked, this, &SearchWidget::_checkSelected);
     connect(_table, &QTableWidget::itemDoubleClicked, this, [this](){ _saveSelected(); });
     connect(_table, &QTableWidget::itemSelectionChanged, this, &SearchWidget::_updateButtons);
     connect(_indexerCB, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](){ _fillCategories(); });
+    connect(_filtersButton, &QAbstractButton::toggled, _filtersBox, &QWidget::setVisible);
+    auto filtersChanged = [this](){ _updateFiltersButton(); _rebuildTable(); _updateStatus(); };
+    connect(_minSizeSB, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, filtersChanged);
+    connect(_maxSizeSB, QOverload<double>::of(&QDoubleSpinBox::valueChanged), this, filtersChanged);
+    connect(_maxAgeSB, QOverload<int>::of(&QSpinBox::valueChanged), this, filtersChanged);
+    connect(_minFilesSB, QOverload<int>::of(&QSpinBox::valueChanged), this, filtersChanged);
+    connect(_groupEdit, &QLineEdit::textChanged, this, filtersChanged);
+    connect(_clearFiltersButton, &QAbstractButton::clicked, this, [this](){
+        _minSizeSB->setValue(0);
+        _maxSizeSB->setValue(0);
+        _maxAgeSB->setValue(0);
+        _minFilesSB->setValue(0);
+        _groupEdit->clear();
+    });
     connect(_folderButton, &QAbstractButton::clicked, this, [this](){
         const QString dir = QFileDialog::getExistingDirectory(this, tr("Folder of the NZB files"), _folder());
         if (dir.isEmpty())
@@ -153,37 +228,68 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     connect(_client, &NewznabClient::searchDone, this, &SearchWidget::_onSearchDone);
     connect(_client, &NewznabClient::capsDone, this, [this](const QString &indexer, const QList<Newznab::Category> &cats, const QString &error){
         _caps.insert(indexer, error.isEmpty() && !cats.isEmpty() ? cats : Newznab::defaultCategories());
-        if (const Newznab::Indexer *idx = _currentIndexer())
-            if (idx->displayName() == indexer)
-                _fillCategories();
+        const QList<Newznab::Indexer> sel = _selectedIndexers();
+        if (sel.size() == 1 && sel.first().displayName() == indexer)
+            _fillCategories();
     });
-    connect(_client, &NewznabClient::nzbSaved, this, [this](const QString &path, const QString &error){
-        --_pendingSaves;
-        if (error.isEmpty())
-        {
-            ++_savedOk;
-            _lastSaved = path;
-            if (_ngPost->_openNzbAfterSave)
-                QDesktopServices::openUrl(QUrl::fromLocalFile(path));
-        }
-        else
-            _lastSaveError = error;
-        if (_pendingSaves > 0)
+    connect(_client, &NewznabClient::nzbSaved, this, [this](const QString &path, const QString &error, const QString &tag){
+        if (tag == sTagCheck)
+        {   // check of the availability: the NZB is in a temporary folder, the window "Check an NZB" checks it
+            _checkButton->setEnabled(true);
+            if (!error.isEmpty())
+            {
+                _setStatus(error.toHtmlEscaped(), 2);
+                return;
+            }
+            _updateStatus();
+            _checked.insert(_checkingUrl, path); // "Save the NZB" copies it: the indexer counts one download only
+            NzbCheckDialog *dlg = new NzbCheckDialog(_ngPost, this);
+            dlg->setAttribute(Qt::WA_DeleteOnClose);
+            dlg->show();
+            dlg->setNzb(path);
             return;
-        const QString folderLink = QString("<a href=\"%1\">%2</a>").arg(QUrl::fromLocalFile(_folder()).toString(), tr("open the folder"));
-        if (!_lastSaveError.isEmpty() && _savedOk == 0)
-            _setStatus(_lastSaveError.toHtmlEscaped(), 2);
-        else if (!_lastSaveError.isEmpty())
-            _setStatus(tr("%n NZB file(s) saved, the others failed: %1", "", _savedOk).arg(_lastSaveError.toHtmlEscaped()) + " - " + folderLink, 2);
-        else if (_savedOk == 1)
-            _setStatus(tr("Saved: %1").arg(QDir::toNativeSeparators(_lastSaved).toHtmlEscaped()) + " - " + folderLink, 1);
-        else
-            _setStatus(tr("%n NZB file(s) saved", "", _savedOk) + " - " + folderLink, 1);
-        _updateButtons();
+        }
+        _saveDone(path, error);
     });
 
     retranslate();
     reloadIndexers();
+}
+
+SearchWidget::~SearchWidget()
+{
+    for (const QString &path : _checked)
+        QFile::remove(path);
+}
+
+void SearchWidget::_saveDone(const QString &path, const QString &error)
+{
+    --_pendingSaves;
+    if (error.isEmpty())
+    {
+        ++_savedOk;
+        _lastSaved = path;
+        if (_ngPost->_openNzbAfterSave)
+            QDesktopServices::openUrl(QUrl::fromLocalFile(path));
+    }
+    else
+        _lastSaveError = error;
+    if (_pendingSaves <= 0)
+        _saveFinished();
+}
+
+void SearchWidget::_saveFinished()
+{
+    const QString folderLink = QString("<a href=\"%1\">%2</a>").arg(QUrl::fromLocalFile(_folder()).toString(), tr("open the folder"));
+    if (!_lastSaveError.isEmpty() && _savedOk == 0)
+        _setStatus(_lastSaveError.toHtmlEscaped(), 2);
+    else if (!_lastSaveError.isEmpty())
+        _setStatus(tr("%n NZB file(s) saved, the others failed: %1", "", _savedOk).arg(_lastSaveError.toHtmlEscaped()) + " - " + folderLink, 2);
+    else if (_savedOk == 1)
+        _setStatus(tr("Saved: %1").arg(QDir::toNativeSeparators(_lastSaved).toHtmlEscaped()) + " - " + folderLink, 1);
+    else
+        _setStatus(tr("%n NZB file(s) saved", "", _savedOk) + " - " + folderLink, 1);
+    _updateButtons();
 }
 
 QString SearchWidget::_folder() const
@@ -194,10 +300,51 @@ QString SearchWidget::_folder() const
     return dl.isEmpty() ? QDir::homePath() : dl;
 }
 
-const Newznab::Indexer *SearchWidget::_currentIndexer() const
+Newznab::Filters SearchWidget::_filters() const
+{
+    Newznab::Filters f;
+    f.minSize    = static_cast<qint64>(_minSizeSB->value() * sGB);
+    f.maxSize    = static_cast<qint64>(_maxSizeSB->value() * sGB);
+    f.maxAgeDays = _maxAgeSB->value();
+    f.group      = _groupEdit->text().trimmed();
+    f.minFiles   = _minFilesSB->value();
+    return f;
+}
+
+QList<Newznab::Indexer> SearchWidget::_selectedIndexers() const
 {
     const int i = _indexerCB->currentIndex();
-    return (i >= 0 && i < _active.size()) ? &_active.at(i) : nullptr;
+    if (i < 0)
+        return {};
+    const int data = _indexerCB->itemData(i).toInt();
+    if (data == sAllIndexers)
+        return _active;
+    if (data >= 0 && data < _active.size())
+        return {_active.at(data)};
+    return {};
+}
+
+const Newznab::Indexer *SearchWidget::_indexer(const QString &name) const
+{
+    for (const Newznab::Indexer &idx : _active)
+        if (idx.displayName() == name)
+            return &idx;
+    return nullptr;
+}
+
+QList<int> SearchWidget::_selectedResults() const
+{
+    QList<int> out;
+    if (!_table->selectionModel())
+        return out;
+    for (const QModelIndex &mi : _table->selectionModel()->selectedRows(COL_TITLE))
+        if (QTableWidgetItem *it = _table->item(mi.row(), COL_TITLE))
+        {
+            const int i = it->data(Qt::UserRole).toInt();
+            if (i >= 0 && i < _results.size())
+                out << i;
+        }
+    return out;
 }
 
 void SearchWidget::retranslate()
@@ -210,18 +357,39 @@ void SearchWidget::retranslate()
                            "You need your own account on at least one indexer: its address and its API key are in your profile on the indexer."));
     _guideButton->setText(tr("Add an indexer"));
     _queryEdit->setPlaceholderText(tr("What are you looking for?"));
-    _searchButton->setText(_searching ? tr("Searching...") : tr("Search"));
-    _table->setHorizontalHeaderLabels({tr("Title"), tr("Size"), tr("Age"), tr("Category"), tr("Files"), tr("Newsgroup")});
+    _searchButton->setText(_pendingSearches > 0 ? tr("Searching...") : tr("Search"));
+    _table->setHorizontalHeaderLabels({tr("Title"), tr("Size"), tr("Age"), tr("Category"), tr("Files"), tr("Newsgroup"), tr("Indexer")});
+    _sizeLbl->setText(tr("Size from"));
+    _sizeToLbl->setText(tr("to"));
+    _ageLbl->setText(tr("Age up to"));
+    _maxAgeSB->setSuffix(tr(" days"));
+    _groupLbl->setText(tr("Newsgroup"));
+    _groupEdit->setPlaceholderText(tr("a part of the name"));
+    _filesLbl->setText(tr("Files at least"));
+    for (QAbstractSpinBox *sb : std::initializer_list<QAbstractSpinBox *>{_minSizeSB, _maxSizeSB, _maxAgeSB, _minFilesSB})
+        sb->setSpecialValueText(tr("any"));
+    _clearFiltersButton->setText(tr("Clear the filters"));
+    _filtersButton->setToolTip(tr("The filters are sent with the next search (the indexers that know them return less results) "
+                                  "and they hide at once the results that do not match. "
+                                  "A post is not hidden by an information that its indexer does not give."));
     _moreButton->setText(tr("More results"));
+    _checkButton->setText(tr("Check availability..."));
+    _checkButton->setToolTip(tr("Asks your servers (page Servers) if the Articles of the post are still there, before you save it. "
+                                "The indexer counts it as a download."));
     _saveButton->setText(tr("Save the NZB"));
     _folderButton->setText(tr("Change..."));
     _openCB->setText(tr("Open after saving"));
     _openCB->setToolTip(tr("The NZB file is opened with the program of your computer for .nzb files (SABnzbd, NZBGet...)."));
     const QString folder = QDir::toNativeSeparators(_folder());
-    _folderLbl->setText(tr("Saved in: %1").arg(fontMetrics().elidedText(folder, Qt::ElideMiddle, 260)));
+    _folderLbl->setText(tr("Saved in: %1").arg(fontMetrics().elidedText(folder, Qt::ElideMiddle, 220)));
     _folderLbl->setToolTip(folder);
+    if (_indexerCB->count() > 1 && _indexerCB->itemData(0).toInt() == sAllIndexers)
+        _indexerCB->setItemText(0, tr("All the indexers"));
     if (_categoryCB->count())
         _fillCategories();
+    _updateFiltersButton();
+    if (!_states.isEmpty())
+        _updateStatus();
     _updateButtons();
 }
 
@@ -242,7 +410,8 @@ void SearchWidget::focusSearch()
 
 void SearchWidget::reloadIndexers()
 {
-    const QString current = _currentIndexer() ? _currentIndexer()->displayName() : QString();
+    const int previousData = _indexerCB->currentIndex() >= 0 ? _indexerCB->currentData().toInt() : sAllIndexers;
+    const QString previousName = (previousData >= 0 && previousData < _active.size()) ? _active.at(previousData).displayName() : QString();
     _active.clear();
     for (const Newznab::Indexer &idx : _ngPost->_indexers)
         if (idx.enabled && idx.isValid())
@@ -250,12 +419,14 @@ void SearchWidget::reloadIndexers()
     _caps.clear(); // the address or the key can have changed
     _indexerCB->blockSignals(true);
     _indexerCB->clear();
+    if (_active.size() > 1)
+        _indexerCB->addItem(tr("All the indexers"), sAllIndexers);
     int sel = 0;
     for (int i = 0; i < _active.size(); ++i)
     {
-        _indexerCB->addItem(_active.at(i).displayName());
-        if (_active.at(i).displayName() == current)
-            sel = i;
+        _indexerCB->addItem(_active.at(i).displayName(), i);
+        if (!previousName.isEmpty() && _active.at(i).displayName() == previousName)
+            sel = _indexerCB->count() - 1;
     }
     _indexerCB->setCurrentIndex(_active.isEmpty() ? -1 : sel);
     _indexerCB->blockSignals(false);
@@ -266,21 +437,22 @@ void SearchWidget::reloadIndexers()
 
 void SearchWidget::_fillCategories()
 {
-    const Newznab::Indexer *idx = _currentIndexer();
+    const QList<Newznab::Indexer> sel = _selectedIndexers();
     const int previous = _categoryCB->currentData().toInt();
     _categoryCB->blockSignals(true);
     _categoryCB->clear();
     _categoryCB->addItem(tr("All the categories"), 0);
-    QList<Newznab::Category> cats = Newznab::defaultCategories();
-    if (idx)
+    QList<Newznab::Category> cats = Newznab::defaultCategories(); // several indexers: the standard numbers, the same everywhere
+    if (sel.size() == 1)
     {
-        auto it = _caps.constFind(idx->displayName());
+        const QString name = sel.first().displayName();
+        auto it = _caps.constFind(name);
         if (it != _caps.constEnd())
             cats = it.value();
         else
         {
-            _caps.insert(idx->displayName(), cats); // asked once
-            _client->caps(*idx);
+            _caps.insert(name, cats); // asked once
+            _client->caps(sel.first());
         }
     }
     for (const Newznab::Category &c : cats)
@@ -292,11 +464,11 @@ void SearchWidget::_fillCategories()
 
 void SearchWidget::_search(bool more)
 {
-    const Newznab::Indexer *idx = _currentIndexer();
-    if (!idx)
-        return;
     if (!more)
     {
+        const QList<Newznab::Indexer> sel = _selectedIndexers();
+        if (sel.isEmpty())
+            return;
         _query = _queryEdit->text().trimmed();
         _category = _categoryCB->currentData().toInt();
         if (_query.isEmpty() && _category == 0)
@@ -306,40 +478,83 @@ void SearchWidget::_search(bool more)
             return;
         }
         _client->abortSearches();
+        _pendingSearches = 0;
+        _searchFilters = _filters();
         _results.clear();
-        _total = -1;
-        _table->setSortingEnabled(false);
-        _table->setRowCount(0);
+        _states.clear();
+        for (const Newznab::Indexer &idx : sel)
+        {
+            _states.insert(idx.displayName(), IndexerState());
+            ++_pendingSearches;
+            _client->search(idx, _query, _category, 0, _searchFilters);
+        }
+        _table->setColumnHidden(COL_INDEXER, sel.size() < 2);
+        _rebuildTable();
     }
-    _searching = true;
-    _setStatus(tr("Searching on %1...").arg(idx->displayName().toHtmlEscaped()), 0);
+    else
+    {
+        for (auto it = _states.begin(); it != _states.end(); ++it)
+        {
+            const Newznab::Indexer *idx = _indexer(it.key());
+            if (idx && it->error.isEmpty() && it->total > it->received)
+            {
+                ++_pendingSearches;
+                _client->search(*idx, _query, _category, it->received, _searchFilters);
+            }
+        }
+    }
     _searchButton->setText(tr("Searching..."));
+    _updateStatus();
     _updateButtons();
-    _client->search(*idx, _query, _category, more ? _results.size() : 0);
 }
 
 void SearchWidget::_onSearchDone(const Newznab::Page &page)
 {
-    if (!_searching)
-        return; // an answer that came after a new search
-    _searching = false;
-    _searchButton->setText(tr("Search"));
+    auto it = _states.find(page.indexer);
+    if (it == _states.end() || _pendingSearches <= 0)
+        return; // an answer of an old search
+    --_pendingSearches;
     if (!page.error.isEmpty())
+        it->error = page.error;
+    else
     {
-        _setStatus(page.error.toHtmlEscaped(), 2);
-        _updateButtons();
-        return;
+        it->received += page.results.size();
+        if (page.total >= 0)
+            it->total = page.total;
+        else // the indexer does not say how many: a full page means there can be more
+            it->total = page.results.size() >= 100 ? it->received + 1 : it->received;
+        Newznab::mergeResults(_results, page.results);
     }
-    if (page.total >= 0)
-        _total = page.total;
-    const bool sorting = _table->isSortingEnabled();
-    _table->setSortingEnabled(false);
-    for (const Newznab::Result &r : page.results)
+    if (page.limits.isKnown())
     {
+        it->limits = page.limits;
+        _limits.insert(page.indexer, page.limits);
+    }
+    if (_pendingSearches == 0)
+        _searchButton->setText(tr("Search"));
+    _rebuildTable();
+    _updateStatus();
+    _updateButtons();
+}
+
+void SearchWidget::_rebuildTable()
+{
+    const int sortCol = _table->horizontalHeader()->sortIndicatorSection();
+    const Qt::SortOrder order = _table->horizontalHeader()->sortIndicatorOrder();
+    const Newznab::Filters filters = _filters();
+    const QDateTime now = QDateTime::currentDateTimeUtc();
+    _table->setSortingEnabled(false);
+    _table->clearContents();
+    _table->setRowCount(0);
+    for (int i = 0; i < _results.size(); ++i)
+    {
+        const Newznab::Result &r = _results.at(i);
+        if (!filters.matches(r, now))
+            continue;
         const int row = _table->rowCount();
         _table->insertRow(row);
         QTableWidgetItem *title = new QTableWidgetItem(r.title);
-        title->setData(Qt::UserRole, _results.size()); // index in _results
+        title->setData(Qt::UserRole, i);
         QStringList tip;
         tip << r.title;
         if (!r.poster.isEmpty())
@@ -349,7 +564,7 @@ void SearchWidget::_onSearchDone(const Newznab::Page &page)
         title->setToolTip(tip.join("\n"));
         _table->setItem(row, COL_TITLE, title);
         _table->setItem(row, COL_SIZE, new SortItem(r.size > 0 ? NfoWriter::humanSize(r.size) : QString("-"), static_cast<double>(r.size)));
-        const qint64 secs = r.date.isValid() ? r.date.secsTo(QDateTime::currentDateTimeUtc()) : -1;
+        const qint64 secs = r.date.isValid() ? r.date.secsTo(now) : -1;
         SortItem *age = new SortItem(_age(r.date), secs < 0 ? 1e12 : static_cast<double>(secs));
         if (r.date.isValid())
             age->setToolTip(QLocale().toString(r.date.toLocalTime(), QLocale::ShortFormat));
@@ -357,51 +572,170 @@ void SearchWidget::_onSearchDone(const Newznab::Page &page)
         _table->setItem(row, COL_CATEGORY, new QTableWidgetItem(r.category));
         _table->setItem(row, COL_FILES, new SortItem(r.files >= 0 ? QString::number(r.files) : QString("-"), r.files));
         _table->setItem(row, COL_GROUP, new QTableWidgetItem(r.group));
-        for (int c = COL_SIZE; c <= COL_FILES; ++c)
-            if (c != COL_CATEGORY)
-                _table->item(row, c)->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
-        _results << r;
+        QTableWidgetItem *indexer = new QTableWidgetItem((QStringList() << r.indexer << r.alsoOn).join(", "));
+        if (!r.alsoOn.isEmpty())
+            indexer->setToolTip(tr("Found on %n indexer(s): the NZB is taken from the first one", "", r.alsoOn.size() + 1));
+        _table->setItem(row, COL_INDEXER, indexer);
+        for (int c : {COL_SIZE, COL_AGE, COL_FILES})
+            _table->item(row, c)->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
     }
     _table->setSortingEnabled(true);
-    if (!sorting)
-        _table->sortByColumn(COL_AGE, Qt::AscendingOrder); // the most recent first
-    if (_results.isEmpty())
-        _setStatus(tr("Nothing found. Try other words, or another category."), 0);
-    else if (_total > _results.size())
-        _setStatus(tr("%1 results shown out of %2").arg(_results.size()).arg(_total), 0);
+    _table->sortByColumn(sortCol, order);
+}
+
+void SearchWidget::_updateStatus()
+{
+    // requests left for the day (only the indexers that say it)
+    QStringList limits;
+    for (auto it = _limits.constBegin(); it != _limits.constEnd(); ++it)
+    {
+        const Newznab::Limits &l = it.value();
+        QStringList parts;
+        if (l.apiMax > 0)
+            parts << tr("%1 of %2 requests").arg(qMax(0, l.apiMax - qMax(0, l.apiCurrent))).arg(l.apiMax);
+        if (l.grabMax > 0)
+            parts << tr("%1 of %2 downloads").arg(qMax(0, l.grabMax - qMax(0, l.grabCurrent))).arg(l.grabMax);
+        if (!parts.isEmpty())
+            limits << QString("%1: %2").arg(it.key(), parts.join(", "));
+    }
+    _limitsLbl->setVisible(!limits.isEmpty());
+    _limitsLbl->setText(tr("Left for today (at the last search): %1").arg(limits.join(" \xC2\xB7 ")));
+
+    if (_states.isEmpty())
+        return;
+    const int shown = _table->rowCount(), hidden = _results.size() - shown;
+    QStringList errors, perIndexer;
+    for (auto it = _states.constBegin(); it != _states.constEnd(); ++it)
+    {
+        if (!it->error.isEmpty())
+            errors << (_states.size() > 1 ? QString("%1: %2").arg(it.key(), it->error) : it->error);
+        else if (_states.size() > 1)
+            perIndexer << (it->total > it->received ? tr("%1: %2 of %3").arg(it.key()).arg(it->received).arg(it->total)
+                                                    : QString("%1: %2").arg(it.key()).arg(it->received));
+    }
+    QString text;
+    if (_pendingSearches > 0)
+        text = _states.size() > 1 ? tr("Searching on %n indexer(s)...", "", _pendingSearches)
+                                  : tr("Searching on %1...").arg(_states.constBegin().key());
+    else if (_results.isEmpty() && !errors.isEmpty() && errors.size() == _states.size())
+    {
+        QStringList escaped;
+        for (const QString &e : errors)
+            escaped << e.toHtmlEscaped();
+        _setStatus(escaped.join("<br/>"), 2);
+        return;
+    }
+    else if (_results.isEmpty())
+        text = tr("Nothing found. Try other words, or another category.");
     else
-        _setStatus(tr("%n result(s)", "", _results.size()), 0);
-    _updateButtons();
+    {
+        int total = 0;
+        bool more = false;
+        for (const IndexerState &s : _states)
+        {
+            total += qMax(s.total, s.received);
+            more = more || (s.error.isEmpty() && s.total > s.received);
+        }
+        text = (more && _states.size() == 1) ? tr("%1 results shown out of %2").arg(_results.size()).arg(total)
+                                              : tr("%n result(s)", "", _results.size());
+        if (hidden > 0)
+            text += " " + tr("(%n hidden by the filters)", "", hidden);
+    }
+    QString html = text.toHtmlEscaped();
+    if (!perIndexer.isEmpty())
+        html += " \xC2\xB7 " + perIndexer.join(", ").toHtmlEscaped();
+    if (!errors.isEmpty())
+    {
+        const QString color = _ngPost->isDarkTheme() ? "#ff99a4" : "#c42b1c";
+        for (const QString &e : errors)
+            html += QString("<br/><span style=\"color:%1\">%2</span>").arg(color, e.toHtmlEscaped());
+    }
+    _setStatus(html, 0);
 }
 
 void SearchWidget::_saveSelected()
 {
-    const Newznab::Indexer *idx = _currentIndexer();
-    if (!idx || _pendingSaves > 0)
+    if (_pendingSaves > 0)
         return;
-    QList<int> indexes;
-    for (const QModelIndex &mi : _table->selectionModel()->selectedRows(COL_TITLE))
-        indexes << _table->item(mi.row(), COL_TITLE)->data(Qt::UserRole).toInt();
+    const QList<int> indexes = _selectedResults();
     if (indexes.isEmpty())
         return;
     _savedOk = 0;
     _lastSaved.clear();
     _lastSaveError.clear();
-    _pendingSaves = indexes.size();
-    _setStatus(tr("Saving %n NZB file(s)...", "", indexes.size()), 0);
-    _updateButtons();
+    _pendingSaves = 0;
+    QStringList copies;   // already got for a check of the availability
     for (int i : indexes)
-        if (i >= 0 && i < _results.size())
-            _client->saveNzb(*idx, _results.at(i), _folder());
+    {
+        const Newznab::Result &r = _results.at(i);
+        const QString checked = _checked.value(r.nzbUrl);
+        if (!checked.isEmpty() && QFile::exists(checked))
+        {
+            ++_pendingSaves;
+            copies << checked + '\n' + r.title;
+        }
+        else if (const Newznab::Indexer *idx = _indexer(r.indexer))
+        {
+            ++_pendingSaves;
+            _client->saveNzb(*idx, r, _folder(), sTagSave);
+        }
+    }
+    if (_pendingSaves)
+        _setStatus(tr("Saving %n NZB file(s)...", "", _pendingSaves), 0);
+    _updateButtons();
+    for (const QString &c : copies)
+    {
+        const QString from = c.section('\n', 0, 0), title = c.section('\n', 1);
+        QDir().mkpath(_folder());
+        const QString to = Newznab::uniquePath(_folder(), Newznab::safeFileName(title) + ".nzb");
+        const bool copied = QFile::copy(from, to);
+        _saveDone(copied ? to : QString(), copied ? QString() : tr("The file %1 cannot be written.").arg(QDir::toNativeSeparators(to)));
+    }
+}
+
+void SearchWidget::_checkSelected()
+{
+    const QList<int> indexes = _selectedResults();
+    if (indexes.size() != 1)
+        return;
+    const Newznab::Result &r = _results.at(indexes.first());
+    const Newznab::Indexer *idx = _indexer(r.indexer);
+    if (!idx)
+        return;
+    if (_checkTmpDir.isEmpty())
+        _checkTmpDir = QDir(QDir::tempPath()).filePath("ngPost-search-check");
+    const QString checked = _checked.value(r.nzbUrl);
+    if (!checked.isEmpty() && QFile::exists(checked))
+    {   // already got: checked again without asking the indexer
+        NzbCheckDialog *dlg = new NzbCheckDialog(_ngPost, this);
+        dlg->setAttribute(Qt::WA_DeleteOnClose);
+        dlg->show();
+        dlg->setNzb(checked);
+        return;
+    }
+    _checkingUrl = r.nzbUrl;
+    _checkButton->setEnabled(false);
+    _setStatus(tr("Getting the NZB of %1 to check it...").arg(r.title.toHtmlEscaped()), 0);
+    _client->saveNzb(*idx, r, _checkTmpDir, sTagCheck);
 }
 
 void SearchWidget::_updateButtons()
 {
-    const bool selected = _table->selectionModel() && _table->selectionModel()->hasSelection();
-    _saveButton->setEnabled(selected && _pendingSaves <= 0);
-    _searchButton->setEnabled(!_searching);
-    _moreButton->setVisible(_total > _results.size() && !_results.isEmpty());
-    _moreButton->setEnabled(!_searching);
+    const int nbSelected = _selectedResults().size();
+    _saveButton->setEnabled(nbSelected > 0 && _pendingSaves <= 0);
+    _checkButton->setEnabled(nbSelected == 1);
+    _searchButton->setEnabled(_pendingSearches <= 0);
+    bool more = false;
+    for (const IndexerState &s : _states)
+        more = more || (s.error.isEmpty() && s.total > s.received);
+    _moreButton->setVisible(more && !_results.isEmpty());
+    _moreButton->setEnabled(_pendingSearches <= 0);
+}
+
+void SearchWidget::_updateFiltersButton()
+{
+    const int n = _filters().count();
+    _filtersButton->setText(n ? tr("Filters (%1)").arg(n) : tr("Filters"));
 }
 
 void SearchWidget::_setStatus(const QString &text, int role)
