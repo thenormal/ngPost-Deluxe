@@ -10,6 +10,7 @@ Legend: **Done**, **In progress**, **Not started**.
 
 | Version | Theme |
 |---|---|
+| 1.6.1 | Fix release: crash when the window is closed (macOS) |
 | 1.6 | Verification and resume: verification of the posts, a post continues where it stopped, backup servers, check of the old posts, speed test, much faster encoding |
 | 1.5 | One list and profiles: page Posts, complete profiles, NFO file in six styles, more notifications, export and import of the settings |
 | 1.4 | Guided and informed: Guided Post, statistics, speed limit, more history data |
