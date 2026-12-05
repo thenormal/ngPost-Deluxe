@@ -1532,6 +1532,23 @@ def test_posted_mover_unit(work):
     check(r.returncode == 0, "unit test failed\n" + r.stdout + r.stderr)
 
 
+def test_newznab_unit(work):
+    # search on the indexers: answers of Newznab, addresses, API key never shown, and a fake indexer on this computer
+    qmake = shutil.which("qmake") or shutil.which("qmake-qt5")
+    if not qmake:
+        print("      (qmake not found: this test is skipped)")
+        return
+    here = os.path.dirname(os.path.abspath(__file__))
+    build = os.path.join(work, "unit_newznab")
+    os.makedirs(build)
+    r = subprocess.run([qmake, os.path.join(here, "unit", "newznab_test.pro")], cwd=build, capture_output=True, text=True)
+    check(r.returncode == 0, "qmake failed\n" + r.stdout + r.stderr)
+    r = subprocess.run(["make", "-j4"], cwd=build, capture_output=True, text=True)
+    check(r.returncode == 0, "build failed\n" + r.stdout[-2000:] + r.stderr[-2000:])
+    r = subprocess.run([os.path.join(build, "newznab_test")], capture_output=True, text=True, timeout=120)
+    check(r.returncode == 0, "unit test failed\n" + r.stdout + r.stderr)
+
+
 def test_version_number_unit(work):
     # comparison of the version numbers (new version notice): a small program built with qmake
     qmake = shutil.which("qmake") or shutil.which("qmake-qt5")
@@ -2285,7 +2302,7 @@ TESTS = [test_single_file, test_several_files_and_folder, test_obfuscation,
          test_help_pages, test_latency_is_measured, test_feedback_forms,
          test_duplicate_is_skipped, test_history_columns, test_verify_ok, test_verify_missing_is_posted_again, test_verify_on_another_server,
          test_verify_server_unreachable, test_check_nzb_command_line, test_check_old_posts, test_verify_crash_not_posted_again, test_nfo_file, test_nfo_media_info, test_profiles_and_par2_default, test_post_checker_unit, test_move_posted, test_move_posted_never_overwrites,
-         test_move_posted_kept_when_articles_failed, test_move_posted_options, test_posted_mover_unit, test_notifications,
+         test_move_posted_kept_when_articles_failed, test_move_posted_options, test_posted_mover_unit, test_newznab_unit, test_notifications,
          test_notification_when_all_done, test_version_number_unit, test_post_request_unit, test_translations_compiled,
          test_speed_limiter_unit, test_speed_limit, test_process_text_unit,
          test_7z_folder_without_recursion, test_post_list, test_post_list_unit,

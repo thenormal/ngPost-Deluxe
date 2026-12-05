@@ -85,6 +85,11 @@ QList<SettingsTransfer::Server> readServers(const QString &text)
             in = true;
             continue;
         }
+        if (t.startsWith('['))
+        {   // another section ([indexer]...): its keys are not the ones of the server
+            in = false;
+            continue;
+        }
         Line l = splitLine(raw);
         if (!in || !l.isKey || !serverKeys().contains(l.key))
             continue;
@@ -202,6 +207,11 @@ SettingsTransfer::Parsed SettingsTransfer::parse(const QString &exportedText)
         {
             servers << Server();
             server = &servers.last();
+            continue;
+        }
+        if (raw.trimmed().startsWith('['))
+        {
+            server = nullptr;
             continue;
         }
         Line l = splitLine(raw);

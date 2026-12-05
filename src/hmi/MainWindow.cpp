@@ -27,6 +27,8 @@
 #include "HelpWidget.h"
 #include "PostsWidget.h"
 #include "HomeWidget.h"
+#include "IndexersWidget.h"
+#include "SearchWidget.h"
 #include "QuickSearchDialog.h"
 #include "utils/NfoWriter.h"
 #include "utils/PostList.h"
@@ -258,6 +260,14 @@ void MainWindow::init(NgPost *ngPost)
     // page Home: the numbers of the day, the speed, the notices and the posts
     _home = new HomeWidget(_ngPost, _pages);
     _pages->insertWidget(PAGE_HOME, _home);
+    // page Search: the indexers
+    _search = new SearchWidget(_ngPost, _pages);
+    _pages->insertWidget(PAGE_SEARCH, _search);
+    connect(_search, &SearchWidget::settingsChanged, this, &MainWindow::scheduleAutoSave);
+    connect(_search, &SearchWidget::addIndexerRequested, this, [this](){
+        _navButtons[NAV_SERVERS]->click();
+        _indexersBox->addNew();
+    });
     connect(_home, &HomeWidget::newPostRequested, this, [this](){ _navButtons[NAV_QUICK]->click(); });
     connect(_home, &HomeWidget::checkNzbRequested, this, [this](){ _navButtons[NAV_HISTORY]->click(); _history->openCheckNzb(); });
     connect(_home, &HomeWidget::showPostsRequested, this, [this](){ _navButtons[NAV_LIST]->click(); });
@@ -826,6 +836,18 @@ void MainWindow::_initServerBox()
         scheduleAutoSave();
     });
     connect(_servers, &ServersWidget::changed, this, &MainWindow::updateFirstSteps);
+
+    // the indexers of the page Search, under the servers
+    _indexersBox = new IndexersWidget(_ngPost, _ui->serverBox->parentWidget());
+    if (QVBoxLayout *l = qobject_cast<QVBoxLayout *>(_ui->serverBox->parentWidget()->layout()))
+        l->addWidget(_indexersBox);
+    _indexersBox->setIndexers(_ngPost->_indexers);
+    connect(_indexersBox, &IndexersWidget::changed, this, [this](){
+        _ngPost->_indexers = _indexersBox->indexers();
+        if (_search)
+            _search->reloadIndexers();
+        scheduleAutoSave();
+    });
 }
 
 
@@ -1356,6 +1378,8 @@ QString MainWindow::_diagnosticReport() const
         diag.addSecret(QString::fromStdString(srv->user), "<server user>");
     }
     diag.addSecret(_ngPost->_rarPassFixed, "<fixed archive password>");
+    for (const Newznab::Indexer &idx : _ngPost->_indexers)
+        diag.addSecret(idx.apiKey, "<api key>");
 
     QString r;
     QTextStream out(&r);
@@ -2290,7 +2314,7 @@ void MainWindow::_retranslateShell()
     if (!_pages)
         return;
     // same names as the tabs
-    _searchButton->setText(tr("Search   Ctrl+K"));
+    _searchButton->setText(tr("Go to...   Ctrl+K"));
     _navButtons[NAV_HOME]->setText(tr("Home"));
     if (_home)
         _home->retranslate();
@@ -2301,7 +2325,12 @@ void MainWindow::_retranslateShell()
     _navButtons[NAV_AUTO]->setText(_ngPost ? _ngPost->folderMonitoringName() : tr("Auto Posting"));
     _navButtons[NAV_LIST]->setText(PostsWidget::tr("Posts")); // same name as the title of the page (Settings has a category "Posts" too)
     _ui->autoCloseCB->setText(PostsWidget::tr("Remove from the page Posts the posts finished without errors")); // was "Auto Close Tabs"
+    _navButtons[NAV_SEARCH]->setText(tr("Search"));
     _navButtons[NAV_SERVERS]->setText(tr("Servers"));
+    if (_search)
+        _search->retranslate();
+    if (_indexersBox)
+        _indexersBox->retranslate();
     _navButtons[NAV_SETTINGS]->setText(tr("Settings"));
     _aboutButton->setText(tr("About"));
     _updateThemeButton();
@@ -2531,10 +2560,12 @@ void MainWindow::onThemeApplied()
         _history->refreshColors();
     if (_home)
         _home->refreshColors();
+    if (_search)
+        _search->refreshColors();
     bool dark = _ngPost->isDarkTheme();
     QColor normal  = dark ? QColor("#d6d6d6") : QColor("#3b3b3b");
     QColor checked = dark ? QColor("#4cc2ff") : QColor("#0067c0");
-    static const char *icons[NB_NAV] = {":/icons/nav_home.png", ":/icons/nav_guided.png", ":/icons/nav_quick.png", ":/icons/nav_auto.png", ":/icons/nav_posts.png",
+    static const char *icons[NB_NAV] = {":/icons/nav_home.png", ":/icons/nav_guided.png", ":/icons/nav_quick.png", ":/icons/nav_auto.png", ":/icons/nav_posts.png", ":/icons/nav_indexer.png",
                                         ":/icons/nav_servers.png", ":/icons/nav_settings.png",
                                         ":/icons/nav_history.png", ":/icons/nav_help.png"};
     for (int i = 0; i < NB_NAV; ++i)
@@ -2570,6 +2601,11 @@ void MainWindow::onNavClicked(int id)
         break;
     case NAV_LIST:
         _pages->setCurrentIndex(PAGE_LIST);
+        break;
+    case NAV_SEARCH:
+        _pages->setCurrentIndex(PAGE_SEARCH);
+        if (_search)
+            _search->focusSearch();
         break;
     case NAV_SERVERS:
         _pages->setCurrentIndex(PAGE_SERVERS);
@@ -2813,6 +2849,8 @@ void MainWindow::_copyLogForReport()
         diag.addSecret(QString::fromStdString(srv->user), "<server user>");
     }
     diag.addSecret(_ngPost->_rarPassFixed, "<fixed archive password>");
+    for (const Newznab::Indexer &idx : _ngPost->_indexers)
+        diag.addSecret(idx.apiKey, "<api key>");
     QStringList lines;
     const int from = qMax(0, _logLines.size() - 300);
     for (int i = from; i < _logLines.size(); ++i)

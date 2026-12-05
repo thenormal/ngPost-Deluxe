@@ -37,6 +37,7 @@
 #include <QProcess>
 #include <QNetworkAccessManager>
 #include "utils/Notifier.h"
+#include "utils/Newznab.h"
 #include "utils/UpdateChecker.h"
 #include "utils/PostProfile.h"
 #include "utils/PostRequest.h"
@@ -99,6 +100,8 @@ class NgPost : public QObject, public CmdOrGuiApp
     friend class StatsWidget;
     friend class HistoryWidget;
     friend class HomeWidget;
+    friend class SearchWidget;
+    friend class IndexersWidget;
     friend class AvailabilityMonitor;
     friend class NzbCheckDialog;
 
@@ -236,6 +239,9 @@ private:
     Notifier    _notifier;             //!< notifications at the end of the posts (keys notify_*)
     UpdateChecker _updateChecker;      //!< looks for a newer release on GitHub (GUI only, once a day)
     bool        _checkUpdates = true;  //!< key check_updates
+    QList<Newznab::Indexer> _indexers;      //!< sections [indexer]: the indexers of the page Search
+    QString     _nzbDownloadPath;           //!< key nzb_download_path: where the NZB files found with the Search are saved
+    bool        _openNzbAfterSave = false;  //!< key open_nzb_after_save: the NZB is opened with its program (SABnzbd, NZBGet...)
     bool        _reduceAnimations = false; //!< key reduce_animations: no fade between the pages, no animation
     bool        _trayIcon = true;      //!< key tray_icon: icon in the notification area (menu, speed, pause)
     bool        _trayOnClose = false;  //!< key tray_on_close: closing the window keeps the program running in the notification area

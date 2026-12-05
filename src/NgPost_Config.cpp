@@ -84,6 +84,8 @@ QString NgPost::_parseConfig(const QString &configPath)
     if (file.open(QIODevice::ReadOnly))
     {
         NntpServerParams *serverParams = nullptr;
+        Newznab::Indexer *indexer = nullptr;   // inside a section [indexer]
+        _indexers.clear();
         QTextStream stream(&file);
         while (!stream.atEnd())
         {
@@ -92,8 +94,27 @@ QString NgPost::_parseConfig(const QString &configPath)
                 continue;
             else if (line == "[server]")
             {
+                indexer = nullptr;
                 serverParams = new NntpServerParams();
                 _nntpServers << serverParams;
+            }
+            else if (line == "[indexer]")
+            {
+                _indexers << Newznab::Indexer();
+                indexer = &_indexers.last();
+            }
+            else if (indexer && line.contains('='))
+            {   // the keys of an indexer (the value keeps its "=": an address can have some)
+                const int eq = line.indexOf('=');
+                const QString opt = line.left(eq).trimmed().toLower(), val = line.mid(eq + 1).trimmed();
+                if (opt == "name")
+                    indexer->name = val;
+                else if (opt == "url")
+                    indexer->url = val;
+                else if (opt == "api_key")
+                    indexer->apiKey = val;
+                else if (opt == "enabled")
+                    indexer->enabled = !(val.toLower() == "false" || val.toLower() == "off" || val == "0" || val.toLower() == "no");
             }
             else
             {
@@ -333,6 +354,13 @@ QString NgPost::_parseConfig(const QString &configPath)
                     {
                         val = val.toLower();
                         _checkUpdates = !(val == "off" || val == "false" || val == "0" || val == "no");
+                    }
+                    else if (opt == "nzb_download_path")
+                        _nzbDownloadPath = val;
+                    else if (opt == "open_nzb_after_save")
+                    {
+                        val = val.toLower();
+                        _openNzbAfterSave = !(val == "off" || val == "false" || val == "0" || val == "no");
                     }
                     else if (opt == "reduce_animations")
                     {
@@ -1104,6 +1132,10 @@ void NgPost::saveConfig(bool quiet)
                << tr("## Icon in the notification area (menu, speed, pause all), and keep running there when the window is closed") << "\n"
                << "tray_icon = " << (_trayIcon ? "ON" : "OFF") << "\n"
                << "\n"
+               << tr("## Search on the indexers: folder of the NZB files found (default: the Downloads folder), and open them with their program (SABnzbd, NZBGet...)") << "\n"
+               << (_nzbDownloadPath.isEmpty() ? "#" : "") << "nzb_download_path = " << _nzbDownloadPath << "\n"
+               << "open_nzb_after_save = " << (_openNzbAfterSave ? "ON" : "OFF") << "\n"
+               << "\n"
                << tr("## Reduce animations: no fade between the pages and no animation of the windows") << "\n"
                << "reduce_animations = " << (_reduceAnimations ? "ON" : "OFF") << "\n"
                << "tray_on_close = " << (_trayOnClose ? "ON" : "OFF") << "\n"
@@ -1386,6 +1418,23 @@ void NgPost::saveConfig(bool quiet)
                << tr("## backup = true: used only if the connections to the other servers are lost (in the order of the list)") << "\n"
                << "#backup = false\n"
                << "\n";
+
+        stream << "\n"
+               << "##############################################################\n"
+               << "##                   indexers section                       ##\n"
+               << "##############################################################\n"
+               << tr("## Indexers of the page Search (Newznab API). Keep these sections at the end of the file.") << "\n"
+               << tr("## Be careful: the API key is written in clear text, like the passwords of the servers.") << "\n"
+               << "\n";
+        for (const Newznab::Indexer &idx : _indexers)
+        {
+            stream << "[indexer]\n"
+                   << "name = " << idx.name << "\n"
+                   << "url = " << idx.url << "\n"
+                   << "api_key = " << idx.apiKey << "\n"
+                   << "enabled = " << (idx.enabled ? "true" : "false") << "\n"
+                   << "\n";
+        }
 
 
         stream.flush();
