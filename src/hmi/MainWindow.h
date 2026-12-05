@@ -29,6 +29,8 @@
 class QSpinBox;
 class QTimer;
 class ServersWidget;
+class IndexersWidget;
+class SearchWidget;
 class NgPost;
 struct NntpServerParams;
 class NntpFile;
@@ -71,6 +73,8 @@ private:
     PostingWidget  *_quickJobTab;
     AutoPostWidget *_autoPostTab;
     ServersWidget  *_servers; //!< server section (list + details)
+    IndexersWidget *_indexersBox = nullptr; //!< page Servers: the indexers of the page Search
+    SearchWidget   *_search = nullptr;      //!< page Search (indexers)
 
     // autosave: the settings are saved automatically shortly after each change made by the user
     QTimer         *_autoSaveTimer;
@@ -80,8 +84,8 @@ private:
     static constexpr int sAutoSaveDelayMs = 1000;
 
     // new layout of ngPost Deluxe: side bar + pages
-    enum Page {PAGE_POSTS = 0, PAGE_SERVERS, PAGE_SETTINGS, PAGE_HISTORY, PAGE_HELP, PAGE_GUIDED, PAGE_LIST, PAGE_HOME}; //!< PAGE_POSTS: Quick Post and Auto Posting, PAGE_LIST: the page Posts
-    enum Nav  {NAV_HOME = 0, NAV_GUIDED, NAV_QUICK, NAV_AUTO, NAV_LIST, NAV_SERVERS, NAV_SETTINGS, NAV_HISTORY, NAV_HELP, NB_NAV};
+    enum Page {PAGE_POSTS = 0, PAGE_SERVERS, PAGE_SETTINGS, PAGE_HISTORY, PAGE_HELP, PAGE_GUIDED, PAGE_LIST, PAGE_HOME, PAGE_SEARCH}; //!< PAGE_POSTS: Quick Post and Auto Posting, PAGE_LIST: the page Posts
+    enum Nav  {NAV_HOME = 0, NAV_GUIDED, NAV_QUICK, NAV_AUTO, NAV_LIST, NAV_SEARCH, NAV_SERVERS, NAV_SETTINGS, NAV_HISTORY, NAV_HELP, NB_NAV};
     QStackedWidget *_pages;
     QButtonGroup   *_nav;
     QPushButton    *_navButtons[NB_NAV];

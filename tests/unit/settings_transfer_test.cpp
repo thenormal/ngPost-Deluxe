@@ -59,7 +59,13 @@ static const char *kConfig =
 "pass = \n"
 "connection = 4\n"
 "enabled = true\n"
-"nzbCheck = false\n";
+"nzbCheck = false\n"
+"\n"
+"[indexer]\n"
+"name = My indexer\n"
+"url = https://indexer.example/api\n"
+"api_key = indexersecretkey\n"
+"enabled = false\n";
 
 static bool has(const QString &t, const char *s) { return t.contains(QLatin1String(s)); }
 
@@ -158,6 +164,18 @@ int main(int argc, char *argv[])
     QString twice = SettingsTransfer::merge(once, in, SettingsTransfer::ImportOptions(), &sum);
     CHECK(once == twice);
     CHECK(sum.profilesNew == 0 && sum.serversNew == 0);
+
+    // 9. the section of an indexer after the servers: its key never goes out, and its "enabled" is not the one of the last server
+    {
+        SettingsTransfer::ExportOptions srv;
+        srv.servers = true;
+        const QString exp = SettingsTransfer::exportText(config, srv, "ngPost Deluxe", "1.7", when);
+        CHECK(!has(exp, "indexersecretkey") && !has(exp, "indexer.example"));
+        const SettingsTransfer::Parsed parsed = SettingsTransfer::parse(exp);
+        CHECK(parsed.servers.size() == 2);
+        if (parsed.servers.size() == 2)
+            CHECK(parsed.servers.at(1).enabled == "true");
+    }
 
     if (failures)
     {

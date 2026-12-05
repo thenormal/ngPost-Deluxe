@@ -36,6 +36,8 @@ SOURCES += \
     hmi/SpeedTestDialog.cpp \
     hmi/HomeWidget.cpp \
     hmi/QuickSearchDialog.cpp \
+    hmi/IndexersWidget.cpp \
+    hmi/SearchWidget.cpp \
     hmi/PostsWidget.cpp \
     hmi/StatsWidget.cpp \
     hmi/MainWindow.cpp
@@ -62,6 +64,8 @@ HEADERS += \
     hmi/SpeedTestDialog.h \
     hmi/HomeWidget.h \
     hmi/QuickSearchDialog.h \
+    hmi/IndexersWidget.h \
+    hmi/SearchWidget.h \
     hmi/PostsWidget.h \
     hmi/StatsWidget.h \
     hmi/MainWindow.h
