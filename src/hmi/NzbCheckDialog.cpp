@@ -59,6 +59,13 @@ NzbCheckDialog::NzbCheckDialog(NgPost *ngPost, QWidget *parent) : QDialog(parent
     _stopButton->setEnabled(false);
     _checkButton->setEnabled(false);
     QPushButton *closeButton = new QPushButton(tr("Close"), this);
+    // the main button is "Check" (always bold, through its name: a button made bold only because it is the default
+    // one is measured without the bold and its text is cut on some computers); no other button is the default one
+    _checkButton->setObjectName("accentButton");
+    _checkButton->setDefault(true);
+    _chooseButton->setAutoDefault(false);
+    _stopButton->setAutoDefault(false);
+    closeButton->setAutoDefault(false);
     _progress = new QProgressBar(this);
     _progress->setRange(0, 1);
     _progress->setValue(0);

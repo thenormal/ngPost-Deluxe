@@ -45,6 +45,12 @@ SpeedTestDialog::SpeedTestDialog(const NntpServerParams &srv, qint64 articleSize
     _applyButton = new QPushButton(tr("Apply the advice"), this);
     _applyButton->setEnabled(false);
     QPushButton *closeButton = new QPushButton(tr("Close"), this);
+    // the main button is "Start" (always bold, through its name: a button made bold only because it is the default
+    // one is measured without the bold and its text can be cut); no other button is the default one
+    _startButton->setObjectName("accentButton");
+    _startButton->setDefault(true);
+    _applyButton->setAutoDefault(false);
+    closeButton->setAutoDefault(false);
     _status = new QLabel(this);
     _table = new QTableWidget(0, 2, this);
     _table->setHorizontalHeaderLabels({tr("Connections"), tr("Speed")});
