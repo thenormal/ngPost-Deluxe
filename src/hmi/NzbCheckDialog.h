@@ -21,6 +21,8 @@
 #define NZBCHECKDIALOG_H
 
 #include <QDialog>
+#include <QElapsedTimer>
+#include <QTimer>
 #include "NzbCheck.h"
 
 class NgPost;
@@ -56,10 +58,13 @@ private slots:
     void onStop();
     void onProgress(int done, int total, int missing);
     void onFinished();
+    void _updateProgress(); //!< every second: the numbers, the time left, the waiting for the server
 
 private:
     void _showFiles(bool withResult);
     static QString _percent(int found, int total);
+    static QString _duration(qint64 seconds); //!< "40 s", "3 min 05 s"
+    void _resetTitle();
 
     NgPost         *_ngPost;
     QString         _path;
@@ -67,6 +72,12 @@ private:
     int             _missingInNzb = 0;
     ArticleChecker *_checker = nullptr;
     QSet<QString>   _missing, _unchecked, _asked;
+    QTimer          _tick;           //!< refreshes the progress while the check runs
+    QElapsedTimer   _elapsed;        //!< since the start of the check
+    QElapsedTimer   _sinceAnswer;    //!< since the last answer of a server
+    QString         _baseTitle;
+    QString         _servers;
+    int             _done = 0, _total = 0;
 
     QLabel       *_pathLbl;
     QPushButton  *_chooseButton;

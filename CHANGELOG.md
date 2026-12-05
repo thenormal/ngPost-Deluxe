@@ -4,6 +4,10 @@ What changed in each version of ngPost Deluxe, in more detail than the [release 
 
 Newest first.
 
+## Version 1.6.2 - Progress of the check of an NZB (ready, not released yet)
+
+- **Check an NZB** (History page): the window now shows that it is working. The bar shows the numbers (for example "1,250 / 5,000 Articles (25 %)"), the text under it shows the time left, worked out from the speed so far, and the title of the window shows the percentage, so it is seen in the task bar too. If a server does not answer for 5 seconds, the window says that it is waiting for the server and that the program is not frozen. The result and the checks themselves do not change
+
 ## Version 1.6.1 - Fix for closing the window
 
 - **Fixed a crash when the window is closed** (reported on macOS, Apple Silicon): the list of files of Quick Post and Auto Posting emptied itself while the page was being destroyed and called functions of a page that no longer existed. These connections are now removed before the page is destroyed. Nothing else changes from 1.6
