@@ -4,6 +4,7 @@
 #include "utils/NfoWriter.h"
 
 #include <QCheckBox>
+#include <QProgressBar>
 #include <QComboBox>
 #include <QDesktopServices>
 #include <QDir>
@@ -151,6 +152,13 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     _status->setTextFormat(Qt::RichText);
     _status->setOpenExternalLinks(true);
     mv->addWidget(_status);
+    // a thin bar that moves while the program waits for an indexer (search, download of an NZB): shows that it works
+    _busyBar = new QProgressBar(_main);
+    _busyBar->setObjectName("busyBar");
+    _busyBar->setRange(0, 0);
+    _busyBar->setTextVisible(false);
+    _busyBar->hide();
+    mv->addWidget(_busyBar);
     _limitsLbl = new QLabel(_main);
     _limitsLbl->setObjectName("hint");
     _limitsLbl->setWordWrap(true);
@@ -235,7 +243,8 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     connect(_client, &NewznabClient::nzbSaved, this, [this](const QString &path, const QString &error, const QString &tag){
         if (tag == sTagCheck)
         {   // check of the availability: the NZB is in a temporary folder, the window "Check an NZB" checks it
-            _checkButton->setEnabled(true);
+            _gettingCheck = false;
+            _updateButtons();
             if (!error.isEmpty())
             {
                 _setStatus(error.toHtmlEscaped(), 2);
@@ -714,7 +723,8 @@ void SearchWidget::_checkSelected()
         return;
     }
     _checkingUrl = r.nzbUrl;
-    _checkButton->setEnabled(false);
+    _gettingCheck = true;
+    _updateButtons();
     _setStatus(tr("Getting the NZB of %1 to check it...").arg(r.title.toHtmlEscaped()), 0);
     _client->saveNzb(*idx, r, _checkTmpDir, sTagCheck);
 }
@@ -723,8 +733,9 @@ void SearchWidget::_updateButtons()
 {
     const int nbSelected = _selectedResults().size();
     _saveButton->setEnabled(nbSelected > 0 && _pendingSaves <= 0);
-    _checkButton->setEnabled(nbSelected == 1);
+    _checkButton->setEnabled(nbSelected == 1 && !_gettingCheck);
     _searchButton->setEnabled(_pendingSearches <= 0);
+    _busyBar->setVisible(_pendingSearches > 0 || _pendingSaves > 0 || _gettingCheck);
     bool more = false;
     for (const IndexerState &s : _states)
         more = more || (s.error.isEmpty() && s.total > s.received);

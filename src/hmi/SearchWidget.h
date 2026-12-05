@@ -7,6 +7,7 @@
 
 class NgPost;
 class QCheckBox;
+class QProgressBar;
 class QComboBox;
 class QDoubleSpinBox;
 class QFrame;
@@ -87,6 +88,7 @@ private:
     QString _checkTmpDir;    //!< NZB files saved for a check of the availability
     QHash<QString, QString> _checked; //!< address of the NZB => its file in _checkTmpDir (saved without asking the indexer again)
     QString _checkingUrl;
+    bool    _gettingCheck = false; //!< the NZB of the availability check is being downloaded
 
     QLabel         *_title, *_subtitle;
     QFrame         *_guide;
@@ -103,6 +105,7 @@ private:
     QLineEdit      *_groupEdit;
     QPushButton    *_clearFiltersButton;
     QLabel         *_status, *_limitsLbl;
+    QProgressBar   *_busyBar; //!< thin moving bar while the program waits for an indexer
     QTableWidget   *_table;
     QPushButton    *_moreButton, *_checkButton, *_saveButton, *_folderButton;
     QLabel         *_folderLbl;
