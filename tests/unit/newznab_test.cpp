@@ -19,6 +19,7 @@ static const QByteArray sSearch = R"(<?xml version="1.0" encoding="UTF-8"?>
 <channel>
 <title>Test indexer</title>
 <newznab:response offset="0" total="2"/>
+<newznab:apilimits apicurrent="12" apimax="100" grabcurrent="3" grabmax="10"/>
 <item>
   <title>Big.Buck.Bunny.2008.1080p</title>
   <guid isPermaLink="true">https://idx.test/details/abc</guid>
@@ -205,6 +206,48 @@ int main(int argc, char **argv)
         CHECK(b.date == QDateTime(QDate(2026, 12, 3), QTime(10, 0), Qt::UTC));
         CHECK(b.nzbUrl == "https://idx.test/api?t=get&id=def");
     }
+    CHECK(page.indexer == "Test");
+    CHECK(page.limits.isKnown() && page.limits.apiCurrent == 12 && page.limits.apiMax == 100
+          && page.limits.grabCurrent == 3 && page.limits.grabMax == 10);
+    CHECK(!Newznab::parseSearch("<rss><channel></channel></rss>", "T").limits.isKnown());
+
+    // ---- filters ----
+    {
+        const QDateTime now(QDate(2026, 12, 5), QTime(12, 0), Qt::UTC);
+        Newznab::Result big;
+        big.size = 5000; big.files = 10; big.group = "alt.binaries.movies"; big.date = now.addDays(-3);
+        Newznab::Filters f;
+        CHECK(f.isEmpty() && f.count() == 0 && f.matches(big, now));
+        f.minSize = 6000;                 CHECK(!f.matches(big, now) && f.count() == 1);
+        f.minSize = 1000; f.maxSize = 4000; CHECK(!f.matches(big, now));
+        f.maxSize = 0; f.maxAgeDays = 2;  CHECK(!f.matches(big, now));
+        f.maxAgeDays = 4;                 CHECK(f.matches(big, now));
+        f.group = "MOVIES";               CHECK(f.matches(big, now));
+        f.group = "tv";                   CHECK(!f.matches(big, now));
+        f.group.clear(); f.minFiles = 11; CHECK(!f.matches(big, now));
+        Newznab::Result unknown;          // what the indexer does not give does not hide the post
+        CHECK(f.matches(unknown, now));
+        f.minFiles = 0; f.minSize = 1; f.maxAgeDays = 1;
+        CHECK(f.matches(unknown, now));
+        const QString u = Newznab::searchUrl(idx, "x", 0, 0, 100, f).toString();
+        CHECK(u.contains("maxage=1") && u.contains("minsize=1") && !u.contains("maxsize"));
+    }
+
+    // ---- several indexers: the same post once ----
+    {
+        Newznab::Result a, b, c, d;
+        a.indexer = "A"; a.title = "Big.Buck.Bunny.2008.1080p"; a.size = 1000000;
+        b.indexer = "B"; b.title = "big buck bunny 2008 1080p"; b.size = 1010000; b.files = 50;
+        c.indexer = "B"; c.title = "Big.Buck.Bunny.2008.720p";  c.size = 1000000;
+        d.indexer = "C"; d.title = "Big.Buck.Bunny.2008.1080p"; d.size = 2000000; // same name, another size: another post
+        CHECK(Newznab::isSamePost(a, b) && !Newznab::isSamePost(a, c) && !Newznab::isSamePost(a, d));
+        QList<Newznab::Result> list;
+        CHECK(Newznab::mergeResults(list, {a}) == 1);
+        CHECK(Newznab::mergeResults(list, {b, c, d}) == 2);
+        CHECK(list.size() == 3 && list.at(0).alsoOn == QStringList({"B"}) && list.at(0).files == 50);
+        CHECK(Newznab::mergeResults(list, {b}) == 0 && list.at(0).alsoOn.size() == 1);
+    }
+
     page = Newznab::parseSearch(errorXml(100, "Incorrect user credentials"), "Test");
     CHECK(page.error.contains("API key"));
     CHECK(page.results.isEmpty());
@@ -315,15 +358,15 @@ int main(int argc, char **argv)
     CHECK(done && gotPage.error.startsWith("Connection error") && !gotPage.error.contains("goodkey"));
 
     // download of the NZB
-    QString savedPath, saveErr;
-    QObject::connect(&client, &NewznabClient::nzbSaved, [&](const QString &p, const QString &e){ savedPath = p; saveErr = e; done = true; });
+    QString savedPath, saveErr, savedTag;
+    QObject::connect(&client, &NewznabClient::nzbSaved, [&](const QString &p, const QString &e, const QString &tag){ savedPath = p; saveErr = e; savedTag = tag; done = true; });
     Newznab::Result item;
     item.title = "Big.Buck.Bunny: 1080p";
     item.nzbUrl = fake.address("/getnzb/abc.nzb");
     done = false;
-    client.saveNzb(local, item, tmp.path() + "/nzb");
+    client.saveNzb(local, item, tmp.path() + "/nzb", "check");
     waitFor([&](){ return done; });
-    CHECK(done && saveErr.isEmpty() && savedPath.endsWith("Big.Buck.Bunny_ 1080p.nzb"));
+    CHECK(done && saveErr.isEmpty() && savedPath.endsWith("Big.Buck.Bunny_ 1080p.nzb") && savedTag == "check");
     CHECK(QFile(savedPath).size() == sNzb.size());
     done = false;
     client.saveNzb(local, item, tmp.path() + "/nzb");

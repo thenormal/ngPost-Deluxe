@@ -8,14 +8,18 @@
 class NgPost;
 class QCheckBox;
 class QComboBox;
+class QDoubleSpinBox;
 class QFrame;
 class QLabel;
 class QLineEdit;
 class QPushButton;
+class QSpinBox;
 class QTableWidget;
 
 /*!
  * \brief Page Search: finds posts on Usenet with the indexers (Newznab API) and saves their NZB file.
+ * One indexer or all of them together (the same post is shown once), filters, the requests left for the day,
+ * and a check of the availability of a post on the servers of the program before it is saved.
  * ngPost does not download: the NZB is saved in a folder, and can be opened with its program (SABnzbd, NZBGet...).
  */
 class SearchWidget : public QWidget
@@ -24,6 +28,7 @@ class SearchWidget : public QWidget
 
 public:
     explicit SearchWidget(NgPost *ngPost, QWidget *parent = nullptr);
+    ~SearchWidget() override;
 
     void reloadIndexers();   //!< the indexers changed (page Servers)
     void retranslate();
@@ -35,45 +40,73 @@ signals:
     void settingsChanged();  //!< folder of the NZB or "open after saving"
 
 private:
-    enum Column {COL_TITLE = 0, COL_SIZE, COL_AGE, COL_CATEGORY, COL_FILES, COL_GROUP, NB_COLUMNS};
+    enum Column {COL_TITLE = 0, COL_SIZE, COL_AGE, COL_CATEGORY, COL_FILES, COL_GROUP, COL_INDEXER, NB_COLUMNS};
+
+    //! what is known of one indexer for the search shown
+    struct IndexerState {
+        int             received = 0;   //!< results received (offset of the next page)
+        int             total    = -1;
+        QString         error;
+        Newznab::Limits limits;
+    };
 
     void _search(bool more);
     void _onSearchDone(const Newznab::Page &page);
+    void _rebuildTable();
+    void _updateStatus();
     void _saveSelected();
+    void _checkSelected();
+    void _saveDone(const QString &path, const QString &error); //!< one NZB saved (or not)
+    void _saveFinished();                                      //!< all the NZB asked are saved: message
     void _fillCategories();
     void _updateButtons();
+    void _updateFiltersButton();
     void _setStatus(const QString &text, int role = 0); //!< role: 0 normal, 1 ok, 2 error
     QString _folder() const;
-    const Newznab::Indexer *_currentIndexer() const;
+    Newznab::Filters _filters() const;
+    QList<Newznab::Indexer> _selectedIndexers() const;    //!< the chosen one, or all
+    const Newznab::Indexer *_indexer(const QString &name) const;
+    QList<int> _selectedResults() const;                   //!< indexes in _results
     static QString _age(const QDateTime &date);
 
     NgPost        *_ngPost;
     NewznabClient *_client;
     QList<Newznab::Indexer>                  _active;    //!< the enabled indexers with an address and a key
     QHash<QString, QList<Newznab::Category>> _caps;      //!< categories of each indexer (asked once)
+    QHash<QString, IndexerState>             _states;    //!< indexers of the search shown
+    QHash<QString, Newznab::Limits>          _limits;    //!< last limits known of each indexer (session)
     QList<Newznab::Result>                   _results;
     QString _query;          //!< the search shown
     int     _category = 0;
-    int     _total    = -1;
+    Newznab::Filters _searchFilters; //!< the filters sent with the search shown
+    int     _pendingSearches = 0;
     int     _pendingSaves = 0;
     int     _savedOk = 0;
     QString _lastSaved, _lastSaveError;
-    bool    _searching = false;
     int     _statusRole = 0;
+    QString _checkTmpDir;    //!< NZB files saved for a check of the availability
+    QHash<QString, QString> _checked; //!< address of the NZB => its file in _checkTmpDir (saved without asking the indexer again)
+    QString _checkingUrl;
 
-    QLabel       *_title, *_subtitle;
-    QFrame       *_guide;
-    QLabel       *_guideTitle, *_guideText;
-    QPushButton  *_guideButton;
-    QWidget      *_main;
-    QComboBox    *_indexerCB, *_categoryCB;
-    QLineEdit    *_queryEdit;
-    QPushButton  *_searchButton;
-    QLabel       *_status;
-    QTableWidget *_table;
-    QPushButton  *_moreButton, *_saveButton, *_folderButton;
-    QLabel       *_folderLbl;
-    QCheckBox    *_openCB;
+    QLabel         *_title, *_subtitle;
+    QFrame         *_guide;
+    QLabel         *_guideTitle, *_guideText;
+    QPushButton    *_guideButton;
+    QWidget        *_main;
+    QComboBox      *_indexerCB, *_categoryCB;
+    QLineEdit      *_queryEdit;
+    QPushButton    *_searchButton, *_filtersButton;
+    QWidget        *_filtersBox;
+    QLabel         *_sizeLbl, *_sizeToLbl, *_ageLbl, *_groupLbl, *_filesLbl;
+    QDoubleSpinBox *_minSizeSB, *_maxSizeSB;
+    QSpinBox       *_maxAgeSB, *_minFilesSB;
+    QLineEdit      *_groupEdit;
+    QPushButton    *_clearFiltersButton;
+    QLabel         *_status, *_limitsLbl;
+    QTableWidget   *_table;
+    QPushButton    *_moreButton, *_checkButton, *_saveButton, *_folderButton;
+    QLabel         *_folderLbl;
+    QCheckBox      *_openCB;
 };
 
 #endif // SEARCHWIDGET_H
