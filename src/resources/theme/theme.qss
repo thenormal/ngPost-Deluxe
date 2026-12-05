@@ -500,6 +500,14 @@ QProgressBar::chunk {
     background: @chunk@;
     border-radius: 4px;
 }
+QProgressBar#busyBar {
+    min-height: 4px;
+    max-height: 4px;
+    border-radius: 2px;
+}
+QProgressBar#busyBar::chunk {
+    border-radius: 2px;
+}
 QProgressBar[state="paused"]::chunk { background: #8a8a8a; }
 QProgressBar[state="done"]::chunk   { background: #2e9e4f; }
 QProgressBar[state="warn"]::chunk   { background: #e08a1e; }
