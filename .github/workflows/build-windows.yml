@@ -161,13 +161,24 @@ jobs:
           if ($p.HasExited) { throw "the GUI closed by itself, exit code $($p.ExitCode)" }
           Write-Host "GUI is running"
           Stop-Process -Id $p.Id -Force
+          # wait until Windows has really closed the program, so that it no longer holds its files
+          $p.WaitForExit(15000) | Out-Null
 
       - name: Remove the files created by the smoke tests
         shell: pwsh
         run: |
           # the diagnostics log of the GUI test (killed on purpose, on a CI server) must not be shipped:
           # it would make ngPost warn "the previous session did not end properly" at the first start
-          Get-ChildItem -Path dist -Filter '*diagnostics*.log' -Force -ErrorAction SilentlyContinue | Remove-Item -Force
+          # on a slow runner the file can still be used for a moment after the program is closed: try a few times
+          foreach ($f in Get-ChildItem -Path dist -Filter '*diagnostics*.log' -Force -ErrorAction SilentlyContinue) {
+            $removed = $false
+            for ($i = 1; $i -le 10 -and -not $removed; $i++) {
+              try { Remove-Item -LiteralPath $f.FullName -Force -ErrorAction Stop; $removed = $true }
+              catch { Write-Host "attempt ${i}: $($_.Exception.Message)"; Start-Sleep -Seconds 2 }
+            }
+            # a log that cannot be removed would be shipped: that must stop the build
+            if (-not $removed) { throw "cannot remove $($f.Name)" }
+          }
 
       - uses: actions/upload-artifact@v4
         with:
