@@ -19,6 +19,11 @@ Newest first.
 - **Search, second step**: **All the indexers** together (first item of the list when there are several): the results are merged, the same post found on several indexers is shown once (same title, case, dots and spaces ignored, and about the same size), with the column **Indexer**. **Filters** (button next to Search): size from / to, age up to, a part of the newsgroup, files at least; they are sent to the indexer with the search (`minsize`, `maxsize`, `maxage`) and they hide at once the results that do not match (a post is not hidden by an information its indexer does not give). **Requests and downloads left for the day**, for the indexers that say it. **Check availability...**: the NZB of the post is checked on your own servers in the window "Check an NZB" before it is saved; a post checked and then saved is not asked again to the indexer
 - **Light theme by default** for a new configuration (the theme "Follow Windows" and the dark theme stay as choices; an existing configuration keeps its choice)
 
+## Version 1.6.2 - Progress of the check of an NZB
+
+- **Check an NZB** (History page): the window now shows that it is working. The bar shows the numbers (for example "1,250 / 5,000 Articles (25 %)"), the text under it shows the time left, worked out from the speed so far, and the title of the window shows the percentage, so it is seen in the task bar too. If a server does not answer for 5 seconds, the window says that it is waiting for the server and that the program is not frozen. The result and the checks themselves do not change
+- The workflow that builds the Windows versions now waits for the program of its smoke test to close before removing its log (a random failure of the build on the 32 bit job)
+
 ## Version 1.6.1 - Fix for closing the window
 
 - **Fixed a crash when the window is closed** (reported on macOS, Apple Silicon): the list of files of Quick Post and Auto Posting emptied itself while the page was being destroyed and called functions of a page that no longer existed. These connections are now removed before the page is destroyed. Nothing else changes from 1.6
