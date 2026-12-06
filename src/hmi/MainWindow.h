@@ -30,6 +30,7 @@ class QSpinBox;
 class QTimer;
 class ServersWidget;
 class IndexersWidget;
+class DownloadersWidget;
 class SearchWidget;
 class NgPost;
 struct NntpServerParams;
@@ -74,6 +75,7 @@ private:
     AutoPostWidget *_autoPostTab;
     ServersWidget  *_servers; //!< server section (list + details)
     IndexersWidget *_indexersBox = nullptr; //!< page Servers: the indexers of the page Search
+    DownloadersWidget *_downloadersBox = nullptr; //!< page Servers: SABnzbd / NZBGet of the page Search
     SearchWidget   *_search = nullptr;      //!< page Search (indexers)
 
     // autosave: the settings are saved automatically shortly after each change made by the user

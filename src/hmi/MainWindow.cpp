@@ -28,6 +28,7 @@
 #include "PostsWidget.h"
 #include "HomeWidget.h"
 #include "IndexersWidget.h"
+#include "DownloadersWidget.h"
 #include "SearchWidget.h"
 #include "QuickSearchDialog.h"
 #include "utils/NfoWriter.h"
@@ -267,6 +268,10 @@ void MainWindow::init(NgPost *ngPost)
     connect(_search, &SearchWidget::addIndexerRequested, this, [this](){
         _navButtons[NAV_SERVERS]->click();
         _indexersBox->addNew();
+    });
+    connect(_search, &SearchWidget::addDownloaderRequested, this, [this](){
+        _navButtons[NAV_SERVERS]->click();
+        _downloadersBox->addNew();
     });
     connect(_home, &HomeWidget::newPostRequested, this, [this](){ _navButtons[NAV_QUICK]->click(); });
     connect(_home, &HomeWidget::checkNzbRequested, this, [this](){ _navButtons[NAV_HISTORY]->click(); _history->openCheckNzb(); });
@@ -848,6 +853,18 @@ void MainWindow::_initServerBox()
             _search->reloadIndexers();
         scheduleAutoSave();
     });
+
+    // the download programs (SABnzbd, NZBGet) of the page Search, under the indexers
+    _downloadersBox = new DownloadersWidget(_ngPost, _ui->serverBox->parentWidget());
+    if (QVBoxLayout *l = qobject_cast<QVBoxLayout *>(_ui->serverBox->parentWidget()->layout()))
+        l->addWidget(_downloadersBox);
+    _downloadersBox->setPrograms(_ngPost->_downloaders);
+    connect(_downloadersBox, &DownloadersWidget::changed, this, [this](){
+        _ngPost->_downloaders = _downloadersBox->programs();
+        if (_search)
+            _search->reloadDownloaders();
+        scheduleAutoSave();
+    });
 }
 
 
@@ -1380,6 +1397,11 @@ QString MainWindow::_diagnosticReport() const
     diag.addSecret(_ngPost->_rarPassFixed, "<fixed archive password>");
     for (const Newznab::Indexer &idx : _ngPost->_indexers)
         diag.addSecret(idx.apiKey, "<api key>");
+    for (const Downloader::Program &prog : _ngPost->_downloaders)
+    {
+        diag.addSecret(prog.apiKey, "<api key>");
+        diag.addSecret(prog.password, "<password>");
+    }
 
     QString r;
     QTextStream out(&r);
@@ -1867,10 +1889,23 @@ void MainWindow::_buildShell()
     serversLayout->addWidget(_serversTitle);
     serversLayout->addWidget(_serversSubtitle);
     serversLayout->addSpacing(10);
-    _ui->serverBox->setParent(serversPage);
+    // the servers, then the indexers and the download programs of the page Search (added in _initServerBox):
+    // in a scroll area, so that nothing is squeezed when the window is small
+    QScrollArea *serversScroll = new QScrollArea(serversPage);
+    serversScroll->setWidgetResizable(true);
+    serversScroll->setFrameShape(QFrame::NoFrame);
+    QWidget *serversInner = new QWidget(serversScroll);
+    serversInner->setObjectName("pageContent");
+    QVBoxLayout *innerLayout = new QVBoxLayout(serversInner);
+    innerLayout->setContentsMargins(0, 0, 0, 0);
+    innerLayout->setSpacing(10);
+    _ui->serverBox->setParent(serversInner);
     _ui->serverBox->setTitle(QString());
     _ui->serverBox->setObjectName("plainBox");
-    serversLayout->addWidget(_ui->serverBox, 1);
+    _ui->serverBox->setMinimumHeight(220);
+    innerLayout->addWidget(_ui->serverBox, 1);
+    serversScroll->setWidget(serversInner);
+    serversLayout->addWidget(serversScroll, 1);
     _pages->addWidget(serversPage);
 
     // page 2: settings (the widgets of the old "Parameters" box, grouped in cards)
@@ -2331,6 +2366,8 @@ void MainWindow::_retranslateShell()
         _search->retranslate();
     if (_indexersBox)
         _indexersBox->retranslate();
+    if (_downloadersBox)
+        _downloadersBox->retranslate();
     _navButtons[NAV_SETTINGS]->setText(tr("Settings"));
     _aboutButton->setText(tr("About"));
     _updateThemeButton();
@@ -2851,6 +2888,11 @@ void MainWindow::_copyLogForReport()
     diag.addSecret(_ngPost->_rarPassFixed, "<fixed archive password>");
     for (const Newznab::Indexer &idx : _ngPost->_indexers)
         diag.addSecret(idx.apiKey, "<api key>");
+    for (const Downloader::Program &prog : _ngPost->_downloaders)
+    {
+        diag.addSecret(prog.apiKey, "<api key>");
+        diag.addSecret(prog.password, "<password>");
+    }
     QStringList lines;
     const int from = qMax(0, _logLines.size() - 300);
     for (int i = from; i < _logLines.size(); ++i)

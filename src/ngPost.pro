@@ -37,6 +37,7 @@ SOURCES += \
     hmi/HomeWidget.cpp \
     hmi/QuickSearchDialog.cpp \
     hmi/IndexersWidget.cpp \
+    hmi/DownloadersWidget.cpp \
     hmi/SearchWidget.cpp \
     hmi/PostsWidget.cpp \
     hmi/StatsWidget.cpp \
@@ -65,6 +66,7 @@ HEADERS += \
     hmi/HomeWidget.h \
     hmi/QuickSearchDialog.h \
     hmi/IndexersWidget.h \
+    hmi/DownloadersWidget.h \
     hmi/SearchWidget.h \
     hmi/PostsWidget.h \
     hmi/StatsWidget.h \
