@@ -4,10 +4,12 @@
 #include <QHash>
 #include <QWidget>
 #include "utils/Newznab.h"
+#include "utils/Downloader.h"
 
 class NgPost;
 class QCheckBox;
 class QProgressBar;
+class QMenu;
 class QComboBox;
 class QDoubleSpinBox;
 class QFrame;
@@ -32,12 +34,14 @@ public:
     ~SearchWidget() override;
 
     void reloadIndexers();   //!< the indexers changed (page Servers)
+    void reloadDownloaders(); //!< the download programs changed (page Servers)
     void retranslate();
     void refreshColors();
     void focusSearch();
 
 signals:
     void addIndexerRequested();
+    void addDownloaderRequested();
     void settingsChanged();  //!< folder of the NZB or "open after saving"
 
 private:
@@ -57,6 +61,11 @@ private:
     void _updateStatus();
     void _saveSelected();
     void _checkSelected();
+    void _sendSelected(const Downloader::Program &program); //!< NZB of the selected posts sent to SABnzbd / NZBGet
+    void _sendFile(const QString &tag, const QString &path);  //!< the NZB of a job is here: sent to its program
+    void _sendDone(const QString &tag, const QString &error); //!< one NZB sent (or not)
+    void _updateSendButton();
+    QString _tmpDir();                                        //!< NZB files got for a check or a sending
     void _saveDone(const QString &path, const QString &error); //!< one NZB saved (or not)
     void _saveFinished();                                      //!< all the NZB asked are saved: message
     void _fillCategories();
@@ -89,6 +98,17 @@ private:
     QHash<QString, QString> _checked; //!< address of the NZB => its file in _checkTmpDir (saved without asking the indexer again)
     QString _checkingUrl;
     bool    _gettingCheck = false; //!< the NZB of the availability check is being downloaded
+    //! one NZB to send to a download program
+    struct SendJob {
+        QString             nzbUrl, title;
+        Downloader::Program program;
+    };
+    DownloaderClient          *_sender;
+    QList<Downloader::Program> _programs;    //!< the enabled download programs with an address
+    QHash<QString, SendJob>    _sendJobs;    //!< tag => job
+    int     _nextSendId = 0;
+    int     _sentOk = 0;
+    QString _lastSendError, _lastSentTo;
 
     QLabel         *_title, *_subtitle;
     QFrame         *_guide;
@@ -107,7 +127,8 @@ private:
     QLabel         *_status, *_limitsLbl;
     QProgressBar   *_busyBar; //!< thin moving bar while the program waits for an indexer
     QTableWidget   *_table;
-    QPushButton    *_moreButton, *_checkButton, *_saveButton, *_folderButton;
+    QPushButton    *_moreButton, *_checkButton, *_saveButton, *_folderButton, *_sendButton;
+    QMenu          *_sendMenu;
     QLabel         *_folderLbl;
     QCheckBox      *_openCB;
 };

@@ -85,7 +85,9 @@ QString NgPost::_parseConfig(const QString &configPath)
     {
         NntpServerParams *serverParams = nullptr;
         Newznab::Indexer *indexer = nullptr;   // inside a section [indexer]
+        Downloader::Program *downloader = nullptr; // inside a section [downloader]
         _indexers.clear();
+        _downloaders.clear();
         QTextStream stream(&file);
         while (!stream.atEnd())
         {
@@ -95,13 +97,42 @@ QString NgPost::_parseConfig(const QString &configPath)
             else if (line == "[server]")
             {
                 indexer = nullptr;
+                downloader = nullptr;
                 serverParams = new NntpServerParams();
                 _nntpServers << serverParams;
             }
             else if (line == "[indexer]")
             {
+                downloader = nullptr;
                 _indexers << Newznab::Indexer();
                 indexer = &_indexers.last();
+            }
+            else if (line == "[downloader]")
+            {
+                indexer = nullptr;
+                _downloaders << Downloader::Program();
+                downloader = &_downloaders.last();
+            }
+            else if (downloader && line.contains('='))
+            {   // the keys of a download program (SABnzbd, NZBGet)
+                const int eq = line.indexOf('=');
+                const QString opt = line.left(eq).trimmed().toLower(), val = line.mid(eq + 1).trimmed();
+                if (opt == "name")
+                    downloader->name = val;
+                else if (opt == "type")
+                    downloader->type = Downloader::typeFromKey(val);
+                else if (opt == "url")
+                    downloader->url = val;
+                else if (opt == "api_key")
+                    downloader->apiKey = val;
+                else if (opt == "username") // not "user": a version without download programs would read it as the user of a server
+                    downloader->user = val;
+                else if (opt == "password")
+                    downloader->password = val;
+                else if (opt == "category")
+                    downloader->category = val;
+                else if (opt == "enabled")
+                    downloader->enabled = !(val.toLower() == "false" || val.toLower() == "off" || val == "0" || val.toLower() == "no");
             }
             else if (indexer && line.contains('='))
             {   // the keys of an indexer (the value keeps its "=": an address can have some)
@@ -1433,6 +1464,29 @@ void NgPost::saveConfig(bool quiet)
                    << "url = " << idx.url << "\n"
                    << "api_key = " << idx.apiKey << "\n"
                    << "enabled = " << (idx.enabled ? "true" : "false") << "\n"
+                   << "\n";
+        }
+
+        stream << "\n"
+               << "##############################################################\n"
+               << "##                 download programs section                ##\n"
+               << "##############################################################\n"
+               << tr("## SABnzbd or NZBGet: the page Search sends them the NZB files (type = sabnzbd or nzbget).") << "\n"
+               << tr("## SABnzbd needs its API key, NZBGet its username and password. Keep these sections at the end of the file.") << "\n"
+               << "\n";
+        for (const Downloader::Program &prog : _downloaders)
+        {
+            stream << "[downloader]\n"
+                   << "name = " << prog.name << "\n"
+                   << "type = " << Downloader::typeKey(prog.type) << "\n"
+                   << "url = " << prog.url << "\n";
+            if (prog.type == Downloader::NZBGET)
+                stream << "username = " << prog.user << "\n"
+                       << "password = " << prog.password << "\n";
+            else
+                stream << "api_key = " << prog.apiKey << "\n";
+            stream << "category = " << prog.category << "\n"
+                   << "enabled = " << (prog.enabled ? "true" : "false") << "\n"
                    << "\n";
         }
 

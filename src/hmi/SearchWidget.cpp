@@ -16,6 +16,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QLocale>
+#include <QMenu>
 #include <QPushButton>
 #include <QSpinBox>
 #include <QStandardPaths>
@@ -41,14 +42,16 @@ private:
 
 const QString sTagSave  = "save";
 const QString sTagCheck = "check";
+const QString sTagSend  = "send:"; //!< + number of the job
 const int     sAllIndexers = -1;   //!< data of the first item of the list of the indexers
 const qint64  sGB = 1024LL * 1024 * 1024;
 } // namespace
 
 SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
-    QWidget(parent), _ngPost(ngPost), _client(new NewznabClient(this))
+    QWidget(parent), _ngPost(ngPost), _client(new NewznabClient(this)), _sender(new DownloaderClient(this))
 {
     _client->setUserAgent(QString("%1/%2").arg(QString::fromUtf8(NgPost::sAppName).remove(' '), NgPost::versionLabel().replace(' ', '-')));
+    _sender->setUserAgent(QString("%1/%2").arg(QString::fromUtf8(NgPost::sAppName).remove(' '), NgPost::versionLabel().replace(' ', '-')));
     QVBoxLayout *root = new QVBoxLayout(this);
     root->setContentsMargins(24, 18, 24, 18);
     root->setSpacing(10);
@@ -190,6 +193,8 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     _folderButton = new QPushButton(_main);
     _openCB = new QCheckBox(_main);
     _checkButton = new QPushButton(_main);
+    _sendButton = new QPushButton(_main);
+    _sendMenu = new QMenu(_sendButton);
     _saveButton = new QPushButton(_main);
     _saveButton->setObjectName("accentButton");
     _saveButton->setCursor(Qt::PointingHandCursor);
@@ -197,6 +202,7 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     low->addWidget(_folderButton);
     low->addWidget(_openCB);
     low->addWidget(_checkButton);
+    low->addWidget(_sendButton);
     low->addWidget(_saveButton);
     mv->addLayout(low);
     root->insertWidget(root->count() - 1, _main, 1);
@@ -206,6 +212,16 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     connect(_moreButton, &QAbstractButton::clicked, this, [this](){ _search(true); });
     connect(_saveButton, &QAbstractButton::clicked, this, &SearchWidget::_saveSelected);
     connect(_checkButton, &QAbstractButton::clicked, this, &SearchWidget::_checkSelected);
+    connect(_sendButton, &QAbstractButton::clicked, this, [this](){
+        if (_programs.isEmpty())
+            emit addDownloaderRequested();
+        else if (_programs.size() == 1)
+            _sendSelected(_programs.first());
+        // several programs: the menu of the button opens
+    });
+    connect(_sender, &DownloaderClient::sent, this, [this](const QString &, const QString &, const QString &error, const QString &tag){
+        _sendDone(tag, error);
+    });
     connect(_table, &QTableWidget::itemDoubleClicked, this, [this](){ _saveSelected(); });
     connect(_table, &QTableWidget::itemSelectionChanged, this, &SearchWidget::_updateButtons);
     connect(_indexerCB, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](){ _fillCategories(); });
@@ -241,6 +257,18 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
             _fillCategories();
     });
     connect(_client, &NewznabClient::nzbSaved, this, [this](const QString &path, const QString &error, const QString &tag){
+        if (tag.startsWith(sTagSend))
+        {   // NZB got to be sent to SABnzbd / NZBGet
+            if (!error.isEmpty())
+                _sendDone(tag, error);
+            else
+            {
+                if (_sendJobs.contains(tag))
+                    _checked.insert(_sendJobs.value(tag).nzbUrl, path); // got once: not asked again to the indexer
+                _sendFile(tag, path);
+            }
+            return;
+        }
         if (tag == sTagCheck)
         {   // check of the availability: the NZB is in a temporary folder, the window "Check an NZB" checks it
             _gettingCheck = false;
@@ -263,6 +291,7 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
 
     retranslate();
     reloadIndexers();
+    reloadDownloaders();
 }
 
 SearchWidget::~SearchWidget()
@@ -359,8 +388,9 @@ QList<int> SearchWidget::_selectedResults() const
 void SearchWidget::retranslate()
 {
     _title->setText(tr("Search"));
-    _subtitle->setText(tr("Find posts on Usenet with your indexers and save their NZB file. ngPost does not download: "
-                          "open the NZB with SABnzbd, NZBGet or your usual program."));
+    _subtitle->setText(tr("Find posts on Usenet with your indexers, then send their NZB file to SABnzbd or NZBGet, or save it. "
+                          "ngPost does not download: your download program does."));
+    _updateSendButton();
     _guideTitle->setText(tr("Add your first indexer"));
     _guideText->setText(tr("The search uses indexers with the Newznab API (the standard of Sonarr, Radarr and SABnzbd). "
                            "You need your own account on at least one indexer: its address and its API key are in your profile on the indexer."));
@@ -711,8 +741,6 @@ void SearchWidget::_checkSelected()
     const Newznab::Indexer *idx = _indexer(r.indexer);
     if (!idx)
         return;
-    if (_checkTmpDir.isEmpty())
-        _checkTmpDir = QDir(QDir::tempPath()).filePath("ngPost-search-check");
     const QString checked = _checked.value(r.nzbUrl);
     if (!checked.isEmpty() && QFile::exists(checked))
     {   // already got: checked again without asking the indexer
@@ -726,7 +754,117 @@ void SearchWidget::_checkSelected()
     _gettingCheck = true;
     _updateButtons();
     _setStatus(tr("Getting the NZB of %1 to check it...").arg(r.title.toHtmlEscaped()), 0);
-    _client->saveNzb(*idx, r, _checkTmpDir, sTagCheck);
+    _client->saveNzb(*idx, r, _tmpDir(), sTagCheck);
+}
+
+QString SearchWidget::_tmpDir()
+{
+    if (_checkTmpDir.isEmpty())
+        _checkTmpDir = QDir(QDir::tempPath()).filePath("ngPost-search-check");
+    return _checkTmpDir;
+}
+
+void SearchWidget::reloadDownloaders()
+{
+    _programs.clear();
+    for (const Downloader::Program &prog : _ngPost->_downloaders)
+        if (prog.enabled && prog.isValid())
+            _programs << prog;
+    _updateSendButton();
+    _updateButtons();
+}
+
+void SearchWidget::_updateSendButton()
+{
+    _sendMenu->clear();
+    if (_programs.isEmpty())
+    {
+        _sendButton->setMenu(nullptr);
+        _sendButton->setText(tr("Send to SABnzbd / NZBGet..."));
+        _sendButton->setToolTip(tr("Add SABnzbd or NZBGet in the page Servers: the NZB files found are sent to them, and they download the posts."));
+    }
+    else if (_programs.size() == 1)
+    {
+        _sendButton->setMenu(nullptr);
+        _sendButton->setText(tr("Send to %1").arg(_programs.first().displayName()));
+        _sendButton->setToolTip(tr("The NZB of the selected posts is sent to %1 (%2), which downloads the posts.")
+                                .arg(_programs.first().displayName(), Downloader::typeName(_programs.first().type)));
+    }
+    else
+    {
+        for (const Downloader::Program &prog : _programs)
+            _sendMenu->addAction(prog.displayName(), this, [this, prog](){ _sendSelected(prog); });
+        _sendButton->setMenu(_sendMenu);
+        _sendButton->setText(tr("Send to"));
+        _sendButton->setToolTip(tr("The NZB of the selected posts is sent to the program chosen, which downloads the posts."));
+    }
+}
+
+void SearchWidget::_sendSelected(const Downloader::Program &program)
+{
+    if (!_sendJobs.isEmpty())
+        return;
+    const QList<int> indexes = _selectedResults();
+    if (indexes.isEmpty())
+        return;
+    _sentOk = 0;
+    _lastSendError.clear();
+    _lastSentTo = program.displayName();
+    QStringList ready; // tags of the NZB already got (check of the availability, or sent before)
+    for (int i : indexes)
+    {
+        const Newznab::Result &r = _results.at(i);
+        const Newznab::Indexer *idx = _indexer(r.indexer);
+        const QString got = _checked.value(r.nzbUrl);
+        const bool have = !got.isEmpty() && QFile::exists(got);
+        if (!have && !idx)
+            continue;
+        const QString tag = sTagSend + QString::number(++_nextSendId);
+        _sendJobs.insert(tag, SendJob{r.nzbUrl, r.title, program});
+        if (have)
+            ready << tag;
+        else
+            _client->saveNzb(*idx, r, _tmpDir(), tag);
+    }
+    if (_sendJobs.isEmpty())
+        return;
+    _setStatus(tr("Sending %n NZB file(s) to %1...", "", _sendJobs.size()).arg(_lastSentTo.toHtmlEscaped()), 0);
+    _updateButtons();
+    for (const QString &tag : ready)
+        _sendFile(tag, _checked.value(_sendJobs.value(tag).nzbUrl));
+}
+
+void SearchWidget::_sendFile(const QString &tag, const QString &path)
+{
+    if (!_sendJobs.contains(tag))
+        return;
+    const SendJob &job = _sendJobs[tag];
+    _sender->send(job.program, path, job.title, tag);
+}
+
+void SearchWidget::_sendDone(const QString &tag, const QString &error)
+{
+    if (!_sendJobs.contains(tag))
+        return;
+    const QString title = _sendJobs.take(tag).title;
+    if (error.isEmpty())
+        ++_sentOk;
+    else
+        _lastSendError = QString("%1: %2").arg(title, error);
+    if (!_sendJobs.isEmpty())
+    {
+        _setStatus(tr("Sending %n NZB file(s) to %1...", "", _sendJobs.size()).arg(_lastSentTo.toHtmlEscaped()), 0);
+        return;
+    }
+    if (!_lastSendError.isEmpty() && _sentOk == 0)
+        _setStatus(_lastSendError.toHtmlEscaped(), 2);
+    else if (!_lastSendError.isEmpty())
+        _setStatus(tr("%n NZB file(s) sent to %1, the others failed: %2", "", _sentOk).arg(_lastSentTo.toHtmlEscaped(), _lastSendError.toHtmlEscaped()), 2);
+    else if (_sentOk == 1)
+        _setStatus(tr("Sent to %1: %2").arg(_lastSentTo.toHtmlEscaped(), title.toHtmlEscaped()), 1);
+    else
+        _setStatus(tr("%n NZB file(s) sent to %1", "", _sentOk).arg(_lastSentTo.toHtmlEscaped()), 1);
+    _updateButtons();
 }
 
 void SearchWidget::_updateButtons()
@@ -734,8 +872,9 @@ void SearchWidget::_updateButtons()
     const int nbSelected = _selectedResults().size();
     _saveButton->setEnabled(nbSelected > 0 && _pendingSaves <= 0);
     _checkButton->setEnabled(nbSelected == 1 && !_gettingCheck);
+    _sendButton->setEnabled(_programs.isEmpty() || (nbSelected > 0 && _sendJobs.isEmpty()));
     _searchButton->setEnabled(_pendingSearches <= 0);
-    _busyBar->setVisible(_pendingSearches > 0 || _pendingSaves > 0 || _gettingCheck);
+    _busyBar->setVisible(_pendingSearches > 0 || _pendingSaves > 0 || _gettingCheck || !_sendJobs.isEmpty());
     bool more = false;
     for (const IndexerState &s : _states)
         more = more || (s.error.isEmpty() && s.total > s.received);

@@ -38,6 +38,7 @@
 #include <QNetworkAccessManager>
 #include "utils/Notifier.h"
 #include "utils/Newznab.h"
+#include "utils/Downloader.h"
 #include "utils/UpdateChecker.h"
 #include "utils/PostProfile.h"
 #include "utils/PostRequest.h"
@@ -102,6 +103,7 @@ class NgPost : public QObject, public CmdOrGuiApp
     friend class HomeWidget;
     friend class SearchWidget;
     friend class IndexersWidget;
+    friend class DownloadersWidget;
     friend class AvailabilityMonitor;
     friend class NzbCheckDialog;
 
@@ -240,6 +242,7 @@ private:
     UpdateChecker _updateChecker;      //!< looks for a newer release on GitHub (GUI only, once a day)
     bool        _checkUpdates = true;  //!< key check_updates
     QList<Newznab::Indexer> _indexers;      //!< sections [indexer]: the indexers of the page Search
+    QList<Downloader::Program> _downloaders; //!< sections [downloader]: SABnzbd / NZBGet that receive the NZB files
     QString     _nzbDownloadPath;           //!< key nzb_download_path: where the NZB files found with the Search are saved
     bool        _openNzbAfterSave = false;  //!< key open_nzb_after_save: the NZB is opened with its program (SABnzbd, NZBGet...)
     bool        _reduceAnimations = false; //!< key reduce_animations: no fade between the pages, no animation

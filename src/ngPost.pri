@@ -117,6 +117,7 @@ SOURCES += \
         utils/SmtpClient.cpp \
         utils/Notifier.cpp \
         utils/Newznab.cpp \
+        utils/Downloader.cpp \
         utils/UpdateChecker.cpp \
         utils/SpeedLimiter.cpp \
         utils/ProcessText.cpp \
@@ -164,6 +165,7 @@ HEADERS += \
     utils/SmtpClient.h \
     utils/NfoBanners.h \
     utils/Newznab.h \
+    utils/Downloader.h \
     utils/Notifier.h \
     utils/UpdateChecker.h \
     utils/SpeedLimiter.h \
