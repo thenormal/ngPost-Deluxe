@@ -42,7 +42,7 @@ The version starts with the new look, then comes the Search page, so the Search 
 - **After the post**: send the NZB to a folder, to an address (URL) or to SABnzbd / NZBGet (the same code is used by the Search page)
   1. **Destinations and tries again** (done, waiting for the release): Settings > NZB files > After the post; only once the post is complete
   2. **In the History** (done, waiting for the release): column "NZB sent" and "Send the NZB again"
-- **Search of newsgroups on the server**: type a part of a name and the program asks the server only for the groups that match (no download of the whole list; if the provider does not support it, the program says so)
+- **Search of newsgroups on the server** (done, waiting for the release): type a part of a name in a newsgroups box and the program asks the first active server only for the groups that match (no download of the whole list; if the provider does not support it, the program says so)
 
 ## Version 1.8 - Automation and web panel (not started)
 

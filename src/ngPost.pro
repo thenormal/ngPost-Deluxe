@@ -41,6 +41,7 @@ SOURCES += \
     hmi/AfterPostWidget.cpp \
     hmi/NzbToolsWidget.cpp \
     utils/NzbEditor.cpp \
+    utils/GroupSearch.cpp \
     hmi/SearchWidget.cpp \
     hmi/PostsWidget.cpp \
     hmi/StatsWidget.cpp \
@@ -73,6 +74,7 @@ HEADERS += \
     hmi/AfterPostWidget.h \
     hmi/NzbToolsWidget.h \
     utils/NzbEditor.h \
+    utils/GroupSearch.h \
     hmi/SearchWidget.h \
     hmi/PostsWidget.h \
     hmi/StatsWidget.h \

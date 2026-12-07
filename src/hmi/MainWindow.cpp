@@ -920,6 +920,16 @@ void MainWindow::_initPostingBox()
 
     _ui->fromEdit->setText(_ngPost->xml2txt(_ngPost->_from.c_str()));
     _groupsEdit->setGroups(_ngPost->_grpList);
+    // search of newsgroups on the first active server while typing in the newsgroups boxes
+    GroupsEdit::setServerProvider([this](NntpServerParams &out) {
+        for (const NntpServerParams *srv : _ngPost->_nntpServers)
+            if (srv->enabled && !srv->backup)
+            {
+                out = *srv;
+                return true;
+            }
+        return false;
+    });
     // favorite newsgroups (stars), shared by all the newsgroups boxes
     FavoriteGroups::instance()->setGroups(_ngPost->_favoriteGroups);
     connect(FavoriteGroups::instance(), &FavoriteGroups::changed, this, [this]() {
