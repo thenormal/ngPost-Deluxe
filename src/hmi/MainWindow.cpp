@@ -19,6 +19,7 @@
 
 #include "MainWindow.h"
 #include "GuidedPostWidget.h"
+#include "AfterPostWidget.h"
 #include "ui_MainWindow.h"
 #include "PostingWidget.h"
 #include "AutoPostWidget.h"
@@ -378,6 +379,7 @@ void MainWindow::init(NgPost *ngPost)
     }
     _duplicatesCB->setChecked(_ngPost->_checkDuplicates);
     connect(_duplicatesCB,      &QAbstractButton::toggled, this, [this](bool checked){ _ngPost->_checkDuplicates = checked; });
+    _afterPostBox->load(_ngPost);
     _searchHistoryCB->setChecked(_ngPost->_searchHistory);
     connect(_searchHistoryCB, &QAbstractButton::toggled, this, [this](bool checked) {
         _ngPost->_searchHistory = checked;
@@ -890,6 +892,8 @@ void MainWindow::_initServerBox()
         _ngPost->_downloaders = _downloadersBox->programs();
         if (_search)
             _search->reloadDownloaders();
+        if (_afterPostBox)
+            _afterPostBox->reloadPrograms();
         scheduleAutoSave();
     });
 }
@@ -1256,7 +1260,7 @@ void MainWindow::onAutoSave()
 
     // small feedback on the save button
     _ui->saveButton->setText(tr("saved"));
-    QTimer::singleShot(1500, this, [this](){ _ui->saveButton->setText(tr("save")); });
+    QTimer::singleShot(1500, this, [this](){ _ui->saveButton->setText(tr("Save now")); });
 }
 
 void MainWindow::_saveConfig(bool quickTab, bool autoTab)
@@ -1429,6 +1433,8 @@ QString MainWindow::_diagnosticReport() const
         diag.addSecret(prog.apiKey, "<api key>");
         diag.addSecret(prog.password, "<password>");
     }
+    if (_ngPost->_urlNzbUpload)
+        diag.addSecret(_ngPost->_urlNzbUpload->password(), "<password>");
 
     QString r;
     QTextStream out(&r);
@@ -2133,6 +2139,13 @@ QWidget *MainWindow::_buildSettingsPage()
     _ui->nzbPathEdit->setMaximumWidth(QWIDGETSIZE_MAX);
     put(CAT_NZB, nzb);
 
+    // after the post: where the NZB goes once the post is complete
+    QFrame *after = _card("afterpost", g);
+    _afterPostBox = new AfterPostWidget(_ngPost, after);
+    g->addWidget(_afterPostBox, 0, 0);
+    connect(_afterPostBox, &AfterPostWidget::changed, this, [this](){ scheduleAutoSave(); });
+    put(CAT_NZB, after);
+
     // privacy
     QFrame *privacy = _card("privacy", g);
     g->addWidget(_ui->obfuscateMsgIdCB, 0, 0);
@@ -2446,6 +2459,9 @@ void MainWindow::_retranslateShell()
     _retranslateGroups();
     _cardTitles["upload"]->setText(tr("Upload"));
     _cardTitles["nzb"]->setText(tr("NZB files"));
+    _cardTitles["afterpost"]->setText(tr("After the post"));
+    if (_afterPostBox)
+        _afterPostBox->retranslate();
     _cardTitles["privacy"]->setText(tr("Privacy"));
     _cardTitles["verify"]->setText(tr("Verification of the posts"));
     _cardTitles["availability"]->setText(tr("Availability of the old posts"));
@@ -2940,6 +2956,8 @@ void MainWindow::_copyLogForReport()
         diag.addSecret(prog.apiKey, "<api key>");
         diag.addSecret(prog.password, "<password>");
     }
+    if (_ngPost->_urlNzbUpload)
+        diag.addSecret(_ngPost->_urlNzbUpload->password(), "<password>");
     QStringList lines;
     const int from = qMax(0, _logLines.size() - 300);
     for (int i = from; i < _logLines.size(); ++i)

@@ -1158,9 +1158,14 @@ def test_verify_missing_is_posted_again(work):
         src = os.path.join(work, "lost.bin")
         data = make_file(src, 300_000, 42)
         nzb = os.path.join(work, "lost.nzb")
+        watch = os.path.join(work, "watch")
         r = run_ngpost_conf([stub], work, [src], nzb,
-                            conf_extra=VERIFY_CONF + "VERIFY_TRIES = 2\nPOST_HISTORY = %s\n" % hist)
+                            conf_extra=VERIFY_CONF + "VERIFY_TRIES = 2\nPOST_HISTORY = %s\nnzb_copy = ON\nnzb_copy_folder = %s\n" % (hist, watch))
         out = r.stdout + r.stderr
+        # after the post: the NZB is copied once, after the missing Article is posted again (the fixed NZB)
+        copies = glob.glob(os.path.join(watch, "*.nzb"))
+        check(len(copies) == 1 and open(copies[0], "rb").read() == open(nzb, "rb").read(),
+              "the fixed NZB was not copied once: %s\n%s" % (copies, out[-2000:]))
         check("1 Article(s) on" in out and "missing on the server" in out, "the missing Article was not found\n" + out[-2000:])
         check("1 missing Articles posted" in out, "the missing Article was not posted again\n" + out[-2000:])
         lost_ids = [m for m, a in stub.accepted.items() if a.part == 2 and first.get((a.name, 2)) == m]
@@ -2399,6 +2404,136 @@ elif args[0] == "lt":
             stub.stop()
 
 
+class FakeReceiver:
+    """small HTTP server for the tests of After the post: /upload (fails the first `fail` times, or always with
+    fail < 0) and /api (SABnzbd: mode=addfile)"""
+    def __init__(self, fail=0):
+        import http.server, threading
+        self.uploads, self.sab, self.fail = [], [], fail
+        outer = self
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_POST(self):
+                body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+                url = urllib.parse.urlparse(self.path)
+                q = dict(urllib.parse.parse_qsl(url.query))
+                code, answer = 200, b"OK"
+                if url.path == "/upload":
+                    if outer.fail < 0 or len(outer.uploads) < outer.fail:
+                        code = 500
+                    outer.uploads.append((code, body))
+                elif url.path == "/api":
+                    outer.sab.append((q, body))
+                    answer = b'{"status": true, "nzo_ids": ["SABnzbd_nzo_1"]}'
+                self.send_response(code)
+                self.send_header("Content-Length", str(len(answer)))
+                self.end_headers()
+                self.wfile.write(answer)
+
+        self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        self.port = self.server.server_address[1]
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+
+    def stop(self):
+        self.server.shutdown()
+
+
+def after_post_conf(work, recv, watch, extra=""):
+    return ("nzb_copy = ON\nnzb_copy_folder = %s\nNZB_UPLOAD_URL = http://127.0.0.1:%d/upload\n"
+            "nzb_send = ON\nnzb_send_to = MySab\nnzb_send_category = tv\n"
+            "NZB_POST_CMD = touch \"%s/cmd___nzbName__\"\n%s"
+            "\n[downloader]\nname = MySab\ntype = sabnzbd\nurl = http://127.0.0.1:%d\napi_key = sabkey\ncategory = movies\n\n"
+            % (watch, recv.port, work, extra, recv.port))
+
+
+def test_after_post_destinations(work):
+    # once the post is complete, its NZB is copied in a folder (never over another file), sent to NZB_UPLOAD_URL
+    # (tried again after a failure) and to SABnzbd with the category chosen, and NZB_POST_CMD runs; the
+    # command line waits for the sendings before closing
+    if sys.platform == "win32":
+        print("SKIP  (uses touch)")
+        return
+    recv = FakeReceiver(fail=1)
+    watch = os.path.join(work, "watch", "sub")   # created by ngPost
+    stub = NntpStub().start()
+    try:
+        src = os.path.join(work, "after.bin")
+        make_file(src, 100_000, 81)
+        nzb = os.path.join(work, "after.nzb")
+        os.makedirs(watch)
+        with open(os.path.join(watch, "after.nzb"), "w") as f:
+            f.write("an older file")
+        r = run_ngpost_conf([stub], work, [src], nzb, conns=1, threads=1,
+                            env_extra={"NGPOST_AFTER_RETRY_MS": "300"}, conf_extra=after_post_conf(work, recv, watch))
+        out = r.stdout + r.stderr
+        check(r.returncode == 0 and os.path.isfile(nzb), "the post failed:\n" + out[-2000:])
+        data = open(nzb, "rb").read()
+        with open(os.path.join(watch, "after.nzb")) as f:
+            check(f.read() == "an older file", "a file of the folder was overwritten")
+        copy = os.path.join(watch, "after (2).nzb")
+        check(os.path.isfile(copy) and open(copy, "rb").read() == data, "no copy in the folder:\n" + out[-2000:])
+        check(not glob.glob(os.path.join(watch, "*.part")), "a .part file was left in the folder")
+        check([c for c, _ in recv.uploads] == [500, 200], "uploads: %s\n%s" % ([c for c, _ in recv.uploads], out[-2000:]))
+        check(b'filename="after.nzb"' in recv.uploads[-1][1] and data in recv.uploads[-1][1], "the uploaded file is wrong")
+        check(len(recv.sab) == 1 and recv.sab[0][0].get("mode") == "addfile" and recv.sab[0][0].get("cat") == "tv"
+              and recv.sab[0][0].get("apikey") == "sabkey", "SABnzbd: %s" % [q for q, _ in recv.sab])
+        check("Next try in" in out and "sent to" in out, "the tries are not in the log:\n" + out[-2000:])
+        for _ in range(30):
+            if os.path.isfile(os.path.join(work, "cmd_after")):
+                break
+            time.sleep(0.1)
+        check(os.path.isfile(os.path.join(work, "cmd_after")), "NZB_POST_CMD did not run")
+    finally:
+        stub.stop()
+        recv.stop()
+
+
+def test_after_post_not_complete(work):
+    # a post with Articles missing: its NZB is not sent anywhere and NZB_POST_CMD does not run;
+    # a sending that always fails ends with an error after its tries, the NZB stays where it is
+    if sys.platform == "win32":
+        print("SKIP  (uses touch)")
+        return
+    recv = FakeReceiver()
+    watch = os.path.join(work, "watch")
+    stub = NntpStub(policy=lambda article, attempt: b"441 posting failed" if article.part == 2 else None).start()
+    try:
+        src = os.path.join(work, "miss.bin")
+        make_file(src, 100_000, 82)
+        nzb = os.path.join(work, "miss.nzb")
+        r = run_ngpost_conf([stub], work, [src], nzb, conns=1, threads=1,
+                            env_extra={"NGPOST_AFTER_RETRY_MS": "200"}, conf_extra=after_post_conf(work, recv, watch))
+        out = r.stdout + r.stderr
+        check(os.path.isfile(nzb), "no nzb:\n" + out[-2000:])
+        check("The NZB is not sent" in out, "nothing said:\n" + out[-2000:])
+        check(not os.path.isdir(watch) and not recv.uploads and not recv.sab, "the NZB of an incomplete post was sent")
+        time.sleep(0.5)
+        check(not os.path.isfile(os.path.join(work, "cmd_miss")), "NZB_POST_CMD ran for an incomplete post")
+    finally:
+        stub.stop()
+        recv.stop()
+
+    recv = FakeReceiver(fail=-1)
+    stub = NntpStub().start()
+    try:
+        src = os.path.join(work, "fail.bin")
+        make_file(src, 50_000, 83)
+        nzb = os.path.join(work, "fail.nzb")
+        r = run_ngpost_conf([stub], work, [src], nzb, conns=1, threads=1, env_extra={"NGPOST_AFTER_RETRY_MS": "200"},
+                            conf_extra="NZB_UPLOAD_URL = http://user:topsecretpw@127.0.0.1:%d/upload\n" % recv.port)
+        out = r.stdout + r.stderr
+        check(len(recv.uploads) == 4, "%d tries instead of 4:\n%s" % (len(recv.uploads), out[-2000:]))
+        check("could not be sent" in out and "It is still in" in out, "no final error:\n" + out[-2000:])
+        check("topsecretpw" not in out, "the password of the address is in the log")
+        check(os.path.isfile(nzb), "the NZB is gone")
+    finally:
+        stub.stop()
+        recv.stop()
+
+
 TESTS = [test_single_file, test_several_files_and_folder, test_obfuscation,
          test_retry_after_refusals, test_wrong_password, test_some_logins_refused,
          test_article_always_refused_on_one_connection, test_server_going_down,
@@ -2413,7 +2548,7 @@ TESTS = [test_single_file, test_several_files_and_folder, test_obfuscation,
          test_move_posted_kept_when_articles_failed, test_move_posted_options, test_posted_mover_unit, test_newznab_unit, test_downloader_unit, test_saved_searches_unit, test_search_history_unit, test_notifications,
          test_notification_when_all_done, test_version_number_unit, test_post_request_unit, test_translations_compiled,
          test_speed_limiter_unit, test_speed_limit, test_process_text_unit,
-         test_7z_folder_without_recursion, test_rar_password_variables, test_post_list, test_post_list_unit,
+         test_7z_folder_without_recursion, test_rar_password_variables, test_after_post_destinations, test_after_post_not_complete, test_post_list, test_post_list_unit,
          test_queue_order_unit, test_queue_keeps_order_priority_pause, test_post_profile_unit, test_nfo_writer_unit, test_nfo_styles,
          test_queue_post_uses_its_servers, test_settings_transfer_unit, test_export_import_settings, test_more_notifications]
 

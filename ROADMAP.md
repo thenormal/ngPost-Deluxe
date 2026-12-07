@@ -40,6 +40,8 @@ The version starts with the new look, then comes the Search page, so the Search 
      - **History of the searches** (done, waiting for the release): the last 50 searches suggested while typing, a button to clear them, a choice in the Settings to not keep them (on by default), kept in a file apart from the configuration
 - **NZB tools**: see the content of an NZB, merge, split, remove duplicate files, change the title and the password in the metadata
 - **After the post**: send the NZB to a folder, to an address (URL) or to SABnzbd / NZBGet (the same code is used by the Search page)
+  1. **Destinations and tries again** (done, waiting for the release): Settings > NZB files > After the post; only once the post is complete
+  2. **In the History**: column "NZB sent" and "Send the NZB again"
 - **Search of newsgroups on the server**: type a part of a name and the program asks the server only for the groups that match (no download of the whole list; if the provider does not support it, the program says so)
 
 ## Version 1.8 - Automation and web panel (not started)

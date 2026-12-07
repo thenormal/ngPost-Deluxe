@@ -28,7 +28,7 @@
 #include "FoldersMonitorForNewFiles.h"
 #include "nntp/NntpArticle.h"
 #include "nntp/NntpServerParams.h"
-#include "FileUploader.h"
+#include "utils/AfterPost.h"
 #include "NzbCheck.h"
 #include "AvailabilityMonitor.h"
 #include <memory>
@@ -434,6 +434,31 @@ NgPost::NgPost(int &argc, char *argv[]):
     _notifier.setAppName(sAppName);
     connect(&_notifier, &Notifier::log, this, [this](const QString &line){ _log(line); });
 #endif
+
+    _afterPost = new AfterPost(this);
+    _afterPost->setUserAgent(QString("%1/%2").arg(QString::fromUtf8(sAppName).remove(' '), versionLabel().replace(' ', '-')));
+    connect(_afterPost, &AfterPost::delivered, this, [this](int postId, const QString &nzbPath, const QString &dest) {
+        const QString msg = tr("NZB %1 sent to %2").arg(QFileInfo(nzbPath).fileName(), dest);
+        _log(msg);
+        if (postId >= 0)
+            _postList->appendLog(postId, msg, PostEntry::LOG_OK);
+    });
+    connect(_afterPost, &AfterPost::failed, this, [this](int postId, const QString &nzbPath, const QString &dest,
+                                                         const QString &error, bool final, int nextSec) {
+        const QString name = QFileInfo(nzbPath).fileName();
+        const QString msg = final
+                ? tr("The NZB %1 could not be sent to %2: %3. It is still in %4").arg(name, dest, error, QDir::toNativeSeparators(QFileInfo(nzbPath).absolutePath()))
+                : tr("The NZB %1 could not be sent to %2: %3. Next try in %4 s").arg(name, dest, error).arg(nextSec);
+        if (final)
+        {
+            _error(msg);
+            _notifier.sendAlert(tr("The NZB was not sent"), msg);
+        }
+        else
+            _log(msg);
+        if (postId >= 0)
+            _postList->appendLog(postId, msg, final ? PostEntry::LOG_ERROR : PostEntry::LOG_WARN);
+    });
 }
 
 
@@ -926,62 +951,147 @@ QStringList NgPost::splitArgs(const QString &args)
 #endif
 }
 
-void NgPost::doNzbPostCMD(PostingJob *job)
+NgPost::PostCmdInfo NgPost::postCmdInfo(PostingJob *job)
 {
-    // first NZB_UPLOAD_URL
+    PostCmdInfo info;
+    info.nzbPath          = job->nzbFilePath();
+    info.rarName          = job->rarName();
+    info.rarPass          = job->rarPass();
+    info.groups           = job->groups();
+    info.nbArticles       = job->nbArticlesTotal();
+    info.nbArticlesFailed = job->nbArticlesFailed();
+    info.nbFiles          = job->_nbFiles;
+    info.size             = job->_totalSize;
+    return info;
+}
+
+AfterPost::Settings NgPost::afterPostSettings() const
+{
+    AfterPost::Settings s;
+    s.copy   = _nzbCopy;
+    s.folder = _nzbCopyFolder;
+    s.upload = _nzbUpload && _urlNzbUpload;
     if (_urlNzbUpload)
+        s.url = *_urlNzbUpload;
+    s.send = _nzbSend;
+    s.program = Downloader::Program();
+    bool found = false;
+    for (const Downloader::Program &p : _downloaders)
     {
-        FileUploader *testUpload = new FileUploader(_netMgr, job->nzbFilePath());
-        connect(testUpload, &FileUploader::error,      this,       &NgPost::onError,      Qt::DirectConnection);
-        connect(testUpload, &FileUploader::log,        this,       &NgPost::onLog,        Qt::DirectConnection);
-        connect(testUpload, &FileUploader::readyToDie, testUpload, &QObject::deleteLater, Qt::QueuedConnection);
-        testUpload->startUpload(*_urlNzbUpload);
-    }
-
-    // second NZB_POST_CMD
-    if (!_nzbPostCmd.isEmpty())
-    {
-        for (const QString &nzbPostCmd : _nzbPostCmd)
+        if (p.displayName() == _nzbSendTo || p.name == _nzbSendTo)
         {
-            // Split the command template first and substitute the placeholders afterwards in each argument:
-            // a value with spaces or quotes (nzb path, rar name/pass...) must stay ONE argument
-            QStringList args = splitArgs(nzbPostCmd);
-            if (args.isEmpty())
-                continue;
-
-            for (QString &arg : args)
-            {
-                arg.replace("%1",                   job->nzbFilePath()); // for backwards compatibility
-                arg.replace(sPostCmdPlaceHolders[PostCmdPlaceHolders::nzbPath],
-        #if defined( Q_OS_WIN )
-                        QString(job->nzbFilePath()).replace("/", "\\")
-        #else
-                        job->nzbFilePath()
-        #endif
-                        );
-                arg.replace(sPostCmdPlaceHolders[PostCmdPlaceHolders::nzbName],          QFileInfo(job->nzbFilePath()).completeBaseName());
-                arg.replace(sPostCmdPlaceHolders[PostCmdPlaceHolders::rarName],          job->rarName());
-                arg.replace(sPostCmdPlaceHolders[PostCmdPlaceHolders::rarPass],          job->rarPass());
-                arg.replace(sPostCmdPlaceHolders[PostCmdPlaceHolders::nbArticles],       QString::number(job->nbArticlesTotal()));
-                arg.replace(sPostCmdPlaceHolders[PostCmdPlaceHolders::nbArticlesFailed], QString::number(job->nbArticlesFailed()));
-                arg.replace(sPostCmdPlaceHolders[PostCmdPlaceHolders::sizeInByte],       QString::number(job->_totalSize));
-                arg.replace(sPostCmdPlaceHolders[PostCmdPlaceHolders::nbFiles],          QString::number(job->_nbFiles));
-                arg.replace(sPostCmdPlaceHolders[PostCmdPlaceHolders::groups],           job->groups());
-            }
-            const QString fullCmd = args.join(" ");
-            QString     cmd  = args.takeFirst();
-            qDebug() << "cmd: " << cmd << ", args: " << args;
-            // start it in background: QProcess::execute would freeze ngPost until the command is finished
-            bool started = QProcess::startDetached(cmd, args);
-            if (debugMode())
-                _log(tr("NZB Post cmd: %1 started: %2").arg(fullCmd).arg(started ? "yes" : "no"));
-            else
-                _log(fullCmd);
-            if (!started)
-                _error(tr("Couldn't start the NZB Post cmd: %1").arg(fullCmd));
+            s.program = p;
+            found = true;
+            break;
         }
     }
+    if (!found)
+        s.send = false;
+    if (!_nzbSendCategory.trimmed().isEmpty())
+        s.program.category = _nzbSendCategory.trimmed();
+    return s;
+}
 
+bool NgPost::setNzbUploadUrl(const QString &url, QString *error)
+{
+    const QString str = url.trimmed();
+    if (str.isEmpty())
+    {
+        delete _urlNzbUpload;
+        _urlNzbUpload = nullptr;
+        _urlNzbUploadStr.clear();
+        return true;
+    }
+    QUrl *u = new QUrl(str);
+    if (!u->isValid() || !QStringList({"ftp", "http", "https"}).contains(u->scheme()) || u->host().isEmpty())
+    {
+        if (error)
+            *error = tr("The address must start with http://, https:// or ftp:// and have a host.");
+        delete u;
+        return false;
+    }
+    delete _urlNzbUpload;
+    _urlNzbUpload    = u;
+    _urlNzbUploadStr = str;
+    return true;
+}
+
+void NgPost::_afterPostDone(PostingJob *job, bool complete)
+{
+    // the values of NZB_POST_CMD come from the first post: a post that ends by posting again its missing Articles
+    // has no archive name or password
+    PostCmdInfo info = postCmdInfo(job);
+    if (job->isRepost() && _postCmdWaiting.contains(info.nzbPath))
+    {
+        const PostCmdInfo first = _postCmdWaiting.take(info.nzbPath);
+        info.rarName = first.rarName;
+        info.rarPass = first.rarPass;
+        info.nbFiles = first.nbFiles;
+        info.size    = first.size;
+        info.nbArticles = first.nbArticles;
+        info.nbArticlesFailed = 0;
+        if (info.groups.isEmpty())
+            info.groups = first.groups;
+    }
+    const AfterPost::Settings settings = afterPostSettings();
+    const bool hasCmd = !_nzbPostCmd.isEmpty();
+    if (!complete)
+    {
+        if (settings.hasDestination() || hasCmd)
+        {
+            const QString msg = tr("The NZB is not sent: the post is not complete (Articles missing). "
+                                   "Once they are posted again, it will be sent.");
+            _log(msg);
+            if (job->postId() >= 0)
+                _postList->appendLog(job->postId(), msg, PostEntry::LOG_WARN);
+        }
+        return;
+    }
+    _afterPost->deliver(info.nzbPath, job->postId(), settings);
+    if (hasCmd)
+        doNzbPostCMD(info);
+}
+
+void NgPost::doNzbPostCMD(const PostCmdInfo &info)
+{
+    for (const QString &nzbPostCmd : _nzbPostCmd)
+    {
+        // Split the command template first and substitute the placeholders afterwards in each argument:
+        // a value with spaces or quotes (nzb path, rar name/pass...) must stay ONE argument
+        QStringList args = splitArgs(nzbPostCmd);
+        if (args.isEmpty())
+            continue;
+
+        for (QString &arg : args)
+        {
+            arg.replace("%1",                   info.nzbPath); // for backwards compatibility
+            arg.replace(sPostCmdPlaceHolders[PostCmdPlaceHolders::nzbPath],
+#if defined( Q_OS_WIN )
+                        QString(info.nzbPath).replace("/", "\\")
+#else
+                        info.nzbPath
+#endif
+                        );
+            arg.replace(sPostCmdPlaceHolders[PostCmdPlaceHolders::nzbName],          QFileInfo(info.nzbPath).completeBaseName());
+            arg.replace(sPostCmdPlaceHolders[PostCmdPlaceHolders::rarName],          info.rarName);
+            arg.replace(sPostCmdPlaceHolders[PostCmdPlaceHolders::rarPass],          info.rarPass);
+            arg.replace(sPostCmdPlaceHolders[PostCmdPlaceHolders::nbArticles],       QString::number(info.nbArticles));
+            arg.replace(sPostCmdPlaceHolders[PostCmdPlaceHolders::nbArticlesFailed], QString::number(info.nbArticlesFailed));
+            arg.replace(sPostCmdPlaceHolders[PostCmdPlaceHolders::sizeInByte],       QString::number(info.size));
+            arg.replace(sPostCmdPlaceHolders[PostCmdPlaceHolders::nbFiles],          QString::number(info.nbFiles));
+            arg.replace(sPostCmdPlaceHolders[PostCmdPlaceHolders::groups],           info.groups);
+        }
+        const QString fullCmd = args.join(" ");
+        QString     cmd  = args.takeFirst();
+        // start it in background: QProcess::execute would freeze ngPost until the command is finished
+        bool started = QProcess::startDetached(cmd, args);
+        if (debugMode())
+            _log(tr("NZB Post cmd: %1 started: %2").arg(fullCmd).arg(started ? "yes" : "no"));
+        else
+            _log(fullCmd);
+        if (!started)
+            _error(tr("Couldn't start the NZB Post cmd: %1").arg(fullCmd));
+    }
 }
 
 bool NgPost::isPaused() const
@@ -1490,6 +1600,21 @@ qDebug() << "[MB_TRACE][Issue#82][NgPost::onPostingJobFinished] job: " << job
             _missingOfPost.remove(_activeJob->postId()); // no button: it is done now
         }
 
+        // after the post: the NZB goes to its destinations once the post is complete (after the verification and
+        // after its missing Articles are posted again)
+        if (_activeJob->hasPostFinished())
+        {
+            bool complete;
+            if (_activeJob->isRepost())
+                complete = _activeJob->repostInfo().nbArticles() == 0 && _activeJob->nbArticlesFailed() == 0;
+            else
+                complete = _activeJob->nbArticlesFailed() == 0 && _activeJob->repostInfo().isEmpty()
+                        && !_activeJob->verifyResult().startsWith("MISSING");
+            if (!complete && !_activeJob->isRepost())
+                _postCmdWaiting.insert(_activeJob->nzbFilePath(), postCmdInfo(_activeJob));
+            _afterPostDone(_activeJob, complete);
+        }
+
         _activeJob->deleteLater();
         _activeJob = nullptr;
 
@@ -1516,7 +1641,19 @@ qDebug() << "[MB_TRACE][Issue#82][NgPost::onPostingJobFinished] job: " << job
         {
             if (debugFull())
                 _error(tr(" => closing application"));
-            _whenNotificationsSent([](){ qApp->quit(); }); // the notifications of the last post are sent first
+            // the NZB of the last post is sent first (with its tries again: never lose it), then its notifications
+            auto quit = [this](){ _whenNotificationsSent([](){ qApp->quit(); }); };
+            if (_afterPost->pending() > 0)
+            {
+                auto *conn = new QMetaObject::Connection;
+                *conn = connect(_afterPost, &AfterPost::idle, this, [quit, conn, this](){
+                    disconnect(*conn);
+                    delete conn;
+                    quit();
+                });
+            }
+            else
+                quit();
         }
     }
     else if (_preparePacking && job ==_packingJob)

@@ -39,6 +39,7 @@
 #include "utils/Notifier.h"
 #include "utils/Newznab.h"
 #include "utils/Downloader.h"
+#include "utils/AfterPost.h"
 #include "utils/UpdateChecker.h"
 #include "utils/PostProfile.h"
 #include "utils/PostRequest.h"
@@ -104,6 +105,7 @@ class NgPost : public QObject, public CmdOrGuiApp
     friend class SearchWidget;
     friend class IndexersWidget;
     friend class DownloadersWidget;
+    friend class AfterPostWidget;
     friend class AvailabilityMonitor;
     friend class NzbCheckDialog;
 
@@ -321,6 +323,24 @@ private:
     QNetworkAccessManager _netMgr;
     QUrl *_urlNzbUpload;
     QString _urlNzbUploadStr;
+
+    // after the post (1.7): what is done with the NZB once the post is complete
+    AfterPost  *_afterPost = nullptr;
+    bool        _nzbCopy   = false;  //!< copy in _nzbCopyFolder (key nzb_copy)
+    QString     _nzbCopyFolder;      //!< key nzb_copy_folder
+    bool        _nzbUpload = true;   //!< send to NZB_UPLOAD_URL (key nzb_upload; on when only the address is set)
+    bool        _nzbSend   = false;  //!< send to a download program (key nzb_send)
+    QString     _nzbSendTo;          //!< name of the program of the page Servers (key nzb_send_to)
+    QString     _nzbSendCategory;    //!< empty: the category of the program (key nzb_send_category)
+
+    //! values of the placeholders of NZB_POST_CMD
+    struct PostCmdInfo {
+        QString nzbPath, rarName, rarPass, groups;
+        uint    nbArticles = 0, nbArticlesFailed = 0, nbFiles = 0;
+        qint64  size = 0;
+    };
+    QHash<QString, PostCmdInfo> _postCmdWaiting; //!< nzb path => the post waits for its missing Articles posted again
+    static PostCmdInfo postCmdInfo(PostingJob *job);
 
     bool       _doShutdownWhenDone;
     QProcess  *_shutdownProc;
@@ -576,7 +596,13 @@ public:
     void changeLanguage(const QString &lang);
 
 
-    void doNzbPostCMD(PostingJob *job);
+    void doNzbPostCMD(const PostCmdInfo &info);
+
+    AfterPost::Settings afterPostSettings() const; //!< the destinations of the NZB (the program found by its name)
+    //! the address NZB_UPLOAD_URL (empty: none); false and an error if the protocol is not http, https or ftp
+    bool setNzbUploadUrl(const QString &url, QString *error = nullptr);
+    //! the post is complete: the NZB goes to its destinations and NZB_POST_CMD runs (an incomplete post: nothing)
+    void _afterPostDone(PostingJob *job, bool complete);
 
 
 

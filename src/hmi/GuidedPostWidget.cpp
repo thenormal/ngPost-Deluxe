@@ -18,6 +18,7 @@
 
 #include "GuidedPostWidget.h"
 #include "MainWindow.h"
+#include "AfterPostWidget.h"
 #include "ServersWidget.h"
 #include "NgPost.h"
 #include "utils/NfoWriter.h"
@@ -626,6 +627,9 @@ QString GuidedPostWidget::_describe(const PostRequest &r) const
         else if (r.after == PostRequest::After::Delete)
             lines << tr("Once posted, the files are deleted.");
     }
+    const QString after = AfterPostWidget::describe(_ngPost);
+    if (!after.isEmpty())
+        lines << after.toHtmlEscaped();
     return lines.join("<br>");
 }
 

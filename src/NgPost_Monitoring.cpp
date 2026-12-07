@@ -28,7 +28,7 @@
 #include "FoldersMonitorForNewFiles.h"
 #include "nntp/NntpArticle.h"
 #include "nntp/NntpServerParams.h"
-#include "FileUploader.h"
+#include "utils/AfterPost.h"
 #include "NzbCheck.h"
 #ifdef __USE_HMI__
   #include "hmi/MainWindow.h"
