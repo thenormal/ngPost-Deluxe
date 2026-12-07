@@ -41,6 +41,7 @@
 #include <cmath>
 #include <QDebug>
 #include <QProcess>
+#include <QRegularExpression>
 #include <QThread>
 #include "utils/PostList.h"
 #include "utils/QueueOrder.h"
@@ -2169,7 +2170,8 @@ bool PostingJob::startCompressFiles(const QString &cmdRar,
     if (!_use7z && !args.contains("-idp"))
         args << "-idp";
     // The archive password is NOT put on the command line anymore (it would be visible in the
-    // process list / Task Manager): 7z reads it on its standard input, rar from the RAR environment variable.
+    // process list / Task Manager): 7z reads it on its standard input, rar from the environment variables
+    // RAR (before version 7.10) and RARINISWITCHES (7.10 and later).
     // Fallback on the command line only for passwords that those channels can't carry safely
     // (non ASCII characters for both, double quotes for rar).
     QByteArray passForStdin;
@@ -2200,9 +2202,18 @@ bool PostingJob::startCompressFiles(const QString &cmdRar,
         {
             if (asciiOnly && !pass.contains('"'))
             {
+                // RAR 7.10 and later read their default switches from RARINISWITCHES, older versions from RAR
+                // (the new RAR variable is only the path of the program in many scripts): set both, keeping
+                // the user's own default switches
                 QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
-                QString rarEnv = env.value("RAR"); // keep the user's default switches if any
-                env.insert("RAR", QString("%1%2-hp\"%3\"").arg(rarEnv, rarEnv.isEmpty() ? "" : " ", pass));
+                const QString hp = QString("-hp\"%1\"").arg(pass);
+                for (const char *name : {"RAR", "RARINISWITCHES"})
+                {
+                    const QString cur = env.value(name);
+                    // a RAR variable holding the path of the program is not a list of switches: leave it as it is
+                    if (cur.isEmpty() || cur.startsWith('-'))
+                        env.insert(name, QString("%1%2%3").arg(cur, cur.isEmpty() ? "" : " ", hp));
+                }
                 _extProc->setProcessEnvironment(env);
             }
             else
@@ -2426,6 +2437,15 @@ void PostingJob::onCompressionFinished(int exitCode)
         _cleanCompressDir();
         emit postingFinished();
     }
+    else if (!_use7z && !_rarPass.isEmpty() && !_rarArchiveIsProtected())
+    {
+        // never upload files that the user wants protected without the password
+        _error(tr("ERROR: the RAR archive has been created WITHOUT the password. The post is stopped: nothing has been uploaded. "
+                  "Update RAR or use 7-Zip (see the Compression settings)."));
+        Diagnostics::instance().anomaly("the RAR archive was created without the password (the compressor ignored the switch -hp)");
+        _cleanCompressDir();
+        emit postingFinished();
+    }
     else
     {
         if (_doPar2)
@@ -2448,6 +2468,38 @@ void PostingJob::onCompressionFinished(int exitCode)
             emit packingDone();
         }
     }
+}
+
+// Lists the first volume of the RAR archive without any password: if RAR lists the files with no complaint
+// and without saying that they are encrypted, the password was not applied.
+// Any doubt (program not started, no archive found, timeout) is NOT an error: only a clear answer stops the post.
+bool PostingJob::_rarArchiveIsProtected()
+{
+    if (!_compressDir)
+        return true;
+    QStringList volumes = _compressDir->entryList(QStringList() << "*.rar", QDir::Files, QDir::Name);
+    if (volumes.isEmpty())
+        return true;
+    QProcess proc;
+    proc.setProgram(_rarPath);
+    proc.setArguments({"lt", "-idp", _compressDir->absoluteFilePath(volumes.first())});
+    proc.setProcessChannelMode(QProcess::MergedChannels);
+    proc.start();
+    if (!proc.waitForStarted(10000))
+        return true;
+    proc.closeWriteChannel(); // no password can be typed: an encrypted archive makes RAR stop
+    if (!proc.waitForFinished(60000))
+    {
+        proc.kill();
+        proc.waitForFinished(2000);
+        return true;
+    }
+    const QString out = ProcessText::decode(proc.readAll()).toLower();
+    Diagnostics::instance().event("COMPRESS", QString("check of the password: exit code %1 | %2").arg(proc.exitCode()).arg(out.right(200).simplified()));
+    if (proc.exitCode() != 0)
+        return true; // RAR could not list it (password asked, other error): not a proof that it is open
+    // with "lt" RAR writes "Flags: encrypted" for each protected file (a file NAMED encrypted does not count)
+    return out.contains(QRegularExpression("flags:[^\\n]*encrypted"));
 }
 
 bool PostingJob::startGenPar2(const QString &tmpFolder,

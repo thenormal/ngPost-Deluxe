@@ -10,6 +10,7 @@ Legend: **Done**, **In progress**, **Not started**.
 
 | Version | Theme |
 |---|---|
+| 1.6.3 | Fix release: the RAR password was ignored by RAR 7.10 and newer; a RAR archive without the password is never posted |
 | 1.6.2 | Progress of the check of an NZB: numbers, time left, waiting for the server |
 | 1.6.1 | Fix release: crash when the window is closed (macOS) |
 | 1.6 | Verification and resume: verification of the posts, a post continues where it stopped, backup servers, check of the old posts, speed test, much faster encoding |
