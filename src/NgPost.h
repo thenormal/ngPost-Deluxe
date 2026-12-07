@@ -515,7 +515,7 @@ public:
     void historyChangedOutside(); //!< (GUI) the History page reads the file again
     //! columns of the history file
     static constexpr int HISTORY_COL_DATE = 0, HISTORY_COL_NAME = 1, HISTORY_COL_STATUS = 8, HISTORY_COL_NZB = 11,
-                         HISTORY_COL_SOURCE = 17, HISTORY_COL_VERIFIED = 18, HISTORY_COL_LAST_CHECK = 19;
+                         HISTORY_COL_SOURCE = 17, HISTORY_COL_VERIFIED = 18, HISTORY_COL_LAST_CHECK = 19, HISTORY_COL_NZB_SENT = 20;
     AvailabilityMonitor *availability();    //!< the check of the old posts (created when needed)
     void updateAvailabilityMonitor();       //!< starts or stops the checks from time to time (option check_old_posts)
     static QStringList decodeHistoryPaths(const QString &field);
@@ -603,6 +603,13 @@ public:
     bool setNzbUploadUrl(const QString &url, QString *error = nullptr);
     //! the post is complete: the NZB goes to its destinations and NZB_POST_CMD runs (an incomplete post: nothing)
     void _afterPostDone(PostingJob *job, bool complete);
+    //! sends the NZB of a post to the destinations again (History); the number of destinations (0: none is set, or the file is gone)
+    int resendNzb(const QString &nzbPath, const QString &historyDate);
+    //! the column "NZB sent" of the history: OK, FAILED, NOT SENT (post not complete), empty (nothing to send)
+    void _setNzbSent(const QString &nzbPath, const QString &date, const QString &state);
+
+    struct SendState { int pending = 0; bool failed = false; QString date; };
+    QHash<QString, SendState> _sendStates; //!< nzb path => sendings of the history line not finished
 
 
 

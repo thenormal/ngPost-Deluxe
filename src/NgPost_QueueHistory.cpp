@@ -78,7 +78,7 @@ QStringList NgPost::historyHeader()
 {
     return {tr("date"), tr("nzb name"), tr("size"), tr("avg. speed"), tr("archive name"), tr("archive pass"),
             tr("groups"), tr("from"), tr("status"), tr("files"), tr("duration"), tr("nzb file"), tr("input size"),
-            tr("servers"), tr("options"), tr("kind"), tr("bytes"), tr("source"), tr("verified"), tr("last check")};
+            tr("servers"), tr("options"), tr("kind"), tr("bytes"), tr("source"), tr("verified"), tr("last check"), tr("nzb sent")};
 }
 
 QString NgPost::encodeHistoryPaths(const QFileInfoList &files, const QString &fieldSeparator)
@@ -123,7 +123,7 @@ bool NgPost::updateHistoryLine(const QString &nzbPath, const QString &date, cons
             continue;
         if (!date.isEmpty() && f.at(HISTORY_COL_DATE).trimmed() != date)
             continue;
-        while (f.size() <= HISTORY_COL_LAST_CHECK)
+        while (f.size() <= HISTORY_COL_NZB_SENT)
             f << QString();
         edit(f);
         lines[i] = f.join(_historyFieldSeparator);
