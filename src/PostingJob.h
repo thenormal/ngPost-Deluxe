@@ -495,6 +495,7 @@ private:
 
     void _cleanExtProc();
     void _cleanCompressDir();
+    bool _rarArchiveIsProtected(); //!< false only if RAR lists the archive without a password and without saying that it is encrypted
 
     QString _createArchiveFolder(const QString &tmpFolder, const QString &archiveName);
 

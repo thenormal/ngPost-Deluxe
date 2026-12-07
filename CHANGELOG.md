@@ -23,6 +23,11 @@ Newest first.
 - **Search**: a thin moving bar under the status shows that the program is waiting for an indexer (a search or the download of an NZB), and "Check availability..." can no longer be pressed twice while the NZB is being downloaded
 - **Button cut in "Check an NZB"** (seen on Windows: "Choose..." lost its first letter): the main button of the window is now "Check" and the others are normal buttons; the same for "Start" in the speed test
 
+## Version 1.6.3 - Fix of the RAR password
+
+- **Fixed: archives made with RAR 7.10 or newer were not protected by the password** (reported by a user of the forum; 7-Zip was not affected). Since version 1.5 the password is no longer put on the command line (it would show in the list of processes) and RAR got it from the environment variable `RAR`; RAR 7.10 renamed that variable `RARINISWITCHES`, so it ignored the password without any message. ngPost now sets both variables, and keeps the default switches that you may already have in them
+- **A RAR archive that should have a password but has none is never posted**: once the archive is made, ngPost lists it with RAR without a password. If RAR shows the files without saying that they are encrypted, the post stops with a clear error and nothing is uploaded. If RAR can't be asked (program not started, no answer), the post goes on as before
+
 ## Version 1.6.2 - Progress of the check of an NZB
 
 - **Check an NZB** (History page): the window now shows that it is working. The bar shows the numbers (for example "1,250 / 5,000 Articles (25 %)"), the text under it shows the time left, worked out from the speed so far, and the title of the window shows the percentage, so it is seen in the task bar too. If a server does not answer for 5 seconds, the window says that it is waiting for the server and that the program is not frozen. The result and the checks themselves do not change

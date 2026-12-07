@@ -2325,6 +2325,58 @@ def test_queue_post_uses_its_servers(work):
         b.stop()
 
 
+def test_rar_password_variables(work):
+    # a fake "rar" that only reads the default switches from ONE environment variable, like the real one:
+    # RAR before the version 7.10, RARINISWITCHES after. The password must reach both kinds of RAR, and if a RAR
+    # ignores it, the post must stop before anything is uploaded (never post a clear archive as if it were protected)
+    if sys.platform == "win32":
+        print("SKIP  (fake rar is a shell script)")
+        return
+    fake = os.path.join(work, "bin", "rar")
+    os.makedirs(os.path.dirname(fake))
+    with open(fake, "w") as f:
+        f.write('''#!/usr/bin/env python3
+import os, sys
+mode = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mode")).read().strip()
+args = sys.argv[1:]
+var = {"old": "RAR", "new": "RARINISWITCHES"}.get(mode)
+sw = os.environ.get(var, "") if var else ""
+if args[0] == "a":
+    archive = [a for a in args if a.endswith(".rar")][0]
+    enc = "-hp" in sw or any(a.startswith("-hp") for a in args)
+    open(archive, "wb").write(b"Rar!" + (b"ENC" if enc else b"CLEAR") + os.urandom(20000))
+    print("Adding    %s    OK" % archive)
+elif args[0] == "lt":
+    data = open(args[-1], "rb").read(8)
+    if b"ENC" in data:
+        print("Enter password (will not be echoed) for %s:" % args[-1])
+        sys.exit(11)
+    print("Flags: solid")
+''')
+    os.chmod(fake, 0o755)
+    for mode, ok in (("old", True), ("new", True), ("none", False)):
+        with open(os.path.join(work, "bin", "mode"), "w") as f:
+            f.write(mode)
+        tmp = os.path.join(work, "tmp-" + mode)
+        os.makedirs(tmp)
+        src = os.path.join(work, "rp-%s.bin" % mode)
+        make_file(src, 30_000, 71)
+        nzb = os.path.join(work, "rp-%s.nzb" % mode)
+        stub = NntpStub().start()
+        try:
+            r = run_ngpost_conf([stub], work, [src], nzb, conns=1, threads=1,
+                                extra=["--compress", "--rar_name", "rparch" + mode, "--rar_pass", "secret"],
+                                conf_extra="TMP_DIR = %s\nRAR_PATH = %s\nRAR_SIZE = 0\n" % (tmp, fake))
+            out = r.stdout + r.stderr
+            if ok:
+                check(r.returncode == 0 and os.path.isfile(nzb), "mode %s: the post failed:\n%s" % (mode, out[-1500:]))
+            else:
+                check(not os.path.isfile(nzb), "a clear RAR archive was posted:\n" + out[-1500:])
+                check("WITHOUT the password" in out, "no clear error:\n" + out[-1500:])
+        finally:
+            stub.stop()
+
+
 TESTS = [test_single_file, test_several_files_and_folder, test_obfuscation,
          test_retry_after_refusals, test_wrong_password, test_some_logins_refused,
          test_article_always_refused_on_one_connection, test_server_going_down,
@@ -2339,7 +2391,7 @@ TESTS = [test_single_file, test_several_files_and_folder, test_obfuscation,
          test_move_posted_kept_when_articles_failed, test_move_posted_options, test_posted_mover_unit, test_newznab_unit, test_downloader_unit, test_saved_searches_unit, test_notifications,
          test_notification_when_all_done, test_version_number_unit, test_post_request_unit, test_translations_compiled,
          test_speed_limiter_unit, test_speed_limit, test_process_text_unit,
-         test_7z_folder_without_recursion, test_post_list, test_post_list_unit,
+         test_7z_folder_without_recursion, test_rar_password_variables, test_post_list, test_post_list_unit,
          test_queue_order_unit, test_queue_keeps_order_priority_pause, test_post_profile_unit, test_nfo_writer_unit, test_nfo_styles,
          test_queue_post_uses_its_servers, test_settings_transfer_unit, test_export_import_settings, test_more_notifications]
 
