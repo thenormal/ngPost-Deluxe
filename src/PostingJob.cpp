@@ -1995,8 +1995,7 @@ void PostingJob::_closeNzb()
         {
             _nzbStream << "</nzb>\n";
             _nzbStream.flush();
-            _nzb->close();
-            _ngPost->doNzbPostCMD(this);
+            _nzb->close(); // NZB_POST_CMD and the sendings of the NZB come once the post is complete (NgPost::_afterPostDone)
         }
         _nzbStream.setDevice(nullptr); // the stream must never write into the deleted file
         delete _nzb;

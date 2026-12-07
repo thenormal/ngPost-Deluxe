@@ -28,7 +28,7 @@
 #include "FoldersMonitorForNewFiles.h"
 #include "nntp/NntpArticle.h"
 #include "nntp/NntpServerParams.h"
-#include "FileUploader.h"
+#include "utils/AfterPost.h"
 #include "NzbCheck.h"
 #ifdef __USE_HMI__
   #include "hmi/MainWindow.h"
@@ -583,6 +583,18 @@ QString NgPost::_parseConfig(const QString &configPath)
                         val = val.toLower();
                         _checkDuplicates = !(val == "off" || val == "false" || val == "0" || val == "no");
                     }
+                    else if (opt == "nzb_copy" || opt == "nzb_upload" || opt == "nzb_send")
+                    {
+                        val = val.toLower();
+                        const bool on = (val == "on" || val == "true" || val == "1" || val == "yes");
+                        (opt == "nzb_copy" ? _nzbCopy : opt == "nzb_upload" ? _nzbUpload : _nzbSend) = on;
+                    }
+                    else if (opt == "nzb_copy_folder")
+                        _nzbCopyFolder = args.join("=").trimmed();
+                    else if (opt == "nzb_send_to")
+                        _nzbSendTo = args.join("=").trimmed();
+                    else if (opt == "nzb_send_category")
+                        _nzbSendCategory = args.join("=").trimmed();
                     else if (opt == "search_history")
                     {
                         val = val.toLower();
@@ -1083,7 +1095,19 @@ void NgPost::saveConfig(bool quiet)
                << tr("#NZB_UPLOAD_URL = ftp://user:pass@url_or_ip:21") << "\n"
                << (_urlNzbUploadStr.isEmpty() ? QString() : QString("NZB_UPLOAD_URL = %1\n").arg(_urlNzbUpload->url()))
                << "\n"
-               << tr("## execute a command or script at the end of each post (see examples)") << "\n"
+               << tr("## After the post: once a post is complete (after its verification and its missing Articles posted again),") << "\n"
+               << tr("## its NZB file is copied in a folder, sent to NZB_UPLOAD_URL and/or sent to a download program of the [downloader] sections.") << "\n"
+               << tr("## The NZB of a post that is not complete is not sent. A sending that fails is tried again after 30 s, 2 min and 10 min.") << "\n"
+               << "nzb_copy = " << (_nzbCopy ? "ON" : "OFF") << "\n"
+               << (_nzbCopyFolder.isEmpty() ? "#nzb_copy_folder = /path/of/the/watched/folder" : QString("nzb_copy_folder = %1").arg(_nzbCopyFolder)) << "\n"
+               << tr("## send to NZB_UPLOAD_URL (ON or OFF)") << "\n"
+               << "nzb_upload = " << (_nzbUpload ? "ON" : "OFF") << "\n"
+               << tr("## send to the download program named nzb_send_to, in the category nzb_send_category (empty: the one of the program)") << "\n"
+               << "nzb_send = " << (_nzbSend ? "ON" : "OFF") << "\n"
+               << (_nzbSendTo.isEmpty() ? "#nzb_send_to = SABnzbd" : QString("nzb_send_to = %1").arg(_nzbSendTo)) << "\n"
+               << (_nzbSendCategory.isEmpty() ? "#nzb_send_category = " : "nzb_send_category = ") << _nzbSendCategory << "\n"
+               << "\n"
+               << tr("## execute a command or script at the end of each post that is complete (see examples)") << "\n"
                << tr("## you can use several post commands by defining several NZB_POST_CMD") << "\n"
                << tr("## here is the list of the available placehoders") << "\n"
                << "##   "<< sPostCmdPlaceHolders[PostCmdPlaceHolders::nzbPath] <<"          : " << tr("full path of the written nzb file") << "\n"

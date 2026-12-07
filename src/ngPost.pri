@@ -80,7 +80,6 @@ DEFINES += QT_DEPRECATED_WARNINGS
 
 SOURCES += \
         ArticleBuilder.cpp \
-        FileUploader.cpp \
         FoldersMonitorForNewFiles.cpp \
         NgPost.cpp \
         NgPost_CommandLine.cpp \
@@ -118,6 +117,7 @@ SOURCES += \
         utils/Notifier.cpp \
         utils/Newznab.cpp \
         utils/Downloader.cpp \
+        utils/AfterPost.cpp \
         utils/SavedSearches.cpp \
         utils/SearchHistory.cpp \
         utils/UpdateChecker.cpp \
@@ -133,7 +133,6 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 
 HEADERS += \
     ArticleBuilder.h \
-    FileUploader.h \
     FoldersMonitorForNewFiles.h \
     NgPost.h \
     ArticleChecker.h \
@@ -168,6 +167,7 @@ HEADERS += \
     utils/NfoBanners.h \
     utils/Newznab.h \
     utils/Downloader.h \
+    utils/AfterPost.h \
     utils/SavedSearches.h \
     utils/SearchHistory.h \
     utils/Notifier.h \

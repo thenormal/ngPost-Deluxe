@@ -103,6 +103,7 @@ private:
     bool            _pauseIcon;   //!< the pause button shows pause (true) or play
     QCheckBox      *_historyCB;
     QCheckBox      *_duplicatesCB;
+    class AfterPostWidget *_afterPostBox = nullptr; //!< Settings > NZB files: after the post
     QCheckBox      *_searchHistoryCB = nullptr;           //!< the page Search suggests the last searches
     QPushButton    *_searchHistoryClearButton = nullptr;
     // verification of the posts (1.6)
