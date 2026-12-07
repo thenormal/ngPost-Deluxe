@@ -395,6 +395,11 @@ QString simpleTitle(const QString &title)
 }
 } // namespace
 
+QString Newznab::postKey(const Result &r)
+{
+    return simpleTitle(r.title);
+}
+
 bool Newznab::isSamePost(const Result &a, const Result &b)
 {
     if (simpleTitle(a.title) != simpleTitle(b.title))

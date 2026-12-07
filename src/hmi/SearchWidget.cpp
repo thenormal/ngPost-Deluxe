@@ -11,8 +11,11 @@
 #include <QDoubleSpinBox>
 #include <QFile>
 #include <QFileDialog>
+#include <QFileInfo>
+#include <QStyle>
 #include <QHBoxLayout>
 #include <QHeaderView>
+#include <QInputDialog>
 #include <QLabel>
 #include <QLineEdit>
 #include <QLocale>
@@ -48,8 +51,11 @@ const qint64  sGB = 1024LL * 1024 * 1024;
 } // namespace
 
 SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
-    QWidget(parent), _ngPost(ngPost), _client(new NewznabClient(this)), _sender(new DownloaderClient(this))
+    QWidget(parent), _ngPost(ngPost), _client(new NewznabClient(this)), _saved(new SavedSearches(this)), _sender(new DownloaderClient(this))
 {
+    _saved->setUserAgent(QString("%1/%2").arg(QString::fromUtf8(NgPost::sAppName).remove(' '), NgPost::versionLabel().replace(' ', '-')));
+    if (!_ngPost->_configPath.isEmpty())
+        _saved->setFile(QFileInfo(_ngPost->_configPath).absoluteDir().absoluteFilePath("ngPost_searches.json"));
     _client->setUserAgent(QString("%1/%2").arg(QString::fromUtf8(NgPost::sAppName).remove(' '), NgPost::versionLabel().replace(' ', '-')));
     _sender->setUserAgent(QString("%1/%2").arg(QString::fromUtf8(NgPost::sAppName).remove(' '), NgPost::versionLabel().replace(' ', '-')));
     QVBoxLayout *root = new QVBoxLayout(this);
@@ -110,6 +116,24 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     bar->addWidget(_filtersButton);
     bar->addWidget(_searchButton);
     mv->addLayout(bar);
+
+    // saved searches: checked again every few hours, a notice when something new appears
+    QHBoxLayout *savedRow = new QHBoxLayout();
+    savedRow->setSpacing(8);
+    _savedButton = new QPushButton(_main);
+    _savedMenu = new QMenu(_savedButton);
+    _savedButton->setMenu(_savedMenu);
+    _saveSearchButton = new QPushButton(_main);
+    _everyLbl = new QLabel(_main);
+    _everySB = new QSpinBox(_main);
+    _everySB->setRange(1, 24);
+    _everySB->setValue(_saved->hours());
+    savedRow->addWidget(_savedButton);
+    savedRow->addWidget(_saveSearchButton);
+    savedRow->addStretch();
+    savedRow->addWidget(_everyLbl);
+    savedRow->addWidget(_everySB);
+    mv->addLayout(savedRow);
 
     // filters: sent to the indexer with the search, and applied at once to the results shown
     _filtersBox = new QWidget(_main);
@@ -250,6 +274,11 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     _openCB->setChecked(_ngPost->_openNzbAfterSave);
     connect(_openCB, &QAbstractButton::toggled, this, [this](bool on){ _ngPost->_openNzbAfterSave = on; emit settingsChanged(); });
     connect(_client, &NewznabClient::searchDone, this, &SearchWidget::_onSearchDone);
+    connect(_savedMenu, &QMenu::aboutToShow, this, &SearchWidget::_fillSavedMenu);
+    connect(_saveSearchButton, &QAbstractButton::clicked, this, &SearchWidget::_saveSearch);
+    connect(_everySB, QOverload<int>::of(&QSpinBox::valueChanged), this, [this](int hours){ _saved->setHours(hours); });
+    connect(_saved, &SavedSearches::changed, this, &SearchWidget::_updateSaved);
+    connect(_saved, &SavedSearches::found, this, &SearchWidget::savedFound);
     connect(_client, &NewznabClient::capsDone, this, [this](const QString &indexer, const QList<Newznab::Category> &cats, const QString &error){
         _caps.insert(indexer, error.isEmpty() && !cats.isEmpty() ? cats : Newznab::defaultCategories());
         const QList<Newznab::Indexer> sel = _selectedIndexers();
@@ -292,6 +321,7 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     retranslate();
     reloadIndexers();
     reloadDownloaders();
+    _saved->start();
 }
 
 SearchWidget::~SearchWidget()
@@ -388,6 +418,14 @@ QList<int> SearchWidget::_selectedResults() const
 void SearchWidget::retranslate()
 {
     _title->setText(tr("Search"));
+    _saveSearchButton->setText(tr("Save this search"));
+    _saveSearchButton->setToolTip(tr("The search shown is checked again every few hours while the program is open: "
+                                     "a notice tells you when new posts appear. Nothing is downloaded or sent by itself."));
+    _everyLbl->setText(tr("Check the saved searches every"));
+    _everySB->setSuffix(tr(" h"));
+    _everySB->setToolTip(tr("Each check costs one request on each indexer of the search (the free accounts have few requests a day)."));
+    _savedButton->setToolTip(tr("Open, check now, rename or remove a saved search"));
+    _updateSaved();
     _subtitle->setText(tr("Find posts on Usenet with your indexers, then send their NZB file to SABnzbd or NZBGet, or save it. "
                           "ngPost does not download: your download program does."));
     _updateSendButton();
@@ -471,6 +509,7 @@ void SearchWidget::reloadIndexers()
     _indexerCB->blockSignals(false);
     _guide->setVisible(_active.isEmpty());
     _main->setVisible(!_active.isEmpty());
+    _saved->setIndexers(_active);
     _fillCategories();
 }
 
@@ -496,7 +535,16 @@ void SearchWidget::_fillCategories()
     }
     for (const Newznab::Category &c : cats)
         _categoryCB->addItem(c.isSub ? QString("    %1").arg(c.name) : c.name, c.id);
-    const int i = _categoryCB->findData(previous);
+    int i = _categoryCB->findData(previous);
+    if (_wantedCategory)
+    {   // category of a saved search opened
+        const int w = _categoryCB->findData(_wantedCategory);
+        if (w >= 0)
+        {
+            i = w;
+            _wantedCategory = 0;
+        }
+    }
     _categoryCB->setCurrentIndex(i < 0 ? 0 : i);
     _categoryCB->blockSignals(false);
 }
@@ -516,19 +564,12 @@ void SearchWidget::_search(bool more)
             _queryEdit->setFocus();
             return;
         }
-        _client->abortSearches();
-        _pendingSearches = 0;
-        _searchFilters = _filters();
-        _results.clear();
-        _states.clear();
-        for (const Newznab::Indexer &idx : sel)
-        {
-            _states.insert(idx.displayName(), IndexerState());
-            ++_pendingSearches;
-            _client->search(idx, _query, _category, 0, _searchFilters);
-        }
-        _table->setColumnHidden(COL_INDEXER, sel.size() < 2);
-        _rebuildTable();
+        _openedSaved = 0;
+        _highlight.clear();
+        _wantedCategory = 0;
+        _startSearch(sel, _indexerCB->currentData().toInt() == sAllIndexers ? QString() : sel.first().displayName(),
+                     _query, _category, _filters());
+        return;
     }
     else
     {
@@ -545,6 +586,181 @@ void SearchWidget::_search(bool more)
     _searchButton->setText(tr("Searching..."));
     _updateStatus();
     _updateButtons();
+}
+
+void SearchWidget::_startSearch(const QList<Newznab::Indexer> &indexers, const QString &indexerName, const QString &query,
+                                int category, const Newznab::Filters &filters)
+{
+    _query = query;
+    _category = category;
+    _shownIndexer = indexerName;
+    _client->abortSearches();
+    _pendingSearches = 0;
+    _searchFilters = filters;
+    _results.clear();
+    _states.clear();
+    for (const Newznab::Indexer &idx : indexers)
+    {
+        _states.insert(idx.displayName(), IndexerState());
+        ++_pendingSearches;
+        _client->search(idx, _query, _category, 0, _searchFilters);
+    }
+    _table->setColumnHidden(COL_INDEXER, indexers.size() < 2);
+    _rebuildTable();
+    _searchButton->setText(tr("Searching..."));
+    _updateStatus();
+    _updateButtons();
+}
+
+void SearchWidget::_setFilters(const Newznab::Filters &filters)
+{
+    _minSizeSB->setValue(static_cast<double>(filters.minSize) / sGB);
+    _maxSizeSB->setValue(static_cast<double>(filters.maxSize) / sGB);
+    _maxAgeSB->setValue(filters.maxAgeDays);
+    _minFilesSB->setValue(filters.minFiles);
+    _groupEdit->setText(filters.group);
+    if (!filters.isEmpty())
+        _filtersButton->setChecked(true);
+}
+
+int SearchWidget::freshCount() const
+{
+    return _saved->totalFresh();
+}
+
+void SearchWidget::_saveSearch()
+{
+    if (_states.isEmpty())
+    {
+        _setStatus(tr("Search first: the search shown is the one saved."), 0);
+        return;
+    }
+    QString name = _query.isEmpty() ? _categoryCB->currentText().trimmed() : _query;
+    bool ok = false;
+    name = QInputDialog::getText(this, tr("Save this search"),
+                                 tr("Name of the search. It is checked again every %n hour(s) while the program is open, "
+                                    "and you get a notice when new posts appear.", "", _saved->hours()),
+                                 QLineEdit::Normal, name, &ok);
+    if (!ok)
+        return;
+    SavedSearches::Search search;
+    search.name = name.trimmed();
+    search.indexer = _shownIndexer;
+    search.query = _query;
+    search.category = _category;
+    search.filters = _searchFilters;
+    _saved->add(search, _results);
+    _setStatus(tr("Search saved: %1. The posts shown now are not new.").arg(name.trimmed().toHtmlEscaped()), 1);
+}
+
+void SearchWidget::openSaved(int id)
+{
+    const int i = _saved->indexOf(id);
+    if (i < 0 || _active.isEmpty())
+        return;
+    const SavedSearches::Search s = _saved->searches().at(i);
+    QList<Newznab::Indexer> indexers;
+    int comboIndex = -1;
+    for (int k = 0; k < _active.size(); ++k)
+        if (s.indexer.isEmpty() || _active.at(k).displayName() == s.indexer)
+        {
+            indexers << _active.at(k);
+            if (!s.indexer.isEmpty())
+                comboIndex = _indexerCB->findData(k);
+        }
+    if (indexers.isEmpty())
+    {
+        _setStatus(tr("The indexer %1 of this saved search is not enabled.").arg(s.indexer.toHtmlEscaped()), 2);
+        return;
+    }
+    if (s.indexer.isEmpty())
+        comboIndex = _indexerCB->findData(sAllIndexers);
+    if (comboIndex >= 0)
+        _indexerCB->setCurrentIndex(comboIndex);   // (fills the categories)
+    _wantedCategory = s.category;
+    const int c = _categoryCB->findData(s.category);
+    if (c >= 0)
+    {
+        _categoryCB->setCurrentIndex(c);
+        _wantedCategory = 0;
+    }
+    _queryEdit->setText(s.query);
+    _setFilters(s.filters);
+    _highlight.clear();
+    for (const QString &key : s.fresh)
+        _highlight.insert(key);
+    _openedSaved = id;
+    _startSearch(indexers, s.indexer, s.query, s.category, s.filters);
+}
+
+void SearchWidget::_fillSavedMenu()
+{
+    _savedMenu->clear();
+    const QList<SavedSearches::Search> &list = _saved->searches();
+    if (list.isEmpty())
+    {
+        QAction *none = _savedMenu->addAction(tr("No saved search yet: search, then press \"Save this search\""));
+        none->setEnabled(false);
+        return;
+    }
+    const QLocale locale;
+    for (const SavedSearches::Search &s : list)
+    {
+        const int id = s.id;
+        const QString title = s.fresh.isEmpty() ? s.name : tr("%1  (%n new)", "", s.fresh.size()).arg(s.name);
+        QMenu *sub = _savedMenu->addMenu(title);
+        QStringList info;
+        info << (s.indexer.isEmpty() ? tr("All the indexers") : s.indexer);
+        if (!s.query.isEmpty())
+            info << QString("\"%1\"").arg(s.query);
+        if (s.filters.count())
+            info << tr("%n filter(s)", "", s.filters.count());
+        QAction *head = sub->addAction(info.join("  ·  "));
+        head->setEnabled(false);
+        if (s.lastCheck.isValid())
+        {
+            QAction *when = sub->addAction(tr("Last check: %1").arg(locale.toString(s.lastCheck.toLocalTime(), QLocale::ShortFormat)));
+            when->setEnabled(false);
+        }
+        if (!s.lastError.isEmpty())
+        {
+            QAction *err = sub->addAction(tr("Error: %1").arg(s.lastError.left(120)));
+            err->setEnabled(false);
+        }
+        sub->addSeparator();
+        sub->addAction(tr("Open"), this, [this, id](){ openSaved(id); });
+        sub->addAction(tr("Check now"), this, [this, id](){ _saved->checkNow(id); });
+        sub->addAction(tr("Rename..."), this, [this, id](){
+            const int i = _saved->indexOf(id);
+            if (i < 0)
+                return;
+            bool ok = false;
+            const QString name = QInputDialog::getText(this, tr("Rename the search"), tr("Name"), QLineEdit::Normal,
+                                                       _saved->searches().at(i).name, &ok);
+            if (ok)
+                _saved->rename(id, name);
+        });
+        sub->addAction(tr("Remove"), this, [this, id](){ _saved->remove(id); });
+    }
+    _savedMenu->addSeparator();
+    QAction *all = _savedMenu->addAction(tr("Check all now"), this, [this](){ _saved->checkNow(); });
+    all->setToolTip(tr("Each check costs one request on each indexer."));
+}
+
+void SearchWidget::_updateSaved()
+{
+    const int fresh = _saved->totalFresh();
+    const int n = _saved->searches().size();
+    QString text = n ? tr("Saved searches (%1)").arg(n) : tr("Saved searches");
+    if (fresh)
+        text += "  " + tr("· %n new", "", fresh);
+    if (_saved->isChecking())
+        text += "  " + tr("· checking...");
+    _savedButton->setText(text);
+    _savedButton->setObjectName(fresh ? "accentButton" : "");
+    _savedButton->style()->unpolish(_savedButton);
+    _savedButton->style()->polish(_savedButton);
+    emit freshChanged(fresh);
 }
 
 void SearchWidget::_onSearchDone(const Newznab::Page &page)
@@ -570,10 +786,19 @@ void SearchWidget::_onSearchDone(const Newznab::Page &page)
         _limits.insert(page.indexer, page.limits);
     }
     if (_pendingSearches == 0)
+    {
         _searchButton->setText(tr("Search"));
+        if (_openedSaved)
+        {   // the saved search has been seen: its posts are not new anymore (they stay in bold until the next search)
+            _saved->markSeen(_openedSaved, _results);
+            _openedSaved = 0;
+        }
+    }
     _rebuildTable();
     _updateStatus();
     _updateButtons();
+    if (_pendingSearches == 0 && !_highlight.isEmpty())
+        _setStatus(_status->text() + "  ·  " + tr("%n new post(s) since the last time, in bold", "", _highlight.size()), 1);
 }
 
 void SearchWidget::_rebuildTable()
@@ -600,6 +825,13 @@ void SearchWidget::_rebuildTable()
             tip << tr("Poster: %1").arg(r.poster);
         if (r.grabs >= 0)
             tip << tr("Downloads on the indexer: %1").arg(r.grabs);
+        if (!_highlight.isEmpty() && _highlight.contains(Newznab::postKey(r)))
+        {   // new post of the saved search opened
+            QFont bold = title->font();
+            bold.setBold(true);
+            title->setFont(bold);
+            tip.prepend(tr("New since the last time"));
+        }
         title->setToolTip(tip.join("\n"));
         _table->setItem(row, COL_TITLE, title);
         _table->setItem(row, COL_SIZE, new SortItem(r.size > 0 ? NfoWriter::humanSize(r.size) : QString("-"), static_cast<double>(r.size)));

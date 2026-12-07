@@ -94,6 +94,7 @@ private:
     HistoryWidget  *_history;
     HomeWidget     *_home = nullptr;        //!< the page Home
     QLabel         *_postsBadge = nullptr;  //!< side bar: number of posts that are not finished, on the entry Posts
+    QLabel         *_searchBadge = nullptr; //!< side bar: new posts of the saved searches, on the entry Search
     QCheckBox      *_homeStartCB = nullptr; //!< Settings, General: start on the Home
     HelpWidget     *_help;
     GuidedPostWidget *_guided = nullptr; //!< Guided Post wizard
@@ -161,7 +162,8 @@ private:
     QMenu          *_trayMenu = nullptr;
     QAction        *_trayPauseAction = nullptr;
     QTimer         *_trayTimer = nullptr; //!< refreshes the tooltip of the icon (speed)
-    int             _trayPostId = -1;     //!< the post opened by a click on the notification shown
+    int             _trayPostId = -1;     //!< the post opened by a click on the notification shown (-3: a saved search)
+    int             _traySearchId = 0;    //!< the saved search opened by a click on the notification shown
     bool            _quitting = false;    //!< the user chose Quit in the menu of the icon
     bool            _trayHintShown = false;
     QCheckBox      *_reduceAnimCB = nullptr;

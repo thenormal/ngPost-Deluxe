@@ -100,6 +100,7 @@ public:
     static QString         parseError(const QByteArray &xml);         //!< "" or the error of the indexer in plain words
     static QString         errorText(int code, const QString &description);
     static bool            looksLikeNzb(const QByteArray &data);
+    static QString         postKey(const Result &r);  //!< the title without case, dots and spaces: the same for the same post on several indexers
     static bool            isSamePost(const Result &a, const Result &b);  //!< same title (case, dots and spaces ignored) and about the same size
     //! adds the results to the list; a post already there is not added again, its indexer is added to alsoOn. Returns how many were added
     static int             mergeResults(QList<Result> &list, const QList<Result> &newOnes);

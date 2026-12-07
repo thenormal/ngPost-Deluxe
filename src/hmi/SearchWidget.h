@@ -5,6 +5,8 @@
 #include <QWidget>
 #include "utils/Newznab.h"
 #include "utils/Downloader.h"
+#include "utils/SavedSearches.h"
+#include <QSet>
 
 class NgPost;
 class QCheckBox;
@@ -38,11 +40,15 @@ public:
     void retranslate();
     void refreshColors();
     void focusSearch();
+    void openSaved(int id);   //!< a saved search is shown, with its new posts in bold
+    int  freshCount() const;  //!< new posts of the saved searches, not opened yet
 
 signals:
     void addIndexerRequested();
     void addDownloaderRequested();
     void settingsChanged();  //!< folder of the NZB or "open after saving"
+    void freshChanged(int count);                          //!< new posts of the saved searches not opened
+    void savedFound(int id, const QString &name, int count); //!< a check of a saved search found new posts
 
 private:
     enum Column {COL_TITLE = 0, COL_SIZE, COL_AGE, COL_CATEGORY, COL_FILES, COL_GROUP, COL_INDEXER, NB_COLUMNS};
@@ -56,6 +62,13 @@ private:
     };
 
     void _search(bool more);
+    //! a new search: the indexers chosen (indexerName: the one of a saved search, empty: all), the text, the category, the filters
+    void _startSearch(const QList<Newznab::Indexer> &indexers, const QString &indexerName, const QString &query,
+                      int category, const Newznab::Filters &filters);
+    void _setFilters(const Newznab::Filters &filters);  //!< in the boxes of the filters
+    void _saveSearch();                                 //!< "Save this search"
+    void _fillSavedMenu();
+    void _updateSaved();                                //!< text of the button of the saved searches, badge
     void _onSearchDone(const Newznab::Page &page);
     void _rebuildTable();
     void _updateStatus();
@@ -88,6 +101,11 @@ private:
     QList<Newznab::Result>                   _results;
     QString _query;          //!< the search shown
     int     _category = 0;
+    QString _shownIndexer;   //!< the indexer of the search shown (empty: all of them)
+    int     _wantedCategory = 0; //!< category of a saved search, chosen in the list when the categories of the indexer arrive
+    SavedSearches *_saved;
+    int     _openedSaved = 0;    //!< the saved search shown (its posts are marked seen when the search is over)
+    QSet<QString> _highlight;    //!< keys of the new posts of the saved search shown (in bold)
     Newznab::Filters _searchFilters; //!< the filters sent with the search shown
     int     _pendingSearches = 0;
     int     _pendingSaves = 0;
@@ -124,6 +142,10 @@ private:
     QSpinBox       *_maxAgeSB, *_minFilesSB;
     QLineEdit      *_groupEdit;
     QPushButton    *_clearFiltersButton;
+    QPushButton    *_savedButton, *_saveSearchButton;
+    QMenu          *_savedMenu;
+    QLabel         *_everyLbl;
+    QSpinBox       *_everySB;
     QLabel         *_status, *_limitsLbl;
     QProgressBar   *_busyBar; //!< thin moving bar while the program waits for an indexer
     QTableWidget   *_table;
