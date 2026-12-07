@@ -583,6 +583,11 @@ QString NgPost::_parseConfig(const QString &configPath)
                         val = val.toLower();
                         _checkDuplicates = !(val == "off" || val == "false" || val == "0" || val == "no");
                     }
+                    else if (opt == "search_history")
+                    {
+                        val = val.toLower();
+                        _searchHistory = !(val == "off" || val == "false" || val == "0" || val == "no");
+                    }
                     else if (opt == "resume_queue")
                     {
                         val = val.toLower();
@@ -1230,6 +1235,9 @@ void NgPost::saveConfig(bool quiet)
                << "\n"
                << tr("## Warn when a post is already in the history (same name and size): the GUI asks, the auto posting and the command line skip it (ON or OFF)") << "\n"
                << "warn_duplicates = " << (_checkDuplicates ? "ON" : "OFF") << "\n"
+               << "\n"
+               << tr("## The page Search suggests the last 50 texts searched, kept in ngPost_search_history.json next to this file (ON or OFF)") << "\n"
+               << "search_history = " << (_searchHistory ? "ON" : "OFF") << "\n"
                << "\n"
                << tr("## Queue of the posts: the posts that are not finished are saved in ngPost_queue.json next to this file") << "\n"
                << tr("## so they can be posted again after a restart (ON or OFF). It contains the archive passwords in clear text") << "\n"

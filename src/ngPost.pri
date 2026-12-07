@@ -119,6 +119,7 @@ SOURCES += \
         utils/Newznab.cpp \
         utils/Downloader.cpp \
         utils/SavedSearches.cpp \
+        utils/SearchHistory.cpp \
         utils/UpdateChecker.cpp \
         utils/SpeedLimiter.cpp \
         utils/ProcessText.cpp \
@@ -168,6 +169,7 @@ HEADERS += \
     utils/Newznab.h \
     utils/Downloader.h \
     utils/SavedSearches.h \
+    utils/SearchHistory.h \
     utils/Notifier.h \
     utils/UpdateChecker.h \
     utils/SpeedLimiter.h \

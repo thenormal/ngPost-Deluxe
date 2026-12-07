@@ -30,7 +30,7 @@ const QSet<QString> &generalKeys()
         "quick_options", "quick_profile", "quick_targets", "auto_options", "auto_profile", "auto_targets", "auto_mode",
         "guided_post", "guided_skip_where", "move_posted",
         "gen_nfo", "nfo_in_post", "nfo_password", "nfo_media", "nfo_style", "nfo_ascii", "nfo_text",
-        "limit_speed", "max_speed", "warn_duplicates", "queue",
+        "limit_speed", "max_speed", "warn_duplicates", "search_history", "queue",
         "verify_posts", "verify_wait", "verify_tries", "verify_repost",
         "check_old_posts", "check_old_days", "check_old_sample",
         "groups", "group_policy", "thread", "article_size", "retry", "msg_id", "obfuscate", "nzb_rm_accents",
