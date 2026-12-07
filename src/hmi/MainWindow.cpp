@@ -31,6 +31,7 @@
 #include "IndexersWidget.h"
 #include "DownloadersWidget.h"
 #include "SearchWidget.h"
+#include "NzbToolsWidget.h"
 #include "QuickSearchDialog.h"
 #include "utils/NfoWriter.h"
 #include "utils/PostList.h"
@@ -265,6 +266,8 @@ void MainWindow::init(NgPost *ngPost)
     // page Search: the indexers
     _search = new SearchWidget(_ngPost, _pages);
     _pages->insertWidget(PAGE_SEARCH, _search);
+    _nzbTools = new NzbToolsWidget(_pages);
+    _pages->insertWidget(PAGE_NZB, _nzbTools);
     connect(_search, &SearchWidget::settingsChanged, this, &MainWindow::scheduleAutoSave);
     connect(_search, &SearchWidget::addIndexerRequested, this, [this](){
         _navButtons[NAV_SERVERS]->click();
@@ -2418,9 +2421,12 @@ void MainWindow::_retranslateShell()
     _navButtons[NAV_LIST]->setText(PostsWidget::tr("Posts")); // same name as the title of the page (Settings has a category "Posts" too)
     _ui->autoCloseCB->setText(PostsWidget::tr("Remove from the page Posts the posts finished without errors")); // was "Auto Close Tabs"
     _navButtons[NAV_SEARCH]->setText(tr("Search"));
+    _navButtons[NAV_NZB]->setText(tr("NZB tools"));
     _navButtons[NAV_SERVERS]->setText(tr("Servers"));
     if (_search)
         _search->retranslate();
+    if (_nzbTools)
+        _nzbTools->retranslate();
     if (_indexersBox)
         _indexersBox->retranslate();
     if (_downloadersBox)
@@ -2665,7 +2671,7 @@ void MainWindow::onThemeApplied()
     bool dark = _ngPost->isDarkTheme();
     QColor normal  = dark ? QColor("#d6d6d6") : QColor("#3b3b3b");
     QColor checked = dark ? QColor("#4cc2ff") : QColor("#0067c0");
-    static const char *icons[NB_NAV] = {":/icons/nav_home.png", ":/icons/nav_guided.png", ":/icons/nav_quick.png", ":/icons/nav_auto.png", ":/icons/nav_posts.png", ":/icons/nav_indexer.png",
+    static const char *icons[NB_NAV] = {":/icons/nav_home.png", ":/icons/nav_guided.png", ":/icons/nav_quick.png", ":/icons/nav_auto.png", ":/icons/nav_posts.png", ":/icons/nav_indexer.png", ":/icons/nav_nzb.png",
                                         ":/icons/nav_servers.png", ":/icons/nav_settings.png",
                                         ":/icons/nav_history.png", ":/icons/nav_help.png"};
     for (int i = 0; i < NB_NAV; ++i)
@@ -2706,6 +2712,9 @@ void MainWindow::onNavClicked(int id)
         _pages->setCurrentIndex(PAGE_SEARCH);
         if (_search)
             _search->focusSearch();
+        break;
+    case NAV_NZB:
+        _pages->setCurrentIndex(PAGE_NZB);
         break;
     case NAV_SERVERS:
         _pages->setCurrentIndex(PAGE_SERVERS);

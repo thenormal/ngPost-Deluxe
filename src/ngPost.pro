@@ -39,6 +39,8 @@ SOURCES += \
     hmi/IndexersWidget.cpp \
     hmi/DownloadersWidget.cpp \
     hmi/AfterPostWidget.cpp \
+    hmi/NzbToolsWidget.cpp \
+    utils/NzbEditor.cpp \
     hmi/SearchWidget.cpp \
     hmi/PostsWidget.cpp \
     hmi/StatsWidget.cpp \
@@ -69,6 +71,8 @@ HEADERS += \
     hmi/IndexersWidget.h \
     hmi/DownloadersWidget.h \
     hmi/AfterPostWidget.h \
+    hmi/NzbToolsWidget.h \
+    utils/NzbEditor.h \
     hmi/SearchWidget.h \
     hmi/PostsWidget.h \
     hmi/StatsWidget.h \
