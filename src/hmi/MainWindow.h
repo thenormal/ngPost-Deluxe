@@ -103,6 +103,8 @@ private:
     bool            _pauseIcon;   //!< the pause button shows pause (true) or play
     QCheckBox      *_historyCB;
     QCheckBox      *_duplicatesCB;
+    QCheckBox      *_searchHistoryCB = nullptr;           //!< the page Search suggests the last searches
+    QPushButton    *_searchHistoryClearButton = nullptr;
     // verification of the posts (1.6)
     QCheckBox      *_verifyCB       = nullptr;
     QLabel         *_verifyWaitLbl  = nullptr;

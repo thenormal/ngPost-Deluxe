@@ -6,6 +6,7 @@
 #include "utils/Newznab.h"
 #include "utils/Downloader.h"
 #include "utils/SavedSearches.h"
+#include "utils/SearchHistory.h"
 #include <QSet>
 
 class NgPost;
@@ -36,6 +37,8 @@ public:
     ~SearchWidget() override;
 
     void reloadIndexers();   //!< the indexers changed (page Servers)
+    void reloadHistory();     //!< the option "suggest the last searches" changed (Settings)
+    void clearHistory();      //!< forgets the last searches (Settings)
     void reloadDownloaders(); //!< the download programs changed (page Servers)
     void retranslate();
     void refreshColors();
@@ -104,6 +107,9 @@ private:
     QString _shownIndexer;   //!< the indexer of the search shown (empty: all of them)
     int     _wantedCategory = 0; //!< category of a saved search, chosen in the list when the categories of the indexer arrive
     SavedSearches *_saved;
+    SearchHistory  _history;                //!< the last texts searched (suggested in the search box)
+    class QStringListModel *_historyModel = nullptr;
+    void _fillHistory();                    //!< the suggestions follow the history and the option
     int     _openedSaved = 0;    //!< the saved search shown (its posts are marked seen when the search is over)
     QSet<QString> _highlight;    //!< keys of the new posts of the saved search shown (in bold)
     Newznab::Filters _searchFilters; //!< the filters sent with the search shown

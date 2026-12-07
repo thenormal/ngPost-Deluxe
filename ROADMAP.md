@@ -37,7 +37,7 @@ The version starts with the new look, then comes the Search page, so the Search 
   3. **After the search**, in three parts:
      - **Send to SABnzbd or NZBGet** (done, waiting for the release): download programs in the page Servers, button "Send to" in the page Search; ngPost sends the NZB file itself, so the API key of the indexer stays in ngPost
      - **Saved searches with a notice** (done, waiting for the release): a search saved with its indexer, category and filters, checked again every few hours while the program is open (every 6 hours by default, from 1 to 24; each check costs one request for each indexer), a notice and a number next to Search when something new appears. No automatic sending (that is the work of Sonarr and Radarr)
-     - **History of the searches**: the last 50 searches suggested while typing, a button to clear them, a choice in the Settings to not keep them (on by default), kept in a file apart from the configuration
+     - **History of the searches** (done, waiting for the release): the last 50 searches suggested while typing, a button to clear them, a choice in the Settings to not keep them (on by default), kept in a file apart from the configuration
 - **NZB tools**: see the content of an NZB, merge, split, remove duplicate files, change the title and the password in the metadata
 - **After the post**: send the NZB to a folder, to an address (URL) or to SABnzbd / NZBGet (the same code is used by the Search page)
 - **Search of newsgroups on the server**: type a part of a name and the program asks the server only for the groups that match (no download of the whole list; if the provider does not support it, the program says so)

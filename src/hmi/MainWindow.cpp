@@ -378,6 +378,19 @@ void MainWindow::init(NgPost *ngPost)
     }
     _duplicatesCB->setChecked(_ngPost->_checkDuplicates);
     connect(_duplicatesCB,      &QAbstractButton::toggled, this, [this](bool checked){ _ngPost->_checkDuplicates = checked; });
+    _searchHistoryCB->setChecked(_ngPost->_searchHistory);
+    connect(_searchHistoryCB, &QAbstractButton::toggled, this, [this](bool checked) {
+        _ngPost->_searchHistory = checked;
+        _searchHistoryClearButton->setEnabled(checked);
+        _search->reloadHistory();
+        scheduleAutoSave();
+    });
+    _searchHistoryClearButton->setEnabled(_ngPost->_searchHistory);
+    connect(_searchHistoryClearButton, &QPushButton::clicked, this, [this]() {
+        _search->clearHistory();
+        _searchHistoryClearButton->setText(tr("Cleared"));
+        QTimer::singleShot(2000, this, [this](){ _searchHistoryClearButton->setText(tr("Clear the searches")); });
+    });
     _limitSpeedCB->setChecked(_ngPost->_limitSpeed);
     _maxSpeedSB->setValue(_ngPost->_maxSpeed);
     _maxSpeedSB->setEnabled(_ngPost->_limitSpeed);
@@ -2170,6 +2183,13 @@ QWidget *MainWindow::_buildSettingsPage()
     _duplicatesCB = new QCheckBox(history);
     _duplicatesCB->setObjectName("duplicatesCB");
     g->addWidget(_duplicatesCB, 3, 0, 1, 2);
+    _searchHistoryCB = new QCheckBox(history);
+    _searchHistoryCB->setObjectName("searchHistoryCB");
+    _searchHistoryClearButton = new QPushButton(history);
+    _searchHistoryClearButton->setObjectName("searchHistoryClearButton");
+    _searchHistoryClearButton->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+    g->addWidget(_searchHistoryCB, 4, 0, 1, 2);
+    g->addWidget(_searchHistoryClearButton, 5, 0, 1, 2, Qt::AlignLeft);
     g->setColumnStretch(1, 1);
     put(CAT_HISTORY, history);
 
@@ -2509,6 +2529,9 @@ void MainWindow::_retranslateShell()
                                 "It can be changed while posting. Compression and par2 are not limited."));
     _duplicatesCB->setText(tr("Warn when a post is already in the history (same name and size)"));
     _duplicatesCB->setToolTip(tr("Quick Post asks before posting it again; the auto posting skips it."));
+    _searchHistoryCB->setText(tr("Suggest the last searches in the page Search"));
+    _searchHistoryCB->setToolTip(tr("The last 50 texts searched are kept on this computer (not in the exported settings) and suggested while you type."));
+    _searchHistoryClearButton->setText(tr("Clear the searches"));
     _historyPathButton->setToolTip(tr("Choose the history file"));
     _historyHint->setText(tr("The history also records the password of each archive in clear text: "
                              "it stays on this computer, but anyone using it can read the file."));

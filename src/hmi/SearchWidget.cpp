@@ -17,12 +17,15 @@
 #include <QHeaderView>
 #include <QInputDialog>
 #include <QLabel>
+#include <QCompleter>
 #include <QLineEdit>
 #include <QLocale>
 #include <QMenu>
 #include <QPushButton>
 #include <QSpinBox>
 #include <QStandardPaths>
+#include <QStringListModel>
+#include <QTimer>
 #include <QTableWidget>
 #include <QUrl>
 #include <QVBoxLayout>
@@ -56,6 +59,8 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     _saved->setUserAgent(QString("%1/%2").arg(QString::fromUtf8(NgPost::sAppName).remove(' '), NgPost::versionLabel().replace(' ', '-')));
     if (!_ngPost->_configPath.isEmpty())
         _saved->setFile(QFileInfo(_ngPost->_configPath).absoluteDir().absoluteFilePath("ngPost_searches.json"));
+    if (!_ngPost->_configPath.isEmpty())
+        _history.setFile(QFileInfo(_ngPost->_configPath).absoluteDir().absoluteFilePath("ngPost_search_history.json"));
     _client->setUserAgent(QString("%1/%2").arg(QString::fromUtf8(NgPost::sAppName).remove(' '), NgPost::versionLabel().replace(' ', '-')));
     _sender->setUserAgent(QString("%1/%2").arg(QString::fromUtf8(NgPost::sAppName).remove(' '), NgPost::versionLabel().replace(' ', '-')));
     QVBoxLayout *root = new QVBoxLayout(this);
@@ -103,6 +108,16 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     _categoryCB->setMinimumWidth(150);
     _queryEdit = new QLineEdit(_main);
     _queryEdit->setClearButtonEnabled(true);
+    _historyModel = new QStringListModel(this);
+    QCompleter *completer = new QCompleter(_historyModel, this);
+    completer->setCaseSensitivity(Qt::CaseInsensitive);
+    completer->setFilterMode(Qt::MatchContains);
+    completer->setCompletionMode(QCompleter::PopupCompletion);
+    completer->setMaxVisibleItems(10);
+    _queryEdit->setCompleter(completer);
+    // a suggestion chosen with the mouse or Enter starts the search (the text is already in the box)
+    connect(completer, static_cast<void(QCompleter::*)(const QString &)>(&QCompleter::activated), this,
+            [this](const QString &){ QTimer::singleShot(0, this, [this](){ _search(false); }); });
     _filtersButton = new QPushButton(_main);
     _filtersButton->setObjectName("filterChip");
     _filtersButton->setCheckable(true);
@@ -321,6 +336,7 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     retranslate();
     reloadIndexers();
     reloadDownloaders();
+    _fillHistory();
     _saved->start();
 }
 
@@ -564,6 +580,8 @@ void SearchWidget::_search(bool more)
             _queryEdit->setFocus();
             return;
         }
+        if (_ngPost->_searchHistory && _history.add(_query))
+            _fillHistory();
         _openedSaved = 0;
         _highlight.clear();
         _wantedCategory = 0;
@@ -994,6 +1012,22 @@ QString SearchWidget::_tmpDir()
     if (_checkTmpDir.isEmpty())
         _checkTmpDir = QDir(QDir::tempPath()).filePath("ngPost-search-check");
     return _checkTmpDir;
+}
+
+void SearchWidget::_fillHistory()
+{
+    _historyModel->setStringList(_ngPost->_searchHistory ? _history.queries() : QStringList());
+}
+
+void SearchWidget::reloadHistory()
+{
+    _fillHistory();
+}
+
+void SearchWidget::clearHistory()
+{
+    _history.clear();
+    _fillHistory();
 }
 
 void SearchWidget::reloadDownloaders()

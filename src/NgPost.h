@@ -287,6 +287,7 @@ private:
     bool        _speedTestOnce = false; //!< (command line --speed_test)
     int         _speedTestFailures = 0; //!< (command line --check_old) one pass, then exit
     AvailabilityMonitor *_availability = nullptr;  //!< post again by itself what is missing (key "verify_repost")
+    bool        _searchHistory   = true; //!< the page Search suggests the last searches (key "search_history")
     bool        _checkDuplicates = true; //!< warn (GUI) / skip (auto, command line) a post already in the history (key "warn_duplicates", --allow_repost turns it off)
     bool        _limitSpeed = false;     //!< limit the upload speed of all the posts (key "limit_speed", --max_speed)
     double      _maxSpeed   = 10.;       //!< the limit in MB/s (1 MB = 1024 KB, like the speeds shown) (key "max_speed")
