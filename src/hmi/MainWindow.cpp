@@ -269,6 +269,20 @@ void MainWindow::init(NgPost *ngPost)
         _navButtons[NAV_SERVERS]->click();
         _indexersBox->addNew();
     });
+    // saved searches: number of new posts next to Search, and a notice when a check finds new posts
+    auto searchBadge = [this](int fresh){
+        _searchBadge->setText(QString::number(fresh));
+        _searchBadge->setToolTip(tr("%n new post(s) in the saved searches", "", fresh));
+        _searchBadge->setVisible(fresh > 0);
+    };
+    connect(_search, &SearchWidget::freshChanged, this, searchBadge);
+    searchBadge(_search->freshCount());
+    connect(_search, &SearchWidget::savedFound, this, [this](int id, const QString &name, int count){
+        if (!_ngPost->_notifier.settings().tray)
+            return;
+        _traySearchId = id;
+        _showTrayMessage(tr("Saved search: %1").arg(name), tr("%n new post(s). Click to see them.", "", count), -3);
+    });
     connect(_search, &SearchWidget::addDownloaderRequested, this, [this](){
         _navButtons[NAV_SERVERS]->click();
         _downloadersBox->addNew();
@@ -1792,6 +1806,16 @@ void MainWindow::_buildShell()
         _postsBadge->hide();
         bl->addWidget(_postsBadge);
     }
+    {
+        QHBoxLayout *bl = new QHBoxLayout(_navButtons[NAV_SEARCH]);
+        bl->setContentsMargins(0, 0, 10, 0);
+        bl->addStretch();
+        _searchBadge = new QLabel(_navButtons[NAV_SEARCH]);
+        _searchBadge->setObjectName("navBadge");
+        _searchBadge->setAttribute(Qt::WA_TransparentForMouseEvents);
+        _searchBadge->hide();
+        bl->addWidget(_searchBadge);
+    }
 #if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
     connect(_nav, QOverload<int>::of(&QButtonGroup::buttonClicked), this, &MainWindow::onNavClicked);
 #else
@@ -3048,6 +3072,11 @@ void MainWindow::_showFromTray(int postId)
         showPostsPage(postId);
     else if (postId == -1 && _trayPostId == -2)
         _navButtons[NAV_LIST]->click();
+    else if (postId == -3 && _search)
+    {   // notice of a saved search
+        _navButtons[NAV_SEARCH]->click();
+        _search->openSaved(_traySearchId);
+    }
 }
 
 void MainWindow::_applyTraySettings()
@@ -3074,7 +3103,7 @@ void MainWindow::_showTrayMessage(const QString &title, const QString &text, int
         return;
     if (!_tray->isVisible())
         _tray->show();
-    _trayPostId = postId < 0 ? -2 : postId;  // -2: no post, the page Posts is shown
+    _trayPostId = postId == -3 ? -3 : (postId < 0 ? -2 : postId);  // -2: no post, the page Posts is shown; -3: a saved search
     _tray->showMessage(title, text, QSystemTrayIcon::Information, 10000);
 }
 
