@@ -1,6 +1,13 @@
 #include "GroupsEdit.h"
+#include "utils/GroupSearch.h"
+#include <QHash>
+#include <QSet>
+#include <QToolTip>
+#include <QDateTime>
 
 #include <QCompleter>
+#include <QAbstractItemView>
+#include <QCoreApplication>
 #include <QEvent>
 #include <QFocusEvent>
 #include <QKeyEvent>
@@ -121,7 +128,17 @@ QIcon starIcon(bool filled, int size = 14)
     p.drawPath(path);
     return QIcon(pix);
 }
+std::function<bool(NntpServerParams &)> sServerProvider;
+QSet<QString>               sUnsupported;  //!< "host:port" of the servers that do not search newsgroups
+QHash<QString, qint64>      sFailedUntil;  //!< "host:port" -> time (ms since 1970) before which we do not ask again
+QHash<QString, QStringList> sAnswers;      //!< "host:port|text" -> the groups found (kept while the program runs)
+QString serverKey(const NntpServerParams &s) { return QString("%1:%2").arg(s.host).arg(s.port); }
 } // namespace
+
+void GroupsEdit::setServerProvider(std::function<bool(NntpServerParams &)> provider)
+{
+    sServerProvider = provider;
+}
 
 FavoriteGroups *FavoriteGroups::instance()
 {
@@ -191,7 +208,13 @@ GroupsEdit::GroupsEdit(QWidget *parent) :
     _completer->setCaseSensitivity(Qt::CaseInsensitive);
     _completer->setFilterMode(Qt::MatchContains);
     _input->setCompleter(_completer);
-    connect(_completer, QOverload<const QString &>::of(&QCompleter::activated), this, [this](const QString &group) {
+    connect(_completer, QOverload<const QString &>::of(&QCompleter::activated), this, [this](const QString &text) {
+        // when the list was completed by the answer of the server, the completer can give back the text typed instead of
+        // the item chosen (a keyboard choice is then taken from the input by the Enter key): a text that is not a group
+        // name is not added here
+        QString group = text;
+        if (!isValidGroup(group))
+            return;
         // after the completer has put its text in the input
         QTimer::singleShot(0, this, [this, group]() {
             _input->clear();
@@ -212,6 +235,27 @@ GroupsEdit::GroupsEdit(QWidget *parent) :
     connect(_favButton, &QToolButton::clicked, this, &GroupsEdit::_showFavoritesMenu);
     connect(FavoriteGroups::instance(), &FavoriteGroups::changed, this, &GroupsEdit::_refreshFavorites);
     _refreshFavorites();
+
+    _search = new GroupSearch(this);
+    connect(_search, &GroupSearch::finished, this, [this](const QString &text, const QList<GroupSearch::Group> &groups, int status, const QString &message){
+        if (status == GroupSearch::Ok)
+        {
+            QStringList names;
+            for (const GroupSearch::Group &g : groups)
+                names << g.name;
+            NntpServerParams srv;
+            if (sServerProvider && sServerProvider(srv))
+                sAnswers.insert(serverKey(srv) + "|" + text, names);
+            if (text == _input->text().trimmed().toLower())
+                _setServerGroups(names);
+        }
+        else
+            _onSearchFinished(text, status, message);
+    });
+    _searchTimer = new QTimer(this);
+    _searchTimer->setSingleShot(true);
+    _searchTimer->setInterval(500);
+    connect(_searchTimer, &QTimer::timeout, this, &GroupsEdit::_startSearch);
 
     connect(_input, &QLineEdit::textEdited, this, &GroupsEdit::onTextEdited);
     connect(_input, &QLineEdit::returnPressed, this, &GroupsEdit::commitText);
@@ -251,7 +295,14 @@ void GroupsEdit::_refreshFavorites()
     for (const QString &g : suggestions())
         if (!list.contains(g))
             list << g;
-    _model->setStringList(list);
+    for (const QString &g : _serverGroups)
+        if (!list.contains(g))
+            list << g;
+    // a new model each time: the completer forgets the matches it kept for the text already typed
+    QStringListModel *old = _model;
+    _model = new QStringListModel(list, this);
+    _completer->setModel(_model);
+    old->deleteLater();
     for (QFrame *chip : _chips)
     {
         QToolButton *star = chip->findChild<QToolButton*>("groupChipStar");
@@ -391,7 +442,12 @@ void GroupsEdit::onTextEdited(const QString &text)
 {
     static const QRegularExpression separators("[,;\\s]+");
     if (!text.contains(separators))
+    {
+        if (!_replaying)
+            _scheduleSearch(text);
         return;
+    }
+    _searchTimer->stop();
     // a separator ends a group: what is typed before is added (also with a paste of a whole list)
     QStringList parts = text.split(separators);
     QString rest = parts.takeLast();
@@ -403,10 +459,82 @@ void GroupsEdit::onTextEdited(const QString &text)
         emit changed();
 }
 
+void GroupsEdit::_scheduleSearch(const QString &text)
+{
+    _searchTimer->stop();
+    _search->cancel();
+    if (!sServerProvider || GroupSearch::pattern(text).isEmpty())
+        return;
+    _searchTimer->start();
+}
+
+void GroupsEdit::_startSearch()
+{
+    NntpServerParams srv;
+    if (!sServerProvider || !sServerProvider(srv))
+        return;
+    const QString key = serverKey(srv);
+    const QString text = _input->text().trimmed().toLower();
+    if (sUnsupported.contains(key) || sFailedUntil.value(key) > QDateTime::currentMSecsSinceEpoch())
+        return;
+    if (sAnswers.contains(key + "|" + text))
+    {
+        _setServerGroups(sAnswers.value(key + "|" + text));
+        return;
+    }
+    _search->search(srv, text);
+}
+
+void GroupsEdit::_setServerGroups(const QStringList &names)
+{
+    if (names == _serverGroups)
+        return; // nothing new: the popup is left as it is
+    _completer->popup()->hide(); // the list is not changed under an open popup
+    _serverGroups = names;
+    _refreshFavorites();
+    if (!names.isEmpty() && _input->hasFocus())
+        _showSuggestions();
+}
+
+void GroupsEdit::_showSuggestions()
+{
+    // The popup of the completer works well only when it is opened by the typing itself: the last letter is typed again
+    // (without a new search) so that the new list is used.
+    const QString text = _input->text();
+    if (text.isEmpty())
+        return;
+    _replaying = true;
+    _input->setText(text.left(text.size() - 1));
+    _input->setCursorPosition(_input->text().size());
+    QKeyEvent key(QEvent::KeyPress, 0, Qt::NoModifier, text.right(1));
+    QCoreApplication::sendEvent(_input, &key);
+    _replaying = false;
+}
+
+void GroupsEdit::_onSearchFinished(const QString &, int status, const QString &message)
+{
+    NntpServerParams srv;
+    if (!sServerProvider || !sServerProvider(srv))
+        return;
+    if (status == GroupSearch::NotSupported)
+        sUnsupported.insert(serverKey(srv));
+    else
+        sFailedUntil.insert(serverKey(srv), QDateTime::currentMSecsSinceEpoch() + 60000); // not again for a minute
+    if (_input->hasFocus())
+        QToolTip::showText(_input->mapToGlobal(QPoint(0, _input->height())), message, _input, QRect(), 6000);
+}
+
 void GroupsEdit::commitText()
 {
     QString text = _input->text();
     _input->clear();
+    _searchTimer->stop();
+    _search->cancel();
+    if (!_serverGroups.isEmpty())
+    {
+        _serverGroups.clear();
+        _refreshFavorites();
+    }
     if (_addGroup(text))
         emit changed();
 }

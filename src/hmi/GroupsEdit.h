@@ -1,6 +1,7 @@
 #ifndef GROUPSEDIT_H
 #define GROUPSEDIT_H
 
+#include <functional>
 #include <QFrame>
 #include <QStringList>
 
@@ -9,6 +10,8 @@ class QCompleter;
 class QToolButton;
 class QStringListModel;
 class FlowLayout;
+class GroupSearch;
+struct NntpServerParams;
 
 //! the newsgroups marked with a star: shared by all the newsgroups boxes (and saved by the main window)
 class FavoriteGroups : public QObject
@@ -43,6 +46,8 @@ public:
 
     static bool isValidGroup(const QString &group);
     static QStringList suggestions(); //!< the most used groups
+    //! gives the server asked to look for newsgroups while typing (false: none, no search)
+    static void setServerProvider(std::function<bool(NntpServerParams &)> provider);
 
 signals:
     void changed();
@@ -57,6 +62,11 @@ private slots:
     void commitText();
 
 private:
+    void _scheduleSearch(const QString &text);
+    void _startSearch();
+    void _showSuggestions();
+    void _setServerGroups(const QStringList &names);
+    void _onSearchFinished(const QString &text, int status, const QString &message);
     bool _addGroup(const QString &group);
     void _removeChip(QFrame *chip);
     void _updatePlaceholder();
@@ -69,6 +79,10 @@ private:
     QLineEdit  *_input;
     QCompleter *_completer;
     QStringListModel *_model;
+    GroupSearch *_search = nullptr;
+    QTimer      *_searchTimer = nullptr;
+    bool         _replaying = false; //!< the last letter is typed again to open the suggestions
+    QStringList  _serverGroups; //!< what the server answered for the text typed
     QToolButton *_favButton;
     QString     _emptyHint;
     QList<QFrame *> _chips;
