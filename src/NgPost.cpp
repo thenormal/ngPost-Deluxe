@@ -440,6 +440,13 @@ NgPost::NgPost(int &argc, char *argv[]):
     connect(_afterPost, &AfterPost::delivered, this, [this](int postId, const QString &nzbPath, const QString &dest) {
         const QString msg = tr("NZB %1 sent to %2").arg(QFileInfo(nzbPath).fileName(), dest);
         _log(msg);
+        auto st = _sendStates.find(nzbPath);
+        if (st != _sendStates.end() && --st->pending <= 0)
+        {
+            const QString date = st->date, state = st->failed ? "FAILED" : "OK";
+            _sendStates.erase(st);
+            _setNzbSent(nzbPath, date, state);
+        }
         if (postId >= 0)
             _postList->appendLog(postId, msg, PostEntry::LOG_OK);
     });
@@ -453,6 +460,17 @@ NgPost::NgPost(int &argc, char *argv[]):
         {
             _error(msg);
             _notifier.sendAlert(tr("The NZB was not sent"), msg);
+            auto st = _sendStates.find(nzbPath);
+            if (st != _sendStates.end())
+            {
+                st->failed = true;
+                if (--st->pending <= 0)
+                {
+                    const QString date = st->date;
+                    _sendStates.erase(st);
+                    _setNzbSent(nzbPath, date, "FAILED");
+                }
+            }
         }
         else
             _log(msg);
@@ -1044,12 +1062,42 @@ void NgPost::_afterPostDone(PostingJob *job, bool complete)
             _log(msg);
             if (job->postId() >= 0)
                 _postList->appendLog(job->postId(), msg, PostEntry::LOG_WARN);
+            if (settings.hasDestination() && !job->isRepost())
+                _setNzbSent(info.nzbPath, job->_historyDate, "NOT SENT");
         }
         return;
     }
-    _afterPost->deliver(info.nzbPath, job->postId(), settings);
+    const QString date = job->isRepost() ? QString() : job->_historyDate; // a repost: the last line of this NZB
+    SendState st;
+    st.date = date;
+    st.pending = _afterPost->deliver(info.nzbPath, job->postId(), settings);
+    if (st.pending > 0)
+        _sendStates.insert(info.nzbPath, st);
     if (hasCmd)
         doNzbPostCMD(info);
+}
+
+int NgPost::resendNzb(const QString &nzbPath, const QString &historyDate)
+{
+    if (!QFileInfo(nzbPath).isFile())
+        return 0;
+    SendState st;
+    st.date = historyDate;
+    st.pending = _afterPost->deliver(nzbPath, -1, afterPostSettings());
+    if (st.pending > 0)
+        _sendStates.insert(nzbPath, st);
+    return st.pending;
+}
+
+void NgPost::_setNzbSent(const QString &nzbPath, const QString &date, const QString &state)
+{
+    if (historyFile().isEmpty())
+        return;
+    updateHistoryLine(nzbPath, date, [&state](QStringList &f) { f[HISTORY_COL_NZB_SENT] = state; });
+#ifdef __USE_HMI__
+    if (_hmi)
+        _hmi->onHistoryUpdated();
+#endif
 }
 
 void NgPost::doNzbPostCMD(const PostCmdInfo &info)
@@ -1486,6 +1534,7 @@ void NgPost::writeHistoryLine(PostingJob *job, const QString &verified)
                // column added in 1.6: result of the verification (empty: not verified)
                << _historyFieldSeparator << verified
                << _historyFieldSeparator // column added in 1.6: date of the last check of the availability (empty: never)
+               << _historyFieldSeparator // column added in 1.7: the NZB sent after the post (OK, FAILED, NOT SENT, empty: nothing to send)
                << "\n" << MB_FLUSH;
         hist.close();
     }

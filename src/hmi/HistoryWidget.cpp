@@ -239,7 +239,7 @@ void HistoryWidget::retranslate()
     _checkNzbButton->setText(tr("Check an NZB..."));
     _checkNzbButton->setToolTip(tr("See how much of any NZB is still on the servers (you can also drop an NZB file on this page)"));
     _table->setHorizontalHeaderLabels({tr("Date"), tr("Name"), tr("Size"), tr("Speed"), tr("Status"), tr("Verified"), tr("Last check"), tr("Files"),
-                                       tr("Duration"), tr("Archive"), tr("Password"), tr("Groups"), tr("Poster")});
+                                       tr("Duration"), tr("Archive"), tr("Password"), tr("Groups"), tr("Poster"), tr("NZB sent")});
     _table->setToolTip(tr("Right click for more actions, double click on a password to copy it"));
     reload();
 }
@@ -334,6 +334,7 @@ QList<HistoryWidget::Entry> HistoryWidget::readEntries(NgPost *ngPost)
             e.source     = NgPost::decodeHistoryPaths(f.value(17));
             e.verified   = f.value(18).trimmed();
             e.lastCheck  = QDateTime::fromString(f.value(19).trimmed(), "yyyy/MM/dd hh:mm:ss");
+            e.nzbSent    = f.value(NgPost::HISTORY_COL_NZB_SENT).trimmed();
             bool exactOk = false;
             const double exact = e.exactBytes.toDouble(&exactOk);
             if (exactOk && exact > 0)
@@ -451,6 +452,18 @@ void HistoryWidget::_fillTable()
         _table->setItem(row, COL_PASS,   new SortItem(pass, e.pass));
         _table->setItem(row, COL_GROUPS, new SortItem(e.groups, e.groups));
         _table->setItem(row, COL_FROM,   new SortItem(e.from, e.from));
+        {
+            const bool dk = _ngPost->isDarkTheme();
+            SortItem *sentItem = new SortItem(e.nzbSent.isEmpty() ? QString("-") : e.nzbSent == "OK" ? tr("OK")
+                                              : e.nzbSent == "FAILED" ? tr("failed") : tr("not sent"), e.nzbSent);
+            if (e.nzbSent == "OK")
+                sentItem->setForeground(dk ? QColor("#6ccb5f") : QColor("#107c10"));
+            else if (e.nzbSent == "FAILED")
+                sentItem->setForeground(dk ? QColor("#ff99a4") : QColor("#c42b1c"));
+            else if (e.nzbSent == "NOT SENT")
+                sentItem->setForeground(dk ? QColor("#fce100") : QColor("#9d5d00"));
+            _table->setItem(row, COL_NZB_SENT, sentItem);
+        }
         for (int col = 0; col < NB_COLUMNS; ++col)
             if (QTableWidgetItem *item = _table->item(row, col))
                 item->setToolTip(col == COL_PASS && !_showPasswords ? QString() : item->text());
@@ -559,6 +572,9 @@ void HistoryWidget::onContextMenu(const QPoint &pos)
     QAction *actPostAgain = menu.addAction(tr("Post again"));
     actPostAgain->setEnabled(!entry.source.isEmpty());
     QAction *nfoAgain = menu.addAction(tr("Write the NFO file again"));
+    QAction *sendAgain = menu.addAction(tr("Send the NZB again"));
+    sendAgain->setToolTip(tr("Send the NZB file to the places chosen in Settings > NZB files > After the post"));
+    sendAgain->setEnabled(QFileInfo(QDir::fromNativeSeparators(entry.nzbPath)).isFile() && _ngPost->afterPostSettings().hasDestination());
     QAction *checkAgain = menu.addAction(tr("Check again"));
     checkAgain->setToolTip(tr("Ask the server whether all the Articles of the NZB are still there"));
     checkAgain->setEnabled(QFileInfo(QDir::fromNativeSeparators(entry.nzbPath)).isFile());
@@ -595,6 +611,12 @@ void HistoryWidget::onContextMenu(const QPoint &pos)
         _writeNfoAgain(entry);
     else if (res == checkAgain)
         _checkAgain(entry);
+    else if (res == sendAgain)
+    {
+        const int nb = _ngPost->resendNzb(QDir::fromNativeSeparators(entry.nzbPath), entry.date.toString("yyyy/MM/dd hh:mm:ss"));
+        if (nb <= 0)
+            QMessageBox::warning(this, tr("Send the NZB again"), tr("Nothing to send: choose where the NZB goes in Settings > NZB files > After the post."));
+    }
     else if (res == openFolder)
     {
         QString folder;
@@ -815,7 +837,8 @@ void HistoryWidget::onExport()
                << sep << e->nzbPath << sep << e->inputSize
                << sep << e->servers << sep << e->options << sep << e->kind << sep << e->exactBytes
                << sep << NgPost::encodeHistoryPaths(e->source, sep) << sep << e->verified
-               << sep << (e->lastCheck.isValid() ? e->lastCheck.toString("yyyy/MM/dd hh:mm:ss") : QString()) << "\n";
+               << sep << (e->lastCheck.isValid() ? e->lastCheck.toString("yyyy/MM/dd hh:mm:ss") : QString())
+               << sep << e->nzbSent << "\n";
     }
     stream.flush();
     if (!file.commit())

@@ -1080,7 +1080,8 @@ def test_history_columns(work):
         check(lines[0] + "\n" == old, "the old line was changed: %s" % lines[0])
         check(len(lines) == 2, "expected the old line and one more, got %d" % len(lines))
         f = lines[1].split(";")
-        check(len(f) == 20, "expected 20 columns, got %d: %s" % (len(f), lines[1]))
+        check(len(f) == 21, "expected 21 columns, got %d: %s" % (len(f), lines[1]))
+        check(f[20] == "", "NZB sent column of a post with no destination: %r" % f[20])
         check(f[19] == "", "last check column of a new post: %r" % f[19])
         check(f[18] == "", "verified column of a post not verified: %r" % f[18])
         # column added in 1.6: the original files (to post again), '|' between the paths
@@ -1096,7 +1097,7 @@ def test_history_columns(work):
         r = run_ngpost(stub, work, [odd], os.path.join(work, "odd.nzb"), extra=["--conf", conf])
         check(r.returncode == 0, "post with a strange name failed\n" + LAST_OUTPUT)
         f = open(hist, encoding="utf-8").read().splitlines()[-1].split(";")
-        check(len(f) == 20 and "|" not in f[17] and f[17].count("%") == 3, "escaped source: %r" % f)
+        check(len(f) == 21 and "|" not in f[17] and f[17].count("%") == 3, "escaped source: %r" % f)
         check(urllib.parse.unquote(f[17]) == os.path.abspath(odd), "decoded source: %r" % f[17])
 
         seven = shutil.which("7z")
@@ -1110,7 +1111,7 @@ def test_history_columns(work):
                                 extra=["--compress", "--rar_name", "colsarch", "--rar_pass", "secret"])
             check(r.returncode == 0, "compressed post failed\n" + LAST_OUTPUT)
             f = open(hist, encoding="utf-8").read().splitlines()[-1].split(";")
-            check(len(f) == 20 and f[14] == "compress+password", "options of a compressed post: %r" % f)
+            check(len(f) == 21 and f[14] == "compress+password", "options of a compressed post: %r" % f)
     finally:
         stub.stop()
 
@@ -1138,7 +1139,7 @@ def test_verify_ok(work):
         check(all(stub.stats.get(i) == 1 for i in ids), "not every Article was checked once: %r" % stub.stats)
         check("Verification done" in out, "no verification message\n" + out[-1500:])
         f = last_history(hist)
-        check(len(f) == 20 and f[18] == "OK", "verified column: %r" % f)
+        check(len(f) == 21 and f[18] == "OK", "verified column: %r" % f)
     finally:
         stub.stop()
 
@@ -2457,6 +2458,7 @@ def test_after_post_destinations(work):
         print("SKIP  (uses touch)")
         return
     recv = FakeReceiver(fail=1)
+    hist = os.path.join(work, "history.csv")
     watch = os.path.join(work, "watch", "sub")   # created by ngPost
     stub = NntpStub().start()
     try:
@@ -2467,7 +2469,7 @@ def test_after_post_destinations(work):
         with open(os.path.join(watch, "after.nzb"), "w") as f:
             f.write("an older file")
         r = run_ngpost_conf([stub], work, [src], nzb, conns=1, threads=1,
-                            env_extra={"NGPOST_AFTER_RETRY_MS": "300"}, conf_extra=after_post_conf(work, recv, watch))
+                            env_extra={"NGPOST_AFTER_RETRY_MS": "300"}, conf_extra=after_post_conf(work, recv, watch, "POST_HISTORY = %s\n" % hist))
         out = r.stdout + r.stderr
         check(r.returncode == 0 and os.path.isfile(nzb), "the post failed:\n" + out[-2000:])
         data = open(nzb, "rb").read()
@@ -2481,6 +2483,7 @@ def test_after_post_destinations(work):
         check(len(recv.sab) == 1 and recv.sab[0][0].get("mode") == "addfile" and recv.sab[0][0].get("cat") == "tv"
               and recv.sab[0][0].get("apikey") == "sabkey", "SABnzbd: %s" % [q for q, _ in recv.sab])
         check("Next try in" in out and "sent to" in out, "the tries are not in the log:\n" + out[-2000:])
+        check(last_history(hist)[20] == "OK", "NZB sent column: %r" % last_history(hist))
         for _ in range(30):
             if os.path.isfile(os.path.join(work, "cmd_after")):
                 break
@@ -2498,6 +2501,7 @@ def test_after_post_not_complete(work):
         print("SKIP  (uses touch)")
         return
     recv = FakeReceiver()
+    hist = os.path.join(work, "history.csv")
     watch = os.path.join(work, "watch")
     stub = NntpStub(policy=lambda article, attempt: b"441 posting failed" if article.part == 2 else None).start()
     try:
@@ -2505,9 +2509,10 @@ def test_after_post_not_complete(work):
         make_file(src, 100_000, 82)
         nzb = os.path.join(work, "miss.nzb")
         r = run_ngpost_conf([stub], work, [src], nzb, conns=1, threads=1,
-                            env_extra={"NGPOST_AFTER_RETRY_MS": "200"}, conf_extra=after_post_conf(work, recv, watch))
+                            env_extra={"NGPOST_AFTER_RETRY_MS": "200"}, conf_extra=after_post_conf(work, recv, watch, "POST_HISTORY = %s\n" % hist))
         out = r.stdout + r.stderr
         check(os.path.isfile(nzb), "no nzb:\n" + out[-2000:])
+        check(last_history(hist)[20] == "NOT SENT", "NZB sent column of an incomplete post: %r" % last_history(hist))
         check("The NZB is not sent" in out, "nothing said:\n" + out[-2000:])
         check(not os.path.isdir(watch) and not recv.uploads and not recv.sab, "the NZB of an incomplete post was sent")
         time.sleep(0.5)
@@ -2517,14 +2522,16 @@ def test_after_post_not_complete(work):
         recv.stop()
 
     recv = FakeReceiver(fail=-1)
+    hist2 = os.path.join(work, "history2.csv")
     stub = NntpStub().start()
     try:
         src = os.path.join(work, "fail.bin")
         make_file(src, 50_000, 83)
         nzb = os.path.join(work, "fail.nzb")
         r = run_ngpost_conf([stub], work, [src], nzb, conns=1, threads=1, env_extra={"NGPOST_AFTER_RETRY_MS": "200"},
-                            conf_extra="NZB_UPLOAD_URL = http://user:topsecretpw@127.0.0.1:%d/upload\n" % recv.port)
+                            conf_extra="NZB_UPLOAD_URL = http://user:topsecretpw@127.0.0.1:%d/upload\nPOST_HISTORY = %s\n" % (recv.port, hist2))
         out = r.stdout + r.stderr
+        check(last_history(hist2)[20] == "FAILED", "NZB sent column after the last try: %r" % last_history(hist2))
         check(len(recv.uploads) == 4, "%d tries instead of 4:\n%s" % (len(recv.uploads), out[-2000:]))
         check("could not be sent" in out and "It is still in" in out, "no final error:\n" + out[-2000:])
         check("topsecretpw" not in out, "the password of the address is in the log")

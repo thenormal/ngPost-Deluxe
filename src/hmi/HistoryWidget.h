@@ -65,6 +65,7 @@ public:
         QStringList source;  //!< the original files (empty for the lines written before 1.6)
         QString   verified;  //!< OK, OK (n posted again), MISSING (n/N), NOT CHECKED (n/N), empty: not verified
         QDateTime lastCheck; //!< last check of the availability (invalid: never)
+        QString   nzbSent;   //!< OK, FAILED, NOT SENT (post not complete), empty: nothing to send (lines before 1.7)
     };
 
     HistoryWidget(NgPost *ngPost, QWidget *parent = nullptr);
@@ -124,7 +125,7 @@ private:
     StatsWidget   *_stats;
 
     enum Column {COL_DATE = 0, COL_NAME, COL_SIZE, COL_SPEED, COL_STATUS, COL_VERIFIED, COL_LAST_CHECK, COL_FILES, COL_DURATION,
-                 COL_ARCHIVE, COL_PASS, COL_GROUPS, COL_FROM, NB_COLUMNS};
+                 COL_ARCHIVE, COL_PASS, COL_GROUPS, COL_FROM, COL_NZB_SENT, NB_COLUMNS};
 };
 
 #endif // HISTORYWIDGET_H
