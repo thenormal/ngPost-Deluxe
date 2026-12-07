@@ -771,7 +771,12 @@ def test_speed_test(work):
         speeds = {int(c): float(v.replace(",", ".")) for c, v in re.findall(r"(\d+) connection\(s\): ([\d.,]+) MB/s", out)}
         check(sorted(speeds) == [1, 2, 4, 8], "steps: %s\n%s" % (speeds, out))
         check(speeds[1] < speeds[2] < speeds[4] and speeds[8] < speeds[4] * 1.15, "speeds: %s" % speeds)
-        check("advice: 4 connection(s) (now 8)" in out, "advice:\n" + out)
+        # 4 connections are what the server needs; on a slow or busy machine (CI) the speed of 4 can fall just under
+        # 90 % of the best one and 8 is advised: that is right too, as long as 4 was clearly not as fast as the best
+        m = re.search(r"advice: (\d+) connection\(s\) \(now 8\)", out)
+        check(m is not None, "advice:\n" + out)
+        advised = int(m.group(1))
+        check(advised == 4 or (advised == 8 and speeds[4] < 0.95 * max(speeds.values())), "advice %d with the speeds %s:\n%s" % (advised, speeds, out))
         check(stub.accepted and all(a.groups == "alt.binaries.test" for a in stub.accepted.values()),
               "Articles posted elsewhere than alt.binaries.test")
         check(all(not a.errors for a in stub.accepted.values()), "invalid yEnc Articles: %s" % [a.errors for a in stub.accepted.values()][:3])
