@@ -23,3 +23,9 @@
 **Wachtrij**: de lijst met posts die op upload wachten.
 
 **Provider**: het bedrijf dat u toegang geeft tot een Usenet-server.
+
+**Indexer**: een site die de posts van Usenet opsomt en hun NZB-bestand geeft. ngPost bevraagt hem met de Newznab-API; u hebt een eigen account en uw API-sleutel nodig.
+
+**API-sleutel**: een geheime code die een indexer of een downloadprogramma vertelt wie u bent.
+
+**SABnzbd, NZBGet**: downloadprogramma's (newsreaders): ze nemen een NZB-bestand en downloaden de post.

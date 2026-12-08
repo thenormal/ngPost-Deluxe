@@ -13,6 +13,12 @@ Elke nieuwsgroep is een klein "chipje":
 
 Een geldige naam bestaat uit kleine letters, cijfers, `+`, `_` of `-`, gescheiden door punten, bijvoorbeeld `alt.binaries.test`.
 
+## Zoeken op de server
+
+Terwijl u in een groepenvak typt, vraagt ngPost na minstens 3 letters en een korte pauze uw **eerste actieve server** (geen reserveserver) alleen om de groepen die uw tekst bevatten (`LIST ACTIVE *tekst*`). De hele lijst van de server wordt nooit gedownload. De gevonden groepen (maximaal 50) worden aan de suggesties toegevoegd, naast de favorieten en de gebruikelijke groepen. Alleen de letters en tekens van een groepsnaam gaan naar de server.
+
+Staat de server het commando niet toe, dan zegt een melding dat één keer en wordt die server niet meer gevraagd tot het programma opnieuw start. Na een verbindings- of aanmeldfout wordt hij een minuut lang niet meer gevraagd. De andere suggesties blijven werken.
+
 ## Favorieten
 
 Klik op de ster van een groep om er een favoriet van te maken (nog een klik haalt hem weg). De favorieten staan in elk groepenvak als eerste in de suggesties. De sterknop rechts in het vak toont ze: klik op een groep om hem aan het vak toe te voegen of eruit te halen. Ze worden opgeslagen in het configuratiebestand (sleutel `favorite_groups`).

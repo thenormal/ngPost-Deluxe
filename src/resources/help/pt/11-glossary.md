@@ -23,3 +23,9 @@
 **Fila**: a lista de publicações à espera de serem enviadas.
 
 **Fornecedor**: a empresa que lhe dá acesso a um servidor Usenet.
+
+**Indexador**: um site que lista as publicações da Usenet e dá o respetivo ficheiro NZB. O ngPost consulta-o com a API Newznab; precisa de uma conta sua e da sua chave API.
+
+**Chave API**: um código secreto que diz a um indexador ou a um programa de transferência quem é você.
+
+**SABnzbd, NZBGet**: programas de transferência (newsreaders): pegam num ficheiro NZB e descarregam a publicação.

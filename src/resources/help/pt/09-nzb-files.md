@@ -12,6 +12,16 @@ A pasta define-se em **Definições**, categoria **Ficheiros NZB**. O ficheiro t
 - Um programa de descarga (um leitor de notícias) abre-o e descarrega os ficheiros.
 - Com a ofuscação, o NZB é a **única** forma de encontrar a sua publicação: guarde uma cópia.
 
+## Depois da publicação
+
+Nas **Definições**, categoria **Ficheiros NZB**, cartão **Depois da publicação**, o NZB pode ir também para outros destinos, assim que a publicação está **completa** (depois da sua verificação, se estiver ativa). O ficheiro NZB fica sempre na pasta dos ficheiros NZB.
+
+- **Copiá-lo para a pasta**: por exemplo a pasta vigiada do SABnzbd ou do NZBGet.
+- **Enviá-lo para o endereço**: HTTP ou HTTPS (o ficheiro é enviado num formulário, campo `file`) ou FTP (é posto na pasta do endereço).
+- **Enviá-lo para**: um programa de transferência da página **Servidores** (SABnzbd ou NZBGet), com a sua **Categoria** (vazia: a do programa).
+
+O NZB de uma publicação com Articles em falta **não** é enviado: é enviado quando forem publicados de novo. Um envio que falha é repetido ao fim de 30 segundos, 2 minutos e 10 minutos, e depois recebe uma notificação (*a publicação tem erros*). Na linha de comandos valem as mesmas definições e o programa espera pelos envios antes de sair (`--nzb_upload_url` e `--nzb_post_cmd` seguem a mesma regra).
+
 ## Verificar um NZB
 
 Na linha de comandos, `--check` verifica se os artigos de um NZB ainda estão disponíveis no servidor.
@@ -25,6 +35,8 @@ Na página **Histórico**, o botão **Verificar um NZB...** (ou um ficheiro NZB 
 A página **Histórico** lista os seus envios passados (data, nome, tamanho, velocidade, arquivo, palavra-passe, grupos). Pode desativar o histórico nas Definições. A palavra-passe é guardada em texto simples.
 
 A vista **Estatísticas** desta página (o seletor ao lado de **Lista**) transforma o histórico em totais e gráficos: veja [Estatísticas](09b-statistics.md).
+
+A coluna **NZB enviado** mostra o que aconteceu depois da publicação: *OK* (cada destino recebeu o NZB), *failed* (um envio falhou mesmo depois da última tentativa), *not sent* (a publicação não estava completa) ou *-* (nada para enviar, ou uma publicação mais antiga). Clique com o botão direito numa publicação e escolha **Enviar o NZB de novo** para enviar o ficheiro dessa linha para os destinos escolhidos nas Definições (não está disponível se o ficheiro já não existir ou se não houver destino escolhido).
 
 A coluna **Verificado** mostra o resultado da [verificação](07-failed-articles.md) de cada publicação: OK, o número de artigos em falta, ou não verificado (*-* para uma publicação que não foi verificada). Clique com o botão direito numa publicação para mais ações: copiar a palavra-passe, o nome ou o nome do arquivo, abrir a pasta do NZB, **Publicar de novo** (os seus ficheiros vão para o Quick Post, prontos a publicar), **Escrever o arquivo NFO novamente** (ao lado do NZB, com o estilo escolhido agora) e **Verificar de novo**. As publicações feitas antes da versão 1.6 não guardam os seus ficheiros: Publicar de novo e Escrever o arquivo NFO novamente não estão disponíveis para elas.
 

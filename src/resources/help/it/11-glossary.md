@@ -23,3 +23,9 @@
 **Coda**: l'elenco dei post in attesa di essere caricati.
 
 **Provider**: l'azienda che ti dà accesso a un server Usenet.
+
+**Indexer**: un sito che elenca i post di Usenet e dà il loro file NZB. ngPost lo interroga con la API Newznab; serve un tuo account e la tua chiave API.
+
+**Chiave API**: un codice segreto che dice a un indexer o a un programma di download chi sei.
+
+**SABnzbd, NZBGet**: programmi di download (newsreader): prendono un file NZB e scaricano il post.

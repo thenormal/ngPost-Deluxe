@@ -22,13 +22,29 @@ The NZB file is the "map" of your post: without it nobody can find the articles,
 
 ## Where things are
 
+The left bar has an icon for every page (a number shows the posts that are running, or the new posts of the saved searches):
+
+- **Home**: the page the program opens on. The numbers of the day, the graph of the total speed, the notices (for example missing Articles, with the buttons **Check again** and **Post again**), the running posts and the last posts. Until a server and a newsgroup are set, it shows three steps instead (add the server, choose a newsgroup, post) and a button to import an existing configuration. In **Settings** you can choose to open on **Posts** instead (**Always start on the Home**).
 - **Guided Post**: answer a few questions and the post is prepared for you. See [Guided Post](01b-guided-post.md).
 - **Quick Post**: post files and folders now.
 - **Auto Posting**: scan or monitor folders.
-- **Servers**: your Usenet providers.
+- **Posts**: the posts that are running, with filters by state.
+- **Search**: find posts on Usenet with your indexers. See [Search](08b-search.md).
+- **NZB tools**: see, merge, split and clean NZB files. See [NZB tools](09c-nzb-tools.md).
+- **Servers**: your Usenet providers, indexers and download programs.
 - **Settings**: default options of the program, in five categories (General, Posts, NZB files, Notifications, History and queue).
 - **History**: everything you posted, with its [statistics](09b-statistics.md).
 - **Help**: this section.
+
+You can drop files and folders on any page to post them.
+
+## Quick search
+
+**Ctrl+K** (or the button **Go to...** at the top of the left bar) opens a window to jump to a page, a post, the History or an action: write a few letters and press Enter.
+
+## Look and notification area
+
+In **Settings**, category **General**, you can choose the theme (light, dark or **Follow Windows**), **Reduce animations**, and show an icon in the **notification area** with the speed and a menu (Open, **Pause all**, Quit). With **When the window is closed, keep running in the notification area** the posts go on after you close the window. A click on the notification of a post opens it.
 
 ## New versions
 

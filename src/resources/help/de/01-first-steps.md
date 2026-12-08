@@ -20,15 +20,31 @@ Solange kein Server und keine Newsgroup eingestellt sind, zeigt Ihnen eine blaue
 
 Die NZB-Datei ist die „Karte“ Ihres Posts: Ohne sie kann niemand die Artikel finden, besonders wenn Sie Verschleierung verwenden. Bewahren Sie sie gut auf.
 
-## Wo was zu finden ist
+## Wo was ist
 
-- **Geführter Post**: Beantworten Sie ein paar Fragen und der Post wird für Sie vorbereitet. Siehe [Geführter Post](01b-guided-post.md).
+Die linke Leiste hat für jede Seite ein Symbol (eine Zahl zeigt die laufenden Posts oder die neuen Posts der gespeicherten Suchen):
+
+- **Startseite**: die Seite, mit der sich das Programm öffnet. Die Zahlen des Tages, die Grafik der Gesamtgeschwindigkeit, die Hinweise (zum Beispiel fehlende Articles, mit den Schaltflächen **Erneut prüfen** und **Erneut posten**), die laufenden Posts und die letzten Posts. Solange kein Server und keine Newsgroup eingestellt sind, zeigt sie stattdessen drei Schritte (Server hinzufügen, Newsgroup wählen, posten) und eine Schaltfläche zum Importieren einer vorhandenen Konfiguration. In den **Einstellungen** können Sie wählen, stattdessen mit **Posts** zu starten (**Immer mit der Startseite starten**).
+- **Geführter Post**: Beantworten Sie ein paar Fragen, und der Post wird für Sie vorbereitet. Siehe [Geführter Post](01b-guided-post.md).
 - **Quick Post**: Dateien und Ordner sofort posten.
 - **Auto Posting**: Ordner durchsuchen oder überwachen.
-- **Server**: Ihre Usenet-Anbieter.
+- **Posts**: die laufenden Posts, mit Filtern nach Status.
+- **Suche**: Posts im Usenet mit Ihren Indexern finden. Siehe [Suche](08b-search.md).
+- **NZB-Werkzeuge**: NZB-Dateien ansehen, zusammenführen, aufteilen und bereinigen. Siehe [NZB-Werkzeuge](09c-nzb-tools.md).
+- **Server**: Ihre Usenet-Anbieter, Indexer und Download-Programme.
 - **Einstellungen**: Standardoptionen des Programms, in fünf Kategorien (Allgemein, Posts, NZB-Dateien, Benachrichtigungen, Verlauf und Warteschlange).
-- **Verlauf**: alles, was Sie gepostet haben, mit den [Statistiken](09b-statistics.md).
+- **Verlauf**: alles, was Sie gepostet haben, mit seinen [Statistiken](09b-statistics.md).
 - **Hilfe**: dieser Bereich.
+
+Sie können Dateien und Ordner auf jede Seite ziehen, um sie zu posten.
+
+## Schnellsuche
+
+**Strg+K** (oder die Schaltfläche **Gehe zu...** oben in der linken Leiste) öffnet ein Fenster, um zu einer Seite, einem Post, dem Verlauf oder einer Aktion zu springen: Tippen Sie ein paar Buchstaben und drücken Sie die Eingabetaste.
+
+## Aussehen und Infobereich
+
+In den **Einstellungen**, Kategorie **Allgemein**, können Sie das Design wählen (hell, dunkel oder **Windows folgen**), **Animationen reduzieren** und ein Symbol im **Infobereich** mit der Geschwindigkeit und einem Menü anzeigen (Öffnen, **Alle pausieren**, Beenden). Mit **Beim Schließen des Fensters im Infobereich weiterlaufen** laufen die Posts nach dem Schließen des Fensters weiter. Ein Klick auf die Benachrichtigung eines Posts öffnet ihn.
 
 ## Neue Versionen
 

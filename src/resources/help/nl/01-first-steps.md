@@ -20,15 +20,31 @@ Zolang er geen server en geen nieuwsgroep zijn ingesteld, laat een blauwe balk b
 
 Het NZB-bestand is de "kaart" van uw post: zonder dat bestand kan niemand de artikelen vinden, vooral als u versluiering gebruikt. Bewaar het goed.
 
-## Waar vindt u wat
+## Waar staat wat
 
-- **Begeleide post**: beantwoord een paar vragen en de post wordt voor u voorbereid. Zie [Begeleide post](01b-guided-post.md).
+De linkerbalk heeft een pictogram voor elke pagina (een getal toont de lopende posts, of de nieuwe posts van de opgeslagen zoekopdrachten):
+
+- **Start**: de pagina waarmee het programma opent. De cijfers van de dag, de grafiek van de totale snelheid, de meldingen (bijvoorbeeld ontbrekende Articles, met de knoppen **Opnieuw controleren** en **Opnieuw posten**), de lopende posts en de laatste posts. Zolang er geen server en nieuwsgroep zijn ingesteld, toont ze in plaats daarvan drie stappen (de server toevoegen, een nieuwsgroep kiezen, posten) en een knop om een bestaande configuratie te importeren. In **Instellingen** kunt u kiezen om op **Posts** te openen (**Altijd starten op Start**).
+- **Begeleide post**: beantwoord een paar vragen en de post wordt voor u klaargemaakt. Zie [Begeleide post](01b-guided-post.md).
 - **Quick Post**: bestanden en mappen meteen posten.
-- **Auto Posting**: mappen scannen of bewaken.
-- **Servers**: uw Usenet-providers.
+- **Auto Posting**: mappen scannen of in de gaten houden.
+- **Posts**: de lopende posts, met filters op status.
+- **Zoeken**: vind posts op Usenet met uw indexers. Zie [Zoeken](08b-search.md).
+- **NZB-hulpmiddelen**: NZB-bestanden bekijken, samenvoegen, splitsen en opschonen. Zie [NZB-hulpmiddelen](09c-nzb-tools.md).
+- **Servers**: uw Usenet-providers, indexers en downloadprogramma's.
 - **Instellingen**: standaardopties van het programma, in vijf categorieën (Algemeen, Posts, NZB-bestanden, Meldingen, Geschiedenis en wachtrij).
 - **Geschiedenis**: alles wat u hebt gepost, met de [statistieken](09b-statistics.md).
-- **Help**: dit onderdeel.
+- **Help**: dit gedeelte.
+
+U kunt bestanden en mappen op elke pagina neerzetten om ze te posten.
+
+## Snel zoeken
+
+**Ctrl+K** (of de knop **Ga naar...** bovenaan de linkerbalk) opent een venster om naar een pagina, een post, de Geschiedenis of een actie te springen: typ een paar letters en druk op Enter.
+
+## Uiterlijk en systeemvak
+
+In **Instellingen**, categorie **Algemeen**, kunt u het thema kiezen (licht, donker of **Windows volgen**), **Animaties verminderen**, en een pictogram in het **systeemvak** tonen met de snelheid en een menu (Openen, **Alles pauzeren**, Afsluiten). Met **Bij het sluiten van het venster doorgaan in het systeemvak** gaan de posts door nadat u het venster sluit. Een klik op de melding van een post opent die.
 
 ## Nieuwe versies
 

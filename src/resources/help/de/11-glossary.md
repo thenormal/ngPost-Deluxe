@@ -23,3 +23,9 @@
 **Warteschlange**: die Liste der Posts, die auf den Upload warten.
 
 **Anbieter**: das Unternehmen, das Ihnen Zugang zu einem Usenet-Server gibt.
+
+**Indexer**: eine Seite, die die Posts des Usenets auflistet und ihre NZB-Datei liefert. ngPost fragt ihn über die Newznab-API ab; Sie brauchen ein eigenes Konto und Ihren API-Schlüssel.
+
+**API-Schlüssel**: ein geheimer Code, der einem Indexer oder einem Download-Programm sagt, wer Sie sind.
+
+**SABnzbd, NZBGet**: Download-Programme (Newsreader): Sie nehmen eine NZB-Datei und laden den Post herunter.

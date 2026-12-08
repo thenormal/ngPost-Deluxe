@@ -21,6 +21,10 @@ Premi **Prova connessione** prima di postare. Il test si collega, fa il login e 
 
 Il consiglio: il **numero di connessioni** è il più piccolo che raggiunge il 90 % della velocità migliore (più connessioni non vanno più veloci e caricano il server), la **dimensione degli articoli** sale oltre 700 KiB solo quando l'andata e ritorno è lunga (al massimo 900 KiB, sotto il limite di 1 MB di alcuni provider). **Applica il consiglio** cambia il server e la dimensione degli articoli nelle impostazioni. Se il server rifiuta connessioni, il test si ferma lì: è il limite del tuo provider.
 
+## Indexer e programmi di download
+
+La pagina Server ha altre due schede per la pagina [Cerca](08b-search.md): **Indexer (pagina Cerca)**, con l'indirizzo e la chiave API dei tuoi indexer Newznab, e **Programmi di download (pagina Cerca)**, con SABnzbd o NZBGet (indirizzo e chiave API, oppure nome utente e password). **Prova connessione** li controlla. Gli stessi programmi di download possono ricevere l'NZB di ogni post, vedi **Dopo il post** in [File NZB](09-nzb-files.md).
+
 ## Errori comuni
 
 - *Impossibile connettersi*: host o porta sbagliati, internet assente, oppure un firewall o una VPN blocca la connessione.

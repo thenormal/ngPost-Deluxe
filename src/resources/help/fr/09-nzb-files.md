@@ -12,6 +12,16 @@ Le dossier se définit dans **Paramètres**, catégorie **Fichiers NZB**. Le fic
 - Un programme de téléchargement (un lecteur de news) l'ouvre et télécharge les fichiers.
 - Avec l'obfuscation, le NZB est le **seul** moyen de retrouver votre envoi : gardez-en une copie.
 
+## Après l'envoi
+
+Dans **Paramètres**, catégorie **Fichiers NZB**, carte **Après l'envoi**, le NZB peut aussi aller à d'autres destinations, une fois le post **complet** (après sa vérification, si elle est activée). Le fichier NZB reste toujours dans le dossier des fichiers NZB.
+
+- **Le copier dans le dossier** : par exemple le dossier surveillé de SABnzbd ou NZBGet.
+- **L'envoyer à l'adresse** : HTTP ou HTTPS (le fichier est envoyé dans un formulaire, champ `file`) ou FTP (il est mis dans le dossier de l'adresse).
+- **L'envoyer à** : un programme de téléchargement de la page **Serveurs** (SABnzbd ou NZBGet), avec sa **Catégorie** (vide : celle du programme).
+
+Le NZB d'un post avec des Articles manquants n'est **pas** envoyé : il l'est une fois qu'ils sont repostés. Un envoi qui échoue est retenté après 30 secondes, 2 minutes et 10 minutes, puis vous recevez une notification (*le post a des erreurs*). En ligne de commande, les mêmes réglages s'appliquent et le programme attend les envois avant de quitter (`--nzb_upload_url` et `--nzb_post_cmd` suivent la même règle).
+
 ## Vérifier un NZB
 
 En ligne de commande, `--check` vérifie que les articles d'un NZB sont toujours disponibles sur le serveur.
@@ -25,6 +35,8 @@ Dans la page **Historique**, le bouton **Vérifier un NZB...** (ou un fichier NZ
 La page **Historique** liste vos téléversements passés (date, nom, taille, vitesse, archive, mot de passe, groupes). Vous pouvez désactiver l'historique dans les Paramètres. Le mot de passe est enregistré en clair.
 
 La vue **Statistiques** de cette page (la bascule à côté de **Liste**) transforme l'historique en totaux et graphiques : voir [Statistiques](09b-statistics.md).
+
+La colonne **NZB envoyé** montre ce qui s'est passé après l'envoi : *OK* (chaque destination a reçu le NZB), *failed* (un envoi a échoué même après le dernier essai), *not sent* (le post n'était pas complet) ou *-* (rien à envoyer, ou un post plus ancien). Clic droit sur un post et choisissez **Renvoyer le NZB** pour envoyer le fichier de cette ligne aux destinations choisies dans les Paramètres (non disponible si le fichier n'existe plus ou si aucune destination n'est choisie).
 
 La colonne **Vérifié** montre le résultat de la [vérification](07-failed-articles.md) de chaque post : OK, le nombre d'articles manquants, ou non vérifié (*-* pour un post qui n'a pas été vérifié). Clic droit sur un post pour d'autres actions : copier le mot de passe, le nom ou le nom de l'archive, ouvrir le dossier du NZB, **Reposter** (ses fichiers vont dans Quick Post, prêts à être postés), **Réécrire le fichier NFO** (à côté du NZB, avec le style choisi maintenant) et **Vérifier à nouveau**. Les posts faits avant la version 1.6 ne gardent pas leurs fichiers : Reposter et Réécrire le fichier NFO ne sont pas disponibles pour eux.
 

@@ -13,6 +13,12 @@ Ogni newsgroup è una piccola "etichetta":
 
 Un nome valido ha lettere minuscole, cifre, `+`, `_` o `-`, separate da punti, per esempio `alt.binaries.test`.
 
+## Ricerca sul server
+
+Mentre scrivi in una casella dei gruppi, dopo almeno 3 lettere e una breve pausa, ngPost chiede al tuo **primo server attivo** (non uno di riserva) solo i gruppi che contengono quello che hai scritto (`LIST ACTIVE *testo*`). L'elenco intero del server non viene mai scaricato. I gruppi trovati (50 al massimo) si aggiungono ai suggerimenti, accanto ai preferiti e ai gruppi più usati. Al server vanno solo le lettere e i segni di un nome di gruppo.
+
+Se il server non permette il comando, un messaggio lo dice una volta e quel server non viene più interrogato fino al riavvio del programma. Dopo un errore di connessione o di login non viene più interrogato per un minuto. Gli altri suggerimenti continuano a funzionare.
+
 ## Preferiti
 
 Clicca la stella di un gruppo per renderlo preferito (clicca di nuovo per toglierlo). I preferiti compaiono per primi nei suggerimenti, in ogni riquadro dei gruppi. Il pulsante con la stella a destra del riquadro li elenca: cliccane uno per aggiungerlo al riquadro o per toglierlo. Sono salvati nel file di configurazione (chiave `favorite_groups`).

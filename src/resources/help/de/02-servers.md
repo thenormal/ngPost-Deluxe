@@ -21,6 +21,10 @@ Klicken Sie vor dem Posten auf **Verbindung testen**. Der Test verbindet sich un
 
 Die Empfehlung: die **Zahl der Verbindungen** ist die kleinste, die 90 % der besten Geschwindigkeit erreicht (mehr Verbindungen sind nicht schneller und belasten den Server), die **Artikelgröße** steigt nur bei langer Umlaufzeit über 700 KiB (höchstens 900 KiB, unter der 1-MB-Grenze mancher Anbieter). **Empfehlung übernehmen** ändert den Server und die Artikelgröße der Einstellungen. Lehnt der Server Verbindungen ab, stoppt der Test dort: das ist die Grenze Ihres Anbieters.
 
+## Indexer und Download-Programme
+
+Die Seite Server hat zwei weitere Karten für die Seite [Suche](08b-search.md): **Indexer (Seite Suche)** mit Adresse und API-Schlüssel Ihrer Newznab-Indexer und **Download-Programme (Seite Suche)** mit SABnzbd oder NZBGet (Adresse und API-Schlüssel, oder Benutzername und Passwort). **Verbindung testen** prüft sie. Dieselben Download-Programme können die NZB jedes Posts erhalten, siehe **Nach dem Post** in [NZB-Dateien](09-nzb-files.md).
+
 ## Häufige Fehler
 
 - *Verbindung nicht möglich*: falscher Host oder Port, kein Internet, oder eine Firewall oder ein VPN blockiert die Verbindung.

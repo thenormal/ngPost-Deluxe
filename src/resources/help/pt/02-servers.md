@@ -21,6 +21,10 @@ Carregue em **Testar ligação** antes de publicar. O teste liga-se e inicia ses
 
 O conselho: o **número de ligações** é o menor que atinge 90 % da melhor velocidade (mais ligações não são mais rápidas e carregam o servidor), o **tamanho dos artigos** só passa de 700 KiB quando a ida e volta é longa (no máximo 900 KiB, abaixo do limite de 1 MB de alguns fornecedores). **Aplicar o conselho** altera o servidor e o tamanho dos artigos nas definições. Se o servidor recusar ligações, o teste para aí: é o limite do seu fornecedor.
 
+## Indexadores e programas de transferência
+
+A página Servidores tem mais dois cartões para a página [Pesquisa](08b-search.md): **Indexadores (página Pesquisa)**, com o endereço e a chave API dos seus indexadores Newznab, e **Programas de transferência (página Pesquisa)**, com SABnzbd ou NZBGet (endereço e chave API, ou nome de utilizador e palavra-passe). **Testar ligação** verifica-os. Os mesmos programas de transferência podem receber o NZB de cada publicação, veja **Depois da publicação** em [Ficheiros NZB](09-nzb-files.md).
+
 ## Erros comuns
 
 - *Não é possível ligar*: host ou porta errados, sem internet, ou uma firewall ou uma VPN bloqueia a ligação.

@@ -23,3 +23,9 @@
 **File d'attente** : la liste des envois en attente de téléversement.
 
 **Fournisseur** : l'entreprise qui vous donne accès à un serveur Usenet.
+
+**Indexeur** : un site qui liste les posts d'Usenet et donne leur fichier NZB. ngPost l'interroge avec l'API Newznab ; il vous faut votre propre compte et votre clé API.
+
+**Clé API** : un code secret qui dit à un indexeur ou à un programme de téléchargement qui vous êtes.
+
+**SABnzbd, NZBGet** : programmes de téléchargement (newsreaders) : ils prennent un fichier NZB et téléchargent le post.

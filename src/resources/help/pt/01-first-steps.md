@@ -22,13 +22,29 @@ O ficheiro NZB é o «mapa» da sua publicação: sem ele ninguém consegue enco
 
 ## Onde está cada coisa
 
-- **Postagem guiada**: responda a algumas perguntas e a postagem é preparada para você. Veja [Postagem guiada](01b-guided-post.md).
-- **Postagem Rápida**: publica já ficheiros e pastas.
-- **Postagem Automática**: analisa ou vigia pastas.
-- **Servidores**: os seus fornecedores de Usenet.
-- **Definições**: opções predefinidas do programa, em cinco categorias (Geral, Publicações, Ficheiros NZB, Notificações, Histórico e fila).
+A barra da esquerda tem um ícone para cada página (um número mostra as publicações em curso, ou as publicações novas das pesquisas guardadas):
+
+- **Início**: a página com que o programa abre. Os números do dia, o gráfico da velocidade total, os avisos (por exemplo Articles em falta, com os botões **Verificar de novo** e **Publicar de novo**), as publicações em curso e as últimas publicações. Enquanto não houver um servidor e um newsgroup configurados, mostra em vez disso três passos (adicionar o servidor, escolher um newsgroup, publicar) e um botão para importar uma configuração existente. Nas **Definições** pode escolher abrir em **Publicações** (**Abrir sempre no Início**).
+- **Postagem guiada**: responda a algumas perguntas e a publicação é preparada por si. Veja [Postagem guiada](01b-guided-post.md).
+- **Quick Post**: publique já ficheiros e pastas.
+- **Auto Posting**: analisar ou vigiar pastas.
+- **Publicações**: as publicações em curso, com filtros por estado.
+- **Pesquisa**: encontre publicações na Usenet com os seus indexadores. Veja [Pesquisa](08b-search.md).
+- **Ferramentas NZB**: ver, juntar, dividir e limpar ficheiros NZB. Veja [Ferramentas NZB](09c-nzb-tools.md).
+- **Servidores**: os seus fornecedores de Usenet, indexadores e programas de transferência.
+- **Definições**: opções por defeito do programa, em cinco categorias (Geral, Publicações, Ficheiros NZB, Notificações, Histórico e fila).
 - **Histórico**: tudo o que publicou, com as suas [estatísticas](09b-statistics.md).
 - **Ajuda**: esta secção.
+
+Pode largar ficheiros e pastas em qualquer página para os publicar.
+
+## Pesquisa rápida
+
+**Ctrl+K** (ou o botão **Ir para...** no topo da barra da esquerda) abre uma janela para saltar para uma página, uma publicação, o Histórico ou uma ação: escreva algumas letras e prima Enter.
+
+## Aspeto e área de notificação
+
+Nas **Definições**, categoria **Geral**, pode escolher o tema (claro, escuro ou **Seguir o Windows**), **Reduzir animações**, e mostrar um ícone na **área de notificação** com a velocidade e um menu (Abrir, **Pausar tudo**, Sair). Com **Ao fechar a janela, continuar na área de notificação** as publicações continuam depois de fechar a janela. Um clique na notificação de uma publicação abre-a.
 
 ## Novas versões
 

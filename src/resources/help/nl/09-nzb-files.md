@@ -12,6 +12,16 @@ De map wordt ingesteld bij **Instellingen**, categorie **NZB-bestanden**. Het be
 - Een downloadprogramma (een newsreader) opent het en downloadt de bestanden.
 - Met versluiering is de NZB de **enige** manier om uw post te vinden: bewaar een kopie.
 
+## Na de post
+
+In **Instellingen**, categorie **NZB-bestanden**, kaart **Na de post**, kan de NZB ook naar andere bestemmingen gaan, zodra de post **compleet** is (na de controle, als die aan staat). Het NZB-bestand blijft altijd in de map van de NZB-bestanden.
+
+- **Kopiëren naar de map**: bijvoorbeeld de bewaakte map van SABnzbd of NZBGet.
+- **Verzenden naar het adres**: HTTP of HTTPS (het bestand wordt in een formulier verstuurd, veld `file`) of FTP (het wordt in de map van het adres gezet).
+- **Verzenden naar**: een downloadprogramma van de pagina **Servers** (SABnzbd of NZBGet), met zijn **Categorie** (leeg: die van het programma).
+
+De NZB van een post met ontbrekende Articles wordt **niet** verzonden: hij wordt verzonden zodra ze opnieuw zijn gepost. Een mislukte verzending wordt na 30 seconden, 2 minuten en 10 minuten opnieuw geprobeerd, daarna krijgt u een melding (*post heeft fouten*). Op de opdrachtregel gelden dezelfde instellingen en wacht het programma op de verzendingen voordat het afsluit (`--nzb_upload_url` en `--nzb_post_cmd` volgen dezelfde regel).
+
 ## Een NZB controleren
 
 Op de opdrachtregel controleert `--check` of de artikelen van een NZB nog beschikbaar zijn op de server.
@@ -25,6 +35,8 @@ Op de pagina **Geschiedenis** opent de knop **Een NZB controleren...** (of een N
 De pagina **Geschiedenis** somt uw eerdere uploads op (datum, naam, grootte, snelheid, archief, wachtwoord, groepen). U kunt de geschiedenis uitzetten in de Instellingen. Het wachtwoord wordt in leesbare tekst opgeslagen.
 
 De weergave **Statistieken** van deze pagina (de schakelaar naast **Lijst**) maakt van de geschiedenis totalen en grafieken: zie [Statistieken](09b-statistics.md).
+
+De kolom **NZB verzonden** toont wat er na de post is gebeurd: *OK* (elke bestemming heeft de NZB ontvangen), *failed* (een verzending is mislukt, ook na de laatste poging), *not sent* (de post was niet compleet) of *-* (niets te verzenden, of een oudere post). Klik met de rechtermuisknop op een post en kies **NZB opnieuw verzenden** om het bestand van die regel naar de in de Instellingen gekozen bestemmingen te sturen (niet beschikbaar als het bestand niet meer bestaat of er geen bestemming is gekozen).
 
 De kolom **Gecontroleerd** toont het resultaat van de [controle](07-failed-articles.md) van elke post: OK, het aantal ontbrekende artikelen, of niet gecontroleerd (*-* voor een post die niet is gecontroleerd). Klik met de rechtermuisknop op een post voor meer acties: het wachtwoord, de naam of de archiefnaam kopiëren, de NZB-map openen, **Opnieuw posten** (de bestanden gaan naar Quick Post, klaar om te posten), **NFO-bestand opnieuw schrijven** (naast de NZB, met de nu gekozen stijl) en **Opnieuw controleren**. Posts van vóór versie 1.6 onthouden hun bestanden niet: Opnieuw posten en NFO-bestand opnieuw schrijven zijn voor hen niet beschikbaar.
 

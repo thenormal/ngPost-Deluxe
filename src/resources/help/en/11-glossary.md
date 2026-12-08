@@ -23,3 +23,9 @@
 **Queue**: the list of posts waiting to be uploaded.
 
 **Provider**: the company that gives you access to a Usenet server.
+
+**Indexer**: a site that lists the posts of Usenet and gives their NZB file. ngPost searches it with the Newznab API; you need your own account and API key.
+
+**API key**: a secret code that tells an indexer or a download program who you are.
+
+**SABnzbd, NZBGet**: download programs (newsreaders): they take an NZB file and download the post.
