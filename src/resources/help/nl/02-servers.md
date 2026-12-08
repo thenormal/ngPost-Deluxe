@@ -21,6 +21,10 @@ Klik op **Verbinding testen** voordat u post. De test maakt verbinding en logt i
 
 Het advies: het **aantal verbindingen** is het kleinste dat 90 % van de beste snelheid haalt (meer verbindingen gaan niet sneller en belasten de server), de **artikelgrootte** gaat alleen boven 700 KiB als de tijd heen en terug lang is (hooguit 900 KiB, onder de limiet van 1 MB van sommige providers). **Advies toepassen** wijzigt de server en de artikelgrootte in de instellingen. Als de server verbindingen weigert, stopt de test daar: dat is de limiet van uw provider.
 
+## Indexers en downloadprogramma's
+
+De pagina Servers heeft nog twee kaarten voor de pagina [Zoeken](08b-search.md): **Indexers (pagina Zoeken)**, met het adres en de API-sleutel van uw Newznab-indexers, en **Downloadprogramma's (pagina Zoeken)**, met SABnzbd of NZBGet (adres en API-sleutel, of gebruikersnaam en wachtwoord). **Verbinding testen** controleert ze. Dezelfde downloadprogramma's kunnen de NZB van elke post ontvangen, zie **Na de post** in [NZB-bestanden](09-nzb-files.md).
+
 ## Veelvoorkomende fouten
 
 - *Kan geen verbinding maken*: onjuiste host of poort, geen internet, of een firewall of VPN blokkeert de verbinding.

@@ -23,3 +23,9 @@
 **队列（Queue）**：等待上传的发布列表。
 
 **服务商（Provider）**：为您提供 Usenet 服务器访问权限的公司。
+
+**索引站**：列出 Usenet 帖子并提供其 NZB 文件的网站。ngPost 通过 Newznab API 查询它；您需要自己的账号和 API 密钥。
+
+**API 密钥**：一个秘密代码，用来告诉索引站或下载程序您是谁。
+
+**SABnzbd、NZBGet**：下载程序（newsreader）：它们读取 NZB 文件并下载帖子。

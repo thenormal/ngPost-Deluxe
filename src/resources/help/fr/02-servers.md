@@ -21,6 +21,10 @@ Cliquez sur **Tester la connexion** avant de poster. Le test se connecte et s'id
 
 Le conseil : le **nombre de connexions** est le plus petit qui atteint 90 % de la meilleure vitesse (plus de connexions ne vont pas plus vite et chargent le serveur), la **taille des articles** dépasse 700 Kio seulement quand l'aller-retour est long (au plus 900 Kio, sous la limite de 1 Mo de certains fournisseurs). **Appliquer le conseil** change le serveur et la taille des articles des paramètres. Si le serveur refuse des connexions, le test s'arrête là : c'est la limite de votre fournisseur.
 
+## Indexeurs et programmes de téléchargement
+
+La page Serveurs a deux cartes de plus pour la page [Recherche](08b-search.md) : **Indexeurs (page Recherche)**, avec l'adresse et la clé API de vos indexeurs Newznab, et **Programmes de téléchargement (page Recherche)**, avec SABnzbd ou NZBGet (adresse et clé API, ou nom d'utilisateur et mot de passe). **Tester la connexion** les vérifie. Les mêmes programmes de téléchargement peuvent recevoir le NZB de chaque post, voir **Après l'envoi** dans [Fichiers NZB](09-nzb-files.md).
+
 ## Erreurs courantes
 
 - *Connexion impossible* : hôte ou port incorrect, pas d'internet, ou un pare-feu ou un VPN bloque la connexion.

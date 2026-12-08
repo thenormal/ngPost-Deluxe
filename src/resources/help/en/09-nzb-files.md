@@ -12,6 +12,16 @@ The folder is set in **Settings**, category **NZB files**. The file takes the na
 - A download program (a newsreader) opens it and downloads the files.
 - With obfuscation the NZB is the **only** way to find your post: keep a copy.
 
+## After the post
+
+In **Settings**, category **NZB files**, card **After the post**, the NZB can also go to other places, once the post is **complete** (after its verification, if it is on). The NZB file always stays in the folder of the NZB files.
+
+- **Copy it in the folder**: for example the watched folder of SABnzbd or NZBGet.
+- **Send it to the address**: HTTP or HTTPS (the file is sent in a form, field `file`) or FTP (it is put in the folder of the address).
+- **Send it to**: a download program of the page **Servers** (SABnzbd or NZBGet), with its **Category** (empty: the one of the program).
+
+The NZB of a post with missing Articles is **not** sent: it is sent once they are posted again. A sending that fails is tried again after 30 seconds, 2 minutes and 10 minutes, then you get a notification (*post has errors*). On the command line the same settings apply and the program waits for the sendings before it exits (`--nzb_upload_url` and `--nzb_post_cmd` follow the same rule).
+
 ## Check an NZB
 
 On the command line, `--check` verifies that the articles of an NZB are still available on the server.
@@ -25,6 +35,8 @@ In the **History** page, the button **Check an NZB...** (or an NZB file dropped 
 The **History** page lists your past uploads (date, name, size, speed, archive, password, groups). You can turn the history off in Settings. The password is saved in clear text.
 
 The **Statistics** view of this page (the switch next to **List**) turns the history into totals and charts: see [Statistics](09b-statistics.md).
+
+The column **NZB sent** shows what happened after the post: *OK* (every place received the NZB), *failed* (a sending failed even after the last try), *not sent* (the post was not complete) or *-* (nothing to send, or an older post). Right click on a post and choose **Send the NZB again** to send the file of that line to the places chosen in Settings (it is not available if the file is gone or no place is chosen).
 
 The column **Verified** shows the result of the [verification](07-failed-articles.md) of each post: OK, the number of articles missing, or not checked (*-* for a post that was not verified). Right click on a post for more actions: copy the password, the name or the archive name, open the NZB folder, **Post again** (its files go to Quick Post, ready to be posted), **Write the NFO file again** (next to the NZB, with the style chosen now) and **Check again**. The posts made before version 1.6 don't remember their files: Post again and Write the NFO file again are not available for them.
 

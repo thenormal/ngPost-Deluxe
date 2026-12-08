@@ -21,6 +21,10 @@ Press **Test connection** before posting. The test connects and logs in, and tel
 
 The advice: the **number of connections** is the smallest one that reaches 90 % of the best speed (more connections don't make it faster and load the server), the **Article size** grows over 700 KiB only when the round trip is long (at most 900 KiB, under the limit of 1 MB of some providers). **Apply the advice** changes the server and the Article size of the settings. If the server refuses connections, the test stops there: it is the limit of your provider.
 
+## Indexers and download programs
+
+The page Servers has two more cards for the page [Search](08b-search.md): **Indexers (page Search)**, with the address and the API key of your Newznab indexers, and **Download programs (page Search)**, with SABnzbd or NZBGet (address and API key, or user name and password). **Test connection** checks them. The same download programs can receive the NZB of every post, see **After the post** in [NZB files](09-nzb-files.md).
+
 ## Common errors
 
 - *Cannot connect*: wrong host or port, no internet, or a firewall or VPN blocks the connection.

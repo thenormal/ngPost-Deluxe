@@ -12,6 +12,16 @@ La carpeta se configura en **Ajustes**, categoría **Archivos NZB**. El archivo 
 - Un programa de descarga (un lector de noticias) lo abre y descarga los archivos.
 - Con la ofuscación, el NZB es la **única** forma de encontrar tu publicación: guarda una copia.
 
+## Después de publicar
+
+En **Ajustes**, categoría **Archivos NZB**, tarjeta **Después de publicar**, el NZB puede ir también a otros destinos, una vez que la publicación está **completa** (después de su verificación, si está activada). El archivo NZB siempre se queda en la carpeta de los archivos NZB.
+
+- **Copiarlo en la carpeta**: por ejemplo la carpeta vigilada de SABnzbd o NZBGet.
+- **Enviarlo a la dirección**: HTTP o HTTPS (el archivo se envía en un formulario, campo `file`) o FTP (se pone en la carpeta de la dirección).
+- **Enviarlo a**: un programa de descarga de la página **Servidores** (SABnzbd o NZBGet), con su **Categoría** (vacía: la del programa).
+
+El NZB de una publicación con Articles que faltan **no** se envía: se envía cuando se han vuelto a publicar. Un envío que falla se reintenta a los 30 segundos, a los 2 minutos y a los 10 minutos, y después recibe una notificación (*la publicación tiene errores*). En la línea de comandos valen los mismos ajustes y el programa espera los envíos antes de salir (`--nzb_upload_url` y `--nzb_post_cmd` siguen la misma regla).
+
 ## Comprobar un NZB
 
 En la línea de comandos, `--check` verifica que los artículos de un NZB siguen disponibles en el servidor.
@@ -25,6 +35,8 @@ En la página **Historial**, el botón **Comprobar un NZB...** (o un archivo NZB
 La página **Historial** lista tus subidas pasadas (fecha, nombre, tamaño, velocidad, archivo comprimido, contraseña, grupos). Puedes desactivar el historial en Ajustes. La contraseña se guarda en texto claro.
 
 La vista **Estadísticas** de esta página (el selector junto a **Lista**) convierte el historial en totales y gráficos: consulta [Estadísticas](09b-statistics.md).
+
+La columna **NZB enviado** muestra lo que ocurrió después de publicar: *OK* (cada destino recibió el NZB), *failed* (un envío falló incluso después del último intento), *not sent* (la publicación no estaba completa) o *-* (nada que enviar, o una publicación más antigua). Clic derecho en una publicación y elija **Enviar el NZB de nuevo** para enviar el archivo de esa fila a los destinos elegidos en los Ajustes (no está disponible si el archivo ya no existe o no hay ningún destino elegido).
 
 La columna **Verificado** muestra el resultado de la [verificación](07-failed-articles.md) de cada publicación: OK, el número de artículos que faltan, o sin comprobar (*-* para una publicación que no se verificó). Clic derecho en una publicación para más acciones: copiar la contraseña, el nombre o el nombre del archivo comprimido, abrir la carpeta del NZB, **Publicar de nuevo** (sus archivos van a Quick Post, listos para publicarse), **Escribir de nuevo el archivo NFO** (junto al NZB, con el estilo elegido ahora) y **Comprobar de nuevo**. Las publicaciones hechas antes de la versión 1.6 no recuerdan sus archivos: Publicar de nuevo y Escribir de nuevo el archivo NFO no están disponibles para ellas.
 

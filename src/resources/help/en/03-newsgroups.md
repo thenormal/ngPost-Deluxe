@@ -13,6 +13,12 @@ Each newsgroup is a small "chip":
 
 A valid name has lowercase letters, digits, `+`, `_` or `-`, separated by dots, for example `alt.binaries.test`.
 
+## Search on the server
+
+While you type in a groups box, after at least 3 letters and a short pause, ngPost asks your **first active server** (not a backup one) only for the groups that contain what you typed (`LIST ACTIVE *text*`). The whole list of the server is never downloaded. The groups found (50 at most) are added to the suggestions, next to the favorites and the usual groups. Only the letters and signs of a group name are sent.
+
+If the server does not allow the command, a message says so once and that server is not asked again until the program restarts. After a connection or login error it is not asked again for a minute. The other suggestions keep working.
+
 ## Favorites
 
 Click the star of a chip to make the group a favorite (click it again to remove it). The favorites come first in the suggestions, in every groups box. The star button on the right of the box lists them: click one to add it to the box or to remove it. They are saved in the configuration file (key `favorite_groups`).

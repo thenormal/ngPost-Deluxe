@@ -23,3 +23,9 @@
 **Cola**: la lista de publicaciones que esperan para subirse.
 
 **Proveedor**: la empresa que te da acceso a un servidor de Usenet.
+
+**Indexador**: un sitio que lista las publicaciones de Usenet y da su archivo NZB. ngPost lo consulta con la API Newznab; necesita su propia cuenta y su clave API.
+
+**Clave API**: un código secreto que dice a un indexador o a un programa de descarga quién es usted.
+
+**SABnzbd, NZBGet**: programas de descarga (newsreaders): toman un archivo NZB y descargan la publicación.

@@ -13,6 +13,12 @@ Cada grupo de noticias es una pequeña «etiqueta»:
 
 Un nombre válido tiene letras minúsculas, dígitos, `+`, `_` o `-`, separados por puntos, por ejemplo `alt.binaries.test`.
 
+## Búsqueda en el servidor
+
+Mientras escribe en una casilla de grupos, después de al menos 3 letras y una breve pausa, ngPost pregunta a su **primer servidor activo** (no uno de respaldo) solo por los grupos que contienen lo escrito (`LIST ACTIVE *texto*`). La lista completa del servidor nunca se descarga. Los grupos encontrados (50 como máximo) se añaden a las sugerencias, junto a los favoritos y los grupos habituales. Al servidor solo se envían las letras y los signos de un nombre de grupo.
+
+Si el servidor no permite el comando, un mensaje lo dice una vez y ese servidor no se vuelve a consultar hasta reiniciar el programa. Tras un error de conexión o de inicio de sesión no se vuelve a consultar durante un minuto. Las demás sugerencias siguen funcionando.
+
 ## Favoritos
 
 Haz clic en la estrella de un grupo para hacerlo favorito (otro clic lo quita). Los favoritos aparecen primero en las sugerencias, en todos los cuadros de grupos. El botón de la estrella a la derecha del cuadro los muestra: haz clic en uno para añadirlo al cuadro o quitarlo. Se guardan en el archivo de configuración (clave `favorite_groups`).

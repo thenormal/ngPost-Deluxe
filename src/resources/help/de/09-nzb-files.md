@@ -12,6 +12,16 @@ Der Ordner wird unter **Einstellungen**, Kategorie **NZB-Dateien** festgelegt. D
 - Ein Download-Programm (ein Newsreader) öffnet sie und lädt die Dateien herunter.
 - Mit Verschleierung ist die NZB der **einzige** Weg, Ihren Post zu finden: Bewahren Sie eine Kopie auf.
 
+## Nach dem Post
+
+In den **Einstellungen**, Kategorie **NZB-Dateien**, Karte **Nach dem Post**, kann die NZB auch an andere Ziele gehen, sobald der Post **vollständig** ist (nach seiner Prüfung, falls aktiv). Die NZB-Datei bleibt immer im Ordner der NZB-Dateien.
+
+- **In den Ordner kopieren**: zum Beispiel der überwachte Ordner von SABnzbd oder NZBGet.
+- **An die Adresse senden**: HTTP oder HTTPS (die Datei wird in einem Formular gesendet, Feld `file`) oder FTP (sie wird in den Ordner der Adresse gelegt).
+- **Senden an**: ein Download-Programm der Seite **Server** (SABnzbd oder NZBGet), mit seiner **Kategorie** (leer: die des Programms).
+
+Die NZB eines Posts mit fehlenden Articles wird **nicht** gesendet: Sie wird gesendet, sobald diese erneut gepostet wurden. Ein fehlgeschlagenes Senden wird nach 30 Sekunden, 2 Minuten und 10 Minuten wiederholt, danach erhalten Sie eine Benachrichtigung (*Post hat Fehler*). In der Befehlszeile gelten dieselben Einstellungen, und das Programm wartet vor dem Beenden auf das Senden (`--nzb_upload_url` und `--nzb_post_cmd` folgen derselben Regel).
+
 ## Eine NZB prüfen
 
 In der Kommandozeile prüft `--check`, ob die Artikel einer NZB noch auf dem Server verfügbar sind.
@@ -25,6 +35,8 @@ Auf der Seite **Verlauf** öffnet die Schaltfläche **Eine NZB prüfen...** (ode
 Die Seite **Verlauf** listet Ihre früheren Uploads auf (Datum, Name, Größe, Geschwindigkeit, Archiv, Passwort, Gruppen). Sie können den Verlauf in den Einstellungen abschalten. Das Passwort wird im Klartext gespeichert.
 
 Die Ansicht **Statistiken** dieser Seite (der Umschalter neben **Liste**) macht aus dem Verlauf Summen und Diagramme: siehe [Statistiken](09b-statistics.md).
+
+Die Spalte **NZB gesendet** zeigt, was nach dem Post geschehen ist: *OK* (jedes Ziel hat die NZB erhalten), *failed* (ein Senden ist auch nach dem letzten Versuch fehlgeschlagen), *not sent* (der Post war nicht vollständig) oder *-* (nichts zu senden, oder ein älterer Post). Rechtsklick auf einen Post und **NZB erneut senden** wählen, um die Datei dieser Zeile an die in den Einstellungen gewählten Ziele zu senden (nicht verfügbar, wenn die Datei nicht mehr existiert oder kein Ziel gewählt ist).
 
 Die Spalte **Geprüft** zeigt das Ergebnis der [Prüfung](07-failed-articles.md) jedes Posts: OK, die Zahl der fehlenden Artikel oder nicht geprüft (*-* für einen Post, der nicht geprüft wurde). Rechtsklick auf einen Post für weitere Aktionen: Passwort, Namen oder Archivnamen kopieren, den NZB-Ordner öffnen, **Erneut posten** (seine Dateien kommen in Quick Post, bereit zum Posten), **NFO-Datei erneut schreiben** (neben der NZB, mit dem jetzt gewählten Stil) und **Erneut prüfen**. Posts von vor Version 1.6 kennen ihre Dateien nicht: Erneut posten und NFO-Datei erneut schreiben sind für sie nicht verfügbar.
 

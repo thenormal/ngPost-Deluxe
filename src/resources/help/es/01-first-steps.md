@@ -22,13 +22,29 @@ El archivo NZB es el «mapa» de tu publicación: sin él nadie puede encontrar 
 
 ## Dónde está cada cosa
 
-- **Publicación guiada**: responde unas preguntas y la publicación se prepara por ti. Consulta [Publicación guiada](01b-guided-post.md).
-- **Publicación Rápida**: publica archivos y carpetas ahora.
-- **Publicación Automática**: analiza o vigila carpetas.
-- **Servidores**: tus proveedores de Usenet.
-- **Ajustes**: opciones predeterminadas del programa, en cinco categorías (General, Publicaciones, Archivos NZB, Notificaciones, Historial y cola).
-- **Historial**: todo lo que has publicado, con sus [estadísticas](09b-statistics.md).
+La barra izquierda tiene un icono para cada página (un número muestra las publicaciones en curso, o las publicaciones nuevas de las búsquedas guardadas):
+
+- **Inicio**: la página con la que se abre el programa. Las cifras del día, el gráfico de la velocidad total, los avisos (por ejemplo Articles que faltan, con los botones **Comprobar de nuevo** y **Publicar de nuevo**), las publicaciones en curso y las últimas publicaciones. Mientras no haya un servidor y un grupo de noticias configurados, muestra en su lugar tres pasos (añadir el servidor, elegir un grupo de noticias, publicar) y un botón para importar una configuración existente. En **Ajustes** puede elegir abrir en **Publicaciones** (**Empezar siempre en Inicio**).
+- **Publicación guiada**: responda a unas preguntas y la publicación se prepara por usted. Véase [Publicación guiada](01b-guided-post.md).
+- **Quick Post**: publique archivos y carpetas ahora.
+- **Auto Posting**: analizar o vigilar carpetas.
+- **Publicaciones**: las publicaciones en curso, con filtros por estado.
+- **Buscar**: encuentre publicaciones en Usenet con sus indexadores. Véase [Buscar](08b-search.md).
+- **Herramientas NZB**: ver, unir, dividir y limpiar archivos NZB. Véase [Herramientas NZB](09c-nzb-tools.md).
+- **Servidores**: sus proveedores de Usenet, indexadores y programas de descarga.
+- **Ajustes**: opciones por defecto del programa, en cinco categorías (General, Publicaciones, Archivos NZB, Notificaciones, Historial y cola).
+- **Historial**: todo lo que ha publicado, con sus [estadísticas](09b-statistics.md).
 - **Ayuda**: esta sección.
+
+Puede arrastrar archivos y carpetas a cualquier página para publicarlos.
+
+## Búsqueda rápida
+
+**Ctrl+K** (o el botón **Ir a...** en la parte superior de la barra izquierda) abre una ventana para saltar a una página, una publicación, el Historial o una acción: escriba unas letras y pulse Intro.
+
+## Aspecto y área de notificación
+
+En **Ajustes**, categoría **General**, puede elegir el tema (claro, oscuro o **Seguir Windows**), **Reducir animaciones**, y mostrar un icono en el **área de notificación** con la velocidad y un menú (Abrir, **Pausar todo**, Salir). Con **Al cerrar la ventana, seguir en el área de notificación** las publicaciones continúan después de cerrar la ventana. Un clic en la notificación de una publicación la abre.
 
 ## Nuevas versiones
 

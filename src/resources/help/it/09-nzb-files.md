@@ -12,6 +12,16 @@ La cartella si imposta in **Impostazioni**, categoria **File NZB**. Il file pren
 - Un programma di download (un newsreader) lo apre e scarica i file.
 - Con l'offuscamento l'NZB è l'**unico** modo per trovare il tuo post: conservane una copia.
 
+## Dopo il post
+
+In **Impostazioni**, categoria **File NZB**, scheda **Dopo il post**, l'NZB può andare anche in altre destinazioni, appena il post è **completo** (dopo la sua verifica, se è attiva). Il file NZB resta sempre nella cartella dei file NZB.
+
+- **Copialo nella cartella**: per esempio la cartella controllata di SABnzbd o NZBGet.
+- **Invialo all'indirizzo**: HTTP o HTTPS (il file viene inviato in un modulo, campo `file`) oppure FTP (viene messo nella cartella dell'indirizzo).
+- **Invialo a**: un programma di download della pagina **Server** (SABnzbd o NZBGet), con la sua **Categoria** (vuota: quella del programma).
+
+L'NZB di un post con Articles mancanti **non** viene inviato: viene inviato quando sono stati postati di nuovo. Un invio che fallisce viene riprovato dopo 30 secondi, 2 minuti e 10 minuti, poi ricevi una notifica (*il post ha errori*). Da riga di comando valgono le stesse impostazioni e il programma aspetta gli invii prima di uscire (`--nzb_upload_url` e `--nzb_post_cmd` seguono la stessa regola).
+
 ## Controllare un NZB
 
 Da riga di comando, `--check` verifica che gli articoli di un NZB siano ancora disponibili sul server.
@@ -25,6 +35,8 @@ Nella pagina **Cronologia**, il pulsante **Controlla un NZB...** (o un file NZB 
 La pagina **Cronologia** elenca i tuoi upload passati (data, nome, dimensione, velocità, archivio, password, gruppi). Puoi disattivare la cronologia nelle Impostazioni. La password è salvata in chiaro.
 
 La vista **Statistiche** di questa pagina (il selettore accanto a **Elenco**) trasforma la cronologia in totali e grafici: vedi [Statistiche](09b-statistics.md).
+
+La colonna **NZB inviato** mostra cosa è successo dopo il post: *OK* (ogni destinazione ha ricevuto l'NZB), *failed* (un invio è fallito anche dopo l'ultimo tentativo), *not sent* (il post non era completo) oppure *-* (niente da inviare, o un post più vecchio). Clic destro su un post e scegli **Invia di nuovo l'NZB** per inviare il file di quella riga alle destinazioni scelte nelle Impostazioni (non è disponibile se il file non c'è più o se non è scelta nessuna destinazione).
 
 La colonna **Verificato** mostra il risultato della [verifica](07-failed-articles.md) di ogni post: OK, il numero di articoli mancanti, oppure non controllato (*-* per un post che non è stato verificato). Clic destro su un post per altre azioni: copia la password, il nome o il nome dell'archivio, apri la cartella dell'NZB, **Posta di nuovo** (i suoi file vanno in Quick Post, pronti per essere postati), **Scrivi di nuovo il file NFO** (accanto all'NZB, con lo stile scelto ora) e **Controlla di nuovo**. I post fatti prima della versione 1.6 non ricordano i loro file: Posta di nuovo e Scrivi di nuovo il file NFO non sono disponibili per loro.
 

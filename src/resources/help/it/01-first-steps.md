@@ -20,15 +20,31 @@ Finché non sono impostati un server e un newsgroup, una barra blu in alto in Qu
 
 Il file NZB è la "mappa" del tuo post: senza di esso nessuno può trovare gli articoli, soprattutto se usi l'offuscamento. Conservalo con cura.
 
-## Dove si trovano le cose
+## Dove si trova cosa
 
-- **Post guidato**: rispondi ad alcune domande e il post viene preparato per te. Vedi [Post guidato](01b-guided-post.md).
+La barra a sinistra ha un'icona per ogni pagina (un numero mostra i post in corso, o i post nuovi delle ricerche salvate):
+
+- **Home**: la pagina con cui si apre il programma. I numeri del giorno, il grafico della velocità totale, gli avvisi (per esempio Articles mancanti, con i pulsanti **Controlla di nuovo** e **Posta di nuovo**), i post in corso e gli ultimi post. Finché non sono impostati un server e un newsgroup mostra invece tre passi (aggiungi il server, scegli un newsgroup, posta) e un pulsante per importare una configurazione esistente. In **Impostazioni** puoi scegliere di aprire invece su **Post** (**Apri sempre la Home**).
+- **Post guidato**: rispondi a poche domande e il post viene preparato per te. Vedi [Post guidato](01b-guided-post.md).
 - **Quick Post**: posta subito file e cartelle.
-- **Post automatico**: analizza o monitora le cartelle.
-- **Server**: i tuoi provider Usenet.
-- **Impostazioni**: le opzioni predefinite del programma, in cinque categorie (Generale, Post, File NZB, Notifiche, Cronologia e coda).
+- **Auto Posting**: scansiona o controlla delle cartelle.
+- **Post**: i post in corso, con filtri per stato.
+- **Cerca**: trova post su Usenet con i tuoi indexer. Vedi [Cerca](08b-search.md).
+- **Strumenti NZB**: vedi, unisci, dividi e pulisci i file NZB. Vedi [Strumenti NZB](09c-nzb-tools.md).
+- **Server**: i tuoi provider Usenet, gli indexer e i programmi di download.
+- **Impostazioni**: opzioni di base del programma, in cinque categorie (Generale, Post, File NZB, Notifiche, Cronologia e coda).
 - **Cronologia**: tutto ciò che hai postato, con le sue [statistiche](09b-statistics.md).
 - **Guida**: questa sezione.
+
+Puoi trascinare file e cartelle su qualsiasi pagina per postarli.
+
+## Ricerca rapida
+
+**Ctrl+K** (o il pulsante **Vai a...** in alto nella barra a sinistra) apre una finestra per saltare a una pagina, a un post, alla Cronologia o a un'azione: scrivi qualche lettera e premi Invio.
+
+## Aspetto e area di notifica
+
+In **Impostazioni**, categoria **Generale**, puoi scegliere il tema (chiaro, scuro o **Segui Windows**), **Riduci le animazioni**, e mostrare un'icona nell'**area di notifica** con la velocità e un menu (Apri, **Metti tutto in pausa**, Esci). Con **Quando la finestra viene chiusa, continua nell'area di notifica** i post vanno avanti dopo che hai chiuso la finestra. Un clic sulla notifica di un post lo apre.
 
 ## Nuove versioni
 

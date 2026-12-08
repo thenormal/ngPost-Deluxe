@@ -13,6 +13,12 @@ Jede Newsgroup ist ein kleiner „Chip“:
 
 Ein gültiger Name besteht aus Kleinbuchstaben, Ziffern, `+`, `_` oder `-`, durch Punkte getrennt, zum Beispiel `alt.binaries.test`.
 
+## Suche auf dem Server
+
+Während Sie in ein Gruppenfeld tippen, fragt ngPost nach mindestens 3 Buchstaben und einer kurzen Pause Ihren **ersten aktiven Server** (keinen Reserveserver) nur nach den Gruppen, die Ihren Text enthalten (`LIST ACTIVE *text*`). Die ganze Liste des Servers wird nie heruntergeladen. Die gefundenen Gruppen (höchstens 50) werden den Vorschlägen hinzugefügt, neben den Favoriten und den üblichen Gruppen. Gesendet werden nur die Buchstaben und Zeichen eines Gruppennamens.
+
+Erlaubt der Server den Befehl nicht, sagt eine Meldung das einmal, und dieser Server wird bis zum Neustart des Programms nicht mehr gefragt. Nach einem Verbindungs- oder Anmeldefehler wird er eine Minute lang nicht mehr gefragt. Die anderen Vorschläge funktionieren weiter.
+
 ## Favoriten
 
 Klicken Sie auf den Stern eines Chips, um die Gruppe zum Favoriten zu machen (erneut klicken entfernt ihn). Die Favoriten stehen in jedem Gruppenfeld zuerst in den Vorschlägen. Die Stern-Schaltfläche rechts im Feld listet sie auf: Ein Klick fügt eine Gruppe hinzu oder entfernt sie. Sie werden in der Konfigurationsdatei gespeichert (Schlüssel `favorite_groups`).

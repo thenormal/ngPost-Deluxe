@@ -22,13 +22,29 @@ Le fichier NZB est la « carte » de votre envoi : sans lui, personne ne peut re
 
 ## Où se trouvent les choses
 
+La barre de gauche a une icône pour chaque page (un nombre indique les posts en cours, ou les nouveaux posts des recherches enregistrées) :
+
+- **Accueil** : la page sur laquelle le programme s'ouvre. Les chiffres du jour, le graphique de la vitesse totale, les avis (par exemple des Articles manquants, avec les boutons **Vérifier à nouveau** et **Reposter**), les posts en cours et les derniers posts. Tant qu'un serveur et un newsgroup ne sont pas réglés, elle affiche à la place trois étapes (ajouter le serveur, choisir un newsgroup, poster) et un bouton pour importer une configuration existante. Dans **Paramètres**, vous pouvez choisir d'ouvrir plutôt sur **Envois** (**Toujours démarrer sur l'accueil**).
 - **Post guidé** : répondez à quelques questions et le post est préparé pour vous. Voir [Post guidé](01b-guided-post.md).
-- **Post Rapide** : poster tout de suite des fichiers et des dossiers.
-- **Post Auto** : analyser ou surveiller des dossiers.
-- **Serveurs** : vos fournisseurs Usenet.
-- **Paramètres** : les options par défaut du programme, en cinq catégories (Général, Envois, Fichiers NZB, Notifications, Historique et file d'attente).
+- **Quick Post** : postez tout de suite des fichiers et des dossiers.
+- **Auto Posting** : analyser ou surveiller des dossiers.
+- **Envois** : les posts en cours, avec des filtres par état.
+- **Recherche** : trouvez des posts sur Usenet avec vos indexeurs. Voir [Recherche](08b-search.md).
+- **Outils NZB** : voir, fusionner, diviser et nettoyer des fichiers NZB. Voir [Outils NZB](09c-nzb-tools.md).
+- **Serveurs** : vos fournisseurs Usenet, indexeurs et programmes de téléchargement.
+- **Paramètres** : options par défaut du programme, en cinq catégories (Général, Envois, Fichiers NZB, Notifications, Historique et file d'attente).
 - **Historique** : tout ce que vous avez posté, avec ses [statistiques](09b-statistics.md).
 - **Aide** : cette section.
+
+Vous pouvez déposer des fichiers et des dossiers sur n'importe quelle page pour les poster.
+
+## Recherche rapide
+
+**Ctrl+K** (ou le bouton **Aller à...** en haut de la barre de gauche) ouvre une fenêtre pour sauter à une page, à un post, à l'Historique ou à une action : écrivez quelques lettres et appuyez sur Entrée.
+
+## Apparence et zone de notification
+
+Dans **Paramètres**, catégorie **Général**, vous pouvez choisir le thème (clair, sombre ou **Suivre Windows**), **Réduire les animations**, et afficher une icône dans la **zone de notification** avec la vitesse et un menu (Ouvrir, **Tout mettre en pause**, Quitter). Avec **Quand la fenêtre est fermée, continuer dans la zone de notification**, les posts continuent après la fermeture de la fenêtre. Un clic sur la notification d'un post l'ouvre.
 
 ## Nouvelles versions
 
