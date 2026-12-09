@@ -67,6 +67,8 @@ public:
         bool           mediaEnabled = false; //!< "Include media information" is on
         QList<MediaEntry> media;       //!< what MediaInfo read (empty = nothing read)
         Style          style = DEFAULT_STYLE;
+        bool           banner = true;  //!< the big banner with the name of the program (off: only the title of the post)
+        bool           credit = true;  //!< the name of the program: line at the end, "Posted with" (off: the file doesn't mention it)
         bool           ascii = false;  //!< only ASCII characters (no blocks nor boxes): for old systems and viewers
         int            mediaFiles = 0;     //!< media files in the post
         int            mediaDescribed = 0; //!< files described in \a media

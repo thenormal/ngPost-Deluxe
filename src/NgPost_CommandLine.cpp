@@ -326,6 +326,10 @@ bool NgPost::parseCommandLine(int argc, char *argv[])
         }
         _nfoStyle = NfoWriter::styleKey(style);
     }
+    if (parser.isSet("no_nfo_banner"))
+        _nfoBanner = false;
+    if (parser.isSet("no_nfo_credit"))
+        _nfoCredit = false;
     if (parser.isSet("nfo_ascii"))
         _nfoAscii = true;
     if (parser.isSet("mediainfo_path"))

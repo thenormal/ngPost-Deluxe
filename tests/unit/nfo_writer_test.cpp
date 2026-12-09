@@ -53,6 +53,32 @@ int main(int argc, char *argv[])
                 CHECK_MSG(isAscii(t), tag + " has characters out of ASCII");
             CHECK_MSG(NfoWriter::encode(t).startsWith("\xEF\xBB\xBF") == !isAscii(t), tag + " BOM");
 
+            // the banner and the name of the program can be turned off, separately
+            CHECK_MSG(t.contains("ngPost Deluxe"), tag + " should name the program by default");
+            const int bannerLines = t.count('\n');
+            NfoWriter::NfoInfo nb = info;
+            nb.banner = false;
+            const QString noBanner = NfoWriter::build(nb);
+            CHECK_MSG(maxWidth(noBanner) <= 80, tag + " no banner: width");
+            CHECK_MSG(noBanner.count('\n') < bannerLines || s == 0, tag + " no banner: the file is not shorter");
+            CHECK_MSG(noBanner.contains("Summer.Trip.2026.1080p") && noBanner.contains("Summer.Trip.2026.Part1.mkv"), tag + " no banner: content lost");
+            CHECK_MSG(noBanner.contains("Posted with") || noBanner.contains("posted with"), tag + " no banner: the credit must stay");
+            NfoWriter::NfoInfo nc = info;
+            nc.credit = false;
+            const QString noCredit = NfoWriter::build(nc);
+            CHECK_MSG(maxWidth(noCredit) <= 80, tag + " no credit: width");
+            CHECK_MSG(!noCredit.contains("github.com", Qt::CaseInsensitive), tag + " no credit: the link is still there");
+            CHECK_MSG(!noCredit.contains("Posted with", Qt::CaseInsensitive), tag + " no credit: 'Posted with' is still there");
+            CHECK_MSG(!noCredit.contains("1.5"), tag + " no credit: the version is still there");
+            CHECK_MSG(noCredit.contains("Summer.Trip.2026.1080p") && noCredit.contains("Summer.Trip.2026.Part1.mkv"), tag + " no credit: content lost");
+            NfoWriter::NfoInfo none = info;
+            none.banner = none.credit = false;
+            const QString bare = NfoWriter::build(none);
+            CHECK_MSG(!bare.contains("Deluxe") && !bare.contains("github"), tag + " bare: the program is named");
+            CHECK_MSG(bare.contains("Summer.Trip.2026.1080p"), tag + " bare: the title is missing");
+            if (ascii)
+                CHECK_MSG(isAscii(noBanner) && isAscii(noCredit) && isAscii(bare), tag + " options: characters out of ASCII");
+
             // no password, no text, no media when they are not given
             NfoWriter::NfoInfo plain = info;
             plain.password.clear();

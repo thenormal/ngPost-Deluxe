@@ -29,7 +29,7 @@ const QSet<QString> &generalKeys()
         "lang", "theme", "check_updates",
         "quick_options", "quick_profile", "quick_targets", "auto_options", "auto_profile", "auto_targets", "auto_mode",
         "guided_post", "guided_skip_where", "move_posted",
-        "gen_nfo", "gen_sfv", "nfo_in_post", "nfo_password", "nfo_media", "nfo_style", "nfo_ascii", "nfo_text",
+        "gen_nfo", "gen_sfv", "nfo_in_post", "nfo_password", "nfo_media", "nfo_style", "nfo_ascii", "nfo_banner", "nfo_credit", "nfo_text",
         "limit_speed", "max_speed", "warn_duplicates", "search_history", "queue",
         "nzb_copy", "nzb_upload", "nzb_send", "nzb_send_to", "nzb_send_category",
         "verify_posts", "verify_wait", "verify_tries", "verify_repost",

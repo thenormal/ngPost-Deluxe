@@ -279,6 +279,8 @@ private:
     QString     _mediaInfoPath;        //!< path of MediaInfo (key "mediainfo_path", --mediainfo_path), empty = automatic
     QString     _nfoText;              //!< free text added to the NFO (key "nfo_text", --nfo_text file)
     QString     _nfoStyle     = NfoWriter::styleKey(NfoWriter::DEFAULT_STYLE); //!< look of the NFO: classic, clean, box, scene, elegant, retro (key "nfo_style", --nfo_style)
+    bool        _nfoBanner    = true;  //!< the big banner with the name of the program in the NFO (key "nfo_banner", --no_nfo_banner)
+    bool        _nfoCredit    = true;  //!< the name of the program in the NFO: line at the end and "Posted with" (key "nfo_credit", --no_nfo_credit)
     bool        _nfoAscii     = false; //!< only ASCII characters in the NFO (key "nfo_ascii", --nfo_ascii)
     bool        _verifyPosts  = false; //!< check that the Articles are on the server once a post is uploaded (key "verify_posts", --verify)
     int         _verifyWait   = 30;    //!< seconds before the check, and between the tries (key "verify_wait")

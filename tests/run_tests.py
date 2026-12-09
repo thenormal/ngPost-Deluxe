@@ -2281,6 +2281,22 @@ def test_nfo_styles(work):
             hidden = open(os.path.join(work, "hid_%s.nfo" % style), encoding="utf-8-sig").read()
             check("movie.bin" not in hidden and "hidden" in hidden, "%s: names are shown in a post that hides them:\n%s" % (style, hidden))
 
+        # the banner and the name of the program can be turned off (--no_nfo_banner, --no_nfo_credit)
+        for style in ("classic", "clean", "box", "scene", "elegant", "retro"):
+            name = "opt_%s" % style
+            r = run_ngpost(stub, work, [single], os.path.join(work, name + ".nzb"),
+                           extra=["--gen_nfo", "--nfo_style", style, "--no_nfo_banner", "--no_nfo_credit"])
+            check(r.returncode == 0, "%s: exit code %d\n%s" % (style, r.returncode, LAST_OUTPUT))
+            bare = open(os.path.join(work, name + ".nfo"), encoding="utf-8-sig").read()
+            check("movie.bin" in bare and name in bare, "%s: content lost without banner and credit:\n%s" % (style, bare))
+            check("ngpost" not in bare.lower() and "github" not in bare.lower() and "posted with" not in bare.lower(),
+                  "%s: the NFO still names the program:\n%s" % (style, bare))
+        name = "opt_credit_only"
+        r = run_ngpost(stub, work, [single], os.path.join(work, name + ".nzb"), extra=["--gen_nfo", "--nfo_style", "clean", "--no_nfo_banner"])
+        check(r.returncode == 0, "exit code %d\n%s" % (r.returncode, LAST_OUTPUT))
+        only = open(os.path.join(work, name + ".nfo"), encoding="utf-8-sig").read()
+        check("github.com" in only, "the credit line must stay when only the banner is off:\n" + only)
+
         # a style that does not exist: error, nothing is posted
         r = run_ngpost(stub, work, [single], os.path.join(work, "bad.nzb"), extra=["--gen_nfo", "--nfo_style", "fancy"])
         check(r.returncode != 0 and "nfo_style" in LAST_OUTPUT, "a wrong style should be an error\n" + LAST_OUTPUT)

@@ -131,8 +131,9 @@ Content prepare(const NfoWriter::NfoInfo &info)
     }
     c.total = NfoWriter::humanSize(total);
     c.filesHidden = info.hideNames;
-    c.rows << qMakePair(QString("Posted with"), QString("%1 %2").arg(info.appName, info.appVersion))
-           << qMakePair(QString("Date"), info.date.toString("yyyy-MM-dd hh:mm"))
+    if (info.credit)
+        c.rows << qMakePair(QString("Posted with"), QString("%1 %2").arg(info.appName, info.appVersion));
+    c.rows << qMakePair(QString("Date"), info.date.toString("yyyy-MM-dd hh:mm"))
            << qMakePair(QString("Content"), QString("%1, %2").arg(plural(info.files.size(), "file", "files"), c.total));
     if (info.compressed)
         c.rows << qMakePair(QString("Archive"), QString("%1, %2").arg(info.archiveFormat, plural(info.nbVolumes, "volume", "volumes")));
@@ -176,7 +177,8 @@ QStringList classic(const NfoWriter::NfoInfo &info)
     for (const NfoWriter::File &f : info.files)
         total += f.size;
     o << line << " " + elide(info.postName, 68) << line << "";
-    o << QString(" Posted with : %1 %2").arg(info.appName, info.appVersion);
+    if (info.credit)
+        o << QString(" Posted with : %1 %2").arg(info.appName, info.appVersion);
     o << QString(" Date        : %1").arg(info.date.toString("yyyy-MM-dd hh:mm"));
     o << QString(" Content     : %1 file(s), %2").arg(info.files.size()).arg(NfoWriter::humanSize(total));
     if (info.compressed)
@@ -260,7 +262,8 @@ QStringList clean(const NfoWriter::NfoInfo &info)
     const QChar full(0x2500);
     QStringList o;
     o << "";
-    o += centerBlock(info.ascii ? NfoBanners::kBox() : NfoBanners::kClean());
+    if (info.banner)
+        o += centerBlock(info.ascii ? NfoBanners::kBox() : NfoBanners::kClean());
     o << "" << center("U S E N E T   P O S T E R") << "" << rep(full, W) << "" << center(c.name) << "" << rep(full, W) << "";
     for (const auto &r : c.rows)
         o << "   " + padL(r.first, 12) + "   " + elide(r.second, W - 18);
@@ -303,7 +306,9 @@ QStringList clean(const NfoWriter::NfoInfo &info)
         for (const QString &n : c.notes)
             o << ind + n;
     }
-    o << "" << rep(full, W) << center(c.footer) << rep(full, W);
+    o << "" << rep(full, W);
+    if (info.credit)
+        o << center(c.footer) << rep(full, W);
     return o;
 }
 
@@ -321,8 +326,9 @@ QStringList box(const NfoWriter::NfoInfo &info)
     };
     QStringList o;
     o << QString(QChar(0x2554)) + rep(dbl, W - 2) + QChar(0x2557) << row();
-    for (const QString &l : centerBlock(NfoBanners::kBox(), I))
-        o << row(l);
+    if (info.banner)
+        for (const QString &l : centerBlock(NfoBanners::kBox(), I))
+            o << row(l);
     o << row() << sep() << row() << row(center(c.name, I)) << row() << sep("RELEASE") << row();
     for (const auto &r : c.rows)
         o << row("  " + pad(r.first, 12) + " " + elide(r.second, I - 15));
@@ -357,7 +363,9 @@ QStringList box(const NfoWriter::NfoInfo &info)
             o << row("  " + n);
         o << row();
     }
-    o << QString(QChar(0x255a)) + rep(dbl, W - 2) + QChar(0x255d) << center(c.footer);
+    o << QString(QChar(0x255a)) + rep(dbl, W - 2) + QChar(0x255d);
+    if (info.credit)
+        o << center(c.footer);
     return o;
 }
 
@@ -374,9 +382,9 @@ QStringList scene(const NfoWriter::NfoInfo &info)
     const QString pre("      ");
     QStringList o;
     o << rep(low, W) << "";
-    if (info.ascii)
+    if (info.banner && info.ascii)
         o += centerBlock(NfoBanners::kAsciiBig());
-    else
+    else if (info.banner)
     {
         o += centerBlock(NfoBanners::kSceneNg());
         o << "";
@@ -428,7 +436,9 @@ QStringList scene(const NfoWriter::NfoInfo &info)
         for (const QString &n : c.notes)
             o << pre + n;
     }
-    o << "" << rep(low, W) << center(c.footer) << rep(up, W);
+    o << "" << rep(low, W);
+    if (info.credit)
+        o << center(c.footer) << rep(up, W);
     return o;
 }
 
@@ -440,7 +450,8 @@ QStringList elegant(const NfoWriter::NfoInfo &info)
     const QString diamond(QChar(0x25c6));
     QStringList o;
     o << "";
-    o += centerBlock(NfoBanners::kElegant());
+    if (info.banner)
+        o += centerBlock(NfoBanners::kElegant());
     o << "" << center(diamond) << "" << center(c.name) << center(info.date.toString("yyyy-MM-dd hh:mm")) << "" << orn("RELEASE") << "";
     for (const auto &r : c.rows)
         if (r.first != "Date")
@@ -484,7 +495,9 @@ QStringList elegant(const NfoWriter::NfoInfo &info)
             o << center(n);
         o << "";
     }
-    o << center(diamond) << "" << center(QString("posted with %1 %2").arg(info.appName, info.appVersion));
+    o << center(diamond);
+    if (info.credit)
+        o << "" << center(QString("posted with %1 %2").arg(info.appName, info.appVersion));
     return o;
 }
 
@@ -494,8 +507,11 @@ QStringList retro(const NfoWriter::NfoInfo &info)
     const QChar lite(0x2591), med(0x2592), dark(0x2593), bar(0x258c);
     QStringList o;
     o << rep(lite, W) << rep(med, W) << rep(dark, W) << "";
-    o += centerBlock(info.ascii ? NfoBanners::kAsciiBig() : NfoBanners::kRetro());
-    o << "" << rep(dark, W) << rep(med, W) << rep(lite, W) << "";
+    if (info.banner)
+    {   // the banner is between two groups of bars; without it one group is enough
+        o += centerBlock(info.ascii ? NfoBanners::kAsciiBig() : NfoBanners::kRetro());
+        o << "" << rep(dark, W) << rep(med, W) << rep(lite, W) << "";
+    }
     auto sec = [&](const QString &t){ return QStringList() << "" << QString(bar) + " " + t << QString(bar) + rep(QChar(0x2500), W - 1); };
     const QString b(bar);
     o << b + " " + elide(c.name, W - 2) << "";
@@ -525,7 +541,9 @@ QStringList retro(const NfoWriter::NfoInfo &info)
         for (const QString &n : c.notes)
             o << b + "  " + n;
     }
-    o << "" << rep(lite, W) << center(c.footer);
+    o << "" << rep(lite, W);
+    if (info.credit)
+        o << center(c.footer);
     return o;
 }
 } // namespace
