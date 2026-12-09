@@ -691,6 +691,8 @@ void HistoryWidget::_writeNfoAgain(const Entry &entry)
     info.freeText = _ngPost->_nfoText;
     info.style    = NfoWriter::styleFromKey(_ngPost->_nfoStyle);
     info.ascii    = _ngPost->_nfoAscii;
+    info.banner   = _ngPost->_nfoBanner;
+    info.credit   = _ngPost->_nfoCredit;
 
     QFileInfo nzbInfo(nzb);
     QSaveFile file(QString("%1/%2.nfo").arg(nzbInfo.absolutePath(), nzbInfo.completeBaseName()));

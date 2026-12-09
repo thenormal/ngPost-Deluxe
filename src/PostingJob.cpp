@@ -1464,6 +1464,8 @@ void PostingJob::_prepareNfo()
     info.freeText = _ngPost->_nfoText;
     info.style          = NfoWriter::styleFromKey(_ngPost->_nfoStyle);
     info.ascii          = _ngPost->_nfoAscii;
+    info.banner         = _ngPost->_nfoBanner;
+    info.credit         = _ngPost->_nfoCredit;
     info.mediaEnabled   = _ngPost->_nfoMedia;
     info.media          = _nfoMedia;
     info.mediaFiles     = _nfoMediaFiles;

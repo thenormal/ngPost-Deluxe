@@ -29,9 +29,11 @@ namespace NfoPreviewDialog
  * and a preview of an example post that follows the choices at once. The example can be copied to look at it in another program.
  * \param style  in: the current style (key); out: the chosen one
  * \param ascii  in / out: only ASCII characters
+ * \param banner in: the banner with the name of the program is shown in the example (chosen in the card)
+ * \param credit in: the name of the program is shown in the example (chosen in the card)
  * \return true if the user chose a style (\a style and \a ascii are changed)
  */
-bool run(QWidget *parent, const QString &appName, const QString &appVersion, QString &style, bool &ascii);
+bool run(QWidget *parent, const QString &appName, const QString &appVersion, QString &style, bool &ascii, bool banner = true, bool credit = true);
 }
 
 #endif // NFOPREVIEWDIALOG_H

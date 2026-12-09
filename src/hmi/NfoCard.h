@@ -51,6 +51,8 @@ private:
     QCheckBox      *_inPostCB;
     QCheckBox      *_passCB;
     QCheckBox      *_mediaCB;
+    QCheckBox      *_bannerCB;   //!< show the banner with the name of the program
+    QCheckBox      *_creditCB;   //!< show the name of the program (line at the end, "Posted with")
     QLineEdit      *_mediaPath;
     QPushButton    *_mediaButton;
     QLabel         *_styleLbl;

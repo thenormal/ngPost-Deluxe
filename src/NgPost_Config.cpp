@@ -492,11 +492,12 @@ QString NgPost::_parseConfig(const QString &configPath)
                         if (known)
                             _nfoStyle = NfoWriter::styleKey(style);
                     }
-                    else if (opt == "gen_nfo" || opt == "nfo_in_post" || opt == "nfo_password" || opt == "nfo_media" || opt == "nfo_ascii")
+                    else if (opt == "gen_nfo" || opt == "nfo_in_post" || opt == "nfo_password" || opt == "nfo_media" || opt == "nfo_ascii" || opt == "nfo_banner" || opt == "nfo_credit")
                     {
                         val = val.toLower();
                         bool on = (val == "on" || val == "true" || val == "1" || val == "yes");
-                        (opt == "gen_nfo" ? _genNfo : opt == "nfo_in_post" ? _nfoInPost : opt == "nfo_media" ? _nfoMedia : opt == "nfo_ascii" ? _nfoAscii : _nfoPassword) = on;
+                        (opt == "gen_nfo" ? _genNfo : opt == "nfo_in_post" ? _nfoInPost : opt == "nfo_media" ? _nfoMedia : opt == "nfo_ascii" ? _nfoAscii
+                            : opt == "nfo_banner" ? _nfoBanner : opt == "nfo_credit" ? _nfoCredit : _nfoPassword) = on;
                     }
                     else if (opt == "profile")
                     {
@@ -1245,6 +1246,9 @@ void NgPost::saveConfig(bool quiet)
                << tr("## Look of the NFO file (nfo_style: classic, clean, box, scene, elegant or retro) and nfo_ascii to use only ASCII characters") << "\n"
                << "nfo_style = " << _nfoStyle << "\n"
                << "nfo_ascii = " << (_nfoAscii ? "ON" : "OFF") << "\n"
+               << tr("## The NFO file can show the banner with the name of the program (nfo_banner) and the name of the program at the end and in \"Posted with\" (nfo_credit): ON or OFF") << "\n"
+               << "nfo_banner = " << (_nfoBanner ? "ON" : "OFF") << "\n"
+               << "nfo_credit = " << (_nfoCredit ? "ON" : "OFF") << "\n"
                << (_mediaInfoPath.isEmpty() ? "#" : "") << "mediainfo_path = " << _mediaInfoPath << "\n"
                << (_nfoText.trimmed().isEmpty() ? "#" : "") << "nfo_text = " << QString(_nfoText).replace("\r", "").replace("\n", "\\n") << "\n"
                << "\n"

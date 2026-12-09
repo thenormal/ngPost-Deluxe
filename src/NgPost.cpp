@@ -228,6 +228,8 @@ const QList<QCommandLineOption> NgPost::sCmdOptions = {
     { "nfo_password",                         tr("write the password of the archive in the NFO file")},
     { "no_nfo_media",                         tr("don't write the media information (MediaInfo) in the NFO file")},
     { "nfo_style",                            tr("look of the NFO file: classic, clean, box, scene (default), elegant or retro"), "nfo_style"},
+    { "no_nfo_banner",                        tr("don't write the banner with the name of the program in the NFO file")},
+    { "no_nfo_credit",                        tr("don't write the name of the program in the NFO file (line at the end and \"Posted with\")")},
     { "nfo_ascii",                            tr("only ASCII characters in the NFO file (for old systems and viewers)")},
     { "mediainfo_path",                       tr("path of the MediaInfo program (default: automatic)"), "mediainfo_path"},
     { "nfo_text",                             tr("text file whose content is added at the end of the NFO file"), "nfo_text"},

@@ -55,7 +55,7 @@ QFont previewFont()
 }
 }
 
-bool NfoPreviewDialog::run(QWidget *parent, const QString &appName, const QString &appVersion, QString &styleKey, bool &asciiOnly)
+bool NfoPreviewDialog::run(QWidget *parent, const QString &appName, const QString &appVersion, QString &styleKey, bool &asciiOnly, bool banner, bool credit)
 {
     QDialog dlg(parent);
     dlg.setWindowTitle(TR("NFO file: choose a style"));
@@ -108,6 +108,8 @@ bool NfoPreviewDialog::run(QWidget *parent, const QString &appName, const QStrin
         NfoWriter::NfoInfo info = NfoWriter::sample(appName, appVersion);
         info.style = NfoWriter::styleFromKey(combo->currentData().toString());
         info.ascii = ascii->isChecked();
+        info.banner = banner;
+        info.credit = credit;
         if (!media->isChecked())
             info.mediaEnabled = false;
         if (!pass->isChecked())

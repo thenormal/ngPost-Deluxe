@@ -65,6 +65,8 @@ NfoCard::NfoCard(NgPost *ngPost, QWidget *parent) :
     _inPostCB  = new QCheckBox(this);
     _passCB    = new QCheckBox(this);
     _mediaCB   = new QCheckBox(this);
+    _bannerCB  = new QCheckBox(this);
+    _creditCB  = new QCheckBox(this);
     _mediaPath = new QLineEdit(this);
     _mediaButton = new QPushButton(" ... ", this);
     _styleLbl  = new QLabel(this);
@@ -91,8 +93,10 @@ NfoCard::NfoCard(NgPost *ngPost, QWidget *parent) :
     styleRow->addWidget(_previewBtn);
     styleRow->addStretch(1);
     g->addLayout(styleRow, 3, 1, 1, 2);
-    g->addWidget(_textLbl, 4, 0, Qt::AlignTop);
-    g->addWidget(_text, 4, 1, 1, 2);
+    g->addWidget(_bannerCB, 4, 0, 1, 2);
+    g->addWidget(_creditCB, 4, 2);
+    g->addWidget(_textLbl, 5, 0, Qt::AlignTop);
+    g->addWidget(_text, 5, 1, 1, 2);
     g->setColumnStretch(1, 1);
     g->setColumnStretch(2, 1);
 
@@ -101,12 +105,14 @@ NfoCard::NfoCard(NgPost *ngPost, QWidget *parent) :
     connect(_inPostCB, &QAbstractButton::toggled, this, [this](bool on){ _ngPost->_nfoInPost = on; emit _ngPost->nfoOptionsChanged(); });
     connect(_passCB,   &QAbstractButton::toggled, this, [this](bool on){ _ngPost->_nfoPassword = on; emit _ngPost->nfoOptionsChanged(); });
     connect(_mediaCB,  &QAbstractButton::toggled, this, [this](bool on){ _ngPost->_nfoMedia = on; _updateEnabled(); emit _ngPost->nfoOptionsChanged(); });
+    connect(_bannerCB, &QAbstractButton::toggled, this, [this](bool on){ _ngPost->_nfoBanner = on; emit _ngPost->nfoOptionsChanged(); });
+    connect(_creditCB, &QAbstractButton::toggled, this, [this](bool on){ _ngPost->_nfoCredit = on; emit _ngPost->nfoOptionsChanged(); });
     connect(_style, QOverload<int>::of(&QComboBox::activated), this, [this](int i){
         _ngPost->_nfoStyle = _style->itemData(i).toString();
         emit _ngPost->nfoOptionsChanged();
     });
     connect(_previewBtn, &QAbstractButton::clicked, this, [this](){
-        if (NfoPreviewDialog::run(this, _ngPost->appName(), NgPost::versionLabel(), _ngPost->_nfoStyle, _ngPost->_nfoAscii))
+        if (NfoPreviewDialog::run(this, _ngPost->appName(), NgPost::versionLabel(), _ngPost->_nfoStyle, _ngPost->_nfoAscii, _ngPost->_nfoBanner, _ngPost->_nfoCredit))
             emit _ngPost->nfoOptionsChanged();
     });
     connect(_mediaPath, &QLineEdit::editingFinished, this, [this](){
@@ -140,12 +146,14 @@ NfoCard::NfoCard(NgPost *ngPost, QWidget *parent) :
 void NfoCard::refresh()
 {
     // the options may have been changed by another card: no signal while the controls are updated
-    QSignalBlocker b1(_nfoCB), b2(_inPostCB), b3(_passCB), b4(_mediaCB), b5(_text), b6(_mediaPath), b7(_style);
+    QSignalBlocker b1(_nfoCB), b2(_inPostCB), b3(_passCB), b4(_mediaCB), b5(_text), b6(_mediaPath), b7(_style), b8(_bannerCB), b9(_creditCB);
     _style->setCurrentIndex(qMax(0, NfoWriter::styleKeys().indexOf(_ngPost->_nfoStyle)));
     _nfoCB->setChecked(_ngPost->_genNfo);
     _inPostCB->setChecked(_ngPost->_nfoInPost);
     _passCB->setChecked(_ngPost->_nfoPassword);
     _mediaCB->setChecked(_ngPost->_nfoMedia);
+    _bannerCB->setChecked(_ngPost->_nfoBanner);
+    _creditCB->setChecked(_ngPost->_nfoCredit);
     if (_mediaPath->text() != QDir::toNativeSeparators(_ngPost->_mediaInfoPath))
         _mediaPath->setText(QDir::toNativeSeparators(_ngPost->_mediaInfoPath));
     if (_text->toPlainText() != _ngPost->_nfoText)
@@ -177,11 +185,14 @@ void NfoCard::_updateEnabled()
     for (QWidget *w : {static_cast<QWidget*>(_inPostCB), static_cast<QWidget*>(_passCB), static_cast<QWidget*>(_mediaCB),
                        static_cast<QWidget*>(_mediaPath), static_cast<QWidget*>(_mediaButton),
                        static_cast<QWidget*>(_styleLbl), static_cast<QWidget*>(_style), static_cast<QWidget*>(_previewBtn),
+                       static_cast<QWidget*>(_bannerCB), static_cast<QWidget*>(_creditCB),
                        static_cast<QWidget*>(_textLbl), static_cast<QWidget*>(_text)})
         w->setVisible(on);
     _inPostCB->setEnabled(on);
     _passCB->setEnabled(on);
     _mediaCB->setEnabled(on);
+    _bannerCB->setEnabled(on);
+    _creditCB->setEnabled(on);
     _text->setEnabled(on);
     _textLbl->setEnabled(on);
     bool media = on && _ngPost->_nfoMedia;
@@ -210,6 +221,10 @@ void NfoCard::retranslate()
     _mediaCB->setText(mw("Include media information (MediaInfo)"));
     _mediaCB->setToolTip(mw("Include media information (MediaInfo): duration, video, audio and subtitles"));
     _mediaButton->setToolTip(mw("Choose the MediaInfo program"));
+    _bannerCB->setText(QCoreApplication::translate("NfoCard", "Show the banner with the name of the program"));
+    _bannerCB->setToolTip(QCoreApplication::translate("NfoCard", "The big title at the top of the NFO. Off: only the title of the post is shown."));
+    _creditCB->setText(QCoreApplication::translate("NfoCard", "Show the name of the program"));
+    _creditCB->setToolTip(QCoreApplication::translate("NfoCard", "The line at the end of the NFO and the line \"Posted with\". Off: the NFO doesn't mention the program."));
     _styleLbl->setText(QCoreApplication::translate("NfoCard", "Style:"));
     _previewBtn->setText(QCoreApplication::translate("NfoCard", "Preview..."));
     _previewBtn->setToolTip(QCoreApplication::translate("NfoCard", "See an example of each style and choose it (also the option for only ASCII characters)."));
