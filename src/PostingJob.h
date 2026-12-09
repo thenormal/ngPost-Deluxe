@@ -466,6 +466,7 @@ private:
 
     void _initPosting();
     void _readMediaInfo();       //!< reads the media information of the original files (before they are compressed or renamed)
+    void _warnLowSpace();        //!< a line in the log when the temporary folder may be too small for the archives and the par2 files
     QTemporaryDir *_extraDir();  //!< folder of the files made by the program that are posted with the others (NFO, SFV)
     void _startSfv();            //!< computes the CRC32 of the files in a thread, then goes on with _postFilesGo()
     void _onSfvDone();

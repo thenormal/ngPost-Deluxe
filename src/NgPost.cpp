@@ -235,6 +235,7 @@ const QList<QCommandLineOption> NgPost::sCmdOptions = {
     { "nfo_text",                             tr("text file whose content is added at the end of the NFO file"), "nfo_text"},
     { "allow_repost",                         tr("post again the files that are already in the history (by default they are skipped)")},
     { "speed_test",                           tr("speed test of each enabled server: posts Articles of random data in alt.binaries.test with 1, 2, 4... connections (up to the connections of the server), then gives the number of connections and the Article size to use, and exits")},
+    { "dry_run",                              tr("show what the post of the -i files would be (archives, par2, Articles, size to upload, temporary space, upload time) then exit, without connecting to the servers and without posting")},
     { "check_old",                            tr("check again that the old posts of the history are still on the servers (the ones not checked for check_old_days days, check_old_sample Articles each), then exit; the exit code is the number of posts with missing Articles")},
     { "verify",                               tr("once the post is uploaded, check that its Articles are on the server (servers with nzbCheck = true, else the servers of the post) and post again what is missing")},
     { "max_speed",                            tr("limit the upload speed to this number of MB/s for all the connections (0: no limit)"), "MB/s"},

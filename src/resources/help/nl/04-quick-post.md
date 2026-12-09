@@ -20,6 +20,8 @@ Quick Post bereidt één post voor: de bestanden en mappen van de lijst worden �
 
 Onder de kaarten laat een regel zien wat er gepost gaat worden: het aantal items, hun grootte en, met compressie of par2, ongeveer hoeveel er wordt geüpload. De uploadtijd verschijnt na de eerste post van de sessie, op basis van de werkelijke snelheid van die upload (daarvoor gist ngPost niet).
 
+De link **Voorbeeld**, linksonder, opent op verzoek een venster met meer details: ongeveer hoeveel archieven (volumes), de grootte van de par2-bestanden, het aantal Articles, de benodigde tijdelijke ruimte vergeleken met de vrije ruimte en de uploadtijd. De tijd is alleen die van de upload: compressie en par2 kosten meer. Is er in deze sessie nog niets gepost, dan wordt de snelheid van de laatste posts uit de Geschiedenis gebruikt. Er wordt niets gepost.
+
 Als u op **Post Bestanden** klikt, controleert ngPost eerst de post. Als er iets mis is, legt een venster dat in gewone woorden uit, met een knop die het herstelt:
 
 - **Fouten** (de post kan niet starten): geen ingeschakelde server, geen geldige nieuwsgroep, mappen zonder compressie, rar- / 7z- of par2-programma niet gevonden, een ingeschakeld maar leeg wachtwoord, een NZB-map waarin niet kan worden geschreven.

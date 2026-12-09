@@ -69,12 +69,14 @@ private:
     ProfileBar        *_profileBar;
     NfoCard           *_nfoCard;
     QPushButton       *_advancedToggle;
+    QPushButton       *_previewButton = nullptr; //!< opens the preview of the post (not shown by itself)
     QCheckBox         *_addPausedCB = nullptr; //!< the post goes in the queue paused (it starts when it is resumed)
     bool               _addPaused   = false;   //!< same for the posts of Auto Posting
     static bool        sShowAdvanced; //!< same state for all the Quick Post tabs
     void _buildLayout();
     void _retranslateLayout();
     void _showAdvanced(bool show);
+    void _showPreview(); //!< window "Preview": what the post will be (archives, par2, Articles, space, upload time)
     bool    _fromAuto = false;
     bool    _afterAct = false;
     QString _afterMoveTo;

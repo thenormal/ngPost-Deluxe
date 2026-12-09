@@ -20,6 +20,8 @@ Quick Post bereitet einen Post vor: die Dateien und Ordner der Liste werden zu e
 
 Unter den Karten zeigt eine Zeile, was gepostet wird: die Anzahl der Elemente, ihre Größe und, mit Komprimierung oder par2, ungefähr wie viel hochgeladen wird. Die Upload-Dauer erscheint nach dem ersten Post der Sitzung, berechnet aus der tatsächlichen Geschwindigkeit dieses Uploads (vorher rät ngPost nicht).
 
+Der Link **Vorschau** unten links öffnet auf Wunsch ein Fenster mit mehr Details: etwa wie viele Archive (Volumes), die Größe der par2-Dateien, die Zahl der Articles, der nötige temporäre Speicherplatz im Vergleich zum freien und die Upload-Dauer. Die Zeit gilt nur für den Upload: Komprimierung und par2 brauchen mehr. Wurde in dieser Sitzung noch nichts gepostet, wird die Geschwindigkeit der letzten Posts aus dem Verlauf verwendet. Es wird nichts gepostet.
+
 Wenn Sie auf **Post Dateien** klicken, prüft ngPost den Post zuerst. Stimmt etwas nicht, erklärt ein Fenster es in einfachen Worten, mit einer Schaltfläche, die das Problem behebt:
 
 - **Fehler** (der Post kann nicht starten): kein aktivierter Server, keine gültige Newsgroup, Ordner ohne Komprimierung, rar- / 7z- oder par2-Programm nicht gefunden, ein aktiviertes, aber leeres Passwort, ein nicht beschreibbarer NZB-Ordner.

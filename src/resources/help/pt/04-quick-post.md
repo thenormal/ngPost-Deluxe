@@ -20,6 +20,8 @@ O Quick Post prepara uma publicação: os ficheiros e pastas da lista formam uma
 
 Por baixo dos cartões, uma linha diz-lhe o que vai ser publicado: o número de elementos, o seu tamanho e, com compressão ou par2, aproximadamente quanto é enviado. O tempo de envio aparece depois da primeira publicação da sessão, a partir da velocidade real desse envio (antes, o ngPost não adivinha).
 
+A ligação **Pré-visualização**, em baixo à esquerda, abre uma janela com mais detalhe quando a pede: cerca de quantos arquivos (volumes), o tamanho dos ficheiros par2, o número de Articles, o espaço temporário necessário comparado com o livre e o tempo de envio. O tempo é só o do envio: a compressão e o par2 demoram mais. Se ainda não foi publicado nada nesta sessão, usa-se a velocidade dos últimos posts do Histórico. Nada é publicado.
+
 Quando carrega em **Postar Arquivos**, o ngPost verifica primeiro a publicação. Se algo estiver mal, uma janela explica-o em palavras simples, com um botão que o corrige:
 
 - **Erros** (a publicação não pode começar): nenhum servidor ativado, nenhum newsgroup válido, pastas sem compressão, programa rar / 7z ou par2 não encontrado, uma palavra-passe ativada mas vazia, uma pasta NZB sem permissão de escrita.
