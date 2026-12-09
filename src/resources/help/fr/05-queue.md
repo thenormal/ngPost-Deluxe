@@ -12,6 +12,7 @@ Dans la page **Posts**, les posts en attente sont affichés dans l'ordre où ils
 - **Flèches** : déplacent un post en attente vers le haut, vers le bas, en tête ou en fin de file. Vous pouvez aussi le glisser avec la souris. Un post déplacé reste là où vous le mettez, quelle que soit sa priorité.
 - **Pause** / **Reprendre** : un post en attente mis en pause reste dans la file et les posts suivants passent avant lui. Le post en cours d'envoi arrête d'envoyer et garde sa place : les autres posts attendent que vous le repreniez, car les posts sont envoyés un par un. S'il est encore en compression, il se met en pause quand son envoi commence.
 - **Ajouter en pause**, à côté de **Poster Fichiers** dans Quick Post et de **Poster la liste** dans Post Auto : les posts entrent dans la file sans démarrer. Reprenez-les quand vous voulez.
+- **Copier le NZB** copie le fichier NZB du post sélectionné : collez-le (Ctrl+V) dans un dossier, un e-mail ou un chat ; son chemin est aussi copié comme texte. **Ouvrir le dossier NZB** (aussi par un double clic sur le post) ouvre le dossier, avec le fichier NZB sélectionné sous Windows.
 
 Pendant qu'un post est envoyé, le suivant peut déjà être compressé (*En préparation (1)*, puis *Prêt (1)*). Ce post reste premier : il ne peut pas être mis en pause ni déplacé, et rien ne peut passer avant lui. Vous pouvez quand même l'annuler.
 

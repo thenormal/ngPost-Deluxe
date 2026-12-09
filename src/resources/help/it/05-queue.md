@@ -12,6 +12,7 @@ Nella pagina **Post** i post in attesa sono mostrati nell'ordine in cui partiran
 - **Frecce**: spostano un post in attesa su, giù, in cima o in fondo alla coda. Puoi anche trascinarlo con il mouse. Un post che sposti resta dove lo metti, qualunque sia la sua priorità.
 - **Pausa** / **Riprendi**: un post in attesa messo in pausa resta in coda e i post successivi passano prima. Il post in caricamento smette di inviare e tiene il suo posto: gli altri post aspettano finché non lo riprendi, perché i post vengono caricati uno alla volta. Se è ancora in compressione, va in pausa quando inizia il caricamento.
 - **Aggiungi in pausa**, accanto a **Posta i file** in Quick Post e accanto a **Posta la lista** in Post automatico: i post entrano in coda senza partire. Riprendili quando vuoi.
+- **Copia NZB** copia il file NZB del post selezionato: incollalo (Ctrl+V) in una cartella, in una mail o in una chat; il suo percorso viene copiato anche come testo. **Apri cartella NZB** (anche con un doppio clic sul post) apre la cartella, con il file NZB selezionato su Windows.
 
 Mentre un post si carica, il successivo può essere già compresso (*In preparazione (1)*, poi *Pronto (1)*). Quel post resta primo: non si può mettere in pausa né spostare, e niente può passargli davanti. Puoi comunque annullarlo.
 

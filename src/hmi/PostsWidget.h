@@ -71,6 +71,7 @@ private slots:
     void onRemove();
     void onRemoveFinished();
     void onOpenFolder();
+    void onCopyNzb();
     void onCopyPassword();
     void onPauseResume();
     void onOrderChanged();
@@ -121,6 +122,7 @@ private:
     QMenu        *_priorityMenu;
     QPushButton  *_repostButton;
     QPushButton  *_folderButton;
+    QPushButton  *_nzbButton;    //!< copies the NZB file to the clipboard (to paste it in a folder or a mail)
     QPushButton  *_passButton;
     QPushButton  *_removeButton;
     QPushButton  *_clearButton;

@@ -48,6 +48,7 @@ The version starts with the new look, then comes the Search page, so the Search 
 - **SFV check file** (done, waiting for the release): option "Add an SFV check file to the post" in Settings > NZB files (`--gen_sfv`): the CRC32 of each file, posted with the files and saved next to the NZB; and the tab **Verify** in NZB tools, to check what was downloaded with an SFV file
 - **What's new** (done, waiting for the release): a page "What's new" in the Help (version 1.7 first, one line for each older version), a button **What's new** in the About window, and a notice on the Home the first time the program starts after an update, with a button to read it and a cross to close it (the version seen is kept in `last_seen_version`; not shown to a first installation)
 - **Preview and space warning** (done, waiting for the release): a link **Preview** in Quick Post shows what the post will be (about how many archives, par2 size, number of Articles, temporary space needed and free, upload time of the upload only), `--dry_run` prints the same on the command line without connecting; and a warning in the log of the post when the temporary folder may be too small, also for Guided Post, Auto Posting and the command line
+- **Copy the NZB from the Posts list** (done, waiting for the release): a button **Copy NZB** (also in the right click menu) puts the NZB file of the selected post in the clipboard, to paste it in a folder, a mail or a chat; **Open NZB folder** (it already existed) now selects the file on Windows
 
 ## Version 1.8 - Automation and web panel (not started)
 
