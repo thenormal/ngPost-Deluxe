@@ -26,6 +26,7 @@
   #include <QCoreApplication>
 #endif
 
+#ifdef __USE_HMI__
 //! no argument, or only .nzb files that exist (double click on an .nzb, "Open with"): the window opens, not the command line
 static bool onlyNzbArguments(int argc, char *argv[])
 {
@@ -37,6 +38,7 @@ static bool onlyNzbArguments(int argc, char *argv[])
     }
     return true;
 }
+#endif
 
 CmdOrGuiApp::CmdOrGuiApp(int &argc, char *argv[]):
 #ifdef __USE_HMI__
