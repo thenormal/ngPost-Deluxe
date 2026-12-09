@@ -75,6 +75,7 @@
 #include <QVBoxLayout>
 #include <QStackedWidget>
 #include "utils/Diagnostics.h"
+#include "utils/VersionNumber.h"
 #include "utils/LatencyStats.h"
 #include "utils/Yenc.h"
 #include "utils/MediaInfoReader.h"
@@ -303,6 +304,12 @@ void MainWindow::init(NgPost *ngPost)
     connect(_home, &HomeWidget::addServerRequested, this, &MainWindow::showServersPage);
     connect(_home, &HomeWidget::addGroupRequested, this, [this](){ showSettingsPage(CAT_POST); });
     connect(_home, &HomeWidget::importRequested, this, &MainWindow::onImportSettings);
+    connect(_home, &HomeWidget::whatsNewRequested, this, &MainWindow::showWhatsNew);
+    connect(_home, &HomeWidget::whatsNewClosed, this, [this](){
+        _ngPost->_lastSeenVersion = NgPost::sVersion;
+        _updateWhatsNew();
+        scheduleAutoSave();
+    });
     connect(_history, &HistoryWidget::reloaded, _home, &HomeWidget::reloadHistory);
     // side bar: how many posts are not finished, on the entry Posts
     if (_ngPost->postList())
@@ -2642,6 +2649,39 @@ void MainWindow::updateFirstSteps()
     _firstSteps->setVisible(_firstStepsAction >= 0);
     if (_home)
         _home->setGuide(nbEnabled > 0, hasGroups());
+    _updateWhatsNew();
+}
+
+void MainWindow::_updateWhatsNew()
+{
+    if (!_home || !_ngPost)
+        return;
+    const QString current = VersionNumber::clean(NgPost::sVersion);
+    QString &seen = _ngPost->_lastSeenVersion;
+    if (current.isEmpty() || seen == current)
+    {
+        _home->setWhatsNew(QString());
+        return;
+    }
+    if (seen.isEmpty() && _ngPost->_nntpServers.isEmpty())
+    {
+        // a first installation (no server yet): there is nothing "new" for this user, the first steps are enough
+        seen = current;
+        scheduleAutoSave();
+        _home->setWhatsNew(QString());
+        return;
+    }
+    _home->setWhatsNew(seen.isEmpty() || VersionNumber::isNewer(current, seen) ? current : QString());
+}
+
+void MainWindow::showWhatsNew()
+{
+    _navButtons[NAV_HELP]->click();
+    if (_help)
+        _help->showPage("14-whats-new.md");
+    _ngPost->_lastSeenVersion = NgPost::sVersion;
+    _updateWhatsNew();
+    scheduleAutoSave();
 }
 
 bool MainWindow::checkGroups()

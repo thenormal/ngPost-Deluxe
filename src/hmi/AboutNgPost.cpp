@@ -70,6 +70,12 @@ AboutNgPost::AboutNgPost(NgPost *ngPost, QWidget *parent) :
     });
     supportLayout->addSpacing(8);
     supportLayout->addWidget(feedbackButton);
+    // what's new in this version: the page of the Help (only when the window is there)
+    QPushButton *newsButton = new QPushButton(tr("What's new"), this);
+    newsButton->setCursor(Qt::PointingHandCursor);
+    connect(newsButton, &QAbstractButton::clicked, this, [this](){ emit whatsNewRequested(); close(); });
+    supportLayout->addSpacing(8);
+    supportLayout->addWidget(newsButton);
     supportLayout->addStretch();
     ui->mainLayout->insertLayout(ui->mainLayout->indexOf(ui->linksLbl) + 1, supportLayout);
 

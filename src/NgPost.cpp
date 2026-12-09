@@ -1292,7 +1292,10 @@ void NgPost::onAboutClicked()
 {
     AboutNgPost about(this);
     if (_hmi)
+    {
         connect(&about, &AboutNgPost::saveReportRequested, _hmi, &MainWindow::saveDiagnosticReport);
+        connect(&about, &AboutNgPost::whatsNewRequested, _hmi, &MainWindow::showWhatsNew);
+    }
     about.exec();
 }
 #endif

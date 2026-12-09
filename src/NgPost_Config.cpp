@@ -411,6 +411,8 @@ QString NgPost::_parseConfig(const QString &configPath)
                     }
                     else if (opt == "update_last_check")
                         _updateLastCheck = val.trimmed();
+                    else if (opt == "last_seen_version")
+                        _lastSeenVersion = val.trimmed();
                     else if (opt == "notify_when")
                         _notifier.settings().allDone = (val.trimmed().toLower() != "each");
                     else if (opt == "notify_discord")
@@ -1185,6 +1187,8 @@ void NgPost::saveConfig(bool quiet)
                << tr("## New versions: the GUI looks once a day for a newer release on GitHub and only tells you (nothing is downloaded)") << "\n"
                << "check_updates = " << (_checkUpdates ? "ON" : "OFF") << "\n"
                << (_updateLastCheck.isEmpty() ? "#" : "") << "update_last_check = " << _updateLastCheck << "\n"
+               << tr("## Version whose What's new was seen (the Home shows a notice when the program is newer)") << "\n"
+               << (_lastSeenVersion.isEmpty() ? "#" : "") << "last_seen_version = " << _lastSeenVersion << "\n"
                << "\n"
                << tr("## Page shown when the program starts: ON the Home, OFF the page Posts") << "\n"
                << "home_start = " << (_homeStart ? "ON" : "OFF") << "\n"

@@ -252,6 +252,7 @@ private:
     bool        _trayOnClose = false;  //!< key tray_on_close: closing the window keeps the program running in the notification area
     bool        _homeStart = true;     //!< key home_start: the program starts on the page Home (else on the page Posts)
     QString     _updateLastCheck;      //!< key update_last_check (day of the last valid answer)
+    QString     _lastSeenVersion;      //!< key last_seen_version: the version whose "What's new" the user has seen (or closed)
     PostRequest _guidedChoices;        //!< Guided Post: last choices (key guided_post, the files are not kept)
     bool        _guidedHasChoices = false;
     bool        _guidedSkipWhere  = false; //!< key guided_skip_where: skip the "Where to post" step when everything is set

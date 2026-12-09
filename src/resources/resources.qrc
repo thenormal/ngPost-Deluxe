@@ -83,6 +83,7 @@
         <file>help/en/11-glossary.md</file>
         <file>help/en/12-problems.md</file>
         <file>help/en/13-warnings.md</file>
+        <file>help/en/14-whats-new.md</file>
         <file>help/it/01-first-steps.md</file>
         <file>help/it/01b-guided-post.md</file>
         <file>help/it/02-servers.md</file>
@@ -100,6 +101,7 @@
         <file>help/it/11-glossary.md</file>
         <file>help/it/12-problems.md</file>
         <file>help/it/13-warnings.md</file>
+        <file>help/it/14-whats-new.md</file>
         <file>help/fr/01-first-steps.md</file>
         <file>help/fr/01b-guided-post.md</file>
         <file>help/fr/02-servers.md</file>
@@ -117,6 +119,7 @@
         <file>help/fr/11-glossary.md</file>
         <file>help/fr/12-problems.md</file>
         <file>help/fr/13-warnings.md</file>
+        <file>help/fr/14-whats-new.md</file>
         <file>help/es/01-first-steps.md</file>
         <file>help/es/01b-guided-post.md</file>
         <file>help/es/02-servers.md</file>
@@ -134,6 +137,7 @@
         <file>help/es/11-glossary.md</file>
         <file>help/es/12-problems.md</file>
         <file>help/es/13-warnings.md</file>
+        <file>help/es/14-whats-new.md</file>
         <file>help/pt/01-first-steps.md</file>
         <file>help/pt/01b-guided-post.md</file>
         <file>help/pt/02-servers.md</file>
@@ -151,6 +155,7 @@
         <file>help/pt/11-glossary.md</file>
         <file>help/pt/12-problems.md</file>
         <file>help/pt/13-warnings.md</file>
+        <file>help/pt/14-whats-new.md</file>
         <file>help/de/01-first-steps.md</file>
         <file>help/de/01b-guided-post.md</file>
         <file>help/de/02-servers.md</file>
@@ -168,6 +173,7 @@
         <file>help/de/11-glossary.md</file>
         <file>help/de/12-problems.md</file>
         <file>help/de/13-warnings.md</file>
+        <file>help/de/14-whats-new.md</file>
         <file>help/nl/01-first-steps.md</file>
         <file>help/nl/01b-guided-post.md</file>
         <file>help/nl/02-servers.md</file>
@@ -185,6 +191,7 @@
         <file>help/nl/11-glossary.md</file>
         <file>help/nl/12-problems.md</file>
         <file>help/nl/13-warnings.md</file>
+        <file>help/nl/14-whats-new.md</file>
         <file>help/zh/01-first-steps.md</file>
         <file>help/zh/01b-guided-post.md</file>
         <file>help/zh/02-servers.md</file>
@@ -202,5 +209,6 @@
         <file>help/zh/11-glossary.md</file>
         <file>help/zh/12-problems.md</file>
         <file>help/zh/13-warnings.md</file>
+        <file>help/zh/14-whats-new.md</file>
     </qresource>
 </RCC>

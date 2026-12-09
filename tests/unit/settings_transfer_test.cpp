@@ -27,6 +27,7 @@ static const char *kConfig =
 "max_speed = 12.5\n"
 "favorite_groups = alt.binaries.test,alt.binaries.misc\n"
 "name_counter = 41\n"
+"last_seen_version = 1.6\n"
 "profile = Film|1|1|1|1|10|0\n"
 "profile = Series|1|1|0|1|5|1|alt.binaries.tv\n"
 "GROUPS   = alt.binaries.test\n"
@@ -81,7 +82,7 @@ int main(int argc, char *argv[])
     QString out = SettingsTransfer::exportText(config, all, "ngPost Deluxe", "1.5", when);
     CHECK(out.startsWith("# ngPost Deluxe settings (format 1)\n"));
     for (const char *secret : {"topsecretftp", "proxypass", "SECRETTOKEN", "telegramsecret", "hooks.example.com", "fixedarchivepass", "serverpassword",
-                               "curl", "C:/", "shutdown", "history.csv", "name_counter", "999:", "notify_discord", "notify_webhook"})
+                               "curl", "C:/", "shutdown", "history.csv", "name_counter", "last_seen_version", "999:", "notify_discord", "notify_webhook"})
         CHECK(!has(out, secret));
     CHECK(!has(out, "pass ="));
     for (const char *wanted : {"lang = IT", "theme = DARK", "gen_nfo = ON", "nfo_style = retro", "max_speed = 12.5", "rar_size = 50",

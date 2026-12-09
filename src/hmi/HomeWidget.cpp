@@ -104,6 +104,29 @@ HomeWidget::HomeWidget(NgPost *ngPost, QWidget *parent) :
     connect(_checkNzbButton, &QAbstractButton::clicked, this, &HomeWidget::checkNzbRequested);
     connect(_newPostButton,  &QAbstractButton::clicked, this, &HomeWidget::newPostRequested);
 
+    // notice of a new version: one line with the button that opens the page What's new
+    _news = new QFrame(content);
+    _news->setObjectName("card");
+    QHBoxLayout *nv = new QHBoxLayout(_news);
+    nv->setContentsMargins(16, 10, 10, 10);
+    _newsText = new QLabel(_news);
+    _newsText->setWordWrap(true);
+    nv->addWidget(_newsText, 1);
+    _newsButton = new QPushButton(_news);
+    _newsButton->setObjectName("accentButton");
+    _newsButton->setCursor(Qt::PointingHandCursor);
+    nv->addWidget(_newsButton);
+    _newsClose = new QPushButton(QString::fromUtf8("\xC3\x97"), _news);
+    _newsClose->setFlat(true);
+    _newsClose->setCursor(Qt::PointingHandCursor);
+    _newsClose->setFixedSize(30, 30);
+    _newsClose->setStyleSheet("QPushButton { padding: 0; font-size: 16pt; border: none; background: transparent; } QPushButton:hover { background: rgba(128, 128, 128, 40); border-radius: 6px; }");
+    nv->addWidget(_newsClose);
+    _news->hide();
+    root->addWidget(_news);
+    connect(_newsButton, &QAbstractButton::clicked, this, &HomeWidget::whatsNewRequested);
+    connect(_newsClose,  &QAbstractButton::clicked, this, &HomeWidget::whatsNewClosed);
+
     // first start guide: three steps, shown while a server or a newsgroup is missing
     _guide = new QFrame(content);
     _guide->setObjectName("card");
@@ -354,11 +377,23 @@ void HomeWidget::retranslate()
     _stepHint[2]->setText(tr("Drag files or folders anywhere in the window, or use Quick Post or Guided Post."));
     _stepButton[2]->setText(tr("Quick Post"));
     _importButton->setText(tr("I already use ngPost: import a configuration..."));
+    _newsButton->setText(tr("See what's new"));
+    _newsClose->setToolTip(tr("Close"));
+    if (!_newsVersion.isEmpty())
+        _newsText->setText(tr("<b>New in version %1.</b> A short list of what changed.").arg(_newsVersion));
     _runningSig.clear();
     _showAlerts();
     _showRecent();
     refresh();
     setGuide(_hasServer, _hasGroups);
+}
+
+void HomeWidget::setWhatsNew(const QString &version)
+{
+    _newsVersion = version;
+    _news->setVisible(!version.isEmpty());
+    if (!version.isEmpty())
+        _newsText->setText(tr("<b>New in version %1.</b> A short list of what changed.").arg(version));
 }
 
 void HomeWidget::setGuide(bool hasServer, bool hasGroups)
