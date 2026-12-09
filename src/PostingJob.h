@@ -23,6 +23,8 @@
 #include "RepostInfo.h"
 class ArticleChecker;
 #include "utils/NfoWriter.h"
+#include "utils/SfvFile.h"
+#include <atomic>
 
 #include <QFileInfoList>
 #include <QTemporaryDir>
@@ -167,6 +169,11 @@ private:
     int                 _nfoMediaFiles = 0, _nfoMediaDescribed = 0;
     bool                _nfoMediaTimedOut = false;
     QString             _nfoContent;   //!< text of the NFO file (empty if none)
+    QThread            *_sfvThread = nullptr;  //!< computes the CRC32 of the files for the SFV check file
+    std::atomic_bool    _sfvCancel{false};
+    QList<SfvFile::Entry> _sfvEntries;         //!< written by the thread, read after it has finished
+    QStringList         _sfvPaths;             //!< the files of the SFV (the thread reads them)
+    QByteArray          _sfvContent;           //!< text of the SFV file (empty if none)
     QTemporaryDir      *_nfoDir = nullptr; //!< the NFO that is posted lives here until the end of the post
     const int           _nbInputFiles; //!< number of files and folders given to post (for the history)
 
@@ -459,10 +466,17 @@ private:
 
     void _initPosting();
     void _readMediaInfo();       //!< reads the media information of the original files (before they are compressed or renamed)
+    QTemporaryDir *_extraDir();  //!< folder of the files made by the program that are posted with the others (NFO, SFV)
+    void _startSfv();            //!< computes the CRC32 of the files in a thread, then goes on with _postFilesGo()
+    void _onSfvDone();
+    void _writeSfv();            //!< builds the SFV file, adds it to the files to post and keeps its text to write it next to the nzb
+    void _saveSfvNextToNzb();
+    void _stopSfv();             //!< stops the thread that computes the CRC32 (the post is stopped or deleted)
     void _prepareNfo();          //!< builds the NFO file (and adds it to the files to post if asked)
     void _saveNfoNextToNzb();
     bool _nfoHidesNames() const;
     void _postFiles();
+    void _postFilesGo();         //!< second part of _postFiles(): NFO, Articles and connections (after the SFV, if there is one)
     void _finishPosting();
 
     void _closeNzb();

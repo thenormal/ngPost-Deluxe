@@ -112,6 +112,7 @@ SOURCES += \
         utils/PostChecker.cpp \
         utils/PostedMover.cpp \
         utils/NfoWriter.cpp \
+        utils/SfvFile.cpp \
         utils/SettingsTransfer.cpp \
         utils/SmtpClient.cpp \
         utils/Notifier.cpp \
@@ -162,6 +163,7 @@ HEADERS += \
     utils/PostChecker.h \
     utils/PostedMover.h \
     utils/NfoWriter.h \
+    utils/SfvFile.h \
     utils/SettingsTransfer.h \
     utils/SmtpClient.h \
     utils/NfoBanners.h \

@@ -305,6 +305,8 @@ bool NgPost::parseCommandLine(int argc, char *argv[])
         _notifier.settings().emailTo = parser.value("notify_email_to");
     if (parser.isSet("notify_when"))
         _notifier.settings().allDone = (parser.value("notify_when").toLower() != "each");
+    if (parser.isSet("gen_sfv"))
+        _genSfv = true;
     if (parser.isSet("gen_nfo") || parser.isSet("nfo_in_post"))
         _genNfo = true;
     if (parser.isSet("nfo_in_post"))

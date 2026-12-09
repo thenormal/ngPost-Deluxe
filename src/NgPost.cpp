@@ -224,6 +224,7 @@ const QList<QCommandLineOption> NgPost::sCmdOptions = {
     { "notify_when",                          tr("notify \"each\" (after each post) or \"all_done\" (once, when all the posts are done, default)"), "notify_when"},
     { "gen_nfo",                              tr("write an NFO file (name, date, files, archive, par2) next to the nzb")},
     { "nfo_in_post",                          tr("also post the NFO file with the files (implies --gen_nfo)")},
+    { "gen_sfv",                              tr("add an SFV check file (the CRC32 of each file) to the post and write it next to the nzb")},
     { "nfo_password",                         tr("write the password of the archive in the NFO file")},
     { "no_nfo_media",                         tr("don't write the media information (MediaInfo) in the NFO file")},
     { "nfo_style",                            tr("look of the NFO file: classic, clean, box, scene (default), elegant or retro"), "nfo_style"},

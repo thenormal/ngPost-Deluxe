@@ -62,3 +62,16 @@ Un NFO est un petit fichier texte qui décrit l'envoi : son nom, la date, les fi
 - **Texte ajouté à la fin** : notes, liens, tout ce que vous voulez dire. Le même texte est utilisé pour tous les envois.
 
 Quand les noms des fichiers sont masqués (obfuscation des articles ou des noms de fichiers), le NFO posté ne liste aucun nom de fichier ni information média, et le fichier lui-même reçoit un nom aléatoire. En ligne de commande, utilisez `--gen_nfo`, `--nfo_in_post`, `--nfo_password` et `--nfo_text file.txt`, ainsi que `--no_nfo_media` et `--mediainfo_path chemin`.
+
+## Fichier de contrôle SFV
+
+Un fichier SFV est une petite liste avec le CRC32 de chaque fichier du post. Celui qui télécharge le post peut l'utiliser, avec un programme comme QuickSFV, cksfv ou la vérification de son téléchargeur, pour voir si chaque fichier est exactement celui qui a été posté. Il sert seulement à vérifier : pour réparer, il faut les fichiers par2.
+
+Activez-le dans **Paramètres > Fichiers NZB** : **Ajouter au post un fichier de contrôle SFV** (désactivé par défaut).
+
+- Le fichier porte le nom du post (`nom.sfv`). Il liste les fichiers postés (les archives si vous compressez), mais pas les fichiers par2 ni le NFO.
+- Il est posté avec les fichiers, donc il apparaît dans le NZB, et une copie est enregistrée à côté du NZB.
+- Quand les noms des fichiers sont masqués (obfuscation), il n'est **pas** posté, car il les montrerait : seule la copie à côté du NZB est écrite, avec les vrais noms.
+- Les CRC32 sont calculés avant l'envoi, une fois les archives et les fichiers par2 créés. Cela relit les fichiers une fois de plus : pour un très gros post, l'envoi démarre après une courte attente (la fenêtre reste utilisable et **Stop** fonctionne).
+
+En ligne de commande, utilisez `--gen_sfv`.

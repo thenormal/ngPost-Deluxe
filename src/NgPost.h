@@ -257,6 +257,7 @@ private:
     bool        _guidedHasChoices = false;
     bool        _guidedSkipWhere  = false; //!< key guided_skip_where: skip the "Where to post" step when everything is set
     bool        _genNfo       = false; //!< write an NFO file next to the nzb (key "gen_nfo", --gen_nfo)
+    bool        _genSfv       = false; //!< add an SFV check file to the post and write it next to the nzb (key "gen_sfv", --gen_sfv)
     bool        _nfoInPost    = false; //!< and post it with the files (key "nfo_in_post", --nfo_in_post)
     bool        _nfoPassword  = false; //!< write the password of the archive in it (key "nfo_password", --nfo_password)
     QList<PostProfile> _profiles;      //!< the profiles saved by the user (key "profile")

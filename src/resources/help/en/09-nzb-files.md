@@ -62,3 +62,16 @@ An NFO is a small text file that describes the post: its name, the date, the fil
 - **Text added at the end**: notes, links, anything you want to say. The same text is used for all the posts.
 
 When the names of the files are hidden (obfuscation of the articles or of the file names), the NFO that is posted does not list any file name or media information, and the file itself gets a random name. On the command line use `--gen_nfo`, `--nfo_in_post`, `--nfo_password` and `--nfo_text file.txt`, plus `--no_nfo_media` and `--mediainfo_path path`.
+
+## SFV check file
+
+An SFV file is a small list with the CRC32 of each file of the post. Whoever downloads the post can use it, with a program such as QuickSFV, cksfv or the check of their downloader, to see if every file is exactly the one that was posted. It only checks: to repair, you need the par2 files.
+
+Turn it on in **Settings > NZB files**: **Add an SFV check file to the post** (off by default).
+
+- The file is named like the post (`name.sfv`). It lists the files that are posted (the archives if you compress), but not the par2 files and not the NFO.
+- It is posted with the files, so it appears in the NZB, and a copy is saved next to the NZB.
+- When the names of the files are hidden (obfuscation), it is **not** posted, because it would show them: only the copy next to the NZB is written, with the real names.
+- The CRC32 are computed before the upload, after the archives and the par2 files are made. This reads the files once more, so a very big post waits a little before the upload starts (the window stays usable, and **Stop** works).
+
+On the command line use `--gen_sfv`.

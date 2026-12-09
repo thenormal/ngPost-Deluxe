@@ -39,8 +39,8 @@ public:
     //! \return the size written in encbuffer, the final '\0' included
     static qint64 encode(const char data[], qint64 dataSize, uchar encbuffer[], quint32 &crc32);
 
-    //! CRC32 of data
-    static quint32 crc32(const char data[], qint64 dataSize);
+    //! CRC32 of data (`init`: CRC32 of what comes before, to go on from a previous block)
+    static quint32 crc32(const char data[], qint64 dataSize, quint32 init = 0);
 
     //! instructions used by the CPU for the encoding and the CRC32 (for the diagnostic report)
     static QString kernels();

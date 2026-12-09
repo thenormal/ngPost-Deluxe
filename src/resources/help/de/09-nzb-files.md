@@ -62,3 +62,16 @@ Eine NFO ist eine kleine Textdatei, die den Post beschreibt: seinen Namen, das D
 - **Am Ende angefügter Text**: Notizen, Links, alles, was Sie sagen möchten. Derselbe Text wird für alle Posts verwendet.
 
 Wenn die Dateinamen verborgen sind (Verschleierung der Artikel oder der Dateinamen), listet die geposte NFO keine Dateinamen und keine Medieninformationen auf, und die Datei selbst erhält einen zufälligen Namen. In der Kommandozeile verwenden Sie `--gen_nfo`, `--nfo_in_post`, `--nfo_password` und `--nfo_text file.txt`, dazu `--no_nfo_media` und `--mediainfo_path Pfad`.
+
+## SFV-Prüfdatei
+
+Eine SFV-Datei ist eine kleine Liste mit der CRC32-Prüfsumme jeder Datei des Posts. Wer den Post herunterlädt, kann damit – mit einem Programm wie QuickSFV, cksfv oder der Prüfung seines Downloaders – feststellen, ob jede Datei genau die gepostete ist. Sie dient nur der Prüfung: Zum Reparieren braucht man die par2-Dateien.
+
+Aktivieren Sie sie unter **Einstellungen > NZB-Dateien**: **SFV-Prüfdatei zum Post hinzufügen** (standardmäßig aus).
+
+- Die Datei heißt wie der Post (`name.sfv`). Sie listet die geposteten Dateien auf (die Archive, wenn Sie komprimieren), aber nicht die par2-Dateien und nicht die NFO.
+- Sie wird mit den Dateien gepostet und erscheint daher in der NZB; eine Kopie wird neben der NZB gespeichert.
+- Sind die Dateinamen verborgen (Verschleierung), wird sie **nicht** gepostet, weil sie die Namen zeigen würde: Nur die Kopie neben der NZB wird geschrieben, mit den echten Namen.
+- Die CRC32-Prüfsummen werden vor dem Upload berechnet, nachdem Archive und par2-Dateien erstellt wurden. Dabei werden die Dateien einmal mehr gelesen; bei einem sehr großen Post beginnt der Upload daher nach einer kurzen Wartezeit (das Fenster bleibt bedienbar, und **Stopp** funktioniert).
+
+In der Kommandozeile verwenden Sie `--gen_sfv`.

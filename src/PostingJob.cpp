@@ -153,6 +153,7 @@ PostingJob::PostingJob(NgPost *ngPost,
 
 PostingJob::~PostingJob()
 {
+    _stopSfv();
     if (_nfoDir)
     {   // the NFO of a post that stays in the queue is kept: the post can continue with it
         const bool kept = !_postFinished && _postStarted && (_ngPost->_closingApp || _keepInQueue);
@@ -404,12 +405,23 @@ void PostingJob::_postFiles()
         }
         emit archiveFileNames(archiveNames);
     }
+    if (!_isRepost && !_continued && _ngPost->_genSfv)
+    {   // the CRC32 of the files are computed in a thread (the window stays usable), then _postFilesGo() goes on
+        _startSfv();
+        return;
+    }
+    _postFilesGo();
+}
+
+void PostingJob::_postFilesGo()
+{
     if (!_isRepost && !_continued && _ngPost->_genNfo)
         _prepareNfo();
     _initPosting();
     if (!_isRepost)
     {
         _saveNfoNextToNzb();
+        _saveSfvNextToNzb();
         _nzbPathFinal = true;          // _initPosting may have changed it (no overwrite: name_1.nzb)
         _ngPost->queueSaveJob(this);   // so a restart overwrites this nzb and not another one
     }
@@ -544,6 +556,13 @@ void PostingJob::onStopPosting()
     if (_verifying)
     {   // the upload is done: stop the verification, the post ends as "not checked"
         _verifier->abort();
+        return;
+    }
+    if (_sfvThread)
+    {   // still computing the CRC32 of the files
+        _stopSfv();
+        _finishPosting();
+        emit postingFinished();
         return;
     }
     if (_extProc)
@@ -1293,6 +1312,116 @@ void PostingJob::_readMediaInfo()
     _nfoMediaTimedOut  = res.timedOut;
 }
 
+QTemporaryDir *PostingJob::_extraDir()
+{
+    if (!_nfoDir)
+    {
+        _nfoDir = new QTemporaryDir();
+        _nfoDir->setAutoRemove(false); // kept if the post stops and stays in the queue (to continue it)
+    }
+    if (!_nfoDir->isValid())
+        return nullptr;
+    return _nfoDir;
+}
+
+void PostingJob::_startSfv()
+{
+    // the files of the post, without the par2 files (they repair, they are not part of what is checked)
+    _sfvPaths.clear();
+    for (const QFileInfo &fi : _files)
+        if (fi.isFile() && !fi.fileName().endsWith(".par2", Qt::CaseInsensitive))
+            _sfvPaths << fi.absoluteFilePath();
+    _sfvEntries.clear();
+    _sfvCancel = false;
+    _log(tr("Computing the CRC32 of %n file(s) for the SFV check file...", "", _sfvPaths.size()));
+    _sfvThread = QThread::create([this](){
+        for (const QString &path : _sfvPaths)
+        {
+            SfvFile::Entry e;
+            e.name = QFileInfo(path).fileName();
+            if (!SfvFile::fileCrc(path, e.crc, &_sfvCancel))
+            {
+                e.name.clear(); // read error (or stopped): the file is not in the SFV
+                if (_sfvCancel.load())
+                    return;
+            }
+            _sfvEntries.append(e);
+        }
+    });
+    connect(_sfvThread, &QThread::finished, this, &PostingJob::_onSfvDone, Qt::QueuedConnection);
+    _sfvThread->start();
+}
+
+void PostingJob::_onSfvDone()
+{
+    if (!_sfvThread)
+        return;
+    _sfvThread->wait();
+    delete _sfvThread;
+    _sfvThread = nullptr;
+    if (_sfvCancel.load())
+        return; // the post was stopped
+    _writeSfv();
+    _postFilesGo();
+}
+
+void PostingJob::_stopSfv()
+{
+    if (!_sfvThread)
+        return;
+    _sfvCancel = true;
+    _sfvThread->wait();
+    delete _sfvThread;
+    _sfvThread = nullptr;
+}
+
+void PostingJob::_writeSfv()
+{
+    QList<SfvFile::Entry> entries;
+    for (const SfvFile::Entry &e : _sfvEntries)
+        if (!e.name.isEmpty())
+            entries.append(e);
+    const int nbErrors = _sfvEntries.size() - entries.size();
+    if (nbErrors)
+        _error(tr("Error: %n file(s) couldn't be read for the SFV check file: they are not in it", "", nbErrors));
+    if (entries.isEmpty())
+        return;
+    _sfvContent = SfvFile::build(entries, QString("%1 %2").arg(_ngPost->appName(), NgPost::versionLabel()), QDateTime::currentDateTime());
+    _log(tr("SFV check file ready: %n file(s)", "", entries.size()));
+
+    // posted with the files, except when the names are hidden (it would show them)
+    if (_obfuscateFileName || _obfuscateArticles)
+    {
+        _log(tr("The SFV check file is not posted with the files (their names are hidden), it is only written next to the nzb"));
+        return;
+    }
+    if (!_extraDir())
+    {
+        _error(tr("Couldn't create a temporary folder for the SFV file: it is not posted"));
+        return;
+    }
+    QFile sfv(_nfoDir->filePath(QFileInfo(_nzbFilePath).completeBaseName() + ".sfv"));
+    if (sfv.open(QIODevice::WriteOnly) && sfv.write(_sfvContent) >= 0)
+    {
+        sfv.close();
+        _files << QFileInfo(sfv.fileName());
+    }
+    else
+        _error(tr("Couldn't write the SFV file: it is not posted"));
+}
+
+void PostingJob::_saveSfvNextToNzb()
+{
+    if (_sfvContent.isEmpty())
+        return;
+    QFileInfo nzb(_nzbFilePath);
+    QSaveFile file(QString("%1/%2.sfv").arg(nzb.absolutePath(), nzb.completeBaseName()));
+    if (file.open(QIODevice::WriteOnly) && file.write(_sfvContent) >= 0 && file.commit())
+        _log(tr("SFV file written: %1").arg(QDir::toNativeSeparators(QFileInfo(file.fileName()).absoluteFilePath())));
+    else
+        _error(tr("Couldn't write the SFV file next to the nzb: %1").arg(QDir::toNativeSeparators(file.fileName())));
+}
+
 void PostingJob::_prepareNfo()
 {
     NfoWriter::NfoInfo info;
@@ -1344,9 +1473,7 @@ void PostingJob::_prepareNfo()
 
     if (!_ngPost->_nfoInPost)
         return;
-    _nfoDir = new QTemporaryDir();
-    _nfoDir->setAutoRemove(false); // kept if the post stops and stays in the queue (to continue it)
-    if (!_nfoDir->isValid())
+    if (!_extraDir())
     {
         _error(tr("Couldn't create a temporary folder for the NFO file: it is not posted"));
         return;

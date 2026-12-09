@@ -328,6 +328,11 @@ void MainWindow::init(NgPost *ngPost)
     _historyCB->setChecked(_ngPost->_historyEnabled);
     _updateHistorySettings();
     connect(_historyCB,         &QAbstractButton::toggled, this, &MainWindow::onHistoryToggled);
+    _genSfvCB->setChecked(_ngPost->_genSfv);
+    connect(_genSfvCB, &QAbstractButton::toggled, this, [this](bool checked) {
+        _ngPost->_genSfv = checked;
+        scheduleAutoSave();
+    });
     _verifyCB->setChecked(_ngPost->_verifyPosts);
     _verifyWaitSB->setValue(_ngPost->_verifyWait);
     _verifyTriesSB->setValue(_ngPost->_verifyTries);
@@ -2155,6 +2160,9 @@ QWidget *MainWindow::_buildSettingsPage()
     QFrame *nzb = _card("nzb", g);
     g->addWidget(_ui->nzbPathLbl, 0, 0);
     g->addLayout(hbox({_ui->nzbPathEdit, _ui->nzbPathButton}, false), 0, 1);
+    _genSfvCB = new QCheckBox(nzb);
+    _genSfvCB->setObjectName("genSfvCB");
+    g->addWidget(_genSfvCB, 1, 0, 1, 2);
     g->setColumnStretch(1, 1);
     _ui->nzbPathEdit->setMaximumWidth(QWIDGETSIZE_MAX);
     put(CAT_NZB, nzb);
@@ -2497,6 +2505,9 @@ void MainWindow::_retranslateShell()
                               "(Notifications, \"post has errors\"). It stops when a post starts.").arg(AvailabilityMonitor::MAX_POSTS_PER_PASS));
     if (!_ngPost->availability()->isRunning())
         _checkOldNowButton->setText(tr("Check now"));
+    _genSfvCB->setText(tr("Add an SFV check file to the post"));
+    _genSfvCB->setToolTip(tr("An SFV file lists the CRC32 of each file. Whoever downloads the post can use it to check that the files are the same as the ones posted. "
+                             "It is posted with the files and a copy is written next to the NZB. When the file names are hidden it is not posted, only the copy is written."));
     _verifyCB->setText(tr("Verify each post: check that its Articles are on the server"));
     _verifyCB->setToolTip(tr("Once the upload is finished, the server is asked for every Article (it is quick: nothing is downloaded)."));
     _verifyWaitLbl->setText(tr("Wait before checking (seconds):"));
