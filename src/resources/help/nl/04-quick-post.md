@@ -42,6 +42,10 @@ Deze regels worden onthouden als het programma wordt gesloten.
 Het menu **Profiel** boven de kaarten stelt alle opties in één keer in.
 
 - **Aanbevolen**: compressie, willekeurige naam en wachtwoord, par2 met 10 % redundantie. Dit is de keuze van een nieuwe installatie.
+- **Snel**: geen compressie, geen willekeurige naam of wachtwoord, geen par2. Voor bestanden die al gecomprimeerd zijn of voor een snelle test. Als een Article ontbreekt, is er niets om het te herstellen.
+- **Maximale bescherming**: zoals Aanbevolen, maar met par2 met 20 % redundantie. Voor posts die lang mee moeten gaan. Het kost meer tijd en ruimte.
+- **Verborgen naam, zonder wachtwoord**: compressie en willekeurige naam, par2 10 %, maar geen wachtwoord.
+- **Archieven bewaren**: zoals Aanbevolen, maar de archieven blijven na de post op de schijf, om opnieuw te posten of te controleren zonder opnieuw te comprimeren. Het gebruikt meer schijfruimte.
 - **Aangepast**: verschijnt als u een optie met de hand wijzigt.
 - **Uw eigen profielen**: stel de opties in, klik op **Opslaan als profiel...** en geef het een naam. **Verwijderen** verwijdert het gekozen profiel. De profielen worden in het configuratiebestand opgeslagen (sleutel `profile`) en zijn in Quick Post en Auto Posting dezelfde.
 

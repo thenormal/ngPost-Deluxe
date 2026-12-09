@@ -19,6 +19,7 @@
 #ifndef POSTPROFILE_H
 #define POSTPROFILE_H
 
+#include <QList>
 #include <QString>
 #include <QStringList>
 class QDateTime;
@@ -71,6 +72,14 @@ struct PostProfile
 
     //! "Recommended": compression, random name and password, par2 with 10 %
     static PostProfile recommended();
+
+    //! The profiles that come with the program, "Recommended" first. Their `name` is a fixed identifier (never translated,
+    //! it is what the program saves as the last profile used); the windows show a translated title for it.
+    static QList<PostProfile> builtIn();
+    static bool isBuiltInId(const QString &id) { return id == QLatin1String("Recommended") || id.startsWith(QLatin1String("builtin:")); }
+
+    //! "Custom", the identifiers of the built-in profiles and "Recommended ..." can't be used as the name of a profile of the user
+    static bool isReservedName(const QString &name);
 
     //! the name without the characters used by the config file
     static QString cleanName(const QString &name);

@@ -42,6 +42,10 @@ Diese Zeilen werden beim Schließen des Programms gespeichert.
 Das Menü **Profil** über den Karten stellt alle Optionen auf einmal ein.
 
 - **Empfohlen**: Komprimierung, zufälliger Name und Passwort, par2 mit 10 % Redundanz. Das ist die Wahl einer Neuinstallation.
+- **Schnell**: keine Komprimierung, kein zufälliger Name und kein Passwort, kein par2. Für bereits komprimierte Dateien oder einen schnellen Test. Fehlt ein Artikel, kann er nicht repariert werden.
+- **Maximaler Schutz**: wie Empfohlen, aber par2 mit 20 % Redundanz. Für Posts, die lange halten sollen. Es dauert länger und braucht mehr Platz.
+- **Versteckter Name, ohne Passwort**: Komprimierung und zufälliger Name, par2 10 %, aber kein Passwort.
+- **Archive behalten**: wie Empfohlen, aber die Archive bleiben nach dem Post auf der Festplatte, um erneut zu posten oder ohne erneutes Komprimieren zu prüfen. Das braucht mehr Speicherplatz.
 - **Benutzerdefiniert**: wird angezeigt, wenn Sie eine Option von Hand ändern.
 - **Ihre eigenen Profile**: Stellen Sie die Optionen ein, klicken Sie auf **Als Profil speichern...** und geben Sie einen Namen ein. **Löschen** entfernt das gewählte Profil. Die Profile werden in der Konfigurationsdatei gespeichert (Schlüssel `profile`) und sind in Quick Post und Auto Posting dieselben.
 

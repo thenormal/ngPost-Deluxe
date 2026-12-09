@@ -73,11 +73,29 @@ void ProfileBar::retranslate()
                                "and if you want the name template, the newsgroups, the servers and the NZB folder"));
     _deleteButton->setText(tr("Delete"));
     _deleteButton->setToolTip(tr("Delete the chosen profile"));
-    QString sel = _combo->currentIndex() >= 2 ? _combo->currentText() : QString();
+    QString sel = _combo->currentIndex() >= firstUserIndex() ? _combo->currentText() : QString();
     int idx = _combo->currentIndex();
     _fill(sel);
-    if (sel.isEmpty() && idx >= 0 && idx < 2)
+    if (sel.isEmpty() && idx >= 0 && idx < firstUserIndex())
         _combo->setCurrentIndex(idx);
+}
+
+QString ProfileBar::builtInTitle(const QString &id)
+{
+    if (id == QLatin1String("builtin:fast"))
+        return tr("Fast (no compression, no par2)");
+    if (id == QLatin1String("builtin:max"))
+        return tr("Maximum protection (compression, random name and password, par2 20 %)");
+    if (id == QLatin1String("builtin:nopass"))
+        return tr("Hidden name, no password (compression, random name, par2 10 %)");
+    if (id == QLatin1String("builtin:keep"))
+        return tr("Keep the archives (like Recommended, the archives stay after the post)");
+    return tr("Recommended (compression, random name and password, par2 10 %)");
+}
+
+int ProfileBar::firstUserIndex()
+{
+    return 1 + PostProfile::builtIn().size();
 }
 
 void ProfileBar::_fill(const QString &select)
@@ -86,7 +104,11 @@ void ProfileBar::_fill(const QString &select)
     int keep = _combo->currentIndex();
     _combo->clear();
     _combo->addItem(tr("Custom"));
-    _combo->addItem(tr("Recommended (compression, random name and password, par2 10 %)"));
+    for (const PostProfile &b : PostProfile::builtIn())
+    {
+        _combo->addItem(builtInTitle(b.name));
+        _combo->setItemData(_combo->count() - 1, _describe(b), Qt::ToolTipRole);
+    }
     for (const PostProfile &p : _ngPost->_profiles)
     {
         _combo->addItem(p.name);
@@ -94,16 +116,16 @@ void ProfileBar::_fill(const QString &select)
     }
     int idx = select.isEmpty() ? qMax(0, keep) : _combo->findText(select);
     _combo->setCurrentIndex(idx < 0 || idx >= _combo->count() ? 0 : idx);
-    _deleteButton->setEnabled(_combo->currentIndex() >= 2);
+    _deleteButton->setEnabled(_combo->currentIndex() >= firstUserIndex());
 }
 
 void ProfileBar::_reload()
 {
     // another bar added or deleted a profile: keep my choice if it still exists
-    QString sel = _combo->currentIndex() >= 2 ? _combo->currentText() : QString();
+    QString sel = _combo->currentIndex() >= firstUserIndex() ? _combo->currentText() : QString();
     int idx = _combo->currentIndex();
     _fill(sel);
-    if (sel.isEmpty() && idx < 2)
+    if (sel.isEmpty() && idx < firstUserIndex())
         _combo->setCurrentIndex(idx);
 }
 
@@ -120,7 +142,7 @@ void ProfileBar::applyRecommendedIfNew()
 {
     if (!_ngPost->_freshInstall)
         return;
-    _combo->setCurrentIndex(1);
+    _combo->setCurrentIndex(1); // Recommended
     _applyProfile(PostProfile::recommended());
 }
 
@@ -151,19 +173,20 @@ QString ProfileBar::_describe(const PostProfile &p) const
 
 const PostProfile *ProfileBar::selectedProfile() const
 {
-    int idx = _combo->currentIndex();
-    if (idx >= 2 && idx - 2 < _ngPost->_profiles.size())
-        return &_ngPost->_profiles.at(idx - 2);
+    int idx = _combo->currentIndex() - firstUserIndex();
+    if (idx >= 0 && idx < _ngPost->_profiles.size())
+        return &_ngPost->_profiles.at(idx);
     return nullptr;
 }
 
 QString ProfileBar::selectedName() const
 {
-    int idx = _combo->currentIndex();
-    if (idx == 1)
-        return QStringLiteral("Recommended");
-    if (idx >= 2 && idx - 2 < _ngPost->_profiles.size())
-        return _ngPost->_profiles.at(idx - 2).name;
+    const int idx = _combo->currentIndex();
+    const QList<PostProfile> builtIn = PostProfile::builtIn();
+    if (idx >= 1 && idx <= builtIn.size())
+        return builtIn.at(idx - 1).name;
+    if (idx >= firstUserIndex() && idx - firstUserIndex() < _ngPost->_profiles.size())
+        return _ngPost->_profiles.at(idx - firstUserIndex()).name;
     return QString();
 }
 
@@ -177,23 +200,29 @@ void ProfileBar::showMatching(const QString &profileName)
     for (int pass = 0; pass < 2 && idx == 0; ++pass)
         for (int i = 0; i < _ngPost->_profiles.size() && idx == 0; ++i)
             if (sameOptions(_ngPost->_profiles.at(i), now) && (pass == 1 || _ngPost->_profiles.at(i).name == profileName))
-                idx = i + 2;
-    if (idx == 0 && sameOptions(now, PostProfile::recommended()) && (profileName.isEmpty() || profileName == QLatin1String("Recommended")))
-        idx = 1;
+                idx = i + firstUserIndex();
+    if (idx == 0)
+    {   // a built-in profile: the one of the last session first, then the first with the same options
+        const QList<PostProfile> builtIn = PostProfile::builtIn();
+        for (int pass = 0; pass < 2 && idx == 0; ++pass)
+            for (int i = 0; i < builtIn.size() && idx == 0; ++i)
+                if (sameOptions(builtIn.at(i), now) && (pass == 1 ? (profileName.isEmpty() || PostProfile::isBuiltInId(profileName)) : builtIn.at(i).name == profileName))
+                    idx = i + 1;
+    }
     QSignalBlocker block(_combo);
     _combo->setCurrentIndex(idx);
-    _deleteButton->setEnabled(idx >= 2);
+    _deleteButton->setEnabled(idx >= firstUserIndex());
 }
 
 void ProfileBar::restore(const PostProfile &options, const QString &profileName)
 {
     // the profile that was chosen when the program was closed (if it still exists): its options are applied
-    if (profileName == QLatin1String("Recommended"))
-    {
-        PostProfile r = PostProfile::recommended();
-        select(r);
-        return;
-    }
+    for (const PostProfile &b : PostProfile::builtIn())
+        if (!profileName.isEmpty() && b.name == profileName)
+        {
+            select(b);
+            return;
+        }
     for (const PostProfile &saved : _ngPost->_profiles)
         if (!profileName.isEmpty() && saved.name == profileName)
         {
@@ -215,14 +244,22 @@ void ProfileBar::select(const PostProfile &profile)
     int idx = 0; // Custom
     for (int i = 0; i < _ngPost->_profiles.size(); ++i)
         if (_ngPost->_profiles.at(i).name == profile.name && sameOptions(_ngPost->_profiles.at(i), profile))
-            idx = i + 2;
-    if (idx == 0 && sameOptions(profile, PostProfile::recommended()))
-        idx = 1;
+            idx = i + firstUserIndex();
+    if (idx == 0)
+    {
+        const QList<PostProfile> builtIn = PostProfile::builtIn();
+        for (int i = 0; i < builtIn.size() && idx == 0; ++i)
+            if (builtIn.at(i).name == profile.name && sameOptions(builtIn.at(i), profile))
+                idx = i + 1;
+        for (int i = 0; i < builtIn.size() && idx == 0; ++i)
+            if (profile.name.isEmpty() && sameOptions(builtIn.at(i), profile))
+                idx = i + 1;
+    }
     {
         QSignalBlocker block(_combo);
         _combo->setCurrentIndex(idx);
     }
-    _deleteButton->setEnabled(idx >= 2);
+    _deleteButton->setEnabled(idx >= firstUserIndex());
     _applyProfile(profile);
 }
 
@@ -237,11 +274,12 @@ void ProfileBar::_applyProfile(const PostProfile &profile)
 
 void ProfileBar::_onActivated(int index)
 {
-    _deleteButton->setEnabled(index >= 2);
-    if (index == 1)
-        _applyProfile(PostProfile::recommended());
-    else if (index >= 2 && index - 2 < _ngPost->_profiles.size())
-        _applyProfile(_ngPost->_profiles.at(index - 2));
+    _deleteButton->setEnabled(index >= firstUserIndex());
+    const QList<PostProfile> builtIn = PostProfile::builtIn();
+    if (index >= 1 && index <= builtIn.size())
+        _applyProfile(builtIn.at(index - 1));
+    else if (index >= firstUserIndex() && index - firstUserIndex() < _ngPost->_profiles.size())
+        _applyProfile(_ngPost->_profiles.at(index - firstUserIndex()));
 }
 
 void ProfileBar::_onSave()
@@ -255,7 +293,7 @@ void ProfileBar::_onSave()
     dlg.setWindowTitle(tr("Save as profile"));
     QVBoxLayout *v = new QVBoxLayout(&dlg);
     QFormLayout *form = new QFormLayout();
-    QLineEdit *nameEdit = new QLineEdit(_combo->currentIndex() >= 2 ? _combo->currentText() : QString(), &dlg);
+    QLineEdit *nameEdit = new QLineEdit(_combo->currentIndex() >= firstUserIndex() ? _combo->currentText() : QString(), &dlg);
     nameEdit->setMinimumWidth(320);
     form->addRow(tr("Name of the profile:"), nameEdit);
     v->addLayout(form);
@@ -305,8 +343,7 @@ void ProfileBar::_onSave()
         QString name = PostProfile::cleanName(nameEdit->text());
         if (name.isEmpty())
             continue;
-        if (name.compare(tr("Custom"), Qt::CaseInsensitive) == 0 || name.compare("Custom", Qt::CaseInsensitive) == 0
-                || name.compare("Recommended", Qt::CaseInsensitive) == 0 || name.startsWith("Recommended ", Qt::CaseInsensitive))
+        if (name.compare(tr("Custom"), Qt::CaseInsensitive) == 0 || PostProfile::isReservedName(name))
         {
             QMessageBox::information(this, tr("Save as profile"), tr("This name is reserved: choose another one."));
             continue;
@@ -336,12 +373,13 @@ void ProfileBar::_onSave()
 void ProfileBar::_onDelete()
 {
     int idx = _combo->currentIndex();
-    if (idx < 2 || idx - 2 >= _ngPost->_profiles.size())
+    const int pos = idx - firstUserIndex();
+    if (pos < 0 || pos >= _ngPost->_profiles.size())
         return;
-    QString name = _ngPost->_profiles.at(idx - 2).name;
+    QString name = _ngPost->_profiles.at(pos).name;
     if (QMessageBox::question(this, tr("Delete"), tr("Delete the profile \"%1\"?").arg(name)) != QMessageBox::Yes)
         return;
-    _ngPost->_profiles.removeAt(idx - 2);
+    _ngPost->_profiles.removeAt(pos);
     _combo->setCurrentIndex(0);
     emit _ngPost->profilesChanged();
 }

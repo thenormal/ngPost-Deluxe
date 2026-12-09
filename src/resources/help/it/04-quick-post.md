@@ -42,6 +42,10 @@ Queste righe vengono ricordate alla chiusura del programma.
 Il menu **Profilo** sopra le schede imposta tutte le opzioni in una volta.
 
 - **Consigliato**: compressione, nome e password casuali, par2 con ridondanza del 10 %. È la scelta di una nuova installazione.
+- **Veloce**: nessuna compressione, nessun nome o password casuali, nessun par2. Per file già compressi o per una prova rapida. Se manca un articolo non c'è nulla per ripararlo.
+- **Massima protezione**: come Consigliato, ma con par2 al 20 % di ridondanza. Per i post che devono durare. Richiede più tempo e più spazio.
+- **Nome nascosto, senza password**: compressione e nome casuale, par2 10 %, ma nessuna password.
+- **Tieni gli archivi**: come Consigliato, ma gli archivi restano sul disco dopo il post, per ripostare o controllare senza comprimere di nuovo. Occupa più spazio su disco.
 - **Personalizzato**: compare quando cambi un'opzione a mano.
 - **I tuoi profili**: imposta le opzioni, premi **Salva come profilo...** e dagli un nome. **Elimina** rimuove il profilo scelto. I profili sono salvati nel file di configurazione (chiave `profile`) e sono gli stessi in Quick Post e in Post automatico.
 

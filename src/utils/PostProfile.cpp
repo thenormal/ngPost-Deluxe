@@ -107,6 +107,46 @@ PostProfile PostProfile::recommended()
     return PostProfile(); // the defaults of the struct
 }
 
+QList<PostProfile> PostProfile::builtIn()
+{
+    QList<PostProfile> list;
+    PostProfile rec;
+    rec.name = QStringLiteral("Recommended");
+    list << rec;
+
+    PostProfile fast;       // files that are already compressed, or a quick test: nothing is added
+    fast.name     = QStringLiteral("builtin:fast");
+    fast.compress = false;
+    fast.genName  = false;
+    fast.genPass  = false;
+    fast.par2     = false;
+    list << fast;
+
+    PostProfile max;        // the post must last: more par2
+    max.name    = QStringLiteral("builtin:max");
+    max.par2Pct = 20;
+    list << max;
+
+    PostProfile nopass;     // the names are hidden, there is no password
+    nopass.name    = QStringLiteral("builtin:nopass");
+    nopass.genPass = false;
+    list << nopass;
+
+    PostProfile keep;       // the archives stay on the disk: to post again or to check without compressing again
+    keep.name    = QStringLiteral("builtin:keep");
+    keep.keepRar = true;
+    list << keep;
+    return list;
+}
+
+bool PostProfile::isReservedName(const QString &name)
+{
+    return name.compare(QLatin1String("Custom"), Qt::CaseInsensitive) == 0
+        || name.compare(QLatin1String("Recommended"), Qt::CaseInsensitive) == 0
+        || name.startsWith(QLatin1String("Recommended "), Qt::CaseInsensitive)
+        || name.startsWith(QLatin1String("builtin:"), Qt::CaseInsensitive);
+}
+
 QString PostProfile::cleanName(const QString &name)
 {
     QString n = name;

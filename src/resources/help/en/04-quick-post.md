@@ -42,6 +42,10 @@ These rows are remembered when the program is closed.
 The **Profile** menu above the cards sets all the options at once.
 
 - **Recommended**: compression, random name and password, par2 with 10 % redundancy. It is the choice of a new installation.
+- **Fast**: no compression, no random name or password, no par2. For files that are already compressed, or for a quick test. If an Article is missing there is nothing to repair it.
+- **Maximum protection**: like Recommended, but par2 with 20 % redundancy. For posts that must last. It takes more time and more space.
+- **Hidden name, no password**: compression and random name, par2 10 %, but no password.
+- **Keep the archives**: like Recommended, but the archives stay on the disk after the post, to post again or to check without compressing again. It uses more disk space.
 - **Custom**: shown when you change an option by hand.
 - **Your own profiles**: set the options, press **Save as profile...** and give it a name. **Delete** removes the chosen profile. The profiles are saved in the configuration file (key `profile`) and are the same in Quick Post and Auto Posting.
 
