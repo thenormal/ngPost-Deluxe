@@ -29,6 +29,8 @@
 #include <QClipboard>
 #include <QLineEdit>
 #include <QDesktopServices>
+#include <QMimeData>
+#include <QProcess>
 #include <QDragMoveEvent>
 #include <QDropEvent>
 #include <QEvent>
@@ -276,6 +278,7 @@ PostsWidget::PostsWidget(NgPost *ngPost, MainWindow *hmi, QWidget *parent) :
     _stopButton->setMinimumWidth(90);
     _repostButton = new QPushButton(this);
     _folderButton = new QPushButton(QIcon(":/icons/folder.png"), QString(), this);
+    _nzbButton    = new QPushButton(this);
     _passButton   = new QPushButton(this);
     _removeButton = new QPushButton(QIcon(":/icons/clear.png"), QString(), this);
     _clearButton  = new QPushButton(QIcon(":/icons/clear.png"), QString(), this);
@@ -291,6 +294,7 @@ PostsWidget::PostsWidget(NgPost *ngPost, MainWindow *hmi, QWidget *parent) :
     bar->addSpacing(8);
     bar->addWidget(_repostButton);
     bar->addWidget(_folderButton);
+    bar->addWidget(_nzbButton);
     bar->addWidget(_passButton);
     bar->addWidget(_removeButton);
     bar->addStretch();
@@ -441,6 +445,7 @@ PostsWidget::PostsWidget(NgPost *ngPost, MainWindow *hmi, QWidget *parent) :
     connect(_stopButton,   &QAbstractButton::clicked, this, &PostsWidget::onStop);
     connect(_repostButton, &QAbstractButton::clicked, this, &PostsWidget::onRepost);
     connect(_folderButton, &QAbstractButton::clicked, this, &PostsWidget::onOpenFolder);
+    connect(_nzbButton,    &QAbstractButton::clicked, this, &PostsWidget::onCopyNzb);
     connect(_passButton,   &QAbstractButton::clicked, this, &PostsWidget::onCopyPassword);
     connect(_removeButton, &QAbstractButton::clicked, this, &PostsWidget::onRemove);
     connect(_clearButton,  &QAbstractButton::clicked, this, &PostsWidget::onRemoveFinished);
@@ -530,6 +535,8 @@ void PostsWidget::retranslate()
     _downButton->setToolTip(tr("Move down"));
     _bottomButton->setToolTip(tr("Move to the bottom of the queue"));
     _folderButton->setText(tr("Open NZB folder"));
+    _nzbButton->setText(tr("Copy NZB"));
+    _nzbButton->setToolTip(tr("Copies the NZB file: paste it in a folder, in a mail or in a chat. Its path is copied as text too."));
     _passButton->setText(tr("Copy password"));
     _removeButton->setText(tr("Remove"));
     _removeButton->setToolTip(tr("Remove the selected post from the list (only a finished post)"));
@@ -968,6 +975,7 @@ void PostsWidget::_updateButtons()
     _repostButton->setVisible(missing > 0);
     _repostButton->setText(tr("Post the missing Articles again (%1)").arg(missing));
     _folderButton->setEnabled(e && !e->nzbPath.isEmpty());
+    _nzbButton->setEnabled(e && !e->nzbPath.isEmpty() && QFileInfo::exists(e->nzbPath));
     _passButton->setEnabled(e && !e->password.isEmpty());
     _removeButton->setEnabled(finished);
 
@@ -1140,6 +1148,7 @@ void PostsWidget::onContextMenu(const QPoint &pos)
     if (_repostButton->isVisible())
         addFrom(_repostButton);
     addFrom(_folderButton);
+    addFrom(_nzbButton);
     addFrom(_passButton);
     if (e->isFinished())
         addFrom(_removeButton);
@@ -1227,7 +1236,25 @@ void PostsWidget::onOpenFolder()
     const PostEntry *e = _list->entry(selectedId());
     if (!e || e->nzbPath.isEmpty())
         return;
+#ifdef Q_OS_WIN
+    if (QFileInfo::exists(e->nzbPath))
+    {   // the folder opens with the NZB file selected
+        if (QProcess::startDetached("explorer.exe", QStringList() << QString("/select,%1").arg(QDir::toNativeSeparators(e->nzbPath))))
+            return;
+    }
+#endif
     QDesktopServices::openUrl(QUrl::fromLocalFile(QFileInfo(e->nzbPath).absolutePath()));
+}
+
+void PostsWidget::onCopyNzb()
+{
+    const PostEntry *e = _list->entry(selectedId());
+    if (!e || e->nzbPath.isEmpty() || !QFileInfo::exists(e->nzbPath))
+        return;
+    QMimeData *mime = new QMimeData();
+    mime->setUrls(QList<QUrl>() << QUrl::fromLocalFile(e->nzbPath)); // the file itself: Ctrl+V in a folder or a mail
+    mime->setText(QDir::toNativeSeparators(e->nzbPath));             // and its path for a text box
+    QApplication::clipboard()->setMimeData(mime);
 }
 
 void PostsWidget::onCopyPassword()

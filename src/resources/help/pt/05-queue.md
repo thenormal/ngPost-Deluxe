@@ -12,6 +12,7 @@ Na página **Publicações** as publicações em espera aparecem pela ordem em q
 - **Setas**: movem uma publicação em espera para cima, para baixo, para o início ou para o fim da fila. Também a pode arrastar com o rato. Uma publicação que move fica onde a pôs, seja qual for a sua prioridade.
 - **Pausa** / **Retomar**: uma publicação em espera posta em pausa fica na fila e as seguintes passam à frente. A que está a ser enviada deixa de enviar e mantém o seu lugar: as outras esperam até a retomar, porque as publicações são enviadas uma de cada vez. Se ainda estiver a ser comprimida, fica em pausa quando o envio começar.
 - **Adicionar em pausa**, ao lado de **Postar Arquivos** no Quick Post e de **Publicar a lista** na Postagem Automática: as publicações entram na fila sem começar. Retome-as quando quiser.
+- **Copiar NZB** copia o ficheiro NZB da publicação selecionada: cole-o (Ctrl+V) numa pasta, num e-mail ou numa conversa; o caminho também é copiado como texto. **Abrir pasta NZB** (também com duplo clique na publicação) abre a pasta, com o ficheiro NZB selecionado no Windows.
 
 Enquanto uma publicação é enviada, a seguinte já pode ser comprimida (*A preparar (1)*, depois *Pronta (1)*). Essa publicação fica em primeiro: não pode ser posta em pausa nem movida, e nada pode passar-lhe à frente. Pode na mesma cancelá-la.
 

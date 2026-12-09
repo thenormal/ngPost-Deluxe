@@ -12,6 +12,7 @@ Op de pagina **Posts** staan de wachtende posts in de volgorde waarin ze starten
 - **Pijlen**: een wachtende post omhoog, omlaag, bovenaan of onderaan de wachtrij zetten. Je kunt hem ook met de muis slepen. Een post die je verplaatst blijft waar je hem zet, wat zijn prioriteit ook is.
 - **Pauze** / **Hervatten**: een gepauzeerde wachtende post blijft in de wachtrij en de volgende posts gaan voor. De post die geüpload wordt stopt met verzenden en houdt zijn plaats: de andere posts wachten tot je hem hervat, want de posts worden één voor één geüpload. Wordt hij nog gecomprimeerd, dan pauzeert hij zodra zijn upload begint.
 - **Gepauzeerd toevoegen**, naast **Post Bestanden** in Quick Post en naast **Lijst posten** in Auto Posting: de posts komen in de wachtrij zonder te starten. Hervat ze wanneer je wilt.
+- **NZB kopiëren** kopieert het NZB-bestand van de geselecteerde post: plak het (Ctrl+V) in een map, een mail of een chat; het pad wordt ook als tekst gekopieerd. **NZB-map openen** (ook met een dubbelklik op de post) opent de map, in Windows met het NZB-bestand geselecteerd.
 
 Terwijl een post geüpload wordt, kan de volgende al gecomprimeerd worden (*Wordt voorbereid (1)*, daarna *Klaar om te starten (1)*). Die post blijft eerst: hij kan niet gepauzeerd of verplaatst worden en niets kan ervoor. Annuleren kan wel.
 

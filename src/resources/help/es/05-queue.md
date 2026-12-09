@@ -12,6 +12,7 @@ En la página **Publicaciones** las publicaciones en espera aparecen en el orden
 - **Flechas**: mueven una publicación en espera arriba, abajo, al principio o al final de la cola. También puedes arrastrarla con el ratón. Una publicación que mueves se queda donde la pones, sea cual sea su prioridad.
 - **Pausa** / **Reanudar**: una publicación en espera en pausa se queda en la cola y las siguientes pasan antes. La que se está subiendo deja de enviar y conserva su puesto: las demás esperan hasta que la reanudes, porque las publicaciones se suben de una en una. Si todavía se está comprimiendo, se pausa cuando empiece su subida.
 - **Añadir en pausa**, junto a **Publicar Ficheros** en Quick Post y junto a **Publicar la lista** en Publicación Automática: las publicaciones entran en la cola sin empezar. Reanúdalas cuando quieras.
+- **Copiar NZB** copia el archivo NZB de la publicación seleccionada: pégalo (Ctrl+V) en una carpeta, un correo o un chat; su ruta también se copia como texto. **Abrir carpeta NZB** (también con doble clic en la publicación) abre la carpeta, con el archivo NZB seleccionado en Windows.
 
 Mientras se sube una publicación, la siguiente puede comprimirse ya (*Preparando (1)*, luego *Lista (1)*). Esa publicación se queda la primera: no se puede pausar ni mover, y nada puede ir delante. Aun así puedes cancelarla.
 

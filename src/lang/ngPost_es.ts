@@ -8642,376 +8642,386 @@ Do you want to post it again?</source>
 <context>
     <name>PostsWidget</name>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="491"/>
-        <location filename="../hmi/PostsWidget.cpp" line="721"/>
+        <location filename="../hmi/PostsWidget.cpp" line="496"/>
+        <location filename="../hmi/PostsWidget.cpp" line="728"/>
         <source>Waiting</source>
         <translation>En espera</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="492"/>
+        <location filename="../hmi/PostsWidget.cpp" line="497"/>
         <source>Compressing</source>
         <translation>Comprimiendo</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="493"/>
+        <location filename="../hmi/PostsWidget.cpp" line="498"/>
         <source>par2</source>
         <translation>par2</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="494"/>
+        <location filename="../hmi/PostsWidget.cpp" line="499"/>
         <source>Uploading</source>
         <translation>Subiendo</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="495"/>
-        <location filename="../hmi/PostsWidget.cpp" line="648"/>
+        <location filename="../hmi/PostsWidget.cpp" line="500"/>
+        <location filename="../hmi/PostsWidget.cpp" line="655"/>
         <source>Paused</source>
         <translation>En pausa</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="497"/>
-        <location filename="../hmi/PostsWidget.cpp" line="721"/>
+        <location filename="../hmi/PostsWidget.cpp" line="502"/>
+        <location filename="../hmi/PostsWidget.cpp" line="728"/>
         <source>Done</source>
         <translation>Terminada</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="498"/>
+        <location filename="../hmi/PostsWidget.cpp" line="503"/>
         <source>Done with errors</source>
         <translation>Terminada con errores</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="499"/>
+        <location filename="../hmi/PostsWidget.cpp" line="504"/>
         <source>Stopped</source>
         <translation>Detenida</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="500"/>
+        <location filename="../hmi/PostsWidget.cpp" line="505"/>
         <source>Cancelled</source>
         <translation>Cancelada</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="507"/>
+        <location filename="../hmi/PostsWidget.cpp" line="512"/>
         <source>Quick Post</source>
         <translation>Quick Post</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="508"/>
+        <location filename="../hmi/PostsWidget.cpp" line="513"/>
         <source>Auto Posting</source>
         <translation>Auto Posting</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="509"/>
+        <location filename="../hmi/PostsWidget.cpp" line="514"/>
         <source>Folder scan</source>
         <translation>Escaneo de carpeta</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="510"/>
+        <location filename="../hmi/PostsWidget.cpp" line="515"/>
         <source>Watched folder</source>
         <translation>Carpeta vigilada</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="511"/>
+        <location filename="../hmi/PostsWidget.cpp" line="516"/>
         <source>Resumed</source>
         <translation>Reanudada</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="512"/>
+        <location filename="../hmi/PostsWidget.cpp" line="517"/>
         <source>Missing Articles</source>
         <translation>Artículos que faltan</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="513"/>
+        <location filename="../hmi/PostsWidget.cpp" line="518"/>
         <source>Command line</source>
         <translation>Línea de comandos</translation>
     </message>
     <message>
         <location filename="../hmi/MainWindow.cpp" line="2446"/>
-        <location filename="../hmi/PostsWidget.cpp" line="519"/>
+        <location filename="../hmi/PostsWidget.cpp" line="524"/>
         <source>Posts</source>
         <translation>Publicaciones</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="520"/>
+        <location filename="../hmi/PostsWidget.cpp" line="525"/>
         <source>All the posts of this session: the ones waiting, the one being posted and the finished ones. Select a post to see its details and its log.</source>
         <translation>Todas las publicaciones de esta sesión: las que esperan, la que se está publicando y las terminadas. Selecciona una para ver sus detalles y su registro.</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="522"/>
+        <location filename="../hmi/PostsWidget.cpp" line="527"/>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="522"/>
-        <location filename="../hmi/PostsWidget.cpp" line="773"/>
+        <location filename="../hmi/PostsWidget.cpp" line="527"/>
+        <location filename="../hmi/PostsWidget.cpp" line="780"/>
         <source>State</source>
         <translation>Estado</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="522"/>
+        <location filename="../hmi/PostsWidget.cpp" line="527"/>
         <source>Progress</source>
         <translation>Progreso</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="522"/>
+        <location filename="../hmi/PostsWidget.cpp" line="527"/>
         <source>Size</source>
         <translation>Tamaño</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="523"/>
+        <location filename="../hmi/PostsWidget.cpp" line="528"/>
         <source>Speed</source>
         <translation>Velocidad</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="523"/>
+        <location filename="../hmi/PostsWidget.cpp" line="528"/>
         <source>Remaining</source>
         <translation>Restante</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="523"/>
+        <location filename="../hmi/PostsWidget.cpp" line="528"/>
         <source>Started by</source>
         <translation>Iniciada desde</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="532"/>
+        <location filename="../hmi/PostsWidget.cpp" line="537"/>
         <source>Open NZB folder</source>
         <translation>Abrir carpeta NZB</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="533"/>
+        <location filename="../hmi/PostsWidget.cpp" line="538"/>
+        <source>Copy NZB</source>
+        <translation>Copiar NZB</translation>
+    </message>
+    <message>
+        <location filename="../hmi/PostsWidget.cpp" line="539"/>
+        <source>Copies the NZB file: paste it in a folder, in a mail or in a chat. Its path is copied as text too.</source>
+        <translation>Copia el archivo NZB: pégalo en una carpeta, un correo o un chat. Su ruta también se copia como texto.</translation>
+    </message>
+    <message>
+        <location filename="../hmi/PostsWidget.cpp" line="540"/>
         <source>Copy password</source>
         <translation>Copiar contraseña</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="534"/>
+        <location filename="../hmi/PostsWidget.cpp" line="541"/>
         <source>Remove</source>
         <translation>Quitar</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="535"/>
+        <location filename="../hmi/PostsWidget.cpp" line="542"/>
         <source>Remove the selected post from the list (only a finished post)</source>
         <translation>Quitar la publicación seleccionada de la lista (solo una terminada)</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="536"/>
+        <location filename="../hmi/PostsWidget.cpp" line="543"/>
         <source>Remove finished</source>
         <translation>Quitar terminadas</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="537"/>
+        <location filename="../hmi/PostsWidget.cpp" line="544"/>
         <source>Remove all the finished posts from the list</source>
         <translation>Quitar de la lista todas las publicaciones terminadas</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="538"/>
+        <location filename="../hmi/PostsWidget.cpp" line="545"/>
         <source>No post yet. Prepare one in Guided Post, Quick Post or Auto Posting: it will appear here.</source>
         <translation>Todavía no hay publicaciones. Prepara una en Publicación guiada, Quick Post o Auto Posting: aparecerá aquí.</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="539"/>
+        <location filename="../hmi/PostsWidget.cpp" line="546"/>
         <source>Details</source>
         <translation>Detalles</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="540"/>
+        <location filename="../hmi/PostsWidget.cpp" line="547"/>
         <source>Log of the post</source>
         <translation>Registro de la publicación</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="645"/>
+        <location filename="../hmi/PostsWidget.cpp" line="652"/>
         <source>Done, %1 failed</source>
         <translation>Terminada, %1 fallidos</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="676"/>
+        <location filename="../hmi/PostsWidget.cpp" line="683"/>
         <source>%1 / %2 Articles</source>
         <translation>%1 / %2 artículos</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="687"/>
+        <location filename="../hmi/PostsWidget.cpp" line="694"/>
         <source>took %1</source>
         <translation>duró %1</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="721"/>
+        <location filename="../hmi/PostsWidget.cpp" line="728"/>
         <source>All</source>
         <translation>Todo</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="721"/>
+        <location filename="../hmi/PostsWidget.cpp" line="728"/>
         <source>Running</source>
         <translation>En curso</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="721"/>
+        <location filename="../hmi/PostsWidget.cpp" line="728"/>
         <source>With problems</source>
         <translation>Con problemas</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="725"/>
+        <location filename="../hmi/PostsWidget.cpp" line="732"/>
         <source>%1 post(s)</source>
         <translation>%1 publicación(es)</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="725"/>
+        <location filename="../hmi/PostsWidget.cpp" line="732"/>
         <source>%1 running</source>
         <translation>%1 en curso</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="726"/>
+        <location filename="../hmi/PostsWidget.cpp" line="733"/>
         <source>%1 waiting</source>
         <translation>%1 en espera</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="729"/>
+        <location filename="../hmi/PostsWidget.cpp" line="736"/>
         <source>%1 done</source>
         <translation>%1 terminadas</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="729"/>
+        <location filename="../hmi/PostsWidget.cpp" line="736"/>
         <source>%1 with problems</source>
         <translation>%1 con problemas</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="765"/>
+        <location filename="../hmi/PostsWidget.cpp" line="772"/>
         <source>Select a post in the list.</source>
         <translation>Selecciona una publicación de la lista.</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="777"/>
+        <location filename="../hmi/PostsWidget.cpp" line="784"/>
         <source>NZB file</source>
         <translation>Archivo NZB</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="778"/>
+        <location filename="../hmi/PostsWidget.cpp" line="785"/>
         <source>Archive</source>
         <translation>Archivo comprimido</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="778"/>
+        <location filename="../hmi/PostsWidget.cpp" line="785"/>
         <source>no compression</source>
         <translation>sin compresión</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="779"/>
+        <location filename="../hmi/PostsWidget.cpp" line="786"/>
         <source>Password</source>
         <translation>Contraseña</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="779"/>
+        <location filename="../hmi/PostsWidget.cpp" line="786"/>
         <source>none</source>
         <translation>ninguna</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="781"/>
+        <location filename="../hmi/PostsWidget.cpp" line="788"/>
         <source>Newsgroups</source>
         <translation>Grupos de noticias</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="783"/>
+        <location filename="../hmi/PostsWidget.cpp" line="790"/>
         <source>Servers</source>
         <translation>Servidores</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="790"/>
+        <location filename="../hmi/PostsWidget.cpp" line="797"/>
         <source>and %1 more</source>
         <translation>y %1 más</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="791"/>
+        <location filename="../hmi/PostsWidget.cpp" line="798"/>
         <source>Files</source>
         <translation>Archivos</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="794"/>
+        <location filename="../hmi/PostsWidget.cpp" line="801"/>
         <source>Articles</source>
         <translation>Artículos</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="794"/>
+        <location filename="../hmi/PostsWidget.cpp" line="801"/>
         <source>%1 / %2, %3 failed</source>
         <translation>%1 / %2, %3 fallidos</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="795"/>
+        <location filename="../hmi/PostsWidget.cpp" line="802"/>
         <source>%1 / %2</source>
         <translation>%1 / %2</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="798"/>
+        <location filename="../hmi/PostsWidget.cpp" line="805"/>
         <source>To post again</source>
         <translation>Por volver a publicar</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="798"/>
+        <location filename="../hmi/PostsWidget.cpp" line="805"/>
         <source>%1 Article(s)</source>
         <translation>%1 artículo(s)</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="799"/>
+        <location filename="../hmi/PostsWidget.cpp" line="806"/>
         <source>Added</source>
         <translation>Añadida</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="801"/>
+        <location filename="../hmi/PostsWidget.cpp" line="808"/>
         <source>Started</source>
         <translation>Iniciada</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="803"/>
+        <location filename="../hmi/PostsWidget.cpp" line="810"/>
         <source>Finished</source>
         <translation>Terminada</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="877"/>
+        <location filename="../hmi/PostsWidget.cpp" line="884"/>
         <source>(%1 older line(s) not kept)</source>
         <translation>(%1 línea(s) antigua(s) no guardada(s))</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="964"/>
-        <location filename="../hmi/PostsWidget.cpp" line="1205"/>
+        <location filename="../hmi/PostsWidget.cpp" line="971"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1214"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="964"/>
+        <location filename="../hmi/PostsWidget.cpp" line="971"/>
         <source>Stop</source>
         <translation>Detener</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="965"/>
+        <location filename="../hmi/PostsWidget.cpp" line="972"/>
         <source>Remove this post from the queue before it starts</source>
         <translation>Quitar esta publicación de la cola antes de que empiece</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="966"/>
+        <location filename="../hmi/PostsWidget.cpp" line="973"/>
         <source>Stop this post</source>
         <translation>Detener esta publicación</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="969"/>
+        <location filename="../hmi/PostsWidget.cpp" line="976"/>
         <source>Post the missing Articles again (%1)</source>
         <translation>Volver a publicar los artículos que faltan (%1)</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1156"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1165"/>
         <source>Stop the post?</source>
         <translation>¿Detener la publicación?</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1159"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1168"/>
         <source>Stop the post %1?
 What was already uploaded stays on the server, the rest is not posted.</source>
         <translation>¿Detener la publicación %1?
 Lo que ya se subió se queda en el servidor, el resto no se publica.</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1182"/>
-        <location filename="../hmi/PostsWidget.cpp" line="1200"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1191"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1209"/>
         <source>Articles are missing</source>
         <translation>Faltan artículos</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1183"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1192"/>
         <source>%1 Article(s) of this post couldn&apos;t be posted and the nzb file points to them.
 If you remove it from the list you won&apos;t be able to post them again.
 
@@ -9022,19 +9032,19 @@ Si la quitas de la lista no podrás volver a publicarlos.
 ¿Quitarla de todos modos?</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1201"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1210"/>
         <source>Some finished posts have %1 Article(s) that can still be posted again.
 Keep them in the list?</source>
         <translation>Algunas publicaciones terminadas tienen %1 artículo(s) que aún se pueden volver a publicar.
 ¿Mantenerlas en la lista?</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1203"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1212"/>
         <source>Keep them</source>
         <translation>Mantenerlas</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1204"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1213"/>
         <source>Remove them too</source>
         <translation>Quitarlas también</translation>
     </message>
@@ -9044,211 +9054,211 @@ Keep them in the list?</source>
         <translation>Quitar de la página Publicaciones las publicaciones terminadas sin errores</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="481"/>
+        <location filename="../hmi/PostsWidget.cpp" line="486"/>
         <source>High</source>
         <translation>Alta</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="483"/>
+        <location filename="../hmi/PostsWidget.cpp" line="488"/>
         <source>Normal</source>
         <translation>Normal</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="482"/>
+        <location filename="../hmi/PostsWidget.cpp" line="487"/>
         <source>Low</source>
         <translation>Baja</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="522"/>
-        <location filename="../hmi/PostsWidget.cpp" line="524"/>
-        <location filename="../hmi/PostsWidget.cpp" line="775"/>
-        <location filename="../hmi/PostsWidget.cpp" line="1126"/>
+        <location filename="../hmi/PostsWidget.cpp" line="527"/>
+        <location filename="../hmi/PostsWidget.cpp" line="529"/>
+        <location filename="../hmi/PostsWidget.cpp" line="782"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1134"/>
         <source>Priority</source>
         <translation>Prioridad</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="525"/>
+        <location filename="../hmi/PostsWidget.cpp" line="530"/>
         <source>Priority of the selected waiting post: the posts with a higher priority start first</source>
         <translation>Prioridad de la publicación en espera seleccionada: las de mayor prioridad empiezan antes</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="528"/>
+        <location filename="../hmi/PostsWidget.cpp" line="533"/>
         <source>Move to the top of the queue</source>
         <translation>Mover al principio de la cola</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="529"/>
+        <location filename="../hmi/PostsWidget.cpp" line="534"/>
         <source>Move up</source>
         <translation>Subir</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="530"/>
+        <location filename="../hmi/PostsWidget.cpp" line="535"/>
         <source>Move down</source>
         <translation>Bajar</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="531"/>
+        <location filename="../hmi/PostsWidget.cpp" line="536"/>
         <source>Move to the bottom of the queue</source>
         <translation>Mover al final de la cola</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="649"/>
+        <location filename="../hmi/PostsWidget.cpp" line="656"/>
         <source>The next posts go before it. Resume it to put it back in the queue.</source>
         <translation>Las siguientes publicaciones pasan antes. Reanúdala para devolverla a la cola.</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="653"/>
+        <location filename="../hmi/PostsWidget.cpp" line="660"/>
         <source>Preparing (%1)</source>
         <translation>Preparando (%1)</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="654"/>
+        <location filename="../hmi/PostsWidget.cpp" line="661"/>
         <source>Compressed now, while the current post is uploading: it starts next</source>
         <translation>Se comprime ahora, mientras se sube la publicación actual: empieza la siguiente</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="658"/>
+        <location filename="../hmi/PostsWidget.cpp" line="665"/>
         <source>Ready (%1)</source>
         <translation>Lista (%1)</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="659"/>
+        <location filename="../hmi/PostsWidget.cpp" line="666"/>
         <source>Already compressed: it starts next</source>
         <translation>Ya comprimida: empieza la siguiente</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="662"/>
+        <location filename="../hmi/PostsWidget.cpp" line="669"/>
         <source>Waiting (%1)</source>
         <translation>En espera (%1)</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="665"/>
+        <location filename="../hmi/PostsWidget.cpp" line="672"/>
         <source>%1, then paused</source>
         <translation>%1, luego en pausa</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="666"/>
+        <location filename="../hmi/PostsWidget.cpp" line="673"/>
         <source>It pauses when the upload starts</source>
         <translation>Se pausa cuando empiece la subida</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="728"/>
+        <location filename="../hmi/PostsWidget.cpp" line="735"/>
         <source>%1 paused</source>
         <translation>%1 en pausa</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="773"/>
+        <location filename="../hmi/PostsWidget.cpp" line="780"/>
         <source>%1 (paused)</source>
         <translation>%1 (en pausa)</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="977"/>
+        <location filename="../hmi/PostsWidget.cpp" line="985"/>
         <source>Resume</source>
         <translation>Reanudar</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="977"/>
+        <location filename="../hmi/PostsWidget.cpp" line="985"/>
         <source>Pause</source>
         <translation>Pausa</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="981"/>
+        <location filename="../hmi/PostsWidget.cpp" line="989"/>
         <source>Resume this post</source>
         <translation>Reanudar esta publicación</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="983"/>
+        <location filename="../hmi/PostsWidget.cpp" line="991"/>
         <source>This post is already compressed for the next start: it can&apos;t be paused or moved</source>
         <translation>Esta publicación ya está comprimida para el siguiente inicio: no se puede pausar ni mover</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="985"/>
+        <location filename="../hmi/PostsWidget.cpp" line="993"/>
         <source>Keep this post in the queue: the next posts go before it</source>
         <translation>Mantener esta publicación en la cola: las siguientes pasan antes</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="987"/>
+        <location filename="../hmi/PostsWidget.cpp" line="995"/>
         <source>Pause the upload of this post (the other posts wait)</source>
         <translation>Pausar la subida de esta publicación (las demás esperan)</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="541"/>
+        <location filename="../hmi/PostsWidget.cpp" line="548"/>
         <source>Upload speed</source>
         <translation>Velocidad de subida</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="542"/>
+        <location filename="../hmi/PostsWidget.cpp" line="549"/>
         <source>Search in the log</source>
         <translation>Buscar en el registro</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="544"/>
+        <location filename="../hmi/PostsWidget.cpp" line="551"/>
         <source>Info</source>
         <translation>Info</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="544"/>
+        <location filename="../hmi/PostsWidget.cpp" line="551"/>
         <source>Phases</source>
         <translation>Fases</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="544"/>
+        <location filename="../hmi/PostsWidget.cpp" line="551"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="544"/>
+        <location filename="../hmi/PostsWidget.cpp" line="551"/>
         <source>Warnings</source>
         <translation>Avisos</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="544"/>
+        <location filename="../hmi/PostsWidget.cpp" line="551"/>
         <source>Debug</source>
         <translation>Depuración</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="544"/>
+        <location filename="../hmi/PostsWidget.cpp" line="551"/>
         <source>Errors</source>
         <translation>Errores</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="547"/>
+        <location filename="../hmi/PostsWidget.cpp" line="554"/>
         <source>Copy</source>
         <translation>Copiar</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="548"/>
+        <location filename="../hmi/PostsWidget.cpp" line="555"/>
         <source>Copy the lines shown in the log</source>
         <translation>Copiar las líneas mostradas en el registro</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="885"/>
-        <location filename="../hmi/PostsWidget.cpp" line="903"/>
+        <location filename="../hmi/PostsWidget.cpp" line="892"/>
+        <location filename="../hmi/PostsWidget.cpp" line="910"/>
         <source>%1 of %2 lines shown</source>
         <translation>%1 de %2 líneas mostradas</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="927"/>
+        <location filename="../hmi/PostsWidget.cpp" line="934"/>
         <source>The graph starts when the upload starts.</source>
         <translation>El gráfico empieza cuando empieza la subida.</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="928"/>
+        <location filename="../hmi/PostsWidget.cpp" line="935"/>
         <source>No graph for this post: its upload was too short or did not happen.</source>
         <translation>Sin gráfico para esta publicación: su subida fue demasiado corta o no se hizo.</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="955"/>
+        <location filename="../hmi/PostsWidget.cpp" line="962"/>
         <source>Last %1/s - best %2/s - average %3/s</source>
         <translation>Último %1/s - máximo %2/s - media %3/s</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="496"/>
+        <location filename="../hmi/PostsWidget.cpp" line="501"/>
         <source>Verifying</source>
         <translation>Verificando</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1158"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1167"/>
         <source>Stop the verification of %1?
 The post is uploaded: its Articles will be shown as not checked.</source>
         <translation>¿Detener la verificación de %1?

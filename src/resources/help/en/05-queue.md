@@ -12,6 +12,7 @@ In the page **Posts** the waiting posts are shown in the order they will start, 
 - **Arrows**: move a waiting post up, down, to the top or to the bottom of the queue. You can also drag it with the mouse. A post you move stays where you put it, whatever its priority.
 - **Pause** / **Resume**: a waiting post that is paused stays in the queue and the next posts go before it. The post being uploaded stops sending and keeps its place: the other posts wait until you resume it, because the posts are uploaded one at a time. If it is still being compressed, it pauses when its upload starts.
 - **Add paused**, next to **Post Files** in Quick Post and next to **Post the list** in Auto Posting: the posts go in the queue without starting. Resume them when you want.
+- **Copy NZB** copies the NZB file of the selected post: paste it (Ctrl+V) in a folder, in a mail or in a chat; its path is copied as text too. **Open NZB folder** (also a double click on the post) opens the folder, with the NZB file selected on Windows.
 
 While a post is uploaded, the next one can already be compressed (*Preparing (1)*, then *Ready (1)*). That post stays first: it can't be paused or moved, and nothing can go before it. You can still cancel it.
 
