@@ -20,6 +20,8 @@ Quick Post prepares one post: the files and folders of the list become one relea
 
 Under the cards a line tells you what is going to be posted: the number of items, their size and, with compression or par2, about how much is uploaded. The upload time appears after the first post of the session, from the real speed of that upload (before it, ngPost does not guess).
 
+The link **Preview**, at the bottom left, opens a window with more detail when you ask for it: about how many archives (volumes), the size of the par2 files, the number of Articles, the temporary space needed compared with the free space, and the upload time. The time is the upload only: compression and par2 take more. If nothing was posted yet in this session, the speed of the last posts of the History is used. Nothing is posted.
+
 When you press **Post Files**, ngPost checks the post first. If something is wrong a window explains it in plain words, with a button that fixes it:
 
 - **Errors** (the post can't start): no enabled server, no valid newsgroup, folders without compression, rar / 7z or par2 program not found, a password turned on but empty, an NZB folder that is not writable.

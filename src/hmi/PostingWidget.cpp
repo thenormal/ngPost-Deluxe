@@ -35,6 +35,8 @@
 #include "NfoCard.h"
 #include "utils/PostProfile.h"
 #include "utils/NfoWriter.h"
+#include "utils/PostPreview.h"
+#include "HistoryWidget.h"
 #include "nntp/NntpServerParams.h"
 #include "utils/MediaInfoReader.h"
 #include "ui_PostingWidget.h"
@@ -185,6 +187,58 @@ void PostingWidget::_updateSummary(bool recomputeSize)
     text += QString::fromUtf8("  \u00b7  ") + (time.isEmpty() ? tr("upload time: shown after the first post") : tr("upload time: about %1").arg(time));
     _summary->setText(text);
     _summary->show();
+}
+
+void PostingWidget::_showPreview()
+{
+    if (_ui->filesList->count() == 0)
+    {
+        _hmi->logError(tr("There are no selected files to post..."));
+        return;
+    }
+    QFileInfoList files;
+    bool hasFolder = false;
+    _buildFilesList(files, hasFolder);
+    udatePostingParams();
+
+    PostPreview::Input in;
+    PostPreview::measure(files, in.sourceBytes, in.nbFiles);
+    in.nbItems     = files.size();
+    in.compress    = _ui->compressCB->isChecked();
+    in.rarSizeMB   = _ngPost->_rarSize;
+    in.useRarMax   = _ngPost->_useRarMax;
+    in.rarMax      = _ngPost->_rarMax;
+    in.par2        = _ui->par2CB->isChecked();
+    in.par2Pct     = static_cast<uint>(_ui->redundancySB->value());
+    in.articleSize = NgPost::articleSize();
+    in.speedBps    = _ngPost->_lastUploadSpeed;
+    if (in.speedBps <= 0.)
+    {   // nothing posted yet in this session: the average of the last posts of the history
+        const QList<HistoryWidget::Entry> entries = HistoryWidget::readEntries(_ngPost);
+        double sum = 0.;
+        int nb = 0;
+        for (int i = entries.size() - 1; i >= 0 && nb < 5; --i)
+            if (entries.at(i).speedBps > 0.)
+            {
+                sum += entries.at(i).speedBps;
+                ++nb;
+            }
+        if (nb)
+            in.speedBps = sum / nb;
+    }
+    in.limitBps = _ngPost->_limitSpeed ? _ngPost->_maxSpeed * 1024. * 1024. : 0.;
+    if (in.compress || in.par2)
+    {
+        QStorageInfo storage(QFileInfo(_ngPost->_tmpPath).exists() ? _ngPost->_tmpPath : QDir::tempPath());
+        in.freeBytesTmp = storage.isValid() ? storage.bytesAvailable() : -1;
+    }
+    const PostPreview::Result r = PostPreview::compute(in);
+    QString text = PostPreview::lines(r).join("\n");
+    if (r.lowSpace)
+        text += "\n\n" + tr("The temporary folder may not have enough free space: choose another folder (advanced options) or free some space.");
+    QMessageBox box(r.lowSpace ? QMessageBox::Warning : QMessageBox::Information, tr("Preview of the post"), text,
+                    QMessageBox::Close, this);
+    box.exec();
 }
 
 void PostingWidget::onPostFiles()
@@ -957,7 +1011,16 @@ void PostingWidget::_buildLayout()
     _advancedToggle->setObjectName("linkButton");
     _advancedToggle->setCursor(Qt::PointingHandCursor);
     connect(_advancedToggle, &QAbstractButton::clicked, this, [this](){ _showAdvanced(!sShowAdvanced); });
-    bottom->addWidget(_advancedToggle, 0, 0, Qt::AlignLeft | Qt::AlignVCenter);
+    _previewButton = new QPushButton(page);
+    _previewButton->setObjectName("linkButton");
+    _previewButton->setCursor(Qt::PointingHandCursor);
+    connect(_previewButton, &QAbstractButton::clicked, this, &PostingWidget::_showPreview);
+    QHBoxLayout *leftRow = new QHBoxLayout();
+    leftRow->setContentsMargins(0, 0, 0, 0);
+    leftRow->addWidget(_advancedToggle);
+    leftRow->addWidget(_previewButton);
+    leftRow->addStretch(1);
+    bottom->addLayout(leftRow, 0, 0, Qt::AlignLeft | Qt::AlignVCenter);
     _ui->postButton->setObjectName("accentButton");
     _ui->postButton->setIcon(QIcon());
     _ui->postButton->setMinimumSize(170, 38);
@@ -1147,6 +1210,11 @@ void PostingWidget::_retranslateLayout()
     _ui->rarMaxCB->setText(tr("limit the number of volumes"));
     _ui->clearFilesButton->setText(tr("Remove All"));
     _ui->postButton->setText(tr("Post Files"));
+    if (_previewButton)
+    {
+        _previewButton->setText(tr("Preview"));
+        _previewButton->setToolTip(tr("Shows what this post will be: archives, par2, Articles, size to upload, temporary space and upload time. Nothing is posted."));
+    }
     if (_addPausedCB)
     {
         _addPausedCB->setText(tr("Add paused"));

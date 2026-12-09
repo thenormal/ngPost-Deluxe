@@ -20,6 +20,8 @@ Quick Post prepara un post: i file e le cartelle della lista diventano una relea
 
 Sotto le schede una riga ti dice cosa sta per essere postato: il numero di elementi, la loro dimensione e, con compressione o par2, circa quanto verrà caricato. Il tempo di upload compare dopo il primo post della sessione, calcolato dalla velocità reale di quell'upload (prima, ngPost non tira a indovinare).
 
+Il link **Anteprima**, in basso a sinistra, apre una finestra con più dettagli quando lo chiedi: circa quanti archivi (volumi), la dimensione dei file par2, il numero di Articles, lo spazio temporaneo necessario rispetto a quello libero e il tempo di upload. Il tempo è solo quello dell'upload: compressione e par2 richiedono di più. Se in questa sessione non è stato ancora pubblicato nulla, si usa la velocità degli ultimi post della Cronologia. Non viene pubblicato nulla.
+
 Quando premi **Posta i file**, ngPost controlla prima il post. Se qualcosa non va, una finestra lo spiega in parole semplici, con un pulsante che lo risolve:
 
 - **Errori** (il post non può partire): nessun server abilitato, nessun newsgroup valido, cartelle senza compressione, programma rar / 7z o par2 non trovato, una password attivata ma vuota, una cartella NZB non scrivibile.

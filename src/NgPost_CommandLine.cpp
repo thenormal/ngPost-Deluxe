@@ -21,6 +21,8 @@
 #include "utils/SpeedLimiter.h"
 #include "utils/PostedMover.h"
 #include <QSaveFile>
+#include <QStorageInfo>
+#include "utils/PostPreview.h"
 #include "utils/Diagnostics.h"
 #include "PostingJob.h"
 #include "PostQueue.h"
@@ -809,6 +811,34 @@ bool NgPost::parseCommandLine(int argc, char *argv[])
     _dumpParams();
 #endif
 
+
+    if (parser.isSet("dry_run"))
+    {   // what the post would be: nothing is connected, nothing is written
+        if (filesToUpload.isEmpty())
+        {
+            _error(tr("Nothing to do..."));
+            return false;
+        }
+        PostPreview::Input in;
+        PostPreview::measure(filesToUpload, in.sourceBytes, in.nbFiles);
+        in.nbItems     = filesToUpload.size();
+        in.compress    = _doCompress;
+        in.rarSizeMB   = _rarSize;
+        in.useRarMax   = _useRarMax;
+        in.rarMax      = _rarMax;
+        in.par2        = _doPar2;
+        in.par2Pct     = _par2Pct;
+        in.articleSize = articleSize();
+        in.limitBps    = _limitSpeed ? _maxSpeed * 1024. * 1024. : 0.;
+        QStorageInfo storage(QFileInfo(_tmpPath).exists() ? _tmpPath : QDir::tempPath());
+        in.freeBytesTmp = storage.isValid() ? storage.bytesAvailable() : -1;
+        _cout << tr("Dry run: the post would be:") << "\n";
+        for (const QString &line : PostPreview::lines(PostPreview::compute(in)))
+            _cout << "  " << line << "\n";
+        _cout << MB_FLUSH;
+        QTimer::singleShot(0, qApp, &QCoreApplication::quit);
+        return true;
+    }
 
     // persistent queue: the posts that were not finished are posted first (only if asked)
     int nbResumed = 0;

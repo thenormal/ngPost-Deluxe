@@ -2399,6 +2399,43 @@ def test_sfv_unit(work):
     check(r.returncode == 0, "unit test failed\n" + r.stdout + r.stderr)
 
 
+def test_post_preview_unit(work):
+    # PostPreview: volumes, par2, Articles, temporary space and upload time worked out before a post
+    qmake = shutil.which("qmake") or shutil.which("qmake-qt5")
+    if not qmake:
+        print("      (qmake not found: this test is skipped)")
+        return
+    here = os.path.dirname(os.path.abspath(__file__))
+    build = os.path.join(work, "unit_post_preview")
+    os.makedirs(build)
+    r = subprocess.run([qmake, os.path.join(here, "unit", "post_preview_test.pro")], cwd=build, capture_output=True, text=True)
+    check(r.returncode == 0, "qmake failed\n" + r.stdout + r.stderr)
+    r = subprocess.run(["make", "-j4"], cwd=build, capture_output=True, text=True)
+    check(r.returncode == 0, "build failed\n" + r.stdout[-2000:] + r.stderr[-2000:])
+    r = subprocess.run([os.path.join(build, "post_preview_test")], capture_output=True, text=True)
+    check(r.returncode == 0, "unit test failed\n" + r.stdout + r.stderr)
+
+
+def test_dry_run(work):
+    # --dry_run: the preview of the post is printed, nothing is connected, nothing is posted, no nzb is written
+    stub = NntpStub().start()
+    try:
+        f1 = os.path.join(work, "a.bin")
+        f2 = os.path.join(work, "b.bin")
+        make_file(f1, 300_000, 41)
+        make_file(f2, 200_000, 42)
+        nzb = os.path.join(work, "dry.nzb")
+        r = run_ngpost(stub, work, [f1, f2], nzb, extra=["--dry_run", "--compress", "--gen_par2", "--par2_pct", "10", "--rar_size", "1"])
+        check(r.returncode == 0, "exit code %d\n%s" % (r.returncode, LAST_OUTPUT))
+        check("Dry run" in r.stdout, "no preview printed\n" + LAST_OUTPUT)
+        check("2 item(s)" in r.stdout, "items not shown\n" + LAST_OUTPUT)
+        check("To upload" in r.stdout and "Temporary space" in r.stdout, "lines missing\n" + LAST_OUTPUT)
+        check(not os.path.exists(nzb), "an nzb was written by a dry run")
+        check(len(stub.accepted) == 0, "a dry run posted Articles")
+    finally:
+        stub.stop()
+
+
 def test_export_import_settings(work):
     # --export_settings / --import_settings: no password in the file, the new servers are off, the old config is kept, nothing is posted
     nzbdir = os.path.join(work, "nzb")
@@ -2679,7 +2716,7 @@ TESTS = [test_single_file, test_several_files_and_folder, test_obfuscation,
          test_other_server_used, test_second_round, test_too_many_failures,
          test_repost_missing, test_repost_nothing_to_do, test_repost_still_failing,
          test_originals_kept_when_articles_failed, test_repost_cleans_and_deletes_originals,
-         test_queue_resume_after_crash, test_queue_continue_after_crash, test_queue_continue_compressed, test_backup_server, test_speed_test, test_speed_tuner_unit, test_yenc_unit, test_sfv_unit, test_sfv_file, test_queue_file_gone, test_queue_missing_articles,
+         test_queue_resume_after_crash, test_queue_continue_after_crash, test_queue_continue_compressed, test_backup_server, test_speed_test, test_speed_tuner_unit, test_yenc_unit, test_sfv_unit, test_post_preview_unit, test_dry_run, test_sfv_file, test_queue_file_gone, test_queue_missing_articles,
          test_queue_used_by_another_ngpost, test_phase_durations, test_progress_line_has_eta, test_groups_are_cleaned,
          test_help_pages, test_latency_is_measured, test_feedback_forms,
          test_duplicate_is_skipped, test_history_columns, test_verify_ok, test_verify_missing_is_posted_again, test_verify_on_another_server,

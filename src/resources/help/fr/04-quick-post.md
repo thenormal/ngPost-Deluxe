@@ -20,6 +20,8 @@ Quick Post prépare un post : les fichiers et dossiers de la liste forment une r
 
 Sous les cartes, une ligne indique ce qui va être posté : le nombre d'éléments, leur taille et, avec la compression ou par2, la quantité approximative à téléverser. La durée du téléversement apparaît après le premier envoi de la session, d'après la vitesse réelle de ce téléversement (avant, ngPost ne devine pas).
 
+Le lien **Aperçu**, en bas à gauche, ouvre une fenêtre avec plus de détails à la demande : environ combien d'archives (volumes), la taille des fichiers par2, le nombre d'Articles, l'espace temporaire nécessaire comparé à l'espace libre et la durée d'envoi. La durée est celle de l'envoi seul : la compression et le par2 demandent plus de temps. Si rien n'a encore été posté pendant cette session, la vitesse des derniers posts de l'Historique est utilisée. Rien n'est posté.
+
 Quand vous cliquez sur **Poster Fichiers**, ngPost vérifie d'abord l'envoi. Si quelque chose ne va pas, une fenêtre l'explique en termes simples, avec un bouton pour le corriger :
 
 - **Erreurs** (l'envoi ne peut pas démarrer) : aucun serveur activé, aucun newsgroup valide, dossiers sans compression, programme rar / 7z ou par2 introuvable, mot de passe activé mais vide, dossier NZB non accessible en écriture.

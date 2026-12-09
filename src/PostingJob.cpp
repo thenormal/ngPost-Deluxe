@@ -19,7 +19,9 @@
 
 #include "PostingJob.h"
 #include "utils/PostedMover.h"
+#include "utils/PostPreview.h"
 #include <QSaveFile>
+#include <QStorageInfo>
 #include <QJsonArray>
 #include <QDateTime>
 #include "PostQueue.h"
@@ -289,6 +291,7 @@ qDebug() << "[MB_TRACE][Issue#82][PostingJob::onStartPosting] job: " << this
     }
 
     _readMediaInfo();
+    _warnLowSpace();
 
     if (_doCompress)
     {
@@ -1310,6 +1313,29 @@ void PostingJob::_readMediaInfo()
     _nfoMediaFiles     = res.nbMediaFiles;
     _nfoMediaDescribed = res.nbDescribed;
     _nfoMediaTimedOut  = res.timedOut;
+}
+
+void PostingJob::_warnLowSpace()
+{
+    // the checks before a post (Quick Post, Guided Post, Auto Posting) look at the space when the post is made by hand, but a file that
+    // arrives in a watched folder, or a post of the command line, has no one to ask: the warning is in the log of the post
+    if (_isRepost || (!_doCompress && !_doPar2) || _tmpPath.isEmpty())
+        return;
+    qint64 bytes = 0;
+    int nbFiles = 0;
+    PostPreview::measure(_files, bytes, nbFiles);
+    PostPreview::Input in;
+    in.sourceBytes = bytes;
+    in.compress    = _doCompress;
+    in.par2        = _doPar2;
+    in.par2Pct     = _par2Pct;
+    QStorageInfo storage(QFileInfo(_tmpPath).exists() ? _tmpPath : QDir::tempPath());
+    in.freeBytesTmp = storage.isValid() ? storage.bytesAvailable() : -1;
+    const PostPreview::Result r = PostPreview::compute(in);
+    if (r.lowSpace)
+        _error(tr("Warning: the temporary folder may not have enough free space: about %1 needed, %2 free (%3). The post may fail.")
+               .arg(humanSize(static_cast<double>(r.tmpNeeded)), humanSize(static_cast<double>(r.tmpFree)),
+                    QDir::toNativeSeparators(_tmpPath)));
 }
 
 QTemporaryDir *PostingJob::_extraDir()
@@ -2360,20 +2386,13 @@ bool PostingJob::startCompressFiles(const QString &cmdRar,
                 else
                     postSize += fileInfo.size();
             }
-            postSize /= 1024*1024; // to get it in MB
-            if (volSize > 0)
-            {
-                if (postSize / volSize > _ngPost->_rarMax)
-                    volSize = static_cast<uint>(postSize / _ngPost->_rarMax) + 1;
-            }
-            else
-                volSize = static_cast<uint>(postSize / _ngPost->_rarMax) + 1;
+            volSize = PostPreview::volumeSizeMB(postSize, volSize, true, _ngPost->_rarMax); // the same rule as the preview
 
 #ifdef __DEBUG__
-            qDebug() << tr("postSize: %1 MB => volSize: %2").arg(postSize).arg(volSize);
+            qDebug() << tr("postSize: %1 MB => volSize: %2").arg(postSize / (1024*1024)).arg(volSize);
 #endif
             if (_ngPost->debugMode())
-                _log(tr("postSize: %1 MB => volSize: %2").arg(postSize).arg(volSize));
+                _log(tr("postSize: %1 MB => volSize: %2").arg(postSize / (1024*1024)).arg(volSize));
         }
         args << QString("-v%1m").arg(volSize);
         _splitArchive = true;

@@ -20,6 +20,8 @@ Quick Post prepara una publicación: los archivos y carpetas de la lista forman 
 
 Debajo de las tarjetas, una línea te dice qué se va a publicar: el número de elementos, su tamaño y, con compresión o par2, aproximadamente cuánto se sube. El tiempo de subida aparece después de la primera publicación de la sesión, a partir de la velocidad real de esa subida (antes, ngPost no adivina).
 
+El enlace **Vista previa**, abajo a la izquierda, abre una ventana con más detalle cuando lo pides: cuántos archivos comprimidos (volúmenes) aproximadamente, el tamaño de los archivos par2, el número de Articles, el espacio temporal necesario comparado con el libre y el tiempo de subida. El tiempo es solo el de la subida: la compresión y el par2 tardan más. Si todavía no se ha publicado nada en esta sesión, se usa la velocidad de los últimos posts del Historial. No se publica nada.
+
 Cuando pulsas **Publicar Ficheros**, ngPost comprueba primero la publicación. Si algo va mal, una ventana lo explica en palabras sencillas, con un botón que lo arregla:
 
 - **Errores** (la publicación no puede empezar): ningún servidor activado, ningún grupo de noticias válido, carpetas sin compresión, programa rar / 7z o par2 no encontrado, una contraseña activada pero vacía, una carpeta NZB sin permiso de escritura.
