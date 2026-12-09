@@ -49,6 +49,7 @@ public:
 signals:
     void addIndexerRequested();
     void addDownloaderRequested();
+    void viewNzbRequested(const QStringList &paths); //!< "View content": the saved NZB files are opened in the page NZB tools
     void settingsChanged();  //!< folder of the NZB or "open after saving"
     void freshChanged(int count);                          //!< new posts of the saved searches not opened
     void savedFound(int id, const QString &name, int count); //!< a check of a saved search found new posts
@@ -75,7 +76,7 @@ private:
     void _onSearchDone(const Newznab::Page &page);
     void _rebuildTable();
     void _updateStatus();
-    void _saveSelected();
+    void _saveSelected(bool view = false);
     void _checkSelected();
     void _sendSelected(const Downloader::Program &program); //!< NZB of the selected posts sent to SABnzbd / NZBGet
     void _sendFile(const QString &tag, const QString &path);  //!< the NZB of a job is here: sent to its program
@@ -117,6 +118,8 @@ private:
     int     _pendingSaves = 0;
     int     _savedOk = 0;
     QString _lastSaved, _lastSaveError;
+    bool    _viewAfterSave = false; //!< the save was asked by "View content"
+    QStringList _savedPaths;        //!< the files saved by the current save
     int     _statusRole = 0;
     QString _checkTmpDir;    //!< NZB files saved for a check of the availability
     QHash<QString, QString> _checked; //!< address of the NZB => its file in _checkTmpDir (saved without asking the indexer again)
@@ -155,7 +158,7 @@ private:
     QLabel         *_status, *_limitsLbl;
     QProgressBar   *_busyBar; //!< thin moving bar while the program waits for an indexer
     QTableWidget   *_table;
-    QPushButton    *_moreButton, *_checkButton, *_saveButton, *_folderButton, *_sendButton;
+    QPushButton    *_moreButton, *_checkButton, *_saveButton, *_viewButton, *_folderButton, *_sendButton;
     QMenu          *_sendMenu;
     QLabel         *_folderLbl;
     QCheckBox      *_openCB;

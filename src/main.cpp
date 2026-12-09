@@ -69,7 +69,7 @@ int main(int argc, char *argv[])
                                       app->appName(), NgPost::versionLabel(), QSysInfo::prettyProductName(),
                                       QSysInfo::kernelVersion(), QSysInfo::currentCpuArchitecture()).arg(
                                       QThread::idealThreadCount()).arg(qVersion(), PostingJob::sslSupportInfo(),
-                                                                         argc > 1 ? "command line" : "GUI"));
+                                                                         app->useHMI() ? "GUI" : "command line"));
 
     int exitCode = 0;
 #ifdef __USE_HMI__

@@ -2,7 +2,7 @@
 
 Die Seite **NZB-Werkzeuge** arbeitet mit NZB-Dateien: Inhalt ansehen, Titel und Passwort ändern, zusammenführen, aufteilen und doppelte Dateien entfernen.
 
-Wählen Sie die NZB-Dateien mit **NZB-Dateien hinzufügen...** oder ziehen Sie sie auf die Seite. Die geöffnete NZB wird **nie verändert**: Jedes Ergebnis ist eine **neue Datei neben dem Original**, und eine vorhandene Datei wird nie überschrieben (dem Namen wird eine Zahl angehängt).
+Wählen Sie die NZB-Dateien mit **NZB-Dateien hinzufügen...** oder ziehen Sie sie auf die Seite. Die geöffnete NZB wird **nie verändert**: Jedes Ergebnis ist eine **neue Datei neben dem Original**, und eine vorhandene Datei wird nie überschrieben (dem Namen wird eine Zahl angehängt). Eine NZB-Datei, die auf eine andere Seite des Programms gezogen wird (nicht auf Quick Post, Guided Post und Verlauf, die sie selbst verwenden), oder mit ngPost geöffnet wird (Doppelklick, **Öffnen mit**), wird auch hier geöffnet.
 
 ## Inhalt
 

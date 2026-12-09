@@ -28,6 +28,7 @@ Le bouton **Filtres** contient la taille (**Taille à partir de**, jusqu'à), l'
 Sélectionnez un ou plusieurs posts, puis :
 
 - **Envoyer à SABnzbd / NZBGet** : ngPost envoie lui-même le fichier NZB, donc la clé API de l'indexeur reste dans ngPost. Le programme de téléchargement télécharge les posts.
+- **Voir le contenu** : enregistre le fichier NZB et l'ouvre dans la page [Outils NZB](09c-nzb-tools.md), pour voir ses fichiers, tailles et mot de passe avant de télécharger.
 - **Enregistrer le NZB** : les fichiers sont enregistrés dans le dossier indiqué (**Modifier...** pour en choisir un autre). Avec **Ouvrir après l'enregistrement**, ils s'ouvrent avec le programme de votre ordinateur pour les fichiers `.nzb`.
 - **Vérifier la disponibilité...** : avant de télécharger, vos serveurs (page Serveurs) sont interrogés pour savoir si les Articles sont toujours là. L'indexeur le compte comme un téléchargement.
 

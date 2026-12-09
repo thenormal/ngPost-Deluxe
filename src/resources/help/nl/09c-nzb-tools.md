@@ -2,7 +2,7 @@
 
 De pagina **NZB-hulpmiddelen** werkt met NZB-bestanden: bekijken wat erin zit, titel en wachtwoord wijzigen, samenvoegen, splitsen en dubbele bestanden verwijderen.
 
-Kies de NZB-bestanden met **NZB-bestanden toevoegen...** of sleep ze naar de pagina. De NZB die u opent wordt **nooit gewijzigd**: elk resultaat is een **nieuw bestand naast het origineel**, en een bestaand bestand wordt nooit overschreven (er komt een getal achter de naam).
+Kies de NZB-bestanden met **NZB-bestanden toevoegen...** of sleep ze naar de pagina. De NZB die u opent wordt **nooit gewijzigd**: elk resultaat is een **nieuw bestand naast het origineel**, en een bestaand bestand wordt nooit overschreven (er komt een getal achter de naam). Een NZB-bestand dat op een andere pagina van het programma wordt neergezet (niet op Quick Post, Guided Post en Geschiedenis, die het zelf gebruiken), of met ngPost wordt geopend (dubbelklik, **Openen met**), opent ook hier.
 
 ## Inhoud
 

@@ -2,7 +2,7 @@
 
 A página **Ferramentas NZB** trabalha com ficheiros NZB: ver o que contêm, mudar o título e a palavra-passe, juntá-los, dividi-los e retirar os ficheiros duplicados.
 
-Escolha os ficheiros NZB com **Adicionar ficheiros NZB...** ou arraste-os para a página. O NZB que abre **nunca é alterado**: cada resultado é um **ficheiro novo ao lado do original**, e um ficheiro existente nunca é substituído (é acrescentado um número ao nome).
+Escolha os ficheiros NZB com **Adicionar ficheiros NZB...** ou arraste-os para a página. O NZB que abre **nunca é alterado**: cada resultado é um **ficheiro novo ao lado do original**, e um ficheiro existente nunca é substituído (é acrescentado um número ao nome). Um ficheiro NZB largado noutra página do programa (não no Quick Post, Guided Post e Histórico, que o usam eles próprios), ou aberto com o ngPost (duplo clique, **Abrir com**), também se abre aqui.
 
 ## Conteúdo
 

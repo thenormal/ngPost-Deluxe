@@ -18,6 +18,7 @@
 //========================================================================
 
 #include "CmdOrGuiApp.h"
+#include <QFileInfo>
 #ifdef __USE_HMI__
   #include "hmi/MainWindow.h"
   #include <QApplication>
@@ -25,10 +26,22 @@
   #include <QCoreApplication>
 #endif
 
+//! no argument, or only .nzb files that exist (double click on an .nzb, "Open with"): the window opens, not the command line
+static bool onlyNzbArguments(int argc, char *argv[])
+{
+    for (int i = 1; i < argc; ++i)
+    {
+        const QFileInfo fi(QString::fromLocal8Bit(argv[i]));
+        if (!fi.isFile() || !fi.fileName().endsWith(".nzb", Qt::CaseInsensitive))
+            return false;
+    }
+    return true;
+}
+
 CmdOrGuiApp::CmdOrGuiApp(int &argc, char *argv[]):
 #ifdef __USE_HMI__
     _app(nullptr),
-    _mode(argc > 1 ? AppMode::CMD : AppMode::HMI),
+    _mode(onlyNzbArguments(argc, argv) ? AppMode::HMI : AppMode::CMD),
     _hmi(nullptr)
 #else
     _app(new QCoreApplication(argc, argv))

@@ -3017,8 +3017,8 @@ Ogni post completato comparirà qui.</translation>
     </message>
     <message>
         <location filename="../hmi/MainWindow.ui" line="558"/>
-        <location filename="../hmi/MainWindow.cpp" line="1435"/>
-        <location filename="../hmi/MainWindow.cpp" line="1441"/>
+        <location filename="../hmi/MainWindow.cpp" line="1462"/>
+        <location filename="../hmi/MainWindow.cpp" line="1468"/>
         <source>Diagnostic report</source>
         <translation>Report diagnostico</translation>
     </message>
@@ -3044,18 +3044,18 @@ Ogni post completato comparirà qui.</translation>
     </message>
     <message>
         <location filename="../hmi/MainWindow.cpp" line="212"/>
-        <location filename="../hmi/MainWindow.cpp" line="829"/>
+        <location filename="../hmi/MainWindow.cpp" line="856"/>
         <source>Default %1</source>
         <translation>Predefinito %1</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="520"/>
-        <location filename="../hmi/MainWindow.cpp" line="2522"/>
+        <location filename="../hmi/MainWindow.cpp" line="521"/>
+        <location filename="../hmi/MainWindow.cpp" line="2549"/>
         <source>History of the uploads</source>
         <translation>Cronologia degli upload</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="521"/>
+        <location filename="../hmi/MainWindow.cpp" line="522"/>
         <source>ngPost Deluxe now keeps the history of your uploads (History page).
 
 Be careful: the history file also records the password of each archive in clear text, so you can always open your releases again. It stays on this computer and is never sent anywhere, but anyone using this computer can read it.
@@ -3072,83 +3072,83 @@ File: %1
 Puoi disattivare la cronologia nelle Impostazioni.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="792"/>
+        <location filename="../hmi/MainWindow.cpp" line="819"/>
         <source>close while still posting?</source>
         <translation>chiudere durante un post in corso?</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="793"/>
+        <location filename="../hmi/MainWindow.cpp" line="820"/>
         <source>ngPost is currently posting.
 Are you sure you want to quit?</source>
         <translation>ngPost sta postando.
 Sei sicuro di voler uscire?</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="821"/>
+        <location filename="../hmi/MainWindow.cpp" line="848"/>
         <source>Shutdown computer when all the current Posts are done (with command: %1)</source>
         <translation>Spegni il computer quando tutti i Post in corso sono finiti (con il comando: %1)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="687"/>
-        <location filename="../hmi/MainWindow.cpp" line="2601"/>
+        <location filename="../hmi/MainWindow.cpp" line="688"/>
+        <location filename="../hmi/MainWindow.cpp" line="2628"/>
         <source>Log</source>
         <translation>Log</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1711"/>
+        <location filename="../hmi/MainWindow.cpp" line="1738"/>
         <source>Pause the uploads</source>
         <translation>Metti in pausa gli upload</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1711"/>
+        <location filename="../hmi/MainWindow.cpp" line="1738"/>
         <source>Resume the uploads</source>
         <translation>Riprendi gli upload</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2445"/>
+        <location filename="../hmi/MainWindow.cpp" line="2472"/>
         <source>Auto Posting</source>
         <translation>Auto Posting</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2450"/>
-        <location filename="../hmi/MainWindow.cpp" line="2464"/>
+        <location filename="../hmi/MainWindow.cpp" line="2477"/>
+        <location filename="../hmi/MainWindow.cpp" line="2491"/>
         <source>Servers</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="922"/>
+        <location filename="../hmi/MainWindow.cpp" line="949"/>
         <source>Save a report of what ngPost did (durations, speeds, errors, anomalies) to analyse a problem. Passwords, usernames and file names are masked.</source>
         <translation>Salva un report di cosa ha fatto ngPost (durate, velocità, errori, anomalie) per analizzare un problema. Password, nomi utente e nomi dei file vengono mascherati.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1178"/>
+        <location filename="../hmi/MainWindow.cpp" line="1205"/>
         <source>Ready</source>
         <translation>Pronto</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2444"/>
-        <location filename="../hmi/MainWindow.cpp" line="3071"/>
+        <location filename="../hmi/MainWindow.cpp" line="2471"/>
+        <location filename="../hmi/MainWindow.cpp" line="3098"/>
         <source>Quick Post</source>
         <translation>Quick Post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1287"/>
+        <location filename="../hmi/MainWindow.cpp" line="1314"/>
         <source>saved</source>
         <translation>salvato</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1424"/>
+        <location filename="../hmi/MainWindow.cpp" line="1451"/>
         <source>Save the diagnostic report</source>
         <translation>Salva il report diagnostico</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1357"/>
-        <location filename="../hmi/MainWindow.cpp" line="1425"/>
+        <location filename="../hmi/MainWindow.cpp" line="1384"/>
+        <location filename="../hmi/MainWindow.cpp" line="1452"/>
         <source>Text files (*.txt)</source>
         <translation>File di testo (*.txt)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1436"/>
+        <location filename="../hmi/MainWindow.cpp" line="1463"/>
         <source>The report has been saved:
 %1
 
@@ -3159,250 +3159,250 @@ Passwords, usernames and file names are masked.</source>
 Password, nomi utente e nomi dei file sono mascherati.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1441"/>
+        <location filename="../hmi/MainWindow.cpp" line="1468"/>
         <source>Couldn&apos;t write the file %1</source>
         <translation>Impossibile scrivere il file %1</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1669"/>
+        <location filename="../hmi/MainWindow.cpp" line="1696"/>
         <source>Select a Folder</source>
         <translation>Seleziona una cartella</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1691"/>
+        <location filename="../hmi/MainWindow.cpp" line="1718"/>
         <source>Automatic Shutdown?</source>
         <translation>Spegnimento automatico?</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1693"/>
+        <location filename="../hmi/MainWindow.cpp" line="1720"/>
         <source>You&apos;re about to schedule the shutdown of the computer once all the current Postings will be finished</source>
         <translation>Stai per programmare lo spegnimento del computer quando tutti i Post in corso saranno finiti</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1694"/>
+        <location filename="../hmi/MainWindow.cpp" line="1721"/>
         <source>Are you sure you want to switch off the computer?</source>
         <translation>Sei sicuro di voler spegnere il computer?</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2459"/>
-        <location filename="../hmi/MainWindow.cpp" line="2466"/>
+        <location filename="../hmi/MainWindow.cpp" line="2486"/>
+        <location filename="../hmi/MainWindow.cpp" line="2493"/>
         <source>Settings</source>
         <translation>Impostazioni</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2460"/>
+        <location filename="../hmi/MainWindow.cpp" line="2487"/>
         <source>About</source>
         <translation>Informazioni</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2465"/>
+        <location filename="../hmi/MainWindow.cpp" line="2492"/>
         <source>The posts are uploaded on all the enabled servers. Test a server before using it.</source>
         <translation>I post vengono caricati su tutti i server attivi. Prova un server prima di usarlo.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2467"/>
+        <location filename="../hmi/MainWindow.cpp" line="2494"/>
         <source>Default parameters of the posts and of the application.</source>
         <translation>Parametri predefiniti dei post e dell&apos;applicazione.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2487"/>
+        <location filename="../hmi/MainWindow.cpp" line="2514"/>
         <source>Poster</source>
         <translation>Poster</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2488"/>
+        <location filename="../hmi/MainWindow.cpp" line="2515"/>
         <source>Archives and password</source>
         <translation>Archivi e password</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2489"/>
+        <location filename="../hmi/MainWindow.cpp" line="2516"/>
         <source>Newsgroups</source>
         <translation>Newsgroup</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2491"/>
+        <location filename="../hmi/MainWindow.cpp" line="2518"/>
         <source>Upload</source>
         <translation>Upload</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2470"/>
-        <location filename="../hmi/MainWindow.cpp" line="2492"/>
+        <location filename="../hmi/MainWindow.cpp" line="2497"/>
+        <location filename="../hmi/MainWindow.cpp" line="2519"/>
         <source>NZB files</source>
         <translation>File NZB</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2496"/>
+        <location filename="../hmi/MainWindow.cpp" line="2523"/>
         <source>Privacy</source>
         <translation>Privacy</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2521"/>
+        <location filename="../hmi/MainWindow.cpp" line="2548"/>
         <source>Interface</source>
         <translation>Interfaccia</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2567"/>
+        <location filename="../hmi/MainWindow.cpp" line="2594"/>
         <source>Support the project</source>
         <translation>Sostieni il progetto</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2568"/>
+        <location filename="../hmi/MainWindow.cpp" line="2595"/>
         <source>%1 is free. If it is useful to you, you can support its development with a donation on Ko-fi.</source>
         <translation>%1 è gratuito. Se ti è utile, puoi sostenerne lo sviluppo con una donazione su Ko-fi.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2569"/>
+        <location filename="../hmi/MainWindow.cpp" line="2596"/>
         <source>Support on Ko-fi</source>
         <translation>Sostieni su Ko-fi</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2571"/>
-        <location filename="../hmi/MainWindow.cpp" line="3072"/>
+        <location filename="../hmi/MainWindow.cpp" line="2598"/>
+        <location filename="../hmi/MainWindow.cpp" line="3099"/>
         <source>History</source>
         <translation>Cronologia</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2575"/>
+        <location filename="../hmi/MainWindow.cpp" line="2602"/>
         <source>Save the history of the uploads</source>
         <translation>Salva la cronologia degli upload</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2582"/>
+        <location filename="../hmi/MainWindow.cpp" line="2609"/>
         <source>Suggest the last searches in the page Search</source>
         <translation>Suggerisci le ultime ricerche nella pagina Cerca</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2583"/>
+        <location filename="../hmi/MainWindow.cpp" line="2610"/>
         <source>The last 50 texts searched are kept on this computer (not in the exported settings) and suggested while you type.</source>
         <translation>Gli ultimi 50 testi cercati vengono tenuti su questo computer (non nelle impostazioni esportate) e suggeriti mentre scrivi.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2585"/>
+        <location filename="../hmi/MainWindow.cpp" line="2612"/>
         <source>Choose the history file</source>
         <translation>Scegli il file della cronologia</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2586"/>
+        <location filename="../hmi/MainWindow.cpp" line="2613"/>
         <source>The history also records the password of each archive in clear text: it stays on this computer, but anyone using it can read the file.</source>
         <translation>La cronologia registra anche la password di ogni archivio in chiaro: resta su questo computer, ma chiunque lo usi può leggere il file.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2591"/>
+        <location filename="../hmi/MainWindow.cpp" line="2618"/>
         <source>Language</source>
         <translation>Lingua</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2592"/>
+        <location filename="../hmi/MainWindow.cpp" line="2619"/>
         <source>Folder</source>
         <translation>Cartella</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2593"/>
+        <location filename="../hmi/MainWindow.cpp" line="2620"/>
         <source>Theme</source>
         <translation>Tema</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2595"/>
-        <location filename="../hmi/MainWindow.cpp" line="2718"/>
+        <location filename="../hmi/MainWindow.cpp" line="2622"/>
+        <location filename="../hmi/MainWindow.cpp" line="2745"/>
         <source>Light</source>
         <translation>Chiaro</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2596"/>
-        <location filename="../hmi/MainWindow.cpp" line="2718"/>
+        <location filename="../hmi/MainWindow.cpp" line="2623"/>
+        <location filename="../hmi/MainWindow.cpp" line="2745"/>
         <source>Dark</source>
         <translation>Scuro</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2597"/>
+        <location filename="../hmi/MainWindow.cpp" line="2624"/>
         <source>The settings are saved automatically after each change.</source>
         <translation>Le impostazioni vengono salvate automaticamente dopo ogni modifica.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1288"/>
-        <location filename="../hmi/MainWindow.cpp" line="2598"/>
+        <location filename="../hmi/MainWindow.cpp" line="1315"/>
+        <location filename="../hmi/MainWindow.cpp" line="2625"/>
         <source>Save now</source>
         <translation>Salva ora</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2594"/>
+        <location filename="../hmi/MainWindow.cpp" line="2621"/>
         <source>Follow Windows</source>
         <translation>Segui Windows</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2718"/>
+        <location filename="../hmi/MainWindow.cpp" line="2745"/>
         <source>Auto</source>
         <translation>Auto</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2719"/>
+        <location filename="../hmi/MainWindow.cpp" line="2746"/>
         <source>Theme: %1</source>
         <translation>Tema: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3041"/>
+        <location filename="../hmi/MainWindow.cpp" line="3068"/>
         <source>The log has been copied (passwords, usernames and file names are masked).</source>
         <translation>Il log è stato copiato (password, nomi utente e nomi dei file sono nascosti).</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3071"/>
+        <location filename="../hmi/MainWindow.cpp" line="3098"/>
         <source>New post</source>
         <translation>Nuovo post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3072"/>
+        <location filename="../hmi/MainWindow.cpp" line="3099"/>
         <source>Check an NZB...</source>
         <translation>Controlla un NZB...</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3074"/>
+        <location filename="../hmi/MainWindow.cpp" line="3101"/>
         <source>Resume the posts</source>
         <translation>Riprendi i post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3074"/>
-        <location filename="../hmi/MainWindow.cpp" line="3111"/>
-        <location filename="../hmi/MainWindow.cpp" line="3172"/>
+        <location filename="../hmi/MainWindow.cpp" line="3101"/>
+        <location filename="../hmi/MainWindow.cpp" line="3138"/>
+        <location filename="../hmi/MainWindow.cpp" line="3199"/>
         <source>Pause all</source>
         <translation>Metti tutto in pausa</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3077"/>
+        <location filename="../hmi/MainWindow.cpp" line="3104"/>
         <source>Change the theme</source>
         <translation>Cambia il tema</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3078"/>
+        <location filename="../hmi/MainWindow.cpp" line="3105"/>
         <source>Turn the animations on</source>
         <translation>Attiva le animazioni</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3081"/>
+        <location filename="../hmi/MainWindow.cpp" line="3108"/>
         <source>Save a diagnostic report</source>
         <translation>Salva un rapporto diagnostico</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3082"/>
+        <location filename="../hmi/MainWindow.cpp" line="3109"/>
         <source>Copy the log for a report</source>
         <translation>Copia il log per una segnalazione</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3083"/>
+        <location filename="../hmi/MainWindow.cpp" line="3110"/>
         <source>Import settings</source>
         <translation>Importa le impostazioni</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3108"/>
+        <location filename="../hmi/MainWindow.cpp" line="3135"/>
         <source>Open %1</source>
         <translation>Apri %1</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3120"/>
+        <location filename="../hmi/MainWindow.cpp" line="3147"/>
         <source>Quit</source>
         <translation>Esci</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/MainWindow.cpp" line="3163"/>
+        <location filename="../hmi/MainWindow.cpp" line="3190"/>
         <source>%n active post(s)</source>
         <translation>
             <numerusform>%n post attivo</numerusform>
@@ -3410,22 +3410,22 @@ Password, nomi utente e nomi dei file sono mascherati.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3167"/>
+        <location filename="../hmi/MainWindow.cpp" line="3194"/>
         <source>Nothing is running</source>
         <translation>Niente in corso</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3232"/>
+        <location filename="../hmi/MainWindow.cpp" line="3259"/>
         <source>History file</source>
         <translation>File della cronologia</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3233"/>
+        <location filename="../hmi/MainWindow.cpp" line="3260"/>
         <source>CSV files (*.csv)</source>
         <translation>File CSV (*.csv)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2946"/>
+        <location filename="../hmi/MainWindow.cpp" line="2973"/>
         <source>%1 post(s) were not finished the last time ngPost was closed.
 
 Resume: they are started again (a post that was being sent continues where it stopped, if the files prepared for it are still there).
@@ -3438,274 +3438,274 @@ Scarta: vengono rimossi dalla coda.
 Decidi dopo: restano in coda e verranno riproposti al prossimo avvio.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2928"/>
+        <location filename="../hmi/MainWindow.cpp" line="2955"/>
         <source>%1: %2 Article(s) to post again</source>
         <translation>%1: %2 articolo/i da ripubblicare</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2940"/>
+        <location filename="../hmi/MainWindow.cpp" line="2967"/>
         <source>%1: to post again from the beginning</source>
         <translation>%1: da ripubblicare dall&apos;inizio</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2954"/>
+        <location filename="../hmi/MainWindow.cpp" line="2981"/>
         <source>Decide later</source>
         <translation>Decidi dopo</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2953"/>
+        <location filename="../hmi/MainWindow.cpp" line="2980"/>
         <source>Discard</source>
         <translation>Scarta</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2952"/>
-        <location filename="../hmi/MainWindow.cpp" line="3172"/>
+        <location filename="../hmi/MainWindow.cpp" line="2979"/>
+        <location filename="../hmi/MainWindow.cpp" line="3199"/>
         <source>Resume</source>
         <translation>Riprendi</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2945"/>
+        <location filename="../hmi/MainWindow.cpp" line="2972"/>
         <source>Posts that were not finished</source>
         <translation>Post non terminati</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2557"/>
+        <location filename="../hmi/MainWindow.cpp" line="2584"/>
         <source>Queue of the posts</source>
         <translation>Coda dei post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2994"/>
+        <location filename="../hmi/MainWindow.cpp" line="3021"/>
         <source>Queue: can&apos;t post again %1: %2</source>
         <translation>Coda: impossibile ripubblicare %1: %2</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2980"/>
+        <location filename="../hmi/MainWindow.cpp" line="3007"/>
         <source>Queue: can&apos;t post again the missing Articles of %1: %2</source>
         <translation>Coda: impossibile ripubblicare gli articoli mancanti di %1: %2</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2985"/>
+        <location filename="../hmi/MainWindow.cpp" line="3012"/>
         <source>Queue: posting again the %1 missing Articles of %2</source>
         <translation>Coda: ripubblicazione dei %1 articoli mancanti di %2</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2558"/>
+        <location filename="../hmi/MainWindow.cpp" line="2585"/>
         <source>Save the posts that are not finished, to post them again after a restart</source>
         <translation>Salva i post non terminati, per ripubblicarli dopo un riavvio</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2559"/>
+        <location filename="../hmi/MainWindow.cpp" line="2586"/>
         <source>The queue also records the password of each archive in clear text (like the history). Turning it off deletes the saved queue.</source>
         <translation>La coda registra anche la password di ogni archivio in chiaro (come la cronologia). Disattivandola, la coda salvata viene eliminata.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2610"/>
+        <location filename="../hmi/MainWindow.cpp" line="2637"/>
         <source>All the groups in every post</source>
         <translation>Tutti i gruppi in ogni post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2612"/>
+        <location filename="../hmi/MainWindow.cpp" line="2639"/>
         <source>One random group for each file (with Obfuscate Articles)</source>
         <translation>Un gruppo a caso per ogni file (con offuscamento degli articoli)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2611"/>
+        <location filename="../hmi/MainWindow.cpp" line="2638"/>
         <source>One random group for each post</source>
         <translation>Un gruppo a caso per ogni post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2703"/>
+        <location filename="../hmi/MainWindow.cpp" line="2730"/>
         <source>There is no newsgroup: add at least one in the Settings (Newsgroups).</source>
         <translation>Non c&apos;è nessun newsgroup: aggiungine almeno uno nelle Impostazioni (Newsgroups).</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2708"/>
+        <location filename="../hmi/MainWindow.cpp" line="2735"/>
         <source>These newsgroups are not valid: %1. Fix them in the Settings (Newsgroups).</source>
         <translation>Questi newsgroup non sono validi: %1. Correggili nelle Impostazioni (Newsgroups).</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2613"/>
+        <location filename="../hmi/MainWindow.cpp" line="2640"/>
         <source>When there are several groups: where the posts go. &quot;For each file&quot; needs the obfuscation of the Articles.</source>
         <translation>Con più gruppi: dove vanno i post. &quot;Per ogni file&quot; richiede l&apos;offuscamento degli articoli.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2572"/>
+        <location filename="../hmi/MainWindow.cpp" line="2599"/>
         <source>Help</source>
         <translation>Guida</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2580"/>
+        <location filename="../hmi/MainWindow.cpp" line="2607"/>
         <source>Warn when a post is already in the history (same name and size)</source>
         <translation>Avvisa quando un post è già nella cronologia (stesso nome e dimensione)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2581"/>
+        <location filename="../hmi/MainWindow.cpp" line="2608"/>
         <source>Quick Post asks before posting it again; the auto posting skips it.</source>
         <translation>Quick Post chiede conferma prima di ripubblicarlo; l&apos;auto posting lo salta.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="473"/>
-        <location filename="../hmi/MainWindow.cpp" line="2471"/>
-        <location filename="../hmi/MainWindow.cpp" line="2523"/>
+        <location filename="../hmi/MainWindow.cpp" line="474"/>
+        <location filename="../hmi/MainWindow.cpp" line="2498"/>
+        <location filename="../hmi/MainWindow.cpp" line="2550"/>
         <source>Notifications</source>
         <translation>Notifiche</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2526"/>
+        <location filename="../hmi/MainWindow.cpp" line="2553"/>
         <source>Notify when a post is finished</source>
         <translation>Avvisa quando un post è finito</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2527"/>
+        <location filename="../hmi/MainWindow.cpp" line="2554"/>
         <source>Notify when a post has errors or fails</source>
         <translation>Avvisa quando un post ha errori o fallisce</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2528"/>
+        <location filename="../hmi/MainWindow.cpp" line="2555"/>
         <source>System notification (icon in the notification area)</source>
         <translation>Notifica di sistema (icona nell&apos;area di notifica)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2529"/>
+        <location filename="../hmi/MainWindow.cpp" line="2556"/>
         <source>Send:</source>
         <translation>Invia:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2530"/>
+        <location filename="../hmi/MainWindow.cpp" line="2557"/>
         <source>one message when all the posts are done</source>
         <translation>un messaggio quando tutti i post sono finiti</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2531"/>
+        <location filename="../hmi/MainWindow.cpp" line="2558"/>
         <source>a message after each post</source>
         <translation>un messaggio dopo ogni post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2532"/>
+        <location filename="../hmi/MainWindow.cpp" line="2559"/>
         <source>Discord webhook:</source>
         <translation>Webhook Discord:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2533"/>
+        <location filename="../hmi/MainWindow.cpp" line="2560"/>
         <source>Telegram bot token:</source>
         <translation>Token del bot Telegram:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2534"/>
+        <location filename="../hmi/MainWindow.cpp" line="2561"/>
         <source>Telegram chat id:</source>
         <translation>Id della chat Telegram:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2535"/>
+        <location filename="../hmi/MainWindow.cpp" line="2562"/>
         <source>Other webhook:</source>
         <translation>Altro webhook:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2536"/>
+        <location filename="../hmi/MainWindow.cpp" line="2563"/>
         <source>Send a test message</source>
         <translation>Invia un messaggio di prova</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2555"/>
+        <location filename="../hmi/MainWindow.cpp" line="2582"/>
         <source>The messages never contain the password or the names of the files. The addresses and the token are saved in clear text in the configuration file (like the other passwords): keep it private.</source>
         <translation>I messaggi non contengono mai la password né i nomi dei file. Gli indirizzi e il token sono salvati in chiaro nel file di configurazione (come le altre password): tienilo privato.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2524"/>
+        <location filename="../hmi/MainWindow.cpp" line="2551"/>
         <source>What to notify</source>
         <translation>Cosa notificare</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2525"/>
+        <location filename="../hmi/MainWindow.cpp" line="2552"/>
         <source>Where to send the messages</source>
         <translation>Dove inviare i messaggi</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2468"/>
+        <location filename="../hmi/MainWindow.cpp" line="2495"/>
         <source>General</source>
         <translation>Generale</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2469"/>
+        <location filename="../hmi/MainWindow.cpp" line="2496"/>
         <source>Posts</source>
         <translation>Post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2472"/>
+        <location filename="../hmi/MainWindow.cpp" line="2499"/>
         <source>History and queue</source>
         <translation>Cronologia e coda</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2649"/>
+        <location filename="../hmi/MainWindow.cpp" line="2676"/>
         <source>&lt;b&gt;Before your first post:&lt;/b&gt; add a server, the place where your files are uploaded (the data of your Usenet provider).</source>
         <translation>&lt;b&gt;Prima del primo post:&lt;/b&gt; aggiungi un server, il luogo dove vengono caricati i file (i dati del tuo provider Usenet).</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2655"/>
+        <location filename="../hmi/MainWindow.cpp" line="2682"/>
         <source>&lt;b&gt;Before your first post:&lt;/b&gt; add at least one newsgroup, the place where your files are posted.</source>
         <translation>&lt;b&gt;Prima del primo post:&lt;/b&gt; aggiungi almeno un newsgroup, il luogo dove vengono pubblicati i file.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2650"/>
+        <location filename="../hmi/MainWindow.cpp" line="2677"/>
         <source>Open Servers</source>
         <translation>Apri Server</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2656"/>
+        <location filename="../hmi/MainWindow.cpp" line="2683"/>
         <source>Open Settings</source>
         <translation>Apri Impostazioni</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="510"/>
-        <location filename="../hmi/MainWindow.cpp" line="2484"/>
+        <location filename="../hmi/MainWindow.cpp" line="511"/>
+        <location filename="../hmi/MainWindow.cpp" line="2511"/>
         <source>Version %1 available</source>
         <translation>Versione %1 disponibile</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="512"/>
+        <location filename="../hmi/MainWindow.cpp" line="513"/>
         <source>A new version of ngPost Deluxe is available: %1 (%2)</source>
         <translation>È disponibile una nuova versione di ngPost Deluxe: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2480"/>
+        <location filename="../hmi/MainWindow.cpp" line="2507"/>
         <source>Look for a new version when the program starts</source>
         <translation>Cerca una nuova versione all&apos;avvio del programma</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2481"/>
+        <location filename="../hmi/MainWindow.cpp" line="2508"/>
         <source>Once a day, asks GitHub (it only sees your IP address) whether a newer release exists, and tells you. Nothing is downloaded or installed.</source>
         <translation>Una volta al giorno chiede a GitHub (che vede solo il tuo indirizzo IP) se esiste una versione più recente e te lo segnala. Non viene scaricato né installato nulla.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1143"/>
+        <location filename="../hmi/MainWindow.cpp" line="1170"/>
         <source>Guided Post: nothing started (%1)</source>
         <translation>Post guidato: non è stato avviato nulla (%1)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2441"/>
+        <location filename="../hmi/MainWindow.cpp" line="2468"/>
         <source>Guided Post</source>
         <translation>Post guidato</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2576"/>
+        <location filename="../hmi/MainWindow.cpp" line="2603"/>
         <source>Limit the upload speed to</source>
         <translation>Limita la velocità di upload a</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2577"/>
+        <location filename="../hmi/MainWindow.cpp" line="2604"/>
         <source>MB/s</source>
         <translation>MB/s</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2578"/>
+        <location filename="../hmi/MainWindow.cpp" line="2605"/>
         <source>For all the connections and all the posts together, so the rest of your connection stays usable. It can be changed while posting. Compression and par2 are not limited.</source>
         <translation>Per tutte le connessioni e tutti i post insieme, così il resto della tua connessione resta utilizzabile. Si può cambiare mentre posti. Compressione e par2 non sono limitate.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1346"/>
-        <location filename="../hmi/MainWindow.cpp" line="1355"/>
-        <location filename="../hmi/MainWindow.cpp" line="1363"/>
-        <location filename="../hmi/MainWindow.cpp" line="1365"/>
+        <location filename="../hmi/MainWindow.cpp" line="1373"/>
+        <location filename="../hmi/MainWindow.cpp" line="1382"/>
+        <location filename="../hmi/MainWindow.cpp" line="1390"/>
+        <location filename="../hmi/MainWindow.cpp" line="1392"/>
         <source>Export the settings</source>
         <translation>Esporta le impostazioni</translation>
     </message>
@@ -3740,7 +3740,7 @@ Decidi dopo: restano in coda e verranno riproposti al prossimo avvio.</translati
         <translation>Copia le ultime righe del log, con la versione e il sistema, da incollare in un messaggio su un problema. Password, nomi utente e nomi dei file sono nascosti: leggilo prima di condividerlo.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/MainWindow.cpp" line="280"/>
+        <location filename="../hmi/MainWindow.cpp" line="281"/>
         <source>%n new post(s) in the saved searches</source>
         <translation>
             <numerusform>%n nuovo post nelle ricerche salvate</numerusform>
@@ -3748,12 +3748,12 @@ Decidi dopo: restano in coda e verranno riproposti al prossimo avvio.</translati
         </translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="289"/>
+        <location filename="../hmi/MainWindow.cpp" line="290"/>
         <source>Saved search: %1</source>
         <translation>Ricerca salvata: %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/MainWindow.cpp" line="289"/>
+        <location filename="../hmi/MainWindow.cpp" line="290"/>
         <source>%n new post(s). Click to see them.</source>
         <translation>
             <numerusform>%n nuovo post. Fai clic per vederlo.</numerusform>
@@ -3761,438 +3761,438 @@ Decidi dopo: restano in coda e verranno riproposti al prossimo avvio.</translati
         </translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="408"/>
+        <location filename="../hmi/MainWindow.cpp" line="409"/>
         <source>Cleared</source>
         <translation>Azzerata</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="409"/>
-        <location filename="../hmi/MainWindow.cpp" line="2584"/>
+        <location filename="../hmi/MainWindow.cpp" line="410"/>
+        <location filename="../hmi/MainWindow.cpp" line="2611"/>
         <source>Clear the searches</source>
         <translation>Azzera le ricerche</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="784"/>
+        <location filename="../hmi/MainWindow.cpp" line="811"/>
         <source>The program keeps running here. Right click the icon to quit.</source>
         <translation>Il programma continua a funzionare qui. Fai clic destro sull&apos;icona per uscire.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1346"/>
+        <location filename="../hmi/MainWindow.cpp" line="1373"/>
         <source>What do you want in the file?</source>
         <translation>Cosa vuoi nel file?</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1347"/>
+        <location filename="../hmi/MainWindow.cpp" line="1374"/>
         <source>The settings of the program and the options of Quick Post and Auto Posting</source>
         <translation>Le impostazioni del programma e le opzioni di Quick Post e Auto Posting</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1348"/>
-        <location filename="../hmi/MainWindow.cpp" line="1388"/>
+        <location filename="../hmi/MainWindow.cpp" line="1375"/>
+        <location filename="../hmi/MainWindow.cpp" line="1415"/>
         <source>The profiles and the favorite newsgroups</source>
         <translation>I profili e i newsgroup preferiti</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1349"/>
+        <location filename="../hmi/MainWindow.cpp" line="1376"/>
         <source>The notifications chosen (not the addresses nor the tokens)</source>
         <translation>Le notifiche scelte (non gli indirizzi né i token)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1350"/>
+        <location filename="../hmi/MainWindow.cpp" line="1377"/>
         <source>The servers (host, port, user, connections: never the password)</source>
         <translation>I server (host, porta, utente, connessioni: mai la password)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1363"/>
+        <location filename="../hmi/MainWindow.cpp" line="1390"/>
         <source>Settings exported in:
 %1</source>
         <translation>Impostazioni esportate in:
 %1</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1370"/>
-        <location filename="../hmi/MainWindow.cpp" line="1378"/>
-        <location filename="../hmi/MainWindow.cpp" line="1386"/>
         <location filename="../hmi/MainWindow.cpp" line="1397"/>
-        <location filename="../hmi/MainWindow.cpp" line="1407"/>
-        <location filename="../hmi/MainWindow.cpp" line="1416"/>
+        <location filename="../hmi/MainWindow.cpp" line="1405"/>
+        <location filename="../hmi/MainWindow.cpp" line="1413"/>
+        <location filename="../hmi/MainWindow.cpp" line="1424"/>
+        <location filename="../hmi/MainWindow.cpp" line="1434"/>
+        <location filename="../hmi/MainWindow.cpp" line="1443"/>
         <source>Import the settings</source>
         <translation>Importa le impostazioni</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1370"/>
+        <location filename="../hmi/MainWindow.cpp" line="1397"/>
         <source>Text files (*.txt);;All files (*)</source>
         <translation>File di testo (*.txt);;Tutti i file (*)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1381"/>
+        <location filename="../hmi/MainWindow.cpp" line="1408"/>
         <source>In the file: %1 settings, %2 notification settings, %3 new profiles (%4 with a name that you have already), %5 new servers (%6 already here).</source>
         <translation>Nel file: %1 impostazioni, %2 impostazioni delle notifiche, %3 profili nuovi (%4 con un nome che hai già), %5 server nuovi (%6 già presenti).</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1383"/>
+        <location filename="../hmi/MainWindow.cpp" line="1410"/>
         <source>What do you want to import? The settings and the notifications replace the ones of this computer; the new servers are switched off until you type their password.</source>
         <translation>Cosa vuoi importare? Le impostazioni e le notifiche sostituiscono quelle di questo computer; i server nuovi restano spenti finché non scrivi la password.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1387"/>
+        <location filename="../hmi/MainWindow.cpp" line="1414"/>
         <source>The settings of the program</source>
         <translation>Le impostazioni del programma</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1389"/>
+        <location filename="../hmi/MainWindow.cpp" line="1416"/>
         <source>The notifications chosen</source>
         <translation>Le notifiche scelte</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1390"/>
+        <location filename="../hmi/MainWindow.cpp" line="1417"/>
         <source>The servers that are not here yet</source>
         <translation>I server non ancora presenti</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1391"/>
+        <location filename="../hmi/MainWindow.cpp" line="1418"/>
         <source>Replace the profiles that have the same name (otherwise they are kept)</source>
         <translation>Sostituisci i profili con lo stesso nome (altrimenti restano quelli attuali)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1404"/>
+        <location filename="../hmi/MainWindow.cpp" line="1431"/>
         <source>Settings imported (the old config is kept as %1). To use them ngPost must restart.</source>
         <translation>Impostazioni importate (la vecchia configurazione è conservata come %1). Per usarle ngPost deve riavviarsi.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1406"/>
+        <location filename="../hmi/MainWindow.cpp" line="1433"/>
         <source>%1 new server(s) are switched off: type the password in Servers and switch them on.</source>
         <translation>%1 server nuovi sono spenti: scrivi la password in Server e accendili.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1408"/>
+        <location filename="../hmi/MainWindow.cpp" line="1435"/>
         <source>Restart now</source>
         <translation>Riavvia ora</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1409"/>
+        <location filename="../hmi/MainWindow.cpp" line="1436"/>
         <source>Later</source>
         <translation>Dopo</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1416"/>
+        <location filename="../hmi/MainWindow.cpp" line="1443"/>
         <source>Can&apos;t restart: close ngPost and open it again.</source>
         <translation>Impossibile riavviare: chiudi ngPost e riaprilo.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2437"/>
+        <location filename="../hmi/MainWindow.cpp" line="2464"/>
         <source>Go to...   Ctrl+K</source>
         <translation>Vai a...   Ctrl+K</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2438"/>
+        <location filename="../hmi/MainWindow.cpp" line="2465"/>
         <source>Home</source>
         <translation>Home</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2448"/>
+        <location filename="../hmi/MainWindow.cpp" line="2475"/>
         <source>Search</source>
         <translation>Cerca</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2449"/>
+        <location filename="../hmi/MainWindow.cpp" line="2476"/>
         <source>NZB tools</source>
         <translation>Strumenti NZB</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2473"/>
-        <location filename="../hmi/MainWindow.cpp" line="3078"/>
+        <location filename="../hmi/MainWindow.cpp" line="2500"/>
+        <location filename="../hmi/MainWindow.cpp" line="3105"/>
         <source>Reduce animations</source>
         <translation>Riduci le animazioni</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2474"/>
+        <location filename="../hmi/MainWindow.cpp" line="2501"/>
         <source>No fade between the pages and no animation of the quick search.</source>
         <translation>Niente dissolvenza tra le pagine e niente animazione della ricerca rapida.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2475"/>
+        <location filename="../hmi/MainWindow.cpp" line="2502"/>
         <source>Show an icon in the notification area (menu, speed, Pause all)</source>
         <translation>Mostra un&apos;icona nell&apos;area di notifica (menu, velocità, Metti tutto in pausa)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2476"/>
+        <location filename="../hmi/MainWindow.cpp" line="2503"/>
         <source>When the window is closed, keep running in the notification area</source>
         <translation>Quando la finestra viene chiusa, continua nell&apos;area di notifica</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2477"/>
+        <location filename="../hmi/MainWindow.cpp" line="2504"/>
         <source>The posts go on. To quit, right click the icon and choose Quit.</source>
         <translation>I post continuano. Per uscire, fai clic destro sull&apos;icona e scegli Esci.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2478"/>
+        <location filename="../hmi/MainWindow.cpp" line="2505"/>
         <source>Always start on the Home</source>
         <translation>Apri sempre la Home</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2479"/>
+        <location filename="../hmi/MainWindow.cpp" line="2506"/>
         <source>When it is off, the program starts on the page Posts.</source>
         <translation>Se è disattivato, il programma si apre sulla pagina Post.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2493"/>
+        <location filename="../hmi/MainWindow.cpp" line="2520"/>
         <source>After the post</source>
         <translation>Dopo il post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2508"/>
+        <location filename="../hmi/MainWindow.cpp" line="2535"/>
         <source>Add an SFV check file to the post</source>
         <translation>Aggiungi al post un file di controllo SFV</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2509"/>
+        <location filename="../hmi/MainWindow.cpp" line="2536"/>
         <source>An SFV file lists the CRC32 of each file. Whoever downloads the post can use it to check that the files are the same as the ones posted. It is posted with the files and a copy is written next to the NZB. When the file names are hidden it is not posted, only the copy is written.</source>
         <translation>Un file SFV elenca il CRC32 di ogni file. Chi scarica il post può usarlo per controllare che i file siano uguali a quelli pubblicati. Viene pubblicato insieme ai file e una copia viene salvata accanto all&apos;NZB. Se i nomi dei file sono nascosti non viene pubblicato: viene salvata solo la copia.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2561"/>
+        <location filename="../hmi/MainWindow.cpp" line="2588"/>
         <source>Export and import the settings</source>
         <translation>Esporta e importa le impostazioni</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2562"/>
+        <location filename="../hmi/MainWindow.cpp" line="2589"/>
         <source>Export the settings...</source>
         <translation>Esporta le impostazioni...</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2563"/>
+        <location filename="../hmi/MainWindow.cpp" line="2590"/>
         <source>Import the settings...</source>
         <translation>Importa le impostazioni...</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2564"/>
+        <location filename="../hmi/MainWindow.cpp" line="2591"/>
         <source>To change computer or to share a configuration: the file has the settings, the profiles, the notifications chosen and, if you want, the servers. It never has a password, a token, an address of a notification or a folder of this computer: the servers imported are switched off until you type their password.</source>
         <translation>Per cambiare computer o condividere una configurazione: il file contiene le impostazioni, i profili, le notifiche scelte e, se vuoi, i server. Non contiene mai una password, un token, un indirizzo di notifica o una cartella di questo computer: i server importati restano spenti finché non scrivi la password.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2537"/>
+        <location filename="../hmi/MainWindow.cpp" line="2564"/>
         <source>More channels</source>
         <translation>Altri canali</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2538"/>
+        <location filename="../hmi/MainWindow.cpp" line="2565"/>
         <source>Slack webhook:</source>
         <translation>Webhook di Slack:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2538"/>
+        <location filename="../hmi/MainWindow.cpp" line="2565"/>
         <source>ntfy address:</source>
         <translation>Indirizzo ntfy:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2538"/>
+        <location filename="../hmi/MainWindow.cpp" line="2565"/>
         <source>ntfy token (if needed):</source>
         <translation>Token ntfy (se serve):</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2538"/>
+        <location filename="../hmi/MainWindow.cpp" line="2565"/>
         <source>Gotify server:</source>
         <translation>Server Gotify:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2538"/>
+        <location filename="../hmi/MainWindow.cpp" line="2565"/>
         <source>Gotify token:</source>
         <translation>Token Gotify:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2539"/>
+        <location filename="../hmi/MainWindow.cpp" line="2566"/>
         <source>Pushover app token:</source>
         <translation>Token app Pushover:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2539"/>
+        <location filename="../hmi/MainWindow.cpp" line="2566"/>
         <source>Pushover user key:</source>
         <translation>Chiave utente Pushover:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2544"/>
+        <location filename="../hmi/MainWindow.cpp" line="2571"/>
         <source>Email</source>
         <translation>Email</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2545"/>
+        <location filename="../hmi/MainWindow.cpp" line="2572"/>
         <source>Mail server (SMTP):</source>
         <translation>Server di posta (SMTP):</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2545"/>
+        <location filename="../hmi/MainWindow.cpp" line="2572"/>
         <source>Port:</source>
         <translation>Porta:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2545"/>
+        <location filename="../hmi/MainWindow.cpp" line="2572"/>
         <source>Security:</source>
         <translation>Sicurezza:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2545"/>
+        <location filename="../hmi/MainWindow.cpp" line="2572"/>
         <source>User:</source>
         <translation>Utente:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2545"/>
+        <location filename="../hmi/MainWindow.cpp" line="2572"/>
         <source>Password:</source>
         <translation>Password:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2545"/>
+        <location filename="../hmi/MainWindow.cpp" line="2572"/>
         <source>From (address):</source>
         <translation>Da (indirizzo):</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2545"/>
+        <location filename="../hmi/MainWindow.cpp" line="2572"/>
         <source>To (address):</source>
         <translation>A (indirizzo):</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2548"/>
+        <location filename="../hmi/MainWindow.cpp" line="2575"/>
         <source>STARTTLS (port 587)</source>
         <translation>STARTTLS (porta 587)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2549"/>
+        <location filename="../hmi/MainWindow.cpp" line="2576"/>
         <source>SSL/TLS (port 465)</source>
         <translation>SSL/TLS (porta 465)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2550"/>
+        <location filename="../hmi/MainWindow.cpp" line="2577"/>
         <source>None (not safe)</source>
         <translation>Nessuna (non sicuro)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2551"/>
+        <location filename="../hmi/MainWindow.cpp" line="2578"/>
         <source>one or more addresses, separated by a comma</source>
         <translation>uno o più indirizzi, separati da una virgola</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2552"/>
+        <location filename="../hmi/MainWindow.cpp" line="2579"/>
         <source>empty: the user, if it is an address</source>
         <translation>vuoto: l&apos;utente, se è un indirizzo</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2553"/>
+        <location filename="../hmi/MainWindow.cpp" line="2580"/>
         <source>The message has the same text as the other channels (never the password or the names of the files). The password of the mail server is saved in clear text in the configuration file: with Gmail and similar use an application password.</source>
         <translation>Il messaggio ha lo stesso testo degli altri canali (mai la password né i nomi dei file). La password del server di posta è salvata in chiaro nel file di configurazione: con Gmail e simili usa una password per le app.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2497"/>
+        <location filename="../hmi/MainWindow.cpp" line="2524"/>
         <source>Verification of the posts</source>
         <translation>Verifica dei post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2511"/>
+        <location filename="../hmi/MainWindow.cpp" line="2538"/>
         <source>Verify each post: check that its Articles are on the server</source>
         <translation>Verifica ogni post: controlla che i suoi articoli siano sul server</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2512"/>
+        <location filename="../hmi/MainWindow.cpp" line="2539"/>
         <source>Once the upload is finished, the server is asked for every Article (it is quick: nothing is downloaded).</source>
         <translation>Finito l&apos;upload, si chiede al server ogni articolo (è veloce: non si scarica nulla).</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2513"/>
+        <location filename="../hmi/MainWindow.cpp" line="2540"/>
         <source>Wait before checking (seconds):</source>
         <translation>Attesa prima del controllo (secondi):</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2514"/>
+        <location filename="../hmi/MainWindow.cpp" line="2541"/>
         <source>A new post can take some time to reach a server, especially the server of another provider. This wait is also made before each new try.</source>
         <translation>Un nuovo post può impiegare un po&apos; di tempo per arrivare a un server, soprattutto al server di un altro provider. Questa attesa viene fatta anche prima di ogni nuovo tentativo.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2516"/>
+        <location filename="../hmi/MainWindow.cpp" line="2543"/>
         <source>Tries before an Article is declared missing:</source>
         <translation>Tentativi prima che un articolo sia dichiarato mancante:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2517"/>
+        <location filename="../hmi/MainWindow.cpp" line="2544"/>
         <source>Post again by itself what is missing (and fix the NZB)</source>
         <translation>Riposta da solo ciò che manca (e correggi l&apos;NZB)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2518"/>
+        <location filename="../hmi/MainWindow.cpp" line="2545"/>
         <source>The servers marked &quot;use to verify&quot; in Servers are asked: a server of another provider shows that the post has really spread (it can be disabled, to be used only to verify). If none is marked, the servers of the post are asked. The files are deleted or moved only after the verification.</source>
         <translation>Vengono interrogati i server segnati &quot;usa per verificare&quot; in Server: un server di un altro provider mostra che il post si è davvero diffuso (può essere disattivato, per usarlo solo per verificare). Se nessuno è segnato, vengono interrogati i server del post. I file vengono eliminati o spostati solo dopo la verifica.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="388"/>
+        <location filename="../hmi/MainWindow.cpp" line="389"/>
         <source>%1 checked (%2 with missing Articles so far)</source>
         <translation>%1 controllato (%2 con articoli mancanti finora)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2502"/>
+        <location filename="../hmi/MainWindow.cpp" line="2529"/>
         <source>A sample spread over the whole post is enough to see that it starts to disappear, and is much lighter for the server.</source>
         <translation>Un campione distribuito su tutto il post basta per vedere che inizia a sparire, ed è molto più leggero per il server.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2501"/>
+        <location filename="../hmi/MainWindow.cpp" line="2528"/>
         <source>Articles asked for each post (0: all):</source>
         <translation>Articoli chiesti per ogni post (0: tutti):</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2498"/>
+        <location filename="../hmi/MainWindow.cpp" line="2525"/>
         <source>Availability of the old posts</source>
         <translation>Disponibilità dei vecchi post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2499"/>
+        <location filename="../hmi/MainWindow.cpp" line="2526"/>
         <source>Check again from time to time that the old posts are still on the servers</source>
         <translation>Ricontrolla ogni tanto che i vecchi post siano ancora sui server</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2500"/>
+        <location filename="../hmi/MainWindow.cpp" line="2527"/>
         <source>Check each post again after (days):</source>
         <translation>Ricontrolla ogni post dopo (giorni):</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="391"/>
-        <location filename="../hmi/MainWindow.cpp" line="2507"/>
+        <location filename="../hmi/MainWindow.cpp" line="392"/>
+        <location filename="../hmi/MainWindow.cpp" line="2534"/>
         <source>Check now</source>
         <translation>Controlla ora</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="385"/>
+        <location filename="../hmi/MainWindow.cpp" line="386"/>
         <source>Checking %1 post(s)...</source>
         <translation>Controllo di %1 post...</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="392"/>
+        <location filename="../hmi/MainWindow.cpp" line="393"/>
         <source>Last check: %1 post(s), %2 with missing Articles (see the History)</source>
         <translation>Ultimo controllo: %1 post, %2 con articoli mancanti (vedi la Cronologia)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="381"/>
+        <location filename="../hmi/MainWindow.cpp" line="382"/>
         <source>No post to check: the History has no NZB file that still exists.</source>
         <translation>Nessun post da controllare: la Cronologia non ha file NZB ancora esistenti.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="380"/>
+        <location filename="../hmi/MainWindow.cpp" line="381"/>
         <source>Not now: a post is being uploaded.</source>
         <translation>Non ora: un post è in caricamento.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2503"/>
+        <location filename="../hmi/MainWindow.cpp" line="2530"/>
         <source>Once an hour, when nothing is being posted, up to %1 posts of the History are checked with the servers marked &quot;use to verify&quot; (else the enabled servers). The result goes in the History; a post that starts to disappear is notified (Notifications, &quot;post has errors&quot;). It stops when a post starts.</source>
         <translation>Una volta all&apos;ora, quando non si sta postando nulla, vengono controllati fino a %1 post della Cronologia con i server segnati &quot;usa per verificare&quot; (altrimenti i server attivi). Il risultato va nella Cronologia; un post che inizia a sparire viene notificato (Notifiche, &quot;post con errori&quot;). Si ferma quando parte un post.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="384"/>
+        <location filename="../hmi/MainWindow.cpp" line="385"/>
         <source>Stop</source>
         <translation>Ferma</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3000"/>
+        <location filename="../hmi/MainWindow.cpp" line="3027"/>
         <source>Queue: continuing %1 where it stopped (%2 Articles already posted)</source>
         <translation>Coda: riprendo %1 da dove si era fermato (%2 articoli già postati)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2937"/>
+        <location filename="../hmi/MainWindow.cpp" line="2964"/>
         <source>%1: continues where it stopped (%2 Articles already posted)</source>
         <translation>%1: riprende da dove si era fermato (%2 articoli già postati)</translation>
     </message>
@@ -4572,52 +4572,52 @@ Decidi dopo: restano in coda e verranno riproposti al prossimo avvio.</translati
         <translation>Elaborazione del nuovo file in arrivo: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="929"/>
+        <location filename="../NgPost.cpp" line="935"/>
         <source>error loading translator %1</source>
         <translation>errore nel caricamento del traduttore %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="941"/>
+        <location filename="../NgPost.cpp" line="947"/>
         <source>ERROR: couldn&apos;t find translator for lang %1</source>
         <translation>ERRORE: impossibile trovare il traduttore per la lingua %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="960"/>
+        <location filename="../NgPost.cpp" line="966"/>
         <source>SSL issue on your system...</source>
         <translation>Problema SSL sul tuo sistema...</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1141"/>
+        <location filename="../NgPost.cpp" line="1147"/>
         <source>NZB Post cmd: %1 started: %2</source>
         <translation>Comando NZB Post: %1 avviato: %2</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1145"/>
+        <location filename="../NgPost.cpp" line="1151"/>
         <source>Couldn&apos;t start the NZB Post cmd: %1</source>
         <translation>Impossibile avviare il comando NZB Post: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1384"/>
+        <location filename="../NgPost.cpp" line="1390"/>
         <source>no packing needed for next pending job %1</source>
         <translation>nessun packing necessario per il prossimo job in attesa %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1425"/>
+        <location filename="../NgPost.cpp" line="1431"/>
         <source>start non packing job...</source>
         <translation>avvio del job senza packing...</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1699"/>
+        <location filename="../NgPost.cpp" line="1705"/>
         <source> =&gt; closing application</source>
         <translation> =&gt; chiusura dell&apos;applicazione</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1734"/>
+        <location filename="../NgPost.cpp" line="1740"/>
         <source>Cancelled pending job?</source>
         <translation>Annullare il job in attesa?</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1833"/>
+        <location filename="../NgPost.cpp" line="1839"/>
         <source>Network access changed: %1</source>
         <translation>Accesso alla rete cambiato: %1</translation>
     </message>
@@ -5800,58 +5800,58 @@ Usa --par2_pct oppure imposta PAR2_PCT o PAR2_ARGS nel file di configurazione.</
         <translation>il file nzb non c&apos;è più: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="836"/>
+        <location filename="../NgPost.cpp" line="842"/>
         <source>Compression</source>
         <translation>Compressione</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="837"/>
+        <location filename="../NgPost.cpp" line="843"/>
         <source>par2</source>
         <translation>par2</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="838"/>
+        <location filename="../NgPost.cpp" line="844"/>
         <source>Paused</source>
         <translation>In pausa</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="838"/>
+        <location filename="../NgPost.cpp" line="844"/>
         <source>Upload</source>
         <translation>Upload</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="846"/>
+        <location filename="../NgPost.cpp" line="852"/>
         <source>Completed</source>
         <translation>Completato</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="846"/>
+        <location filename="../NgPost.cpp" line="852"/>
         <source>Completed, %1 Article(s) failed</source>
         <translation>Completato, %1 articolo/i falliti</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="848"/>
+        <location filename="../NgPost.cpp" line="854"/>
         <source>Stopped</source>
         <translation>Fermato</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="853"/>
-        <location filename="../NgPost.cpp" line="900"/>
+        <location filename="../NgPost.cpp" line="859"/>
+        <location filename="../NgPost.cpp" line="906"/>
         <source>ETA %1</source>
         <translation>Mancano %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1031"/>
+        <location filename="../NgPost.cpp" line="1037"/>
         <source>The address must start with http://, https:// or ftp:// and have a host.</source>
         <translation>L&apos;indirizzo deve iniziare con http://, https:// o ftp:// e avere un host.</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1064"/>
+        <location filename="../NgPost.cpp" line="1070"/>
         <source>The NZB is not sent: the post is not complete (Articles missing). Once they are posted again, it will be sent.</source>
         <translation>L&apos;NZB non viene inviato: il post non è completo (mancano Articles). Quando saranno postati di nuovo, verrà inviato.</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1947"/>
+        <location filename="../NgPost.cpp" line="1953"/>
         <source>%1 is already in the history (posted on %2): skipped. Use --allow_repost (or warn_duplicates = off in the config) to post it again.</source>
         <translation>%1 è già nella cronologia (pubblicato il %2): saltato. Usa --allow_repost (o warn_duplicates = off nella configurazione) per pubblicarlo di nuovo.</translation>
     </message>
@@ -6046,7 +6046,7 @@ Usa --par2_pct oppure imposta PAR2_PCT o PAR2_ARGS nel file di configurazione.</
         <translation>## Limite di velocità: velocità massima di upload in MB/s per tutte le connessioni insieme (limit_speed ON o OFF, come --max_speed)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="858"/>
+        <location filename="../NgPost.cpp" line="864"/>
         <source>(max %1 MB/s)</source>
         <translation>(max %1 MB/s)</translation>
     </message>
@@ -6061,8 +6061,8 @@ Usa --par2_pct oppure imposta PAR2_PCT o PAR2_ARGS nel file di configurazione.</
         <translation>Profilo scelto alla chiusura del programma (un nome della lista dei profili, Recommended, oppure vuoto = Custom)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1721"/>
-        <location filename="../NgPost.cpp" line="1737"/>
+        <location filename="../NgPost.cpp" line="1727"/>
+        <location filename="../NgPost.cpp" line="1743"/>
         <source>Cancelled before it started</source>
         <translation>Annullato prima di iniziare</translation>
     </message>
@@ -6072,7 +6072,7 @@ Usa --par2_pct oppure imposta PAR2_PCT o PAR2_ARGS nel file di configurazione.</
         <translation>Impossibile ripubblicare gli articoli mancanti di %1: %2</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1990"/>
+        <location filename="../NgPost.cpp" line="1996"/>
         <source>Added paused: it starts when you resume it</source>
         <translation>Aggiunto in pausa: parte quando lo riprendi</translation>
     </message>
@@ -6264,17 +6264,17 @@ Usa --par2_pct oppure imposta PAR2_PCT o PAR2_ARGS nel file di configurazione.</
         <translation>a upload finito, controlla che gli articoli siano sul server (server con nzbCheck = true, altrimenti i server del post) e riposta ciò che manca</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="841"/>
+        <location filename="../NgPost.cpp" line="847"/>
         <source>Verification: waiting for the server</source>
         <translation>Verifica: in attesa del server</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="843"/>
+        <location filename="../NgPost.cpp" line="849"/>
         <source>Verification %1/%2</source>
         <translation>Verifica %1/%2</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1655"/>
+        <location filename="../NgPost.cpp" line="1661"/>
         <source>Posting again the %1 missing Article(s) of %2</source>
         <translation>Riposto i %1 articoli mancanti di %2</translation>
     </message>
@@ -8726,7 +8726,7 @@ Vuoi pubblicarlo di nuovo?</translation>
         <translation>Riga di comando</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2446"/>
+        <location filename="../hmi/MainWindow.cpp" line="2473"/>
         <location filename="../hmi/PostsWidget.cpp" line="524"/>
         <source>Posts</source>
         <translation>Post</translation>
@@ -9050,7 +9050,7 @@ Tenerli nella lista?</translation>
         <translation>Rimuovi anche quelli</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2447"/>
+        <location filename="../hmi/MainWindow.cpp" line="2474"/>
         <source>Remove from the page Posts the posts finished without errors</source>
         <translation>Rimuovi dalla pagina Post i post finiti senza errori</translation>
     </message>
@@ -9509,17 +9509,17 @@ Il post è caricato: i suoi articoli risulteranno non controllati.</translation>
 <context>
     <name>SearchWidget</name>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="282"/>
+        <location filename="../hmi/SearchWidget.cpp" line="285"/>
         <source>Folder of the NZB files</source>
         <translation>Cartella dei file NZB</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="367"/>
+        <location filename="../hmi/SearchWidget.cpp" line="371"/>
         <source>open the folder</source>
         <translation>apri la cartella</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/SearchWidget.cpp" line="371"/>
+        <location filename="../hmi/SearchWidget.cpp" line="375"/>
         <source>%n NZB file(s) saved, the others failed: %1</source>
         <translation>
             <numerusform>%n file NZB salvato, gli altri non sono riusciti: %1</numerusform>
@@ -9527,12 +9527,12 @@ Il post è caricato: i suoi articoli risulteranno non controllati.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="373"/>
+        <location filename="../hmi/SearchWidget.cpp" line="377"/>
         <source>Saved: %1</source>
         <translation>Salvato: %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/SearchWidget.cpp" line="375"/>
+        <location filename="../hmi/SearchWidget.cpp" line="379"/>
         <source>%n NZB file(s) saved</source>
         <translation>
             <numerusform>%n file NZB salvato</numerusform>
@@ -9540,220 +9540,230 @@ Il post è caricato: i suoi articoli risulteranno non controllati.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="436"/>
-        <location filename="../hmi/SearchWidget.cpp" line="453"/>
-        <location filename="../hmi/SearchWidget.cpp" line="808"/>
+        <location filename="../hmi/SearchWidget.cpp" line="443"/>
+        <location filename="../hmi/SearchWidget.cpp" line="460"/>
+        <location filename="../hmi/SearchWidget.cpp" line="817"/>
         <source>Search</source>
         <translation>Cerca</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="437"/>
-        <location filename="../hmi/SearchWidget.cpp" line="658"/>
+        <location filename="../hmi/SearchWidget.cpp" line="444"/>
+        <location filename="../hmi/SearchWidget.cpp" line="667"/>
         <source>Save this search</source>
         <translation>Salva questa ricerca</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="438"/>
+        <location filename="../hmi/SearchWidget.cpp" line="445"/>
         <source>The search shown is checked again every few hours while the program is open: a notice tells you when new posts appear. Nothing is downloaded or sent by itself.</source>
         <translation>La ricerca mostrata viene ricontrollata ogni poche ore mentre il programma è aperto: un avviso ti dice quando compaiono nuovi post. Non viene scaricato né inviato niente da solo.</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="440"/>
+        <location filename="../hmi/SearchWidget.cpp" line="447"/>
         <source>Check the saved searches every</source>
         <translation>Controlla le ricerche salvate ogni</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="441"/>
+        <location filename="../hmi/SearchWidget.cpp" line="448"/>
         <source> h</source>
         <translation> h</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="442"/>
+        <location filename="../hmi/SearchWidget.cpp" line="449"/>
         <source>Each check costs one request on each indexer of the search (the free accounts have few requests a day).</source>
         <translation>Ogni controllo costa una richiesta su ogni indexer della ricerca (gli account gratuiti hanno poche richieste al giorno).</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="443"/>
+        <location filename="../hmi/SearchWidget.cpp" line="450"/>
         <source>Open, check now, rename or remove a saved search</source>
         <translation>Apri, controlla ora, rinomina o rimuovi una ricerca salvata</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="445"/>
+        <location filename="../hmi/SearchWidget.cpp" line="452"/>
         <source>Find posts on Usenet with your indexers, then send their NZB file to SABnzbd or NZBGet, or save it. ngPost does not download: your download program does.</source>
         <translation>Trova i post su Usenet con i tuoi indexer, poi invia il loro file NZB a SABnzbd o NZBGet, oppure salvalo. ngPost non scarica: lo fa il tuo programma di download.</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="448"/>
+        <location filename="../hmi/SearchWidget.cpp" line="455"/>
         <source>Add your first indexer</source>
         <translation>Aggiungi il tuo primo indexer</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="449"/>
+        <location filename="../hmi/SearchWidget.cpp" line="456"/>
         <source>The search uses indexers with the Newznab API (the standard of Sonarr, Radarr and SABnzbd). You need your own account on at least one indexer: its address and its API key are in your profile on the indexer.</source>
         <translation>La ricerca usa indexer con l&apos;API Newznab (lo standard di Sonarr, Radarr e SABnzbd). Ti serve un tuo account su almeno un indexer: il suo indirizzo e la sua chiave API sono nel tuo profilo sull&apos;indexer.</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="451"/>
+        <location filename="../hmi/SearchWidget.cpp" line="458"/>
         <source>Add an indexer</source>
         <translation>Aggiungi un indexer</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="452"/>
+        <location filename="../hmi/SearchWidget.cpp" line="459"/>
         <source>What are you looking for?</source>
         <translation>Cosa stai cercando?</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="453"/>
-        <location filename="../hmi/SearchWidget.cpp" line="604"/>
-        <location filename="../hmi/SearchWidget.cpp" line="628"/>
+        <location filename="../hmi/SearchWidget.cpp" line="460"/>
+        <location filename="../hmi/SearchWidget.cpp" line="613"/>
+        <location filename="../hmi/SearchWidget.cpp" line="637"/>
         <source>Searching...</source>
         <translation>Ricerca in corso...</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="454"/>
+        <location filename="../hmi/SearchWidget.cpp" line="461"/>
         <source>Title</source>
         <translation>Titolo</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="454"/>
+        <location filename="../hmi/SearchWidget.cpp" line="461"/>
         <source>Size</source>
         <translation>Dimensione</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="454"/>
+        <location filename="../hmi/SearchWidget.cpp" line="461"/>
         <source>Age</source>
         <translation>Età</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="454"/>
+        <location filename="../hmi/SearchWidget.cpp" line="461"/>
         <source>Category</source>
         <translation>Categoria</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="454"/>
+        <location filename="../hmi/SearchWidget.cpp" line="461"/>
         <source>Files</source>
         <translation>File</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="454"/>
-        <location filename="../hmi/SearchWidget.cpp" line="459"/>
+        <location filename="../hmi/SearchWidget.cpp" line="461"/>
+        <location filename="../hmi/SearchWidget.cpp" line="466"/>
         <source>Newsgroup</source>
         <translation>Newsgroup</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="454"/>
+        <location filename="../hmi/SearchWidget.cpp" line="461"/>
         <source>Indexer</source>
         <translation>Indexer</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="455"/>
+        <location filename="../hmi/SearchWidget.cpp" line="462"/>
         <source>Size from</source>
         <translation>Dimensione da</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="456"/>
+        <location filename="../hmi/SearchWidget.cpp" line="463"/>
         <source>to</source>
         <translation>a</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="457"/>
+        <location filename="../hmi/SearchWidget.cpp" line="464"/>
         <source>Age up to</source>
         <translation>Età fino a</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="458"/>
+        <location filename="../hmi/SearchWidget.cpp" line="465"/>
         <source> days</source>
         <translation> giorni</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="460"/>
+        <location filename="../hmi/SearchWidget.cpp" line="467"/>
         <source>a part of the name</source>
         <translation>una parte del nome</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="461"/>
+        <location filename="../hmi/SearchWidget.cpp" line="468"/>
         <source>Files at least</source>
         <translation>File almeno</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="463"/>
+        <location filename="../hmi/SearchWidget.cpp" line="470"/>
         <source>any</source>
         <translation>qualsiasi</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="464"/>
+        <location filename="../hmi/SearchWidget.cpp" line="471"/>
         <source>Clear the filters</source>
         <translation>Azzera i filtri</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="465"/>
+        <location filename="../hmi/SearchWidget.cpp" line="472"/>
         <source>The filters are sent with the next search (the indexers that know them return less results) and they hide at once the results that do not match. A post is not hidden by an information that its indexer does not give.</source>
         <translation>I filtri vengono inviati con la prossima ricerca (gli indexer che li conoscono restituiscono meno risultati) e nascondono subito i risultati che non corrispondono. Un post non viene nascosto per un dato che il suo indexer non fornisce.</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="468"/>
+        <location filename="../hmi/SearchWidget.cpp" line="475"/>
         <source>More results</source>
         <translation>Altri risultati</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="469"/>
+        <location filename="../hmi/SearchWidget.cpp" line="476"/>
         <source>Check availability...</source>
         <translation>Controlla disponibilità...</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="470"/>
+        <location filename="../hmi/SearchWidget.cpp" line="477"/>
         <source>Asks your servers (page Servers) if the Articles of the post are still there, before you save it. The indexer counts it as a download.</source>
         <translation>Chiede ai tuoi server (pagina Server) se gli Articles del post ci sono ancora, prima di salvarlo. L&apos;indexer lo conta come un download.</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="472"/>
+        <location filename="../hmi/SearchWidget.cpp" line="479"/>
         <source>Save the NZB</source>
         <translation>Salva l&apos;NZB</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="473"/>
+        <location filename="../hmi/SearchWidget.cpp" line="480"/>
+        <source>View content</source>
+        <translation>Vedi contenuto</translation>
+    </message>
+    <message>
+        <location filename="../hmi/SearchWidget.cpp" line="481"/>
+        <source>Saves the NZB file and opens it in the page NZB tools, to see its files, sizes and password before downloading.</source>
+        <translation>Salva il file NZB e lo apre nella pagina Strumenti NZB, per vedere file, dimensioni e password prima di scaricare.</translation>
+    </message>
+    <message>
+        <location filename="../hmi/SearchWidget.cpp" line="482"/>
         <source>Change...</source>
         <translation>Cambia...</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="474"/>
+        <location filename="../hmi/SearchWidget.cpp" line="483"/>
         <source>Open after saving</source>
         <translation>Apri dopo il salvataggio</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="475"/>
+        <location filename="../hmi/SearchWidget.cpp" line="484"/>
         <source>The NZB file is opened with the program of your computer for .nzb files (SABnzbd, NZBGet...).</source>
         <translation>Il file NZB viene aperto con il programma del tuo computer per i file .nzb (SABnzbd, NZBGet...).</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="477"/>
+        <location filename="../hmi/SearchWidget.cpp" line="486"/>
         <source>Saved in: %1</source>
         <translation>Salvato in: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="480"/>
-        <location filename="../hmi/SearchWidget.cpp" line="516"/>
-        <location filename="../hmi/SearchWidget.cpp" line="731"/>
+        <location filename="../hmi/SearchWidget.cpp" line="489"/>
+        <location filename="../hmi/SearchWidget.cpp" line="525"/>
+        <location filename="../hmi/SearchWidget.cpp" line="740"/>
         <source>All the indexers</source>
         <translation>Tutti gli indexer</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="538"/>
+        <location filename="../hmi/SearchWidget.cpp" line="547"/>
         <source>All the categories</source>
         <translation>Tutte le categorie</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="579"/>
+        <location filename="../hmi/SearchWidget.cpp" line="588"/>
         <source>Write what you are looking for, or choose a category.</source>
         <translation>Scrivi cosa cerchi, oppure scegli una categoria.</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="653"/>
+        <location filename="../hmi/SearchWidget.cpp" line="662"/>
         <source>Search first: the search shown is the one saved.</source>
         <translation>Prima cerca: la ricerca mostrata è quella che viene salvata.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/SearchWidget.cpp" line="659"/>
+        <location filename="../hmi/SearchWidget.cpp" line="668"/>
         <source>Name of the search. It is checked again every %n hour(s) while the program is open, and you get a notice when new posts appear.</source>
         <translation>
             <numerusform>Nome della ricerca. Viene ricontrollata ogni %n ora mentre il programma è aperto, e ricevi un avviso quando compaiono nuovi post.</numerusform>
@@ -9761,22 +9771,22 @@ Il post è caricato: i suoi articoli risulteranno non controllati.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="671"/>
+        <location filename="../hmi/SearchWidget.cpp" line="680"/>
         <source>Search saved: %1. The posts shown now are not new.</source>
         <translation>Ricerca salvata: %1. I post mostrati ora non sono nuovi.</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="691"/>
+        <location filename="../hmi/SearchWidget.cpp" line="700"/>
         <source>The indexer %1 of this saved search is not enabled.</source>
         <translation>L&apos;indexer %1 di questa ricerca salvata non è attivo.</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="720"/>
+        <location filename="../hmi/SearchWidget.cpp" line="729"/>
         <source>No saved search yet: search, then press &quot;Save this search&quot;</source>
         <translation>Ancora nessuna ricerca salvata: cerca, poi premi &quot;Salva questa ricerca&quot;</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/SearchWidget.cpp" line="728"/>
+        <location filename="../hmi/SearchWidget.cpp" line="737"/>
         <source>%1  (%n new)</source>
         <translation>
             <numerusform>%1  (%n nuovo)</numerusform>
@@ -9784,7 +9794,7 @@ Il post è caricato: i suoi articoli risulteranno non controllati.</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/SearchWidget.cpp" line="735"/>
+        <location filename="../hmi/SearchWidget.cpp" line="744"/>
         <source>%n filter(s)</source>
         <translation>
             <numerusform>%n filtro</numerusform>
@@ -9792,67 +9802,67 @@ Il post è caricato: i suoi articoli risulteranno non controllati.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="740"/>
+        <location filename="../hmi/SearchWidget.cpp" line="749"/>
         <source>Last check: %1</source>
         <translation>Ultimo controllo: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="745"/>
+        <location filename="../hmi/SearchWidget.cpp" line="754"/>
         <source>Error: %1</source>
         <translation>Errore: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="749"/>
+        <location filename="../hmi/SearchWidget.cpp" line="758"/>
         <source>Open</source>
         <translation>Apri</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="750"/>
+        <location filename="../hmi/SearchWidget.cpp" line="759"/>
         <source>Check now</source>
         <translation>Controlla ora</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="751"/>
+        <location filename="../hmi/SearchWidget.cpp" line="760"/>
         <source>Rename...</source>
         <translation>Rinomina...</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="756"/>
+        <location filename="../hmi/SearchWidget.cpp" line="765"/>
         <source>Rename the search</source>
         <translation>Rinomina la ricerca</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="756"/>
+        <location filename="../hmi/SearchWidget.cpp" line="765"/>
         <source>Name</source>
         <translation>Nome</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="761"/>
+        <location filename="../hmi/SearchWidget.cpp" line="770"/>
         <source>Remove</source>
         <translation>Rimuovi</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="764"/>
+        <location filename="../hmi/SearchWidget.cpp" line="773"/>
         <source>Check all now</source>
         <translation>Controlla tutte ora</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="765"/>
+        <location filename="../hmi/SearchWidget.cpp" line="774"/>
         <source>Each check costs one request on each indexer.</source>
         <translation>Ogni controllo costa una richiesta su ogni indexer.</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="772"/>
+        <location filename="../hmi/SearchWidget.cpp" line="781"/>
         <source>Saved searches (%1)</source>
         <translation>Ricerche salvate (%1)</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="772"/>
+        <location filename="../hmi/SearchWidget.cpp" line="781"/>
         <source>Saved searches</source>
         <translation>Ricerche salvate</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/SearchWidget.cpp" line="774"/>
+        <location filename="../hmi/SearchWidget.cpp" line="783"/>
         <source>· %n new</source>
         <translation>
             <numerusform>· %n nuovo</numerusform>
@@ -9860,12 +9870,12 @@ Il post è caricato: i suoi articoli risulteranno non controllati.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="776"/>
+        <location filename="../hmi/SearchWidget.cpp" line="785"/>
         <source>· checking...</source>
         <translation>· controllo in corso...</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/SearchWidget.cpp" line="819"/>
+        <location filename="../hmi/SearchWidget.cpp" line="828"/>
         <source>%n new post(s) since the last time, in bold</source>
         <translation>
             <numerusform>%n nuovo post dall&apos;ultima volta, in grassetto</numerusform>
@@ -9873,22 +9883,22 @@ Il post è caricato: i suoi articoli risulteranno non controllati.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="843"/>
+        <location filename="../hmi/SearchWidget.cpp" line="852"/>
         <source>Poster: %1</source>
         <translation>Autore: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="845"/>
+        <location filename="../hmi/SearchWidget.cpp" line="854"/>
         <source>Downloads on the indexer: %1</source>
         <translation>Download sull&apos;indexer: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="851"/>
+        <location filename="../hmi/SearchWidget.cpp" line="860"/>
         <source>New since the last time</source>
         <translation>Nuovi dall&apos;ultima volta</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/SearchWidget.cpp" line="866"/>
+        <location filename="../hmi/SearchWidget.cpp" line="875"/>
         <source>Found on %n indexer(s): the NZB is taken from the first one</source>
         <translation>
             <numerusform>Trovato su %n indexer: l&apos;NZB viene preso dal primo</numerusform>
@@ -9896,27 +9906,27 @@ Il post è caricato: i suoi articoli risulteranno non controllati.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="884"/>
+        <location filename="../hmi/SearchWidget.cpp" line="893"/>
         <source>%1 of %2 requests</source>
         <translation>%1 di %2 richieste</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="886"/>
+        <location filename="../hmi/SearchWidget.cpp" line="895"/>
         <source>%1 of %2 downloads</source>
         <translation>%1 di %2 download</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="891"/>
+        <location filename="../hmi/SearchWidget.cpp" line="900"/>
         <source>Left for today (at the last search): %1</source>
         <translation>Rimasti per oggi (all&apos;ultima ricerca): %1</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="902"/>
+        <location filename="../hmi/SearchWidget.cpp" line="911"/>
         <source>%1: %2 of %3</source>
         <translation>%1: %2 di %3</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/SearchWidget.cpp" line="907"/>
+        <location filename="../hmi/SearchWidget.cpp" line="916"/>
         <source>Searching on %n indexer(s)...</source>
         <translation>
             <numerusform>Ricerca su %n indexer...</numerusform>
@@ -9924,22 +9934,22 @@ Il post è caricato: i suoi articoli risulteranno non controllati.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="908"/>
+        <location filename="../hmi/SearchWidget.cpp" line="917"/>
         <source>Searching on %1...</source>
         <translation>Ricerca su %1...</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="918"/>
+        <location filename="../hmi/SearchWidget.cpp" line="927"/>
         <source>Nothing found. Try other words, or another category.</source>
         <translation>Non è stato trovato niente. Prova altre parole, o un&apos;altra categoria.</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="928"/>
+        <location filename="../hmi/SearchWidget.cpp" line="937"/>
         <source>%1 results shown out of %2</source>
         <translation>%1 risultati mostrati su %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/SearchWidget.cpp" line="929"/>
+        <location filename="../hmi/SearchWidget.cpp" line="938"/>
         <source>%n result(s)</source>
         <translation>
             <numerusform>%n risultato</numerusform>
@@ -9947,7 +9957,7 @@ Il post è caricato: i suoi articoli risulteranno non controllati.</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/SearchWidget.cpp" line="931"/>
+        <location filename="../hmi/SearchWidget.cpp" line="940"/>
         <source>(%n hidden by the filters)</source>
         <translation>
             <numerusform>(%n nascosto dai filtri)</numerusform>
@@ -9955,7 +9965,7 @@ Il post è caricato: i suoi articoli risulteranno non controllati.</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/SearchWidget.cpp" line="973"/>
+        <location filename="../hmi/SearchWidget.cpp" line="984"/>
         <source>Saving %n NZB file(s)...</source>
         <translation>
             <numerusform>Salvataggio di %n file NZB...</numerusform>
@@ -9963,48 +9973,48 @@ Il post è caricato: i suoi articoli risulteranno non controllati.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="981"/>
+        <location filename="../hmi/SearchWidget.cpp" line="992"/>
         <source>The file %1 cannot be written.</source>
         <translation>Il file %1 non può essere scritto.</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="1006"/>
+        <location filename="../hmi/SearchWidget.cpp" line="1017"/>
         <source>Getting the NZB of %1 to check it...</source>
         <translation>Sto prendendo l&apos;NZB di %1 per controllarlo...</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="1049"/>
+        <location filename="../hmi/SearchWidget.cpp" line="1060"/>
         <source>Send to SABnzbd / NZBGet...</source>
         <translation>Invia a SABnzbd / NZBGet...</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="1050"/>
+        <location filename="../hmi/SearchWidget.cpp" line="1061"/>
         <source>Add SABnzbd or NZBGet in the page Servers: the NZB files found are sent to them, and they download the posts.</source>
         <translation>Aggiungi SABnzbd o NZBGet nella pagina Server: i file NZB trovati vengono inviati a loro, e loro scaricano i post.</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="1055"/>
+        <location filename="../hmi/SearchWidget.cpp" line="1066"/>
         <source>Send to %1</source>
         <translation>Invia a %1</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="1056"/>
+        <location filename="../hmi/SearchWidget.cpp" line="1067"/>
         <source>The NZB of the selected posts is sent to %1 (%2), which downloads the posts.</source>
         <translation>L&apos;NZB dei post selezionati viene inviato a %1 (%2), che scarica i post.</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="1064"/>
+        <location filename="../hmi/SearchWidget.cpp" line="1075"/>
         <source>Send to</source>
         <translation>Invia a</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="1065"/>
+        <location filename="../hmi/SearchWidget.cpp" line="1076"/>
         <source>The NZB of the selected posts is sent to the program chosen, which downloads the posts.</source>
         <translation>L&apos;NZB dei post selezionati viene inviato al programma scelto, che scarica i post.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/SearchWidget.cpp" line="1097"/>
-        <location filename="../hmi/SearchWidget.cpp" line="1122"/>
+        <location filename="../hmi/SearchWidget.cpp" line="1108"/>
+        <location filename="../hmi/SearchWidget.cpp" line="1133"/>
         <source>Sending %n NZB file(s) to %1...</source>
         <translation>
             <numerusform>Invio di %n file NZB a %1...</numerusform>
@@ -10012,7 +10022,7 @@ Il post è caricato: i suoi articoli risulteranno non controllati.</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/SearchWidget.cpp" line="1128"/>
+        <location filename="../hmi/SearchWidget.cpp" line="1139"/>
         <source>%n NZB file(s) sent to %1, the others failed: %2</source>
         <translation>
             <numerusform>%n file NZB inviato a %1, gli altri non sono riusciti: %2</numerusform>
@@ -10020,12 +10030,12 @@ Il post è caricato: i suoi articoli risulteranno non controllati.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="1130"/>
+        <location filename="../hmi/SearchWidget.cpp" line="1141"/>
         <source>Sent to %1: %2</source>
         <translation>Inviato a %1: %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/SearchWidget.cpp" line="1132"/>
+        <location filename="../hmi/SearchWidget.cpp" line="1143"/>
         <source>%n NZB file(s) sent to %1</source>
         <translation>
             <numerusform>%n file NZB inviato a %1</numerusform>
@@ -10033,27 +10043,27 @@ Il post è caricato: i suoi articoli risulteranno non controllati.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="1154"/>
+        <location filename="../hmi/SearchWidget.cpp" line="1166"/>
         <source>Filters (%1)</source>
         <translation>Filtri (%1)</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="1154"/>
+        <location filename="../hmi/SearchWidget.cpp" line="1166"/>
         <source>Filters</source>
         <translation>Filtri</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="1176"/>
+        <location filename="../hmi/SearchWidget.cpp" line="1188"/>
         <source>%1 min</source>
         <translation>%1 min</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="1178"/>
+        <location filename="../hmi/SearchWidget.cpp" line="1190"/>
         <source>%1 h</source>
         <translation>%1 h</translation>
     </message>
     <message>
-        <location filename="../hmi/SearchWidget.cpp" line="1179"/>
+        <location filename="../hmi/SearchWidget.cpp" line="1191"/>
         <source>%1 days</source>
         <translation>%1 giorni</translation>
     </message>

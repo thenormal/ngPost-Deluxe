@@ -28,6 +28,7 @@ The button **Filters** has the size (**Size from**, up to), the **Age up to** in
 Select one or more posts, then:
 
 - **Send to SABnzbd / NZBGet**: ngPost sends the NZB file itself, so the API key of the indexer stays in ngPost. The download program downloads the posts.
+- **View content**: saves the NZB file and opens it in the page [NZB tools](09c-nzb-tools.md), to see its files, sizes and password before you download.
 - **Save the NZB**: the files are saved in the folder shown (**Change...** to choose another). With **Open after saving** they open with the program of your computer for `.nzb` files.
 - **Check availability...**: before you download, your servers (page Servers) are asked whether the Articles are still there. The indexer counts it as a download.
 

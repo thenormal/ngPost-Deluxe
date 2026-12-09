@@ -2,7 +2,7 @@
 
 La pagina **Strumenti NZB** lavora sui file NZB: vedere cosa contengono, cambiare titolo e password, unirli, dividerli e togliere i file doppi.
 
-Scegli i file NZB con **Aggiungi file NZB...** oppure trascinali sulla pagina. L'NZB che apri **non viene mai modificato**: ogni risultato è un **nuovo file accanto all'originale**, e un file esistente non viene mai sovrascritto (al nome si aggiunge un numero).
+Scegli i file NZB con **Aggiungi file NZB...** oppure trascinali sulla pagina. L'NZB che apri **non viene mai modificato**: ogni risultato è un **nuovo file accanto all'originale**, e un file esistente non viene mai sovrascritto (al nome si aggiunge un numero). Un file NZB trascinato su un'altra pagina del programma (non su Quick Post, Guided Post e Cronologia, che lo usano a modo loro), o aperto con ngPost (doppio clic, **Apri con**), si apre anche qui.
 
 ## Contenuto
 

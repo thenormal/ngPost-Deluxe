@@ -2,7 +2,7 @@
 
 The page **NZB tools** works on NZB files: see what is inside, change the title and the password, merge, split, and remove the files that are twice.
 
-Choose the NZB files with **Add NZB files...** or drop them on the page. The NZB you open is **never changed**: every result is a **new file next to the original**, and an existing file is never written over (a number is added to the name).
+Choose the NZB files with **Add NZB files...** or drop them on the page. The NZB you open is **never changed**: every result is a **new file next to the original**, and an existing file is never written over (a number is added to the name). An NZB file dropped on any other page of the program (not on Quick Post, Guided Post and the History, which use it themselves), or opened with ngPost (double click, **Open with**), is opened here too.
 
 ## Content
 

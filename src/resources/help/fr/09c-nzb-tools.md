@@ -2,7 +2,7 @@
 
 La page **Outils NZB** travaille sur les fichiers NZB : voir ce qu'ils contiennent, changer le titre et le mot de passe, les fusionner, les diviser et retirer les fichiers en double.
 
-Choisissez les fichiers NZB avec **Ajouter des fichiers NZB...** ou déposez-les sur la page. Le NZB que vous ouvrez n'est **jamais modifié** : chaque résultat est un **nouveau fichier à côté de l'original**, et un fichier existant n'est jamais écrasé (un numéro est ajouté au nom).
+Choisissez les fichiers NZB avec **Ajouter des fichiers NZB...** ou déposez-les sur la page. Le NZB que vous ouvrez n'est **jamais modifié** : chaque résultat est un **nouveau fichier à côté de l'original**, et un fichier existant n'est jamais écrasé (un numéro est ajouté au nom). Un fichier NZB déposé sur une autre page du programme (pas sur Quick Post, Guided Post et l'Historique, qui l'utilisent eux-mêmes), ou ouvert avec ngPost (double clic, **Ouvrir avec**), s'ouvre aussi ici.
 
 ## Contenu
 
