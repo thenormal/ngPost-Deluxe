@@ -62,3 +62,16 @@ Un NFO è un piccolo file di testo che descrive il post: il nome, la data, i fil
 - **Testo aggiunto alla fine**: note, link, qualsiasi cosa tu voglia dire. Lo stesso testo viene usato per tutti i post.
 
 Quando i nomi dei file sono nascosti (offuscamento degli articoli o dei nomi dei file), l'NFO che viene postato non elenca alcun nome di file né informazioni multimediali, e il file stesso riceve un nome casuale. Da riga di comando usa `--gen_nfo`, `--nfo_in_post`, `--nfo_password` e `--nfo_text file.txt`, più `--no_nfo_media` e `--mediainfo_path percorso`.
+
+## File di controllo SFV
+
+Un file SFV è un piccolo elenco con il CRC32 di ogni file del post. Chi scarica il post può usarlo, con un programma come QuickSFV, cksfv o il controllo del proprio downloader, per vedere se ogni file è esattamente quello che è stato postato. Serve solo a controllare: per riparare servono i file par2.
+
+Si attiva in **Impostazioni > File NZB**: **Aggiungi al post un file di controllo SFV** (disattivato per impostazione predefinita).
+
+- Il file ha il nome del post (`nome.sfv`). Elenca i file postati (gli archivi se comprimi), ma non i file par2 e non l'NFO.
+- Viene postato insieme ai file, quindi compare nell'NZB, e una copia viene salvata accanto all'NZB.
+- Quando i nomi dei file sono nascosti (offuscamento), **non** viene postato, perché li mostrerebbe: viene scritta solo la copia accanto all'NZB, con i nomi veri.
+- I CRC32 vengono calcolati prima dell'invio, dopo che archivi e file par2 sono stati creati. Questo legge i file una volta in più, quindi con un post molto grande l'invio parte dopo una breve attesa (la finestra resta utilizzabile e **Stop** funziona).
+
+Da riga di comando usa `--gen_sfv`.

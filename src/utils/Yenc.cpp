@@ -44,10 +44,10 @@ qint64 Yenc::encode(const char data[], qint64 dataSize, uchar encbuffer[], quint
     return static_cast<qint64>(size) + 1;
 }
 
-quint32 Yenc::crc32(const char data[], qint64 dataSize)
+quint32 Yenc::crc32(const char data[], qint64 dataSize, quint32 init)
 {
     _init();
-    return rapidyenc_crc(data, static_cast<size_t>(dataSize), 0);
+    return rapidyenc_crc(data, static_cast<size_t>(dataSize), init);
 }
 
 static QString kernelName(int kernel)

@@ -62,3 +62,16 @@ Un NFO es un pequeño archivo de texto que describe la publicación: su nombre, 
 - **Texto añadido al final**: notas, enlaces, lo que quieras decir. El mismo texto se usa para todas las publicaciones.
 
 Cuando los nombres de los archivos están ocultos (ofuscación de los artículos o de los nombres de archivo), el NFO que se publica no lista ningún nombre de archivo ni información multimedia, y el propio archivo recibe un nombre aleatorio. En la línea de comandos usa `--gen_nfo`, `--nfo_in_post`, `--nfo_password` y `--nfo_text file.txt`, además de `--no_nfo_media` y `--mediainfo_path ruta`.
+
+## Archivo de control SFV
+
+Un archivo SFV es una pequeña lista con el CRC32 de cada archivo del post. Quien descarga el post puede usarlo, con un programa como QuickSFV, cksfv o la comprobación de su descargador, para ver si cada archivo es exactamente el que se publicó. Solo sirve para comprobar: para reparar hacen falta los archivos par2.
+
+Actívalo en **Ajustes > Archivos NZB**: **Añadir al post un archivo de control SFV** (desactivado por defecto).
+
+- El archivo tiene el nombre del post (`nombre.sfv`). Lista los archivos publicados (los archivos comprimidos si comprimes), pero no los archivos par2 ni el NFO.
+- Se publica con los archivos, así que aparece en el NZB, y se guarda una copia junto al NZB.
+- Cuando los nombres de los archivos están ocultos (ofuscación), **no** se publica, porque los mostraría: solo se escribe la copia junto al NZB, con los nombres reales.
+- Los CRC32 se calculan antes de la subida, después de crear los archivos comprimidos y los par2. Esto lee los archivos una vez más, así que con un post muy grande la subida empieza tras una breve espera (la ventana sigue siendo utilizable y **Detener** funciona).
+
+En la línea de comandos usa `--gen_sfv`.

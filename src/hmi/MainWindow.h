@@ -115,6 +115,7 @@ private:
     QLabel         *_verifyTriesLbl = nullptr;
     QSpinBox       *_verifyTriesSB  = nullptr;
     QCheckBox      *_verifyRepostCB = nullptr;
+    QCheckBox      *_genSfvCB = nullptr;    //!< add an SFV check file to the post
     QLabel         *_verifyHint     = nullptr;
     void _updateVerifyWidgets();
     // availability of the old posts (1.6)

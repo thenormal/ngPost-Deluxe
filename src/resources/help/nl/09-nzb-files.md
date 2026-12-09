@@ -62,3 +62,16 @@ Een NFO is een klein tekstbestand dat de post beschrijft: de naam, de datum, de 
 - **Tekst die aan het eind wordt toegevoegd**: notities, links, alles wat u wilt zeggen. Dezelfde tekst wordt voor alle posts gebruikt.
 
 Als de namen van de bestanden verborgen zijn (versluiering van de artikelen of van de bestandsnamen), bevat de geposte NFO geen bestandsnamen of media-informatie, en krijgt het bestand zelf een willekeurige naam. Gebruik op de opdrachtregel `--gen_nfo`, `--nfo_in_post`, `--nfo_password` en `--nfo_text file.txt`, plus `--no_nfo_media` en `--mediainfo_path pad`.
+
+## SFV-controlebestand
+
+Een SFV-bestand is een kleine lijst met de CRC32 van elk bestand van de post. Wie de post downloadt, kan het gebruiken, met een programma als QuickSFV, cksfv of de controle van zijn downloader, om te zien of elk bestand precies het geposte bestand is. Het controleert alleen: om te herstellen heb je de par2-bestanden nodig.
+
+Schakel het in bij **Instellingen > NZB-bestanden**: **Een SFV-controlebestand aan de post toevoegen** (standaard uit).
+
+- Het bestand heeft de naam van de post (`naam.sfv`). Het bevat de geposte bestanden (de archieven als je comprimeert), maar niet de par2-bestanden en niet de NFO.
+- Het wordt samen met de bestanden gepost, dus het staat in de NZB, en een kopie wordt naast de NZB opgeslagen.
+- Als de bestandsnamen verborgen zijn (obfuscatie), wordt het **niet** gepost, omdat het ze zou tonen: alleen de kopie naast de NZB wordt geschreven, met de echte namen.
+- De CRC32 worden berekend vóór het uploaden, nadat de archieven en par2-bestanden zijn gemaakt. Daarbij worden de bestanden nog een keer gelezen, dus bij een heel grote post begint het uploaden na een korte wachttijd (het venster blijft bruikbaar en **Stoppen** werkt).
+
+Gebruik op de opdrachtregel `--gen_sfv`.

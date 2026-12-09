@@ -62,3 +62,16 @@ Um NFO é um pequeno ficheiro de texto que descreve a publicação: o seu nome, 
 - **Texto acrescentado no fim**: notas, ligações, o que quiser dizer. O mesmo texto é usado em todas as publicações.
 
 Quando os nomes dos ficheiros estão escondidos (ofuscação dos artigos ou dos nomes dos ficheiros), o NFO que é publicado não lista nenhum nome de ficheiro nem informação multimédia, e o próprio ficheiro recebe um nome aleatório. Na linha de comandos use `--gen_nfo`, `--nfo_in_post`, `--nfo_password` e `--nfo_text file.txt`, mais `--no_nfo_media` e `--mediainfo_path caminho`.
+
+## Ficheiro de controlo SFV
+
+Um ficheiro SFV é uma pequena lista com o CRC32 de cada ficheiro da publicação. Quem descarrega a publicação pode usá-lo, com um programa como o QuickSFV, o cksfv ou a verificação do seu descarregador, para ver se cada ficheiro é exatamente o que foi publicado. Serve apenas para verificar: para reparar são precisos os ficheiros par2.
+
+Ative-o em **Definições > Ficheiros NZB**: **Adicionar à publicação um ficheiro de controlo SFV** (desativado por predefinição).
+
+- O ficheiro tem o nome da publicação (`nome.sfv`). Lista os ficheiros publicados (os arquivos, se comprimir), mas não os ficheiros par2 nem o NFO.
+- É publicado com os ficheiros, por isso aparece no NZB, e é guardada uma cópia junto ao NZB.
+- Quando os nomes dos ficheiros estão ocultos (ofuscação), **não** é publicado, porque os mostraria: só é escrita a cópia junto ao NZB, com os nomes verdadeiros.
+- Os CRC32 são calculados antes do envio, depois de criados os arquivos e os ficheiros par2. Isto lê os ficheiros mais uma vez, por isso, numa publicação muito grande, o envio começa após uma breve espera (a janela continua utilizável e **Parar** funciona).
+
+Na linha de comandos use `--gen_sfv`.

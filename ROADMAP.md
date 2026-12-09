@@ -43,6 +43,7 @@ The version starts with the new look, then comes the Search page, so the Search 
   1. **Destinations and tries again** (done, waiting for the release): Settings > NZB files > After the post; only once the post is complete
   2. **In the History** (done, waiting for the release): column "NZB sent" and "Send the NZB again"
 - **Search of newsgroups on the server** (done, waiting for the release): type a part of a name in a newsgroups box and the program asks the first active server only for the groups that match (no download of the whole list; if the provider does not support it, the program says so)
+- **SFV check file** (creation done, waiting for the release): option "Add an SFV check file to the post" in Settings > NZB files (`--gen_sfv`): the CRC32 of each file, posted with the files and saved next to the NZB. Still to do: the **Verify** tab in NZB tools, to check what was downloaded with an SFV file
 - **What's new** (done, waiting for the release): a page "What's new" in the Help (version 1.7 first, one line for each older version), a button **What's new** in the About window, and a notice on the Home the first time the program starts after an update, with a button to read it and a cross to close it (the version seen is kept in `last_seen_version`; not shown to a first installation)
 
 ## Version 1.8 - Automation and web panel (not started)

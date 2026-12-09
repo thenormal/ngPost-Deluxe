@@ -552,6 +552,11 @@ QString NgPost::_parseConfig(const QString &configPath)
                         else
                             _error(tr("check_old_sample must be a number of Articles (0: all)"));
                     }
+                    else if (opt == "gen_sfv")
+                    {
+                        const QString v = val.trimmed().toUpper();
+                        _genSfv = (v == "ON" || v == "TRUE" || v == "1" || v == "YES");
+                    }
                     else if (opt == "verify_posts")
                     {
                         val = val.toLower();
@@ -1232,6 +1237,8 @@ void NgPost::saveConfig(bool quiet)
                << tr("## NFO file: written next to the nzb (gen_nfo), also posted with the files (nfo_in_post),")  << "\n"
                << tr("## with the password of the archive (nfo_password) and a text of yours (nfo_text, one line, \\n = new line)") << "\n"
                << "gen_nfo = " << (_genNfo ? "ON" : "OFF") << "\n"
+               << tr("## SFV check file (the CRC32 of each file): posted with the files and written next to the nzb (ON or OFF)") << "\n"
+               << "gen_sfv = " << (_genSfv ? "ON" : "OFF") << "\n"
                << "nfo_in_post = " << (_nfoInPost ? "ON" : "OFF") << "\n"
                << "nfo_password = " << (_nfoPassword ? "ON" : "OFF") << "\n"
                << "nfo_media = " << (_nfoMedia ? "ON" : "OFF") << "\n"

@@ -61,7 +61,7 @@
     <message>
         <location filename="../hmi/AboutNgPost.cpp" line="74"/>
         <source>What&apos;s new</source>
-        <translation type="unfinished"></translation>
+        <translation>Neuigkeiten</translation>
     </message>
     <message>
         <location filename="../hmi/AboutNgPost.cpp" line="83"/>
@@ -2412,304 +2412,304 @@ Jeder fertige Post erscheint hier.</translation>
 <context>
     <name>HomeWidget</name>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="352"/>
+        <location filename="../hmi/HomeWidget.cpp" line="353"/>
         <source>Home</source>
         <translation>Startseite</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="353"/>
+        <location filename="../hmi/HomeWidget.cpp" line="354"/>
         <source>Summary of the day, updated while you work</source>
         <translation>Zusammenfassung des Tages, aktualisiert während Sie arbeiten</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="354"/>
+        <location filename="../hmi/HomeWidget.cpp" line="355"/>
         <source>Check an NZB...</source>
         <translation>Eine NZB prüfen...</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="355"/>
+        <location filename="../hmi/HomeWidget.cpp" line="356"/>
         <source>New post</source>
         <translation>Neuer Post</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="356"/>
+        <location filename="../hmi/HomeWidget.cpp" line="357"/>
         <source>Active posts</source>
         <translation>Aktive Posts</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="357"/>
+        <location filename="../hmi/HomeWidget.cpp" line="358"/>
         <source>Speed now</source>
         <translation>Geschwindigkeit jetzt</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="358"/>
+        <location filename="../hmi/HomeWidget.cpp" line="359"/>
         <source>Sent today</source>
         <translation>Heute gesendet</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="359"/>
+        <location filename="../hmi/HomeWidget.cpp" line="360"/>
         <source>Posts verified</source>
         <translation>Geprüfte Posts</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="360"/>
+        <location filename="../hmi/HomeWidget.cpp" line="361"/>
         <source>Total speed</source>
         <translation>Gesamtgeschwindigkeit</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="361"/>
+        <location filename="../hmi/HomeWidget.cpp" line="362"/>
         <source>The last 5 minutes, all the posts together</source>
         <translation>Die letzten 5 Minuten, alle Posts zusammen</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="362"/>
+        <location filename="../hmi/HomeWidget.cpp" line="363"/>
         <source>Notices</source>
         <translation>Hinweise</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="363"/>
+        <location filename="../hmi/HomeWidget.cpp" line="364"/>
         <source>Running posts</source>
         <translation>Laufende Posts</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="364"/>
+        <location filename="../hmi/HomeWidget.cpp" line="365"/>
         <source>Last posts</source>
         <translation>Letzte Posts</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="365"/>
+        <location filename="../hmi/HomeWidget.cpp" line="366"/>
         <source>All the posts</source>
         <translation>Alle Posts</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="366"/>
+        <location filename="../hmi/HomeWidget.cpp" line="367"/>
         <source>History</source>
         <translation>Verlauf</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="367"/>
+        <location filename="../hmi/HomeWidget.cpp" line="368"/>
         <source>Welcome! Three steps and you can post</source>
         <translation>Willkommen! Drei Schritte, und Sie können posten</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="368"/>
+        <location filename="../hmi/HomeWidget.cpp" line="369"/>
         <source>Everything you need is one click away. You can come back to this page at any time.</source>
         <translation>Alles, was Sie brauchen, ist einen Klick entfernt. Sie können jederzeit zu dieser Seite zurückkehren.</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="369"/>
+        <location filename="../hmi/HomeWidget.cpp" line="370"/>
         <source>Add your Usenet server</source>
         <translation>Fügen Sie Ihren Usenet-Server hinzu</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="370"/>
+        <location filename="../hmi/HomeWidget.cpp" line="371"/>
         <source>The place where your files are uploaded: host, port, user and password from your provider. In the Servers page you can also test its speed.</source>
         <translation>Der Ort, an den Ihre Dateien hochgeladen werden: Host, Port, Benutzer und Passwort Ihres Anbieters. Auf der Seite Server können Sie auch seine Geschwindigkeit testen.</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="371"/>
+        <location filename="../hmi/HomeWidget.cpp" line="372"/>
         <source>Add a server</source>
         <translation>Server hinzufügen</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="372"/>
+        <location filename="../hmi/HomeWidget.cpp" line="373"/>
         <source>Choose a newsgroup</source>
         <translation>Wählen Sie eine Newsgroup</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="373"/>
+        <location filename="../hmi/HomeWidget.cpp" line="374"/>
         <source>The place where your files are posted, for example alt.binaries.test.</source>
         <translation>Der Ort, an dem Ihre Dateien gepostet werden, zum Beispiel alt.binaries.test.</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="374"/>
+        <location filename="../hmi/HomeWidget.cpp" line="375"/>
         <source>Open Settings</source>
         <translation>Einstellungen öffnen</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="375"/>
+        <location filename="../hmi/HomeWidget.cpp" line="376"/>
         <source>Drop the files and post</source>
         <translation>Dateien ablegen und posten</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="376"/>
+        <location filename="../hmi/HomeWidget.cpp" line="377"/>
         <source>Drag files or folders anywhere in the window, or use Quick Post or Guided Post.</source>
         <translation>Ziehen Sie Dateien oder Ordner irgendwo in das Fenster, oder nutzen Sie Quick Post oder Geführten Post.</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="377"/>
+        <location filename="../hmi/HomeWidget.cpp" line="378"/>
         <source>Quick Post</source>
         <translation>Quick Post</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="378"/>
+        <location filename="../hmi/HomeWidget.cpp" line="379"/>
         <source>I already use ngPost: import a configuration...</source>
         <translation>Ich nutze ngPost schon: eine Konfiguration importieren...</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="379"/>
+        <location filename="../hmi/HomeWidget.cpp" line="380"/>
         <source>See what&apos;s new</source>
-        <translation type="unfinished"></translation>
+        <translation>Neuigkeiten ansehen</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="380"/>
+        <location filename="../hmi/HomeWidget.cpp" line="381"/>
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="382"/>
-        <location filename="../hmi/HomeWidget.cpp" line="395"/>
+        <location filename="../hmi/HomeWidget.cpp" line="383"/>
+        <location filename="../hmi/HomeWidget.cpp" line="396"/>
         <source>&lt;b&gt;New in version %1.&lt;/b&gt; A short list of what changed.</source>
         <translation>&lt;b&gt;Neu in Version %1.&lt;/b&gt; Eine kurze Liste der Änderungen.</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="473"/>
+        <location filename="../hmi/HomeWidget.cpp" line="474"/>
         <source>Done with errors</source>
         <translation>Mit Fehlern abgeschlossen</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="478"/>
+        <location filename="../hmi/HomeWidget.cpp" line="479"/>
         <source>Verified</source>
         <translation>Geprüft</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="484"/>
+        <location filename="../hmi/HomeWidget.cpp" line="485"/>
         <source>Verified, %1 posted again</source>
         <translation>Geprüft, %1 erneut gepostet</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="490"/>
+        <location filename="../hmi/HomeWidget.cpp" line="491"/>
         <source>%1 missing</source>
         <translation>%1 fehlen</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="495"/>
-        <location filename="../hmi/HomeWidget.cpp" line="498"/>
+        <location filename="../hmi/HomeWidget.cpp" line="496"/>
+        <location filename="../hmi/HomeWidget.cpp" line="499"/>
         <source>Not checked</source>
         <translation>Nicht geprüft</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="523"/>
+        <location filename="../hmi/HomeWidget.cpp" line="524"/>
         <source>%1 has %2 missing Articles</source>
         <translation>%1 hat %2 fehlende Artikel</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="529"/>
+        <location filename="../hmi/HomeWidget.cpp" line="530"/>
         <source>Checked on %1</source>
         <translation>Geprüft am %1</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="530"/>
+        <location filename="../hmi/HomeWidget.cpp" line="531"/>
         <source>Written in the history on %1</source>
         <translation>Im Verlauf eingetragen am %1</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="535"/>
+        <location filename="../hmi/HomeWidget.cpp" line="536"/>
         <source>Check again</source>
         <translation>Erneut prüfen</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="542"/>
+        <location filename="../hmi/HomeWidget.cpp" line="543"/>
         <source>Post again</source>
         <translation>Erneut posten</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="569"/>
+        <location filename="../hmi/HomeWidget.cpp" line="570"/>
         <source>Verification completed: %1</source>
         <translation>Prüfung abgeschlossen: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="574"/>
+        <location filename="../hmi/HomeWidget.cpp" line="575"/>
         <source>All the Articles are on the server</source>
         <translation>Alle Artikel sind auf dem Server</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="585"/>
+        <location filename="../hmi/HomeWidget.cpp" line="586"/>
         <source>Nothing to report.</source>
         <translation>Nichts zu melden.</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="586"/>
+        <location filename="../hmi/HomeWidget.cpp" line="587"/>
         <source>Nothing to report. Turn on the verification of the posts (Settings, Posts) to be warned when Articles are missing.</source>
         <translation>Nichts zu melden. Schalten Sie die Prüfung der Posts ein (Einstellungen, Posts), um gewarnt zu werden, wenn Artikel fehlen.</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="623"/>
+        <location filename="../hmi/HomeWidget.cpp" line="624"/>
         <source>The history is turned off (Settings).</source>
         <translation>Der Verlauf ist ausgeschaltet (Einstellungen).</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="624"/>
+        <location filename="../hmi/HomeWidget.cpp" line="625"/>
         <source>No post yet.</source>
         <translation>Noch kein Post.</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="656"/>
+        <location filename="../hmi/HomeWidget.cpp" line="657"/>
         <source>%1 left</source>
         <translation>%1 übrig</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="659"/>
+        <location filename="../hmi/HomeWidget.cpp" line="660"/>
         <source>Checking the Articles on the servers · %1 %</source>
         <translation>Artikel auf den Servern werden geprüft · %1 %</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="713"/>
+        <location filename="../hmi/HomeWidget.cpp" line="714"/>
         <source>No post is running. Press New post, or choose Quick Post.</source>
         <translation>Kein Post läuft. Drücken Sie Neuer Post oder wählen Sie Quick Post.</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="777"/>
+        <location filename="../hmi/HomeWidget.cpp" line="778"/>
         <source>%1 uploading</source>
         <translation>%1 werden hochgeladen</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="778"/>
+        <location filename="../hmi/HomeWidget.cpp" line="779"/>
         <source>%1 verifying</source>
         <translation>%1 werden geprüft</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="779"/>
+        <location filename="../hmi/HomeWidget.cpp" line="780"/>
         <source>%1 waiting</source>
         <translation>%1 warten</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="780"/>
+        <location filename="../hmi/HomeWidget.cpp" line="781"/>
         <source>nothing is running</source>
         <translation>nichts läuft</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="782"/>
+        <location filename="../hmi/HomeWidget.cpp" line="783"/>
         <source>all the posts together</source>
         <translation>alle Posts zusammen</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="786"/>
+        <location filename="../hmi/HomeWidget.cpp" line="787"/>
         <source>yesterday %1</source>
         <translation>gestern %1</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="790"/>
+        <location filename="../hmi/HomeWidget.cpp" line="791"/>
         <source>in the last 30 days</source>
         <translation>in den letzten 30 Tagen</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="795"/>
+        <location filename="../hmi/HomeWidget.cpp" line="796"/>
         <source>no verified post yet</source>
         <translation>noch kein geprüfter Post</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="795"/>
+        <location filename="../hmi/HomeWidget.cpp" line="796"/>
         <source>verification is off (Settings, Posts)</source>
         <translation>die Prüfung ist aus (Einstellungen, Posts)</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="807"/>
+        <location filename="../hmi/HomeWidget.cpp" line="808"/>
         <source>5 min ago</source>
         <translation>vor 5 Min.</translation>
     </message>
     <message>
-        <location filename="../hmi/HomeWidget.cpp" line="807"/>
+        <location filename="../hmi/HomeWidget.cpp" line="808"/>
         <source>now</source>
         <translation>jetzt</translation>
     </message>
@@ -3022,8 +3022,8 @@ Jeder fertige Post erscheint hier.</translation>
     </message>
     <message>
         <location filename="../hmi/MainWindow.ui" line="558"/>
-        <location filename="../hmi/MainWindow.cpp" line="1430"/>
-        <location filename="../hmi/MainWindow.cpp" line="1436"/>
+        <location filename="../hmi/MainWindow.cpp" line="1435"/>
+        <location filename="../hmi/MainWindow.cpp" line="1441"/>
         <source>Diagnostic report</source>
         <translation>Diagnosebericht</translation>
     </message>
@@ -3049,59 +3049,59 @@ Jeder fertige Post erscheint hier.</translation>
     </message>
     <message>
         <location filename="../hmi/MainWindow.cpp" line="212"/>
-        <location filename="../hmi/MainWindow.cpp" line="824"/>
+        <location filename="../hmi/MainWindow.cpp" line="829"/>
         <source>Default %1</source>
         <translation>Standard %1</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="816"/>
+        <location filename="../hmi/MainWindow.cpp" line="821"/>
         <source>Shutdown computer when all the current Posts are done (with command: %1)</source>
         <translation>Computer herunterfahren, wenn alle aktuellen Posts erledigt sind (mit dem Befehl: %1)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1706"/>
+        <location filename="../hmi/MainWindow.cpp" line="1711"/>
         <source>Pause the uploads</source>
         <translation>Uploads pausieren</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1706"/>
+        <location filename="../hmi/MainWindow.cpp" line="1711"/>
         <source>Resume the uploads</source>
         <translation>Uploads fortsetzen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2437"/>
+        <location filename="../hmi/MainWindow.cpp" line="2445"/>
         <source>Auto Posting</source>
         <translation>Auto Posting</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2442"/>
-        <location filename="../hmi/MainWindow.cpp" line="2456"/>
+        <location filename="../hmi/MainWindow.cpp" line="2450"/>
+        <location filename="../hmi/MainWindow.cpp" line="2464"/>
         <source>Servers</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="917"/>
+        <location filename="../hmi/MainWindow.cpp" line="922"/>
         <source>Save a report of what ngPost did (durations, speeds, errors, anomalies) to analyse a problem. Passwords, usernames and file names are masked.</source>
         <translation>Einen Bericht über die Arbeit von ngPost speichern (Dauer, Geschwindigkeit, Fehler, Auffälligkeiten), um ein Problem zu analysieren. Passwörter, Benutzernamen und Dateinamen werden maskiert.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1282"/>
+        <location filename="../hmi/MainWindow.cpp" line="1287"/>
         <source>saved</source>
         <translation>gespeichert</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1419"/>
+        <location filename="../hmi/MainWindow.cpp" line="1424"/>
         <source>Save the diagnostic report</source>
         <translation>Diagnosebericht speichern</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1352"/>
-        <location filename="../hmi/MainWindow.cpp" line="1420"/>
+        <location filename="../hmi/MainWindow.cpp" line="1357"/>
+        <location filename="../hmi/MainWindow.cpp" line="1425"/>
         <source>Text files (*.txt)</source>
         <translation>Textdateien (*.txt)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1431"/>
+        <location filename="../hmi/MainWindow.cpp" line="1436"/>
         <source>The report has been saved:
 %1
 
@@ -3112,38 +3112,38 @@ Passwords, usernames and file names are masked.</source>
 Passwörter, Benutzernamen und Dateinamen sind maskiert.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1436"/>
+        <location filename="../hmi/MainWindow.cpp" line="1441"/>
         <source>Couldn&apos;t write the file %1</source>
         <translation>Die Datei %1 konnte nicht geschrieben werden</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1686"/>
+        <location filename="../hmi/MainWindow.cpp" line="1691"/>
         <source>Automatic Shutdown?</source>
         <translation>Automatisches herunterfahren?</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1688"/>
+        <location filename="../hmi/MainWindow.cpp" line="1693"/>
         <source>You&apos;re about to schedule the shutdown of the computer once all the current Postings will be finished</source>
         <translation>Sie sind dabei, das Herunterfahren des Computers zu planen, sobald alle aktuellen Postings abgeschlossen sind</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1689"/>
+        <location filename="../hmi/MainWindow.cpp" line="1694"/>
         <source>Are you sure you want to switch off the computer?</source>
         <translation>Sind Sie sicher, dass Sie den Computer ausschalten wollen?</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="787"/>
+        <location filename="../hmi/MainWindow.cpp" line="792"/>
         <source>close while still posting?</source>
         <translation>Schließen, obwohl noch gepostet wird?</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="515"/>
-        <location filename="../hmi/MainWindow.cpp" line="2511"/>
+        <location filename="../hmi/MainWindow.cpp" line="520"/>
+        <location filename="../hmi/MainWindow.cpp" line="2522"/>
         <source>History of the uploads</source>
         <translation>Verlauf der Uploads</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="516"/>
+        <location filename="../hmi/MainWindow.cpp" line="521"/>
         <source>ngPost Deluxe now keeps the history of your uploads (History page).
 
 Be careful: the history file also records the password of each archive in clear text, so you can always open your releases again. It stays on this computer and is never sent anywhere, but anyone using this computer can read it.
@@ -3160,254 +3160,254 @@ Datei: %1
 Du kannst den Verlauf in den Einstellungen ausschalten.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="788"/>
+        <location filename="../hmi/MainWindow.cpp" line="793"/>
         <source>ngPost is currently posting.
 Are you sure you want to quit?</source>
         <translation>ngPost ist derzeit am Posten.
 Sind Sie sicher, dass Sie beenden möchten?</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="682"/>
-        <location filename="../hmi/MainWindow.cpp" line="2590"/>
+        <location filename="../hmi/MainWindow.cpp" line="687"/>
+        <location filename="../hmi/MainWindow.cpp" line="2601"/>
         <source>Log</source>
         <translation>Protokoll</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1173"/>
+        <location filename="../hmi/MainWindow.cpp" line="1178"/>
         <source>Ready</source>
         <translation>Bereit</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2436"/>
-        <location filename="../hmi/MainWindow.cpp" line="3060"/>
+        <location filename="../hmi/MainWindow.cpp" line="2444"/>
+        <location filename="../hmi/MainWindow.cpp" line="3071"/>
         <source>Quick Post</source>
         <translation>Quick Post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1664"/>
+        <location filename="../hmi/MainWindow.cpp" line="1669"/>
         <source>Select a Folder</source>
         <translation>Ordner auswählen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2451"/>
-        <location filename="../hmi/MainWindow.cpp" line="2458"/>
+        <location filename="../hmi/MainWindow.cpp" line="2459"/>
+        <location filename="../hmi/MainWindow.cpp" line="2466"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2452"/>
+        <location filename="../hmi/MainWindow.cpp" line="2460"/>
         <source>About</source>
         <translation>Über</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2457"/>
+        <location filename="../hmi/MainWindow.cpp" line="2465"/>
         <source>The posts are uploaded on all the enabled servers. Test a server before using it.</source>
         <translation>Die Posts werden auf alle aktivierten Server hochgeladen. Teste einen Server, bevor du ihn benutzt.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2459"/>
+        <location filename="../hmi/MainWindow.cpp" line="2467"/>
         <source>Default parameters of the posts and of the application.</source>
         <translation>Standardparameter der Posts und der Anwendung.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2479"/>
+        <location filename="../hmi/MainWindow.cpp" line="2487"/>
         <source>Poster</source>
         <translation>Poster</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2480"/>
+        <location filename="../hmi/MainWindow.cpp" line="2488"/>
         <source>Archives and password</source>
         <translation>Archive und Passwort</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2481"/>
+        <location filename="../hmi/MainWindow.cpp" line="2489"/>
         <source>Newsgroups</source>
         <translation>Newsgroups</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2483"/>
+        <location filename="../hmi/MainWindow.cpp" line="2491"/>
         <source>Upload</source>
         <translation>Upload</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2462"/>
-        <location filename="../hmi/MainWindow.cpp" line="2484"/>
+        <location filename="../hmi/MainWindow.cpp" line="2470"/>
+        <location filename="../hmi/MainWindow.cpp" line="2492"/>
         <source>NZB files</source>
         <translation>NZB-Dateien</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2488"/>
+        <location filename="../hmi/MainWindow.cpp" line="2496"/>
         <source>Privacy</source>
         <translation>Datenschutz</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2510"/>
+        <location filename="../hmi/MainWindow.cpp" line="2521"/>
         <source>Interface</source>
         <translation>Oberfläche</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2556"/>
+        <location filename="../hmi/MainWindow.cpp" line="2567"/>
         <source>Support the project</source>
         <translation>Projekt unterstützen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2557"/>
+        <location filename="../hmi/MainWindow.cpp" line="2568"/>
         <source>%1 is free. If it is useful to you, you can support its development with a donation on Ko-fi.</source>
         <translation>%1 ist kostenlos. Wenn es dir nützt, kannst du die Entwicklung mit einer Spende auf Ko-fi unterstützen.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2558"/>
+        <location filename="../hmi/MainWindow.cpp" line="2569"/>
         <source>Support on Ko-fi</source>
         <translation>Auf Ko-fi unterstützen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2560"/>
-        <location filename="../hmi/MainWindow.cpp" line="3061"/>
+        <location filename="../hmi/MainWindow.cpp" line="2571"/>
+        <location filename="../hmi/MainWindow.cpp" line="3072"/>
         <source>History</source>
         <translation>Verlauf</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2564"/>
+        <location filename="../hmi/MainWindow.cpp" line="2575"/>
         <source>Save the history of the uploads</source>
         <translation>Verlauf der Uploads speichern</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2571"/>
+        <location filename="../hmi/MainWindow.cpp" line="2582"/>
         <source>Suggest the last searches in the page Search</source>
         <translation>Die letzten Suchen auf der Seite Suche vorschlagen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2572"/>
+        <location filename="../hmi/MainWindow.cpp" line="2583"/>
         <source>The last 50 texts searched are kept on this computer (not in the exported settings) and suggested while you type.</source>
         <translation>Die letzten 50 gesuchten Texte werden auf diesem Computer gespeichert (nicht in den exportierten Einstellungen) und beim Tippen vorgeschlagen.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2574"/>
+        <location filename="../hmi/MainWindow.cpp" line="2585"/>
         <source>Choose the history file</source>
         <translation>Verlaufsdatei wählen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2575"/>
+        <location filename="../hmi/MainWindow.cpp" line="2586"/>
         <source>The history also records the password of each archive in clear text: it stays on this computer, but anyone using it can read the file.</source>
         <translation>Der Verlauf speichert auch das Passwort jedes Archivs im Klartext: er bleibt auf diesem Computer, aber jeder, der ihn benutzt, kann die Datei lesen.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2580"/>
+        <location filename="../hmi/MainWindow.cpp" line="2591"/>
         <source>Language</source>
         <translation>Sprache</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2581"/>
+        <location filename="../hmi/MainWindow.cpp" line="2592"/>
         <source>Folder</source>
         <translation>Ordner</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2582"/>
+        <location filename="../hmi/MainWindow.cpp" line="2593"/>
         <source>Theme</source>
         <translation>Design</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2584"/>
-        <location filename="../hmi/MainWindow.cpp" line="2707"/>
+        <location filename="../hmi/MainWindow.cpp" line="2595"/>
+        <location filename="../hmi/MainWindow.cpp" line="2718"/>
         <source>Light</source>
         <translation>Hell</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2585"/>
-        <location filename="../hmi/MainWindow.cpp" line="2707"/>
+        <location filename="../hmi/MainWindow.cpp" line="2596"/>
+        <location filename="../hmi/MainWindow.cpp" line="2718"/>
         <source>Dark</source>
         <translation>Dunkel</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2586"/>
+        <location filename="../hmi/MainWindow.cpp" line="2597"/>
         <source>The settings are saved automatically after each change.</source>
         <translation>Die Einstellungen werden nach jeder Änderung automatisch gespeichert.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1283"/>
-        <location filename="../hmi/MainWindow.cpp" line="2587"/>
+        <location filename="../hmi/MainWindow.cpp" line="1288"/>
+        <location filename="../hmi/MainWindow.cpp" line="2598"/>
         <source>Save now</source>
         <translation>Jetzt speichern</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2583"/>
+        <location filename="../hmi/MainWindow.cpp" line="2594"/>
         <source>Follow Windows</source>
         <translation>Windows folgen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2707"/>
+        <location filename="../hmi/MainWindow.cpp" line="2718"/>
         <source>Auto</source>
         <translation>Auto</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2708"/>
+        <location filename="../hmi/MainWindow.cpp" line="2719"/>
         <source>Theme: %1</source>
         <translation>Design: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3030"/>
+        <location filename="../hmi/MainWindow.cpp" line="3041"/>
         <source>The log has been copied (passwords, usernames and file names are masked).</source>
         <translation>Das Protokoll wurde kopiert (Passwörter, Benutzernamen und Dateinamen sind ausgeblendet).</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3060"/>
+        <location filename="../hmi/MainWindow.cpp" line="3071"/>
         <source>New post</source>
         <translation>Neuer Post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3061"/>
+        <location filename="../hmi/MainWindow.cpp" line="3072"/>
         <source>Check an NZB...</source>
         <translation>Eine NZB prüfen...</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3063"/>
+        <location filename="../hmi/MainWindow.cpp" line="3074"/>
         <source>Resume the posts</source>
         <translation>Posts fortsetzen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3063"/>
-        <location filename="../hmi/MainWindow.cpp" line="3100"/>
-        <location filename="../hmi/MainWindow.cpp" line="3161"/>
+        <location filename="../hmi/MainWindow.cpp" line="3074"/>
+        <location filename="../hmi/MainWindow.cpp" line="3111"/>
+        <location filename="../hmi/MainWindow.cpp" line="3172"/>
         <source>Pause all</source>
         <translation>Alle pausieren</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3066"/>
+        <location filename="../hmi/MainWindow.cpp" line="3077"/>
         <source>Change the theme</source>
         <translation>Design ändern</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3067"/>
+        <location filename="../hmi/MainWindow.cpp" line="3078"/>
         <source>Turn the animations on</source>
         <translation>Animationen einschalten</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3070"/>
+        <location filename="../hmi/MainWindow.cpp" line="3081"/>
         <source>Save a diagnostic report</source>
         <translation>Diagnosebericht speichern</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3071"/>
+        <location filename="../hmi/MainWindow.cpp" line="3082"/>
         <source>Copy the log for a report</source>
         <translation>Protokoll für eine Meldung kopieren</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3072"/>
+        <location filename="../hmi/MainWindow.cpp" line="3083"/>
         <source>Import settings</source>
         <translation>Einstellungen importieren</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3097"/>
+        <location filename="../hmi/MainWindow.cpp" line="3108"/>
         <source>Open %1</source>
         <translation>%1 öffnen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3109"/>
+        <location filename="../hmi/MainWindow.cpp" line="3120"/>
         <source>Quit</source>
         <translation>Beenden</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/MainWindow.cpp" line="3152"/>
+        <location filename="../hmi/MainWindow.cpp" line="3163"/>
         <source>%n active post(s)</source>
         <translation>
             <numerusform>%n aktiver Post</numerusform>
@@ -3415,22 +3415,22 @@ Sind Sie sicher, dass Sie beenden möchten?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3156"/>
+        <location filename="../hmi/MainWindow.cpp" line="3167"/>
         <source>Nothing is running</source>
         <translation>Nichts läuft</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3221"/>
+        <location filename="../hmi/MainWindow.cpp" line="3232"/>
         <source>History file</source>
         <translation>Verlaufsdatei</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3222"/>
+        <location filename="../hmi/MainWindow.cpp" line="3233"/>
         <source>CSV files (*.csv)</source>
         <translation>CSV-Dateien (*.csv)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2935"/>
+        <location filename="../hmi/MainWindow.cpp" line="2946"/>
         <source>%1 post(s) were not finished the last time ngPost was closed.
 
 Resume: they are started again (a post that was being sent continues where it stopped, if the files prepared for it are still there).
@@ -3443,274 +3443,274 @@ Verwerfen: Sie werden aus der Warteschlange entfernt.
 Später entscheiden: Sie bleiben in der Warteschlange und werden beim nächsten Start erneut angeboten.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2917"/>
+        <location filename="../hmi/MainWindow.cpp" line="2928"/>
         <source>%1: %2 Article(s) to post again</source>
         <translation>%1: %2 Artikel erneut zu posten</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2929"/>
+        <location filename="../hmi/MainWindow.cpp" line="2940"/>
         <source>%1: to post again from the beginning</source>
         <translation>%1: von Anfang an erneut zu posten</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2943"/>
+        <location filename="../hmi/MainWindow.cpp" line="2954"/>
         <source>Decide later</source>
         <translation>Später entscheiden</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2942"/>
+        <location filename="../hmi/MainWindow.cpp" line="2953"/>
         <source>Discard</source>
         <translation>Verwerfen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2941"/>
-        <location filename="../hmi/MainWindow.cpp" line="3161"/>
+        <location filename="../hmi/MainWindow.cpp" line="2952"/>
+        <location filename="../hmi/MainWindow.cpp" line="3172"/>
         <source>Resume</source>
         <translation>Fortsetzen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2934"/>
+        <location filename="../hmi/MainWindow.cpp" line="2945"/>
         <source>Posts that were not finished</source>
         <translation>Nicht abgeschlossene Posts</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2546"/>
+        <location filename="../hmi/MainWindow.cpp" line="2557"/>
         <source>Queue of the posts</source>
         <translation>Warteschlange der Posts</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2983"/>
+        <location filename="../hmi/MainWindow.cpp" line="2994"/>
         <source>Queue: can&apos;t post again %1: %2</source>
         <translation>Warteschlange: %1 kann nicht erneut gepostet werden: %2</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2969"/>
+        <location filename="../hmi/MainWindow.cpp" line="2980"/>
         <source>Queue: can&apos;t post again the missing Articles of %1: %2</source>
         <translation>Warteschlange: Die fehlenden Artikel von %1 können nicht erneut gepostet werden: %2</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2974"/>
+        <location filename="../hmi/MainWindow.cpp" line="2985"/>
         <source>Queue: posting again the %1 missing Articles of %2</source>
         <translation>Warteschlange: Die %1 fehlenden Artikel von %2 werden erneut gepostet</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2547"/>
+        <location filename="../hmi/MainWindow.cpp" line="2558"/>
         <source>Save the posts that are not finished, to post them again after a restart</source>
         <translation>Nicht abgeschlossene Posts speichern, um sie nach einem Neustart erneut zu posten</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2548"/>
+        <location filename="../hmi/MainWindow.cpp" line="2559"/>
         <source>The queue also records the password of each archive in clear text (like the history). Turning it off deletes the saved queue.</source>
         <translation>Die Warteschlange speichert auch das Passwort jedes Archivs im Klartext (wie der Verlauf). Beim Ausschalten wird die gespeicherte Warteschlange gelöscht.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2599"/>
+        <location filename="../hmi/MainWindow.cpp" line="2610"/>
         <source>All the groups in every post</source>
         <translation>Alle Gruppen in jedem Post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2601"/>
+        <location filename="../hmi/MainWindow.cpp" line="2612"/>
         <source>One random group for each file (with Obfuscate Articles)</source>
         <translation>Eine zufällige Gruppe pro Datei (mit Artikel-Verschleierung)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2600"/>
+        <location filename="../hmi/MainWindow.cpp" line="2611"/>
         <source>One random group for each post</source>
         <translation>Eine zufällige Gruppe pro Post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2692"/>
+        <location filename="../hmi/MainWindow.cpp" line="2703"/>
         <source>There is no newsgroup: add at least one in the Settings (Newsgroups).</source>
         <translation>Es gibt keine Newsgroup: Füge mindestens eine in den Einstellungen (Newsgroups) hinzu.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2697"/>
+        <location filename="../hmi/MainWindow.cpp" line="2708"/>
         <source>These newsgroups are not valid: %1. Fix them in the Settings (Newsgroups).</source>
         <translation>Diese Newsgroups sind ungültig: %1. Korrigiere sie in den Einstellungen (Newsgroups).</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2602"/>
+        <location filename="../hmi/MainWindow.cpp" line="2613"/>
         <source>When there are several groups: where the posts go. &quot;For each file&quot; needs the obfuscation of the Articles.</source>
         <translation>Bei mehreren Gruppen: wohin die Posts gehen. „Pro Datei“ benötigt die Verschleierung der Artikel.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2561"/>
+        <location filename="../hmi/MainWindow.cpp" line="2572"/>
         <source>Help</source>
         <translation>Hilfe</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2569"/>
+        <location filename="../hmi/MainWindow.cpp" line="2580"/>
         <source>Warn when a post is already in the history (same name and size)</source>
         <translation>Warnen, wenn ein Post bereits im Verlauf ist (gleicher Name und gleiche Größe)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2570"/>
+        <location filename="../hmi/MainWindow.cpp" line="2581"/>
         <source>Quick Post asks before posting it again; the auto posting skips it.</source>
         <translation>Quick Post fragt vor dem erneuten Posten nach; das Auto-Posting überspringt ihn.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="468"/>
-        <location filename="../hmi/MainWindow.cpp" line="2463"/>
-        <location filename="../hmi/MainWindow.cpp" line="2512"/>
+        <location filename="../hmi/MainWindow.cpp" line="473"/>
+        <location filename="../hmi/MainWindow.cpp" line="2471"/>
+        <location filename="../hmi/MainWindow.cpp" line="2523"/>
         <source>Notifications</source>
         <translation>Benachrichtigungen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2515"/>
+        <location filename="../hmi/MainWindow.cpp" line="2526"/>
         <source>Notify when a post is finished</source>
         <translation>Benachrichtigen, wenn ein Post fertig ist</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2516"/>
+        <location filename="../hmi/MainWindow.cpp" line="2527"/>
         <source>Notify when a post has errors or fails</source>
         <translation>Benachrichtigen, wenn ein Post Fehler hat oder fehlschlägt</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2517"/>
+        <location filename="../hmi/MainWindow.cpp" line="2528"/>
         <source>System notification (icon in the notification area)</source>
         <translation>Systembenachrichtigung (Symbol im Infobereich)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2518"/>
+        <location filename="../hmi/MainWindow.cpp" line="2529"/>
         <source>Send:</source>
         <translation>Senden:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2519"/>
+        <location filename="../hmi/MainWindow.cpp" line="2530"/>
         <source>one message when all the posts are done</source>
         <translation>eine Nachricht, wenn alle Posts fertig sind</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2520"/>
+        <location filename="../hmi/MainWindow.cpp" line="2531"/>
         <source>a message after each post</source>
         <translation>eine Nachricht nach jedem Post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2521"/>
+        <location filename="../hmi/MainWindow.cpp" line="2532"/>
         <source>Discord webhook:</source>
         <translation>Discord-Webhook:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2522"/>
+        <location filename="../hmi/MainWindow.cpp" line="2533"/>
         <source>Telegram bot token:</source>
         <translation>Telegram-Bot-Token:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2523"/>
+        <location filename="../hmi/MainWindow.cpp" line="2534"/>
         <source>Telegram chat id:</source>
         <translation>Telegram-Chat-ID:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2524"/>
+        <location filename="../hmi/MainWindow.cpp" line="2535"/>
         <source>Other webhook:</source>
         <translation>Anderer Webhook:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2525"/>
+        <location filename="../hmi/MainWindow.cpp" line="2536"/>
         <source>Send a test message</source>
         <translation>Testnachricht senden</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2544"/>
+        <location filename="../hmi/MainWindow.cpp" line="2555"/>
         <source>The messages never contain the password or the names of the files. The addresses and the token are saved in clear text in the configuration file (like the other passwords): keep it private.</source>
         <translation>Die Nachrichten enthalten nie das Passwort oder die Dateinamen. Die Adressen und der Token werden im Klartext in der Konfigurationsdatei gespeichert (wie die anderen Passwörter): privat halten.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2513"/>
+        <location filename="../hmi/MainWindow.cpp" line="2524"/>
         <source>What to notify</source>
         <translation>Was gemeldet wird</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2514"/>
+        <location filename="../hmi/MainWindow.cpp" line="2525"/>
         <source>Where to send the messages</source>
         <translation>Wohin die Nachrichten gehen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2460"/>
+        <location filename="../hmi/MainWindow.cpp" line="2468"/>
         <source>General</source>
         <translation>Allgemein</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2461"/>
+        <location filename="../hmi/MainWindow.cpp" line="2469"/>
         <source>Posts</source>
         <translation>Posts</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2464"/>
+        <location filename="../hmi/MainWindow.cpp" line="2472"/>
         <source>History and queue</source>
         <translation>Verlauf und Warteschlange</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2638"/>
+        <location filename="../hmi/MainWindow.cpp" line="2649"/>
         <source>&lt;b&gt;Before your first post:&lt;/b&gt; add a server, the place where your files are uploaded (the data of your Usenet provider).</source>
         <translation>&lt;b&gt;Vor dem ersten Post:&lt;/b&gt; Fügen Sie einen Server hinzu, auf den Ihre Dateien hochgeladen werden (die Daten Ihres Usenet-Anbieters).</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2644"/>
+        <location filename="../hmi/MainWindow.cpp" line="2655"/>
         <source>&lt;b&gt;Before your first post:&lt;/b&gt; add at least one newsgroup, the place where your files are posted.</source>
         <translation>&lt;b&gt;Vor dem ersten Post:&lt;/b&gt; Fügen Sie mindestens eine Newsgroup hinzu, in der Ihre Dateien veröffentlicht werden.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2639"/>
+        <location filename="../hmi/MainWindow.cpp" line="2650"/>
         <source>Open Servers</source>
         <translation>Server öffnen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2645"/>
+        <location filename="../hmi/MainWindow.cpp" line="2656"/>
         <source>Open Settings</source>
         <translation>Einstellungen öffnen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="505"/>
-        <location filename="../hmi/MainWindow.cpp" line="2476"/>
+        <location filename="../hmi/MainWindow.cpp" line="510"/>
+        <location filename="../hmi/MainWindow.cpp" line="2484"/>
         <source>Version %1 available</source>
         <translation>Version %1 verfügbar</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="507"/>
+        <location filename="../hmi/MainWindow.cpp" line="512"/>
         <source>A new version of ngPost Deluxe is available: %1 (%2)</source>
         <translation>Eine neue Version von ngPost Deluxe ist verfügbar: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2472"/>
+        <location filename="../hmi/MainWindow.cpp" line="2480"/>
         <source>Look for a new version when the program starts</source>
         <translation>Beim Programmstart nach einer neuen Version suchen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2473"/>
+        <location filename="../hmi/MainWindow.cpp" line="2481"/>
         <source>Once a day, asks GitHub (it only sees your IP address) whether a newer release exists, and tells you. Nothing is downloaded or installed.</source>
         <translation>Einmal am Tag wird GitHub gefragt (es sieht nur Ihre IP-Adresse), ob es eine neuere Version gibt, und Sie werden informiert. Es wird nichts heruntergeladen oder installiert.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1138"/>
+        <location filename="../hmi/MainWindow.cpp" line="1143"/>
         <source>Guided Post: nothing started (%1)</source>
         <translation>Geführter Post: nichts gestartet (%1)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2433"/>
+        <location filename="../hmi/MainWindow.cpp" line="2441"/>
         <source>Guided Post</source>
         <translation>Geführter Post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2565"/>
+        <location filename="../hmi/MainWindow.cpp" line="2576"/>
         <source>Limit the upload speed to</source>
         <translation>Upload-Geschwindigkeit begrenzen auf</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2566"/>
+        <location filename="../hmi/MainWindow.cpp" line="2577"/>
         <source>MB/s</source>
         <translation>MB/s</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2567"/>
+        <location filename="../hmi/MainWindow.cpp" line="2578"/>
         <source>For all the connections and all the posts together, so the rest of your connection stays usable. It can be changed while posting. Compression and par2 are not limited.</source>
         <translation>Für alle Verbindungen und alle Posts zusammen, damit der Rest Ihrer Internetverbindung nutzbar bleibt. Kann während des Postens geändert werden. Komprimierung und par2 werden nicht begrenzt.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1341"/>
-        <location filename="../hmi/MainWindow.cpp" line="1350"/>
-        <location filename="../hmi/MainWindow.cpp" line="1358"/>
-        <location filename="../hmi/MainWindow.cpp" line="1360"/>
+        <location filename="../hmi/MainWindow.cpp" line="1346"/>
+        <location filename="../hmi/MainWindow.cpp" line="1355"/>
+        <location filename="../hmi/MainWindow.cpp" line="1363"/>
+        <location filename="../hmi/MainWindow.cpp" line="1365"/>
         <source>Export the settings</source>
         <translation>Einstellungen exportieren</translation>
     </message>
@@ -3766,428 +3766,438 @@ Später entscheiden: Sie bleiben in der Warteschlange und werden beim nächsten 
         </translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="403"/>
+        <location filename="../hmi/MainWindow.cpp" line="408"/>
         <source>Cleared</source>
         <translation>Geleert</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="404"/>
-        <location filename="../hmi/MainWindow.cpp" line="2573"/>
+        <location filename="../hmi/MainWindow.cpp" line="409"/>
+        <location filename="../hmi/MainWindow.cpp" line="2584"/>
         <source>Clear the searches</source>
         <translation>Suchen löschen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="779"/>
+        <location filename="../hmi/MainWindow.cpp" line="784"/>
         <source>The program keeps running here. Right click the icon to quit.</source>
         <translation>Das Programm läuft hier weiter. Rechtsklick auf das Symbol zum Beenden.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1341"/>
+        <location filename="../hmi/MainWindow.cpp" line="1346"/>
         <source>What do you want in the file?</source>
         <translation>Was soll in die Datei?</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1342"/>
+        <location filename="../hmi/MainWindow.cpp" line="1347"/>
         <source>The settings of the program and the options of Quick Post and Auto Posting</source>
         <translation>Die Einstellungen des Programms und die Optionen von Quick Post und Auto Posting</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1343"/>
-        <location filename="../hmi/MainWindow.cpp" line="1383"/>
+        <location filename="../hmi/MainWindow.cpp" line="1348"/>
+        <location filename="../hmi/MainWindow.cpp" line="1388"/>
         <source>The profiles and the favorite newsgroups</source>
         <translation>Die Profile und die bevorzugten Newsgroups</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1344"/>
+        <location filename="../hmi/MainWindow.cpp" line="1349"/>
         <source>The notifications chosen (not the addresses nor the tokens)</source>
         <translation>Die gewählten Benachrichtigungen (nicht die Adressen und Token)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1345"/>
+        <location filename="../hmi/MainWindow.cpp" line="1350"/>
         <source>The servers (host, port, user, connections: never the password)</source>
         <translation>Die Server (Host, Port, Benutzer, Verbindungen: nie das Passwort)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1358"/>
+        <location filename="../hmi/MainWindow.cpp" line="1363"/>
         <source>Settings exported in:
 %1</source>
         <translation>Einstellungen exportiert nach:
 %1</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1365"/>
-        <location filename="../hmi/MainWindow.cpp" line="1373"/>
-        <location filename="../hmi/MainWindow.cpp" line="1381"/>
-        <location filename="../hmi/MainWindow.cpp" line="1392"/>
-        <location filename="../hmi/MainWindow.cpp" line="1402"/>
-        <location filename="../hmi/MainWindow.cpp" line="1411"/>
+        <location filename="../hmi/MainWindow.cpp" line="1370"/>
+        <location filename="../hmi/MainWindow.cpp" line="1378"/>
+        <location filename="../hmi/MainWindow.cpp" line="1386"/>
+        <location filename="../hmi/MainWindow.cpp" line="1397"/>
+        <location filename="../hmi/MainWindow.cpp" line="1407"/>
+        <location filename="../hmi/MainWindow.cpp" line="1416"/>
         <source>Import the settings</source>
         <translation>Einstellungen importieren</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1365"/>
+        <location filename="../hmi/MainWindow.cpp" line="1370"/>
         <source>Text files (*.txt);;All files (*)</source>
         <translation>Textdateien (*.txt);;Alle Dateien (*)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1376"/>
+        <location filename="../hmi/MainWindow.cpp" line="1381"/>
         <source>In the file: %1 settings, %2 notification settings, %3 new profiles (%4 with a name that you have already), %5 new servers (%6 already here).</source>
         <translation>In der Datei: %1 Einstellungen, %2 Benachrichtigungseinstellungen, %3 neue Profile (%4 mit einem Namen, den Sie schon haben), %5 neue Server (%6 schon vorhanden).</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1378"/>
+        <location filename="../hmi/MainWindow.cpp" line="1383"/>
         <source>What do you want to import? The settings and the notifications replace the ones of this computer; the new servers are switched off until you type their password.</source>
         <translation>Was möchten Sie importieren? Die Einstellungen und Benachrichtigungen ersetzen die dieses Computers; neue Server bleiben ausgeschaltet, bis Sie ihr Passwort eingeben.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1382"/>
+        <location filename="../hmi/MainWindow.cpp" line="1387"/>
         <source>The settings of the program</source>
         <translation>Die Einstellungen des Programms</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1384"/>
+        <location filename="../hmi/MainWindow.cpp" line="1389"/>
         <source>The notifications chosen</source>
         <translation>Die gewählten Benachrichtigungen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1385"/>
+        <location filename="../hmi/MainWindow.cpp" line="1390"/>
         <source>The servers that are not here yet</source>
         <translation>Die Server, die noch nicht vorhanden sind</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1386"/>
+        <location filename="../hmi/MainWindow.cpp" line="1391"/>
         <source>Replace the profiles that have the same name (otherwise they are kept)</source>
         <translation>Profile mit gleichem Namen ersetzen (sonst bleiben sie erhalten)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1399"/>
+        <location filename="../hmi/MainWindow.cpp" line="1404"/>
         <source>Settings imported (the old config is kept as %1). To use them ngPost must restart.</source>
         <translation>Einstellungen importiert (die alte Konfiguration bleibt als %1 erhalten). Zum Verwenden muss ngPost neu starten.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1401"/>
+        <location filename="../hmi/MainWindow.cpp" line="1406"/>
         <source>%1 new server(s) are switched off: type the password in Servers and switch them on.</source>
         <translation>%1 neue(r) Server ausgeschaltet: Geben Sie das Passwort unter Server ein und schalten Sie sie ein.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1403"/>
+        <location filename="../hmi/MainWindow.cpp" line="1408"/>
         <source>Restart now</source>
         <translation>Jetzt neu starten</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1404"/>
+        <location filename="../hmi/MainWindow.cpp" line="1409"/>
         <source>Later</source>
         <translation>Später</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1411"/>
+        <location filename="../hmi/MainWindow.cpp" line="1416"/>
         <source>Can&apos;t restart: close ngPost and open it again.</source>
         <translation>Neustart nicht möglich: Schließen Sie ngPost und öffnen Sie es erneut.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2429"/>
+        <location filename="../hmi/MainWindow.cpp" line="2437"/>
         <source>Go to...   Ctrl+K</source>
         <translation>Gehe zu...   Strg+K</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2430"/>
+        <location filename="../hmi/MainWindow.cpp" line="2438"/>
         <source>Home</source>
         <translation>Startseite</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2440"/>
+        <location filename="../hmi/MainWindow.cpp" line="2448"/>
         <source>Search</source>
         <translation>Suche</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2441"/>
+        <location filename="../hmi/MainWindow.cpp" line="2449"/>
         <source>NZB tools</source>
         <translation>NZB-Werkzeuge</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2465"/>
-        <location filename="../hmi/MainWindow.cpp" line="3067"/>
+        <location filename="../hmi/MainWindow.cpp" line="2473"/>
+        <location filename="../hmi/MainWindow.cpp" line="3078"/>
         <source>Reduce animations</source>
         <translation>Animationen reduzieren</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2466"/>
+        <location filename="../hmi/MainWindow.cpp" line="2474"/>
         <source>No fade between the pages and no animation of the quick search.</source>
         <translation>Kein Überblenden zwischen den Seiten und keine Animation der Schnellsuche.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2467"/>
+        <location filename="../hmi/MainWindow.cpp" line="2475"/>
         <source>Show an icon in the notification area (menu, speed, Pause all)</source>
         <translation>Ein Symbol im Infobereich anzeigen (Menü, Geschwindigkeit, Alle pausieren)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2468"/>
+        <location filename="../hmi/MainWindow.cpp" line="2476"/>
         <source>When the window is closed, keep running in the notification area</source>
         <translation>Beim Schließen des Fensters im Infobereich weiterlaufen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2469"/>
+        <location filename="../hmi/MainWindow.cpp" line="2477"/>
         <source>The posts go on. To quit, right click the icon and choose Quit.</source>
         <translation>Die Posts laufen weiter. Zum Beenden Rechtsklick auf das Symbol und Beenden wählen.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2470"/>
+        <location filename="../hmi/MainWindow.cpp" line="2478"/>
         <source>Always start on the Home</source>
         <translation>Immer mit der Startseite starten</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2471"/>
+        <location filename="../hmi/MainWindow.cpp" line="2479"/>
         <source>When it is off, the program starts on the page Posts.</source>
         <translation>Wenn es ausgeschaltet ist, startet das Programm auf der Seite Posts.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2485"/>
+        <location filename="../hmi/MainWindow.cpp" line="2493"/>
         <source>After the post</source>
         <translation>Nach dem Post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2550"/>
+        <location filename="../hmi/MainWindow.cpp" line="2508"/>
+        <source>Add an SFV check file to the post</source>
+        <translation>SFV-Prüfdatei zum Post hinzufügen</translation>
+    </message>
+    <message>
+        <location filename="../hmi/MainWindow.cpp" line="2509"/>
+        <source>An SFV file lists the CRC32 of each file. Whoever downloads the post can use it to check that the files are the same as the ones posted. It is posted with the files and a copy is written next to the NZB. When the file names are hidden it is not posted, only the copy is written.</source>
+        <translation>Eine SFV-Datei listet die CRC32-Prüfsumme jeder Datei auf. Wer den Post herunterlädt, kann damit prüfen, ob die Dateien mit den geposteten übereinstimmen. Sie wird mit den Dateien gepostet, und eine Kopie wird neben der NZB gespeichert. Sind die Dateinamen verborgen, wird sie nicht gepostet, nur die Kopie wird gespeichert.</translation>
+    </message>
+    <message>
+        <location filename="../hmi/MainWindow.cpp" line="2561"/>
         <source>Export and import the settings</source>
         <translation>Einstellungen exportieren und importieren</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2551"/>
+        <location filename="../hmi/MainWindow.cpp" line="2562"/>
         <source>Export the settings...</source>
         <translation>Einstellungen exportieren...</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2552"/>
+        <location filename="../hmi/MainWindow.cpp" line="2563"/>
         <source>Import the settings...</source>
         <translation>Einstellungen importieren...</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2553"/>
+        <location filename="../hmi/MainWindow.cpp" line="2564"/>
         <source>To change computer or to share a configuration: the file has the settings, the profiles, the notifications chosen and, if you want, the servers. It never has a password, a token, an address of a notification or a folder of this computer: the servers imported are switched off until you type their password.</source>
         <translation>Zum Wechseln des Computers oder zum Teilen einer Konfiguration: Die Datei enthält die Einstellungen, die Profile, die gewählten Benachrichtigungen und, wenn Sie möchten, die Server. Sie enthält nie ein Passwort, einen Token, eine Benachrichtigungsadresse oder einen Ordner dieses Computers: Importierte Server bleiben ausgeschaltet, bis Sie ihr Passwort eingeben.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2526"/>
+        <location filename="../hmi/MainWindow.cpp" line="2537"/>
         <source>More channels</source>
         <translation>Weitere Kanäle</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2527"/>
+        <location filename="../hmi/MainWindow.cpp" line="2538"/>
         <source>Slack webhook:</source>
         <translation>Slack-Webhook:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2527"/>
+        <location filename="../hmi/MainWindow.cpp" line="2538"/>
         <source>ntfy address:</source>
         <translation>ntfy-Adresse:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2527"/>
+        <location filename="../hmi/MainWindow.cpp" line="2538"/>
         <source>ntfy token (if needed):</source>
         <translation>ntfy-Token (falls nötig):</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2527"/>
+        <location filename="../hmi/MainWindow.cpp" line="2538"/>
         <source>Gotify server:</source>
         <translation>Gotify-Server:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2527"/>
+        <location filename="../hmi/MainWindow.cpp" line="2538"/>
         <source>Gotify token:</source>
         <translation>Gotify-Token:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2528"/>
+        <location filename="../hmi/MainWindow.cpp" line="2539"/>
         <source>Pushover app token:</source>
         <translation>Pushover-App-Token:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2528"/>
+        <location filename="../hmi/MainWindow.cpp" line="2539"/>
         <source>Pushover user key:</source>
         <translation>Pushover-Benutzerschlüssel:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2533"/>
+        <location filename="../hmi/MainWindow.cpp" line="2544"/>
         <source>Email</source>
         <translation>E-Mail</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2534"/>
+        <location filename="../hmi/MainWindow.cpp" line="2545"/>
         <source>Mail server (SMTP):</source>
         <translation>Mailserver (SMTP):</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2534"/>
+        <location filename="../hmi/MainWindow.cpp" line="2545"/>
         <source>Port:</source>
         <translation>Port:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2534"/>
+        <location filename="../hmi/MainWindow.cpp" line="2545"/>
         <source>Security:</source>
         <translation>Sicherheit:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2534"/>
+        <location filename="../hmi/MainWindow.cpp" line="2545"/>
         <source>User:</source>
         <translation>Benutzer:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2534"/>
+        <location filename="../hmi/MainWindow.cpp" line="2545"/>
         <source>Password:</source>
         <translation>Passwort:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2534"/>
+        <location filename="../hmi/MainWindow.cpp" line="2545"/>
         <source>From (address):</source>
         <translation>Von (Adresse):</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2534"/>
+        <location filename="../hmi/MainWindow.cpp" line="2545"/>
         <source>To (address):</source>
         <translation>An (Adresse):</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2537"/>
+        <location filename="../hmi/MainWindow.cpp" line="2548"/>
         <source>STARTTLS (port 587)</source>
         <translation>STARTTLS (Port 587)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2538"/>
+        <location filename="../hmi/MainWindow.cpp" line="2549"/>
         <source>SSL/TLS (port 465)</source>
         <translation>SSL/TLS (Port 465)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2539"/>
+        <location filename="../hmi/MainWindow.cpp" line="2550"/>
         <source>None (not safe)</source>
         <translation>Keine (nicht sicher)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2540"/>
+        <location filename="../hmi/MainWindow.cpp" line="2551"/>
         <source>one or more addresses, separated by a comma</source>
         <translation>eine oder mehrere Adressen, durch Komma getrennt</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2541"/>
+        <location filename="../hmi/MainWindow.cpp" line="2552"/>
         <source>empty: the user, if it is an address</source>
         <translation>leer: der Benutzer, wenn er eine Adresse ist</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2542"/>
+        <location filename="../hmi/MainWindow.cpp" line="2553"/>
         <source>The message has the same text as the other channels (never the password or the names of the files). The password of the mail server is saved in clear text in the configuration file: with Gmail and similar use an application password.</source>
         <translation>Die Nachricht hat denselben Text wie bei den anderen Kanälen (nie das Passwort oder die Dateinamen). Das Passwort des Mailservers wird im Klartext in der Konfigurationsdatei gespeichert: Verwenden Sie bei Gmail und ähnlichen ein App-Passwort.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2489"/>
+        <location filename="../hmi/MainWindow.cpp" line="2497"/>
         <source>Verification of the posts</source>
         <translation>Prüfung der Posts</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2500"/>
+        <location filename="../hmi/MainWindow.cpp" line="2511"/>
         <source>Verify each post: check that its Articles are on the server</source>
         <translation>Jeden Post prüfen: kontrollieren, ob seine Artikel auf dem Server sind</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2501"/>
+        <location filename="../hmi/MainWindow.cpp" line="2512"/>
         <source>Once the upload is finished, the server is asked for every Article (it is quick: nothing is downloaded).</source>
         <translation>Nach dem Upload wird der Server nach jedem Artikel gefragt (das geht schnell: nichts wird heruntergeladen).</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2502"/>
+        <location filename="../hmi/MainWindow.cpp" line="2513"/>
         <source>Wait before checking (seconds):</source>
         <translation>Wartezeit vor der Prüfung (Sekunden):</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2503"/>
+        <location filename="../hmi/MainWindow.cpp" line="2514"/>
         <source>A new post can take some time to reach a server, especially the server of another provider. This wait is also made before each new try.</source>
         <translation>Ein neuer Post kann etwas Zeit brauchen, bis er einen Server erreicht, besonders den Server eines anderen Anbieters. Diese Wartezeit gilt auch vor jedem neuen Versuch.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2505"/>
+        <location filename="../hmi/MainWindow.cpp" line="2516"/>
         <source>Tries before an Article is declared missing:</source>
         <translation>Versuche, bevor ein Artikel als fehlend gilt:</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2506"/>
+        <location filename="../hmi/MainWindow.cpp" line="2517"/>
         <source>Post again by itself what is missing (and fix the NZB)</source>
         <translation>Fehlendes automatisch erneut posten (und die NZB korrigieren)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2507"/>
+        <location filename="../hmi/MainWindow.cpp" line="2518"/>
         <source>The servers marked &quot;use to verify&quot; in Servers are asked: a server of another provider shows that the post has really spread (it can be disabled, to be used only to verify). If none is marked, the servers of the post are asked. The files are deleted or moved only after the verification.</source>
         <translation>Gefragt werden die Server, die unter Server mit &quot;zum Prüfen verwenden&quot; markiert sind: ein Server eines anderen Anbieters zeigt, dass sich der Post wirklich verbreitet hat (er kann deaktiviert sein, um nur zum Prüfen zu dienen). Ist keiner markiert, werden die Server des Posts gefragt. Die Dateien werden erst nach der Prüfung gelöscht oder verschoben.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="383"/>
+        <location filename="../hmi/MainWindow.cpp" line="388"/>
         <source>%1 checked (%2 with missing Articles so far)</source>
         <translation>%1 geprüft (bisher %2 mit fehlenden Artikeln)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2494"/>
+        <location filename="../hmi/MainWindow.cpp" line="2502"/>
         <source>A sample spread over the whole post is enough to see that it starts to disappear, and is much lighter for the server.</source>
         <translation>Eine über den ganzen Post verteilte Stichprobe reicht, um zu sehen, dass er zu verschwinden beginnt, und ist viel leichter für den Server.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2493"/>
+        <location filename="../hmi/MainWindow.cpp" line="2501"/>
         <source>Articles asked for each post (0: all):</source>
         <translation>Gefragte Artikel pro Post (0: alle):</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2490"/>
+        <location filename="../hmi/MainWindow.cpp" line="2498"/>
         <source>Availability of the old posts</source>
         <translation>Verfügbarkeit der alten Posts</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2491"/>
+        <location filename="../hmi/MainWindow.cpp" line="2499"/>
         <source>Check again from time to time that the old posts are still on the servers</source>
         <translation>Von Zeit zu Zeit prüfen, ob die alten Posts noch auf den Servern sind</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2492"/>
+        <location filename="../hmi/MainWindow.cpp" line="2500"/>
         <source>Check each post again after (days):</source>
         <translation>Jeden Post erneut prüfen nach (Tagen):</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="386"/>
-        <location filename="../hmi/MainWindow.cpp" line="2499"/>
+        <location filename="../hmi/MainWindow.cpp" line="391"/>
+        <location filename="../hmi/MainWindow.cpp" line="2507"/>
         <source>Check now</source>
         <translation>Jetzt prüfen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="380"/>
+        <location filename="../hmi/MainWindow.cpp" line="385"/>
         <source>Checking %1 post(s)...</source>
         <translation>%1 Post(s) werden geprüft...</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="387"/>
+        <location filename="../hmi/MainWindow.cpp" line="392"/>
         <source>Last check: %1 post(s), %2 with missing Articles (see the History)</source>
         <translation>Letzte Prüfung: %1 Post(s), %2 mit fehlenden Artikeln (siehe Verlauf)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="376"/>
+        <location filename="../hmi/MainWindow.cpp" line="381"/>
         <source>No post to check: the History has no NZB file that still exists.</source>
         <translation>Kein Post zu prüfen: der Verlauf hat keine NZB-Datei, die noch existiert.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="375"/>
+        <location filename="../hmi/MainWindow.cpp" line="380"/>
         <source>Not now: a post is being uploaded.</source>
         <translation>Nicht jetzt: ein Post wird hochgeladen.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2495"/>
+        <location filename="../hmi/MainWindow.cpp" line="2503"/>
         <source>Once an hour, when nothing is being posted, up to %1 posts of the History are checked with the servers marked &quot;use to verify&quot; (else the enabled servers). The result goes in the History; a post that starts to disappear is notified (Notifications, &quot;post has errors&quot;). It stops when a post starts.</source>
         <translation>Einmal pro Stunde, wenn nichts gepostet wird, werden bis zu %1 Posts des Verlaufs mit den Servern geprüft, die mit &quot;zum Prüfen verwenden&quot; markiert sind (sonst den aktivierten Servern). Das Ergebnis kommt in den Verlauf; ein Post, der zu verschwinden beginnt, wird gemeldet (Benachrichtigungen, &quot;Post mit Fehlern&quot;). Es stoppt, wenn ein Post beginnt.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="379"/>
+        <location filename="../hmi/MainWindow.cpp" line="384"/>
         <source>Stop</source>
         <translation>Stoppen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2989"/>
+        <location filename="../hmi/MainWindow.cpp" line="3000"/>
         <source>Queue: continuing %1 where it stopped (%2 Articles already posted)</source>
         <translation>Warteschlange: %1 wird dort fortgesetzt, wo es aufgehört hat (%2 Artikel schon gepostet)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2926"/>
+        <location filename="../hmi/MainWindow.cpp" line="2937"/>
         <source>%1: continues where it stopped (%2 Articles already posted)</source>
         <translation>%1: geht dort weiter, wo er aufgehört hat (%2 Artikel schon gepostet)</translation>
     </message>
@@ -4311,158 +4321,163 @@ Später entscheiden: Sie bleiben in der Warteschlange und werden beim nächsten 
         <translation>Datei/Ordner löschen, sobald sie veröffentlicht wurden. Sie müssen --auto oder --monitor mit dieser Option verwenden.</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="240"/>
+        <location filename="../NgPost.cpp" line="227"/>
+        <source>add an SFV check file (the CRC32 of each file) to the post and write it next to the nzb</source>
+        <translation>fügt dem Post eine SFV-Prüfdatei (die CRC32-Prüfsumme jeder Datei) hinzu und speichert eine Kopie neben der nzb</translation>
+    </message>
+    <message>
+        <location filename="../NgPost.cpp" line="241"/>
         <source>input file to upload (single file or directory), you can use it multiple times</source>
         <translation>Eingabedatei zum Hochladen (einzelne Datei oder Verzeichnis), Sie können sie mehrfach verwenden</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="241"/>
+        <location filename="../NgPost.cpp" line="242"/>
         <source>output file path (nzb)</source>
         <translation>Pfad zur Ausgabedatei (nzb)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="244"/>
+        <location filename="../NgPost.cpp" line="245"/>
         <source>obfuscate the subjects of the articles (CAREFUL you won&apos;t find your post if you lose the nzb file)</source>
         <translation>Die Themen der Artikel verschleiern (Vorsicht, Sie werden Ihren Beitrag nicht finden, wenn Sie die nzb-Datei verlieren)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="246"/>
+        <location filename="../NgPost.cpp" line="247"/>
         <source>extra meta data in header (typically &quot;password=qwerty42&quot;)</source>
         <translation>zusätzliche Metadaten im Header (typischerweise &quot;password=qwerty42&quot;)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="247"/>
+        <location filename="../NgPost.cpp" line="248"/>
         <source>poster email (random one if not provided)</source>
         <translation>Poster-E-Mail (eine zufällige, wenn nicht angegeben)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="248"/>
+        <location filename="../NgPost.cpp" line="249"/>
         <source>article size (default one: %1)</source>
         <translation>Artikelgröße (Standard: %1)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="249"/>
+        <location filename="../NgPost.cpp" line="250"/>
         <source>msg id signature, after the @ (default one: %1)</source>
         <translation>msg-id-Signatur, nach dem @ (Standard: %1)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="250"/>
+        <location filename="../NgPost.cpp" line="251"/>
         <source>number of time we retry to an Article that failed (default: %1)</source>
         <translation>Anzahl der Wiederholungsversuche zu einem fehlgeschlagenen Artikel (Standard: %1)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="251"/>
+        <location filename="../NgPost.cpp" line="252"/>
         <source>number of Threads (the connections will be distributed amongs them)</source>
         <translation>Anzahl der Threads (die Verbindungen werden unter ihnen verteilt)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="252"/>
+        <location filename="../NgPost.cpp" line="253"/>
         <source>generate a new random email for each Post (--auto or --monitor)</source>
         <translation>Eine neue zufällige E-Mail für jeden Post generieren (--auto oder --monitor)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="256"/>
+        <location filename="../NgPost.cpp" line="257"/>
         <source>temporary folder where the compressed files and par2 will be stored</source>
         <translation>Temporäres Verzeichnis, in dem die komprimierten Dateien und par2 gespeichert werden</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="257"/>
+        <location filename="../NgPost.cpp" line="258"/>
         <source>RAR absolute file path (external application)</source>
         <translation>RAR absoluter Dateipfad (externe Anwendung)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="258"/>
+        <location filename="../NgPost.cpp" line="259"/>
         <source>size in MB of the RAR volumes (0 by default meaning NO split)</source>
         <translation>Größe der RAR-Bände in MB (0 bedeutet standardmäßig NO-Split)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="259"/>
+        <location filename="../NgPost.cpp" line="260"/>
         <source>maximum number of archive volumes</source>
         <translation>Maximale Anzahl von Archivvolumen</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="260"/>
+        <location filename="../NgPost.cpp" line="261"/>
         <source>par2 redundancy percentage (0 by default meaning NO par2 generation)</source>
         <translation>Par2-Redundanzprozentsatz (0 bedeutet standardmäßig KEINE Par2-Erzeugung)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="261"/>
+        <location filename="../NgPost.cpp" line="262"/>
         <source>par2 absolute file path (in case of self compilation of ngPost)</source>
         <translation>Par2 absoluter Dateipfad (im Falle der Selbstkompilierung von ngPost)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="265"/>
+        <location filename="../NgPost.cpp" line="266"/>
         <source>generate par2 (to be used with --compress)</source>
         <translation>par2 erzeugen (zur Verwendung mit --compress)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="266"/>
+        <location filename="../NgPost.cpp" line="267"/>
         <source>provide the RAR file name (to be used with --compress)</source>
         <translation>Geben Sie den RAR-Dateinamen an (zu verwenden mit --compress)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="267"/>
+        <location filename="../NgPost.cpp" line="268"/>
         <source>provide the RAR password (to be used with --compress)</source>
         <translation>Geben Sie das RAR-Passwort an (zu verwenden mit --compress)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="268"/>
+        <location filename="../NgPost.cpp" line="269"/>
         <source>generate random RAR name (to be used with --compress)</source>
         <translation>Zufällige RAR-Namen generieren (zur Verwendung mit --compress)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="269"/>
+        <location filename="../NgPost.cpp" line="270"/>
         <source>generate random RAR password (to be used with --compress)</source>
         <translation>Zufälliges RAR-Passwort generieren (zur Verwendung mit --compress)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="270"/>
+        <location filename="../NgPost.cpp" line="271"/>
         <source>length of the random RAR name (to be used with --gen_name), default: %1</source>
         <translation>Länge des zufälligen RAR-Namens (zu verwenden mit --gen_name), Standard: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="271"/>
+        <location filename="../NgPost.cpp" line="272"/>
         <source>length of the random RAR password (to be used with --gen_pass), default: %1</source>
         <translation>Länge des zufälligen RAR-Passwortes (zu verwenden mit --gen_pass), Standard: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="272"/>
-        <location filename="../NgPost_Config.cpp" line="1419"/>
+        <location filename="../NgPost.cpp" line="273"/>
+        <location filename="../NgPost_Config.cpp" line="1426"/>
         <source>Remove root (parent) folder when compressing Folders using RAR</source>
         <translation>Root Ordner entfernen beim Komprimieren von Ordnern bei Nutzung von RAR</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="275"/>
+        <location filename="../NgPost.cpp" line="276"/>
         <source>NNTP server following the format (&lt;user&gt;:&lt;pass&gt;@@@)?&lt;host&gt;:&lt;port&gt;:&lt;nbCons&gt;:(no)?ssl</source>
         <translation>NNTP-Server-Einstellungen im Format (&lt;user&gt;:&lt;pass&gt;@@@@)?&lt;host&gt;:&lt;port&gt;:&lt;nbCons&gt;:(no)?ssl</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="277"/>
+        <location filename="../NgPost.cpp" line="278"/>
         <source>NNTP server hostname (or IP)</source>
         <translation>NNTP-Server-Hostname (oder IP)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="278"/>
+        <location filename="../NgPost.cpp" line="279"/>
         <source>NNTP server port</source>
         <translation>NNTP-Server-Port</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="279"/>
+        <location filename="../NgPost.cpp" line="280"/>
         <source>use SSL</source>
         <translation>SSL verwenden</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="280"/>
+        <location filename="../NgPost.cpp" line="281"/>
         <source>NNTP server username</source>
         <translation>NNTP-Server-Benutzername</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="281"/>
+        <location filename="../NgPost.cpp" line="282"/>
         <source>NNTP server password</source>
         <translation>NNTP-Server-Passwort</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="282"/>
+        <location filename="../NgPost.cpp" line="283"/>
         <source>number of NNTP connections</source>
         <translation>Anzahl der NNTP-Verbindungen</translation>
     </message>
@@ -4482,17 +4497,17 @@ Später entscheiden: Sie bleiben in der Warteschlange und werden beim nächsten 
         <translation>Verarbeitung einer neuen eingehenden Datei: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="937"/>
+        <location filename="../NgPost.cpp" line="938"/>
         <source>ERROR: couldn&apos;t find translator for lang %1</source>
         <translation>ERROR: Konnte keinen Übersetzer für lang %1 finden</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1695"/>
+        <location filename="../NgPost.cpp" line="1696"/>
         <source> =&gt; closing application</source>
         <translation> =&gt; Anwendung schließen</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1829"/>
+        <location filename="../NgPost.cpp" line="1830"/>
         <source>Network access changed: %1</source>
         <translation>Netzzugang geändert: %1</translation>
     </message>
@@ -4516,32 +4531,32 @@ Um die verfügbaren Optionen aufzulisten, verwenden Sie: %2 --help
 </translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="346"/>
+        <location filename="../NgPost_CommandLine.cpp" line="348"/>
         <source>Error syntax: you should provide at least one input file or directory using the option -i, --auto or --monitor</source>
         <translation>Syntaxfehler: Es muss mindestens eine Eingabedatei oder ein Eingabeverzeichnis mittels Parameter -i, --auto oder --monitor angeben werden</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="354"/>
+        <location filename="../NgPost_CommandLine.cpp" line="356"/>
         <source>Error syntax: --del option is only available with --auto or --monitor</source>
         <translation>Syntaxfehler: Die Option --del ist nur bei --auto oder --monitor verfügbar</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="408"/>
+        <location filename="../NgPost_CommandLine.cpp" line="410"/>
         <source>Error syntax: --auto only uses folders as argument...</source>
         <translation>Syntaxfehler: --auto verwendet nur Verzeichnisse als Argumente...</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="440"/>
+        <location filename="../NgPost_CommandLine.cpp" line="442"/>
         <source>Error syntax: --monitor only uses folders as argument...</source>
         <translation>Syntaxfehler: --monitor verwendet nur Verzeichnisse als Argumente...</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="446"/>
+        <location filename="../NgPost_CommandLine.cpp" line="448"/>
         <source>start monitoring: </source>
         <translation>Überwachung starten: </translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="460"/>
+        <location filename="../NgPost_CommandLine.cpp" line="462"/>
         <source>Do article obfuscation (the subject of each Article will be a UUID)
 </source>
         <translation>Artikel-Verschleierung durchführen (ändert den Betreff jedes Artikels zu einer UUID)
@@ -4565,37 +4580,37 @@ Um die verfügbaren Optionen aufzulisten, verwenden Sie: %2 --help
         <translation>stiller Modus (keine Ausgabe über stdout)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="263"/>
+        <location filename="../NgPost.cpp" line="264"/>
         <source>Pack posts using config PACK definition with a subset of (COMPRESS, GEN_NAME, GEN_PASS, GEN_PAR2)</source>
         <translation>Posts mit config PACK-Definition mit einer Teilmenge von (COMPRESS, GEN_NAME, GEN_PASS, GEN_PAR2) packen</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="956"/>
+        <location filename="../NgPost.cpp" line="957"/>
         <source>SSL issue on your system...</source>
         <translation>SSL-Problem auf deinem System...</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1137"/>
+        <location filename="../NgPost.cpp" line="1138"/>
         <source>NZB Post cmd: %1 started: %2</source>
         <translation>NZB-Post-Befehl: %1 gestartet: %2</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1141"/>
+        <location filename="../NgPost.cpp" line="1142"/>
         <source>Couldn&apos;t start the NZB Post cmd: %1</source>
         <translation>Der NZB-Post-Befehl konnte nicht gestartet werden: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1380"/>
+        <location filename="../NgPost.cpp" line="1381"/>
         <source>no packing needed for next pending job %1</source>
         <translation>kein Packen für den nächsten ausstehenden Job %1 . erforderlich</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1421"/>
+        <location filename="../NgPost.cpp" line="1422"/>
         <source>start non packing job...</source>
         <translation>Beginnen Sie mit dem Non-Packing-Job...</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1730"/>
+        <location filename="../NgPost.cpp" line="1731"/>
         <source>Cancelled pending job?</source>
         <translation>Ausstehender Job abgebrochen?</translation>
     </message>
@@ -4607,102 +4622,102 @@ Um die verfügbaren Optionen aufzulisten, verwenden Sie: %2 --help
 </translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="399"/>
+        <location filename="../NgPost_CommandLine.cpp" line="401"/>
         <source>Error syntax: --auto only works with --compress or --gen_par2 or --pack with at least the keywords COMPRESS or GEN_PAR2 in PACK config</source>
         <translation>Fehlersyntax: --auto funktioniert nur mit --compress oder --gen_par2 oder --pack mit mindestens den Schlüsselwörtern COMPRESS oder GEN_PAR2 in PACK config</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="419"/>
+        <location filename="../NgPost_CommandLine.cpp" line="421"/>
         <source>Error: you can only --auto without compression on folders that DON&apos;T have any subfolders.
 That&apos;s not the case for &apos;%1&apos; which contains folders: %2</source>
         <translation>Fehler: Sie können --auto ohne Komprimierung nur für Ordner verwenden, die KEINE Unterordner haben.
 Dies ist nicht der Fall für &apos;%1&apos;, das Ordner enthält: %2</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="431"/>
+        <location filename="../NgPost_CommandLine.cpp" line="433"/>
         <source>Error syntax: --monitor only works with --compress or with --gen_par2 ONLY IF MONITOR_IGNORE_DIR is enabled in config (--pack can be used)</source>
         <translation>Fehlersyntax: --monitor funktioniert nur mit --compress oder mit --gen_par2 NUR WENN MONITOR_IGNORE_DIR in der Konfiguration aktiviert ist (--pack kann verwendet werden)</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="472"/>
+        <location filename="../NgPost_CommandLine.cpp" line="474"/>
         <source>You should give an integer for the number of threads (option -t)</source>
         <translation>Sie sollten eine ganze Zahl für die Anzahl der Threads angeben (option -t)</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="507"/>
+        <location filename="../NgPost_CommandLine.cpp" line="509"/>
         <location filename="../NgPost_Config.cpp" line="355"/>
         <source>Generate new random poster for each post</source>
         <translation>Neue zufällige Poster für jeden Post generieren</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="524"/>
+        <location filename="../NgPost_CommandLine.cpp" line="526"/>
         <source>You should give an integer for the article size (option -a)</source>
         <translation>Sie sollten eine ganze Zahl für die Artikelgröße angeben (option -a)</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="538"/>
+        <location filename="../NgPost_CommandLine.cpp" line="540"/>
         <source>You should give an unisgned integer for the number of retry for posting an Article (option -r)</source>
         <translation>Sie sollten eine ganze Zahl für die Anzahl der Wiederholungsversuche für die Veröffentlichung eines Artikels angeben (option -r)</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="590"/>
+        <location filename="../NgPost_CommandLine.cpp" line="592"/>
         <source>Error: can&apos;t generate par2 if the redundancy percentage is null or PAR2_ARGS is not provided...
 Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>Fehler: kann nicht par2 erzeugen, wenn der Redundanzprozentsatz null ist oder PAR2_ARGS nicht angegeben wird... Verwenden Sie entweder --par2_pct oder verwenden Sie PAR2_PCT oder PAR2_ARGS in der Konfigurationsdatei.</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="651"/>
+        <location filename="../NgPost_CommandLine.cpp" line="653"/>
         <source>Syntax error on server details for %1, the format should be: %2</source>
         <translation>Syntaxfehler bei den Server-Angaben für %1, das Format muss sein: %2</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="685"/>
+        <location filename="../NgPost_CommandLine.cpp" line="687"/>
         <source>You should give an integer for the port (option -P)</source>
         <translation>Sie sollten eine ganze Zahl für den Port angeben (option -P)</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="709"/>
+        <location filename="../NgPost_CommandLine.cpp" line="711"/>
         <source>You should give an integer for the number of connections (option -n)</source>
         <translation>Sie sollten eine ganze Zahl für die Anzahl der Verbindungen angeben (option -n)</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="725"/>
-        <location filename="../NgPost_CommandLine.cpp" line="762"/>
+        <location filename="../NgPost_CommandLine.cpp" line="727"/>
+        <location filename="../NgPost_CommandLine.cpp" line="764"/>
         <source>Error: the input file &apos;%1&apos; is not readable...</source>
         <translation>Fehler: die Eingabedatei &apos;%1&apos; ist nicht lesbar...</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="738"/>
+        <location filename="../NgPost_CommandLine.cpp" line="740"/>
         <source>+ File to %2: %1</source>
         <translation>+ Datei zum %2: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="738"/>
+        <location filename="../NgPost_CommandLine.cpp" line="740"/>
         <source>compress</source>
         <translation>Komprimieren</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="738"/>
+        <location filename="../NgPost_CommandLine.cpp" line="740"/>
         <source>post</source>
         <translation>posten</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="745"/>
+        <location filename="../NgPost_CommandLine.cpp" line="747"/>
         <source>+ Adding folder to Compress: %1</source>
         <translation>+ Füge Ordner zum Komprimieren hinzu: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="758"/>
+        <location filename="../NgPost_CommandLine.cpp" line="760"/>
         <source>+ subFile to post: %1</source>
         <translation>+ Unter-Datei zum Posten: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="770"/>
+        <location filename="../NgPost_CommandLine.cpp" line="772"/>
         <source>Error: the input folder &apos;%1&apos; has no files... (no recursivity without --compress)</source>
         <translation>Fehler: Der Input-Ordner &apos;%1&apos; enthält keine Dateien... (keine Rekursivität ohne --compress)</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="820"/>
+        <location filename="../NgPost_CommandLine.cpp" line="822"/>
         <source>Nothing to do...</source>
         <translation>Es gibt nichts zu tun...</translation>
     </message>
@@ -4746,57 +4761,57 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>Group Policy: one group per File</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="644"/>
+        <location filename="../NgPost_Config.cpp" line="649"/>
         <source>Error parsing Proxy Socks5 parameters. The syntax should be: %1</source>
         <translation>Fehler beim Parsen der Proxy Socks5-Parametern. Der Syntax sollte lauten: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="659"/>
+        <location filename="../NgPost_Config.cpp" line="664"/>
         <source>the post history &apos;%1&apos; can&apos;t be a directory...
 </source>
         <translation>die Postgeschichte &apos;%1&apos; kann kein Verzeichnis sein...
 </translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="665"/>
-        <location filename="../NgPost_Config.cpp" line="668"/>
+        <location filename="../NgPost_Config.cpp" line="670"/>
+        <location filename="../NgPost_Config.cpp" line="673"/>
         <source>the post history file &apos;%1&apos; is not writable...
 </source>
         <translation>die Post-History-Datei &apos;%1&apos; ist nicht beschreibbar...
 </translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="683"/>
+        <location filename="../NgPost_Config.cpp" line="688"/>
         <source>should be a directory!...</source>
         <translation>muss ein Verzeichnis sein!...</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="685"/>
+        <location filename="../NgPost_Config.cpp" line="690"/>
         <source>should be writable!...</source>
         <translation>muss beschreibbar sein!...</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="690"/>
+        <location filename="../NgPost_Config.cpp" line="695"/>
         <source>Using RAM Storage %1, root: %2, type: %3, size: %4, available: %5</source>
         <translation>Verwende RAM-Speicher %1, Root: %2, Typ: %3, Grösse: %4, verfügbar: %5</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="704"/>
+        <location filename="../NgPost_Config.cpp" line="709"/>
         <source>should be a ratio between %1 and %2</source>
         <translation>uss ein Verhältnis zwischen %1 und %2 sein</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="742"/>
+        <location filename="../NgPost_Config.cpp" line="747"/>
         <source>obsolete keyword AUTO_COMPRESS, you should use PACK instead, please click SAVE to update your conf and then go check it.</source>
         <translation>veraltetes Schlüsselwort AUTO_COMPRESS verwenden, sollten Sie stattdessen PACK verwenden, klicken Sie bitte auf SAVE, um Ihre conf zu aktualisieren und überprüfen Sie sie dann.</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="744"/>
+        <location filename="../NgPost_Config.cpp" line="749"/>
         <source>obsolete keyword AUTO_COMPRESS, you should use PACK instead, please refer to the conf example: %1</source>
         <translation>veraltetes Schlüsselwort AUTO_COMPRESS, Sie sollten stattdessen PACK verwenden, siehe conf-Beispiel: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="763"/>
+        <location filename="../NgPost_Config.cpp" line="768"/>
         <source>Wrong keywords for PACK: %1. It should be a subset of (%2)</source>
         <translation>Falsche Schlüsselwörter für PACK: %1. Es sollte eine Teilmenge von (%2) sein</translation>
     </message>
@@ -4841,302 +4856,302 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>von</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="900"/>
+        <location filename="../NgPost_CommandLine.cpp" line="902"/>
         <source>Syntax: </source>
         <translation>Syntax: </translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="924"/>
+        <location filename="../NgPost_Config.cpp" line="929"/>
         <source>Using default config file: %1</source>
         <translation>Verwende Standard-Konfigurationsdatei: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1073"/>
+        <location filename="../NgPost_Config.cpp" line="1078"/>
         <source>## Lang for the app. Currently supported: EN, FR, ES, DE, NL, PT, ZH, IT</source>
         <translation>## Sprache für die App. Derzeit unterstützt: EN, FR, ES, DE, NL, PT, ZH, IT</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1079"/>
+        <location filename="../NgPost_Config.cpp" line="1084"/>
         <source>## use Proxy (only Socks5 type!)</source>
         <translation>## Proxy verwenden (nur Typ Socks5!)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1120"/>
+        <location filename="../NgPost_Config.cpp" line="1125"/>
         <source>list of groups (comma separated)</source>
         <translation>Liste der Gruppen (mit Kommas unterteilt)</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="906"/>
+        <location filename="../NgPost_CommandLine.cpp" line="908"/>
         <source>for compression and par2 support</source>
         <translation>für Kompression und par2-Unterstützung</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="908"/>
+        <location filename="../NgPost_CommandLine.cpp" line="910"/>
         <source>automated posting (scanning and/or monitoring)</source>
         <translation>automatisches Posting (Scannen und/oder Überwachung)</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="910"/>
+        <location filename="../NgPost_CommandLine.cpp" line="912"/>
         <source>quick posting (several files/folders)</source>
         <translation>schnelles Posten (mehrere Dateien/Ordner)</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="912"/>
+        <location filename="../NgPost_CommandLine.cpp" line="914"/>
         <source>general options</source>
         <translation>Allgemeine Optionen</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="920"/>
+        <location filename="../NgPost_CommandLine.cpp" line="922"/>
         <source>Examples:</source>
         <translation>Beispiele:</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="921"/>
+        <location filename="../NgPost_CommandLine.cpp" line="923"/>
         <source>with monitoring</source>
         <translation>mit Monitoring</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="922"/>
+        <location filename="../NgPost_CommandLine.cpp" line="924"/>
         <source>with auto post</source>
         <translation>mit Autopost</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="923"/>
+        <location filename="../NgPost_CommandLine.cpp" line="925"/>
         <source>with compression, filename obfuscation, random password and par2</source>
         <translation>with compression, filename obfuscation, random password and par2</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="924"/>
+        <location filename="../NgPost_CommandLine.cpp" line="926"/>
         <source>with config file</source>
         <translation>mit Konfigurationsdatei</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="925"/>
+        <location filename="../NgPost_CommandLine.cpp" line="927"/>
         <source>with all params</source>
         <translation>mit allen Parametern</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="928"/>
+        <location filename="../NgPost_CommandLine.cpp" line="930"/>
         <source>If you don&apos;t provide the output file (nzb file), we will create it in the nzbPath with the name of the first file or folder given in the command line.</source>
         <translation>Wenn Sie die Ausgabedatei (nzb-Datei) nicht angeben, erstellen wir sie im nzbPath mit dem Namen der ersten in der Befehlszeile angegebenen Datei oder des ersten Ordners.</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="929"/>
+        <location filename="../NgPost_CommandLine.cpp" line="931"/>
         <source>so in the second example above, the nzb would be: /tmp/file1.nzb</source>
         <translation>Im zweiten Beispiel oben wäre also die nzb: /tmp/Datei1.nzb</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1069"/>
+        <location filename="../NgPost_Config.cpp" line="1074"/>
         <source># ngPost configuration file</source>
         <translation># ngPost-Konfigurationsdatei</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1082"/>
+        <location filename="../NgPost_Config.cpp" line="1087"/>
         <source>## destination folder for all your nzb</source>
         <translation>## Zielordner für alle Ihre nzb</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1083"/>
+        <location filename="../NgPost_Config.cpp" line="1088"/>
         <source>## if you don&apos;t put anything, the nzb will be generated in the folder of ngPost on Windows and in /tmp on Linux</source>
         <translation>## Wenn Sie nichts eintragen, wird die nzb unter Windows im Ordner von ngPost und unter Linux in /tmp erzeugt</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1084"/>
+        <location filename="../NgPost_Config.cpp" line="1089"/>
         <source>## this will be overwritten if you use the option -o with the full path of the nzb</source>
         <translation>## Dies wird überschrieben, wenn Sie die option -o mit dem vollen Pfad der nzb benutzen</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1087"/>
+        <location filename="../NgPost_Config.cpp" line="1092"/>
         <source>## Shutdown command to switch off the computer when ngPost is done with all its queued posting</source>
         <translation>## Shutdown-Befehl, um den Computer auszuschalten, wenn ngPost mit all seinen Postings in der Warteschlange fertig ist</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1088"/>
+        <location filename="../NgPost_Config.cpp" line="1093"/>
         <source>## this should mainly used with the auto posting</source>
         <translation>## dies sollte hauptsächlich mit dem auto post verwendet werden</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1089"/>
+        <location filename="../NgPost_Config.cpp" line="1094"/>
         <source>## you could use whatever script instead (like to send a mail...)</source>
         <translation>## Sie könnten stattdessen ein beliebiges Skript verwenden (z.B. um eine Mail zu versenden...)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1090"/>
+        <location filename="../NgPost_Config.cpp" line="1095"/>
         <source>#SHUTDOWN_CMD = shutdown /s /f /t 0  (Windows)</source>
         <translation>#SHUTDOWN_CMD = shutdown /s /f /t 0 (Windows)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1091"/>
+        <location filename="../NgPost_Config.cpp" line="1096"/>
         <source>#SHUTDOWN_CMD = sudo -n /sbin/poweroff  (Linux, make sure poweroff has sudo rights without any password or change the command)</source>
         <translation>#SHUTDOWN_CMD = sudo -n /sbin/poweroff (Linux, stellen Sie sicher, dass poweroff sudo-Rechte ohne Passwort hat oder ändern Sie den Befehl)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1092"/>
+        <location filename="../NgPost_Config.cpp" line="1097"/>
         <source>#SHUTDOWN_CMD = sudo -n shutdown -h now (MacOS, same make sure you&apos;ve sudo rights)</source>
         <translation>#SHUTDOWN_CMD = sudo -n shutdown -h now (MacOS, stellen Sie ebenfalls sicher, dass Sie sudo-Rechte haben)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1095"/>
+        <location filename="../NgPost_Config.cpp" line="1100"/>
         <source>## upload the nzb to a specific URL</source>
         <translation>## die nzb zu einer bestimmten URL hochladen</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1096"/>
+        <location filename="../NgPost_Config.cpp" line="1101"/>
         <source>## only http, https or ftp (neither ftps or sftp are supported)</source>
         <translation>## nur http, https oder ftp (weder ftps noch sftp werden unterstützt)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1097"/>
+        <location filename="../NgPost_Config.cpp" line="1102"/>
         <source>#NZB_UPLOAD_URL = ftp://user:pass@url_or_ip:21</source>
         <translation>#NZB_UPLOAD_URL = ftp://user:pass@url_oder_ip:21</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1100"/>
+        <location filename="../NgPost_Config.cpp" line="1105"/>
         <source>## After the post: once a post is complete (after its verification and its missing Articles posted again),</source>
         <translation>## Nach dem Post: Sobald ein Post vollständig ist (nach seiner Prüfung und nachdem fehlende Artikel erneut gepostet wurden),</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1101"/>
+        <location filename="../NgPost_Config.cpp" line="1106"/>
         <source>## its NZB file is copied in a folder, sent to NZB_UPLOAD_URL and/or sent to a download program of the [downloader] sections.</source>
         <translation>## wird seine NZB-Datei in einen Ordner kopiert, an NZB_UPLOAD_URL gesendet und/oder an ein Download-Programm der Abschnitte [downloader] gesendet.</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1102"/>
+        <location filename="../NgPost_Config.cpp" line="1107"/>
         <source>## The NZB of a post that is not complete is not sent. A sending that fails is tried again after 30 s, 2 min and 10 min.</source>
         <translation>## Die NZB eines nicht vollständigen Posts wird nicht gesendet. Ein fehlgeschlagenes Senden wird nach 30 s, 2 min und 10 min erneut versucht.</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1105"/>
+        <location filename="../NgPost_Config.cpp" line="1110"/>
         <source>## send to NZB_UPLOAD_URL (ON or OFF)</source>
         <translation>## an NZB_UPLOAD_URL senden (ON oder OFF)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1107"/>
+        <location filename="../NgPost_Config.cpp" line="1112"/>
         <source>## send to the download program named nzb_send_to, in the category nzb_send_category (empty: the one of the program)</source>
         <translation>## an das Download-Programm namens nzb_send_to senden, in der Kategorie nzb_send_category (leer: die des Programms)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1112"/>
+        <location filename="../NgPost_Config.cpp" line="1117"/>
         <source>## execute a command or script at the end of each post that is complete (see examples)</source>
         <translation>## einen Befehl oder ein Skript am Ende jedes vollständigen Posts ausführen (siehe Beispiele)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1135"/>
+        <location filename="../NgPost_Config.cpp" line="1140"/>
         <source>## nzb files are normally all created in nzbPath</source>
         <translation>## Nzb-Dateien werden normalerweise alle in nzbPath erstellt</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1136"/>
+        <location filename="../NgPost_Config.cpp" line="1141"/>
         <source>## but using this option, the nzb of each monitoring folder will be stored in their own folder (created in nzbPath)</source>
         <translation>## Mit dieser Option werden die nzb jedes Überwachungsordners in einem eigenen Ordner (erstellt in nzbPath) gespeichert</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1280"/>
+        <location filename="../NgPost_Config.cpp" line="1287"/>
         <source>## Character used to separate fields in the history posting file</source>
         <translation>## Zeichen, das verwendet wird, um die Felder in der Post-History-Datei zu trennen</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1293"/>
+        <location filename="../NgPost_Config.cpp" line="1300"/>
         <source>## if you let it commented, we&apos;ll generate ONE random email for all the posts of the session</source>
         <translation>## wenn Sie es kommentiert lassen, wird EINE zufällige E-Mail für alle Posts der Session generiert</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1296"/>
+        <location filename="../NgPost_Config.cpp" line="1303"/>
         <source>## Generate new random poster for each post (--auto or --monitor)</source>
         <translation>## Neuen zufälligen Poster für jeden Post generieren (--auto oder --monitor)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1297"/>
+        <location filename="../NgPost_Config.cpp" line="1304"/>
         <source>## if this option is set the FROM email just above will be ignored</source>
         <translation>## Wenn diese Option gesetzt ist, wird die FROM-E-Mail ignoriert</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1325"/>
+        <location filename="../NgPost_Config.cpp" line="1332"/>
         <source>## remove accents and special characters from the nzb file names</source>
         <translation>## Akzente und Sonderzeichen aus den nzb-Dateinamen entfernen</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1328"/>
+        <location filename="../NgPost_Config.cpp" line="1335"/>
         <source>## close Quick Post Tabs when posted successfully (for the GUI)</source>
         <translation>## Quick Post Tabs schließen, wenn erfolgreich gepostet wurde (für die GUI)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1336"/>
+        <location filename="../NgPost_Config.cpp" line="1343"/>
         <source>## By default, ngPost tries to resume a Post if the network is down.</source>
         <translation>## Standardmäßig versucht ngPost, einen Post wieder aufzunehmen, wenn die Netzwerkverbindung unterbrochen ist.</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1337"/>
+        <location filename="../NgPost_Config.cpp" line="1344"/>
         <source>## it won&apos;t stop trying until the network is back and the post is finished properly</source>
         <translation>## es wird weiter versucht, bis die Netzwerkverbindung wieder online ist und der Post abgeschlossen ist</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1338"/>
+        <location filename="../NgPost_Config.cpp" line="1345"/>
         <source>## you can disable this feature and thus stop a post when you loose the network</source>
         <translation>## Sie können diese Funktion deaktivieren und so einen Post stoppen, wenn das Netzwerk offline ist</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1341"/>
+        <location filename="../NgPost_Config.cpp" line="1348"/>
         <source>## if there is no activity on a connection it will be closed and restarted</source>
         <translation>## wenn es keine Aktivität bei einer Verbindung gibt, wird sie geschlossen und neu gestartet</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1342"/>
+        <location filename="../NgPost_Config.cpp" line="1349"/>
         <source>## The duration is in second, default: %1, min: %2)</source>
         <translation>## Die Dauer in Sekunden, Standard: %1, min: %2</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1368"/>
+        <location filename="../NgPost_Config.cpp" line="1375"/>
         <source>## use the same Password for all your Posts using compression</source>
         <translation>## Dasselbe Passwort für alle Posts verwenden, die eine Komprimierung verwenden</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1383"/>
+        <location filename="../NgPost_Config.cpp" line="1390"/>
         <source>## temporary folder with size constraint, typically a tmpfs partition</source>
         <translation>## temporärer Ordner mit einer Grössenbeschränkung, typischerweise eine tmpfs-Partition</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1384"/>
+        <location filename="../NgPost_Config.cpp" line="1391"/>
         <source>## the size of a post multiply by TMP_RAM_RATIO must available on the disk</source>
         <translation>## freier Speicherplatz der Grösse des Posts multipliziert mit TMP_RAM_RATIO muss auf der Partition verfügbar sein</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1385"/>
+        <location filename="../NgPost_Config.cpp" line="1392"/>
         <source>## otherwise ngPost will use TMP_DIR (with no check there)</source>
         <translation>## andernfalls verwendet ngPost TMP_DIR (ohne Überprüfung)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1386"/>
+        <location filename="../NgPost_Config.cpp" line="1393"/>
         <source>## (uncomment and define TMP_RAM to activate the feature, make sure the path is writable)</source>
         <translation>## (TMP_RAM entkommentieren und den Pfad definieren, um die Funktion zu aktivieren. Der Pfad muss beschreibbar sein)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1389"/>
+        <location filename="../NgPost_Config.cpp" line="1396"/>
         <source>## Ratio used on the source files size to compensate the par2 generation</source>
         <translation>## Verhältnis, das für die Grösse der Quelldateien verwendet wird, um die Par2-Generierung zu berücksichtigen</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1390"/>
+        <location filename="../NgPost_Config.cpp" line="1397"/>
         <source>## min is 10% to be sure (so 1.1), max 2.0</source>
         <translation>## Das Minimum ist  10% um sicher zu sein (also 1.1), Maximum: 2.0</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1394"/>
+        <location filename="../NgPost_Config.cpp" line="1401"/>
         <source>## RAR or 7zip absolute file path (external application)</source>
         <translation>## RAR oder 7zip absoluter Dateipfad (externe Anwendung)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1450"/>
+        <location filename="../NgPost_Config.cpp" line="1457"/>
         <source>## length of the random archive&apos;s passsword</source>
         <translation>## Länge des Passwortes des Zufallsarchivs</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1475"/>
+        <location filename="../NgPost_Config.cpp" line="1482"/>
         <source>## You can add as many server if you have several providers by adding other &quot;server&quot; sections</source>
         <translation>## Sie können so viele Server hinzufügen, wenn Sie mehrere Anbieter haben, indem Sie weitere &quot;Server&quot;-Abschnitte hinzufügen</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1143"/>
+        <location filename="../NgPost_Config.cpp" line="1148"/>
         <source>## for monitoring, ignore new incoming folders</source>
         <translation>## zur Überprüfung, neue eingehende Ordner ignorieren</translation>
     </message>
@@ -5151,413 +5166,418 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>Vollständige Debug-Informationen anzeigen</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="245"/>
+        <location filename="../NgPost.cpp" line="246"/>
         <source>newsgroups where to post the files (coma separated without space)</source>
         <translation>Newsgroups, in denen die Dateien gepostet werden sollen (Komma ohne Leerzeichen getrennt)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="264"/>
+        <location filename="../NgPost.cpp" line="265"/>
         <source>compress inputs using RAR or 7z</source>
         <translation>Komprimieren von Daten mit RAR oder 7z</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="925"/>
+        <location filename="../NgPost.cpp" line="926"/>
         <source>error loading translator %1</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="904"/>
+        <location filename="../NgPost_CommandLine.cpp" line="906"/>
         <source>you can provide servers in one string using -S and/or split the parameters for ONE SINGLE server (this will overwrite the configuration file)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1076"/>
+        <location filename="../NgPost_Config.cpp" line="1081"/>
         <source>## interface theme: AUTO (same as Windows), LIGHT or DARK</source>
         <translation>## Design der Oberfläche: AUTO (wie Windows), LIGHT oder DARK</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1113"/>
+        <location filename="../NgPost_Config.cpp" line="1118"/>
         <source>## you can use several post commands by defining several NZB_POST_CMD</source>
         <translation>## es können mehrere Befehle ausgeführt werden, indem NZB_POST_CMD mehrmals definiert wird</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1114"/>
+        <location filename="../NgPost_Config.cpp" line="1119"/>
         <source>## here is the list of the available placehoders</source>
         <translation>## hier ist die Liste der verfügbaren Platzhalter</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1115"/>
+        <location filename="../NgPost_Config.cpp" line="1120"/>
         <source>full path of the written nzb file</source>
         <translation>Vollständiger Pfad der erstellten NZB-Datei</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1116"/>
+        <location filename="../NgPost_Config.cpp" line="1121"/>
         <source>name of the nzb without the extension (original source name)</source>
         <translation>Name der NZB-Datei ohne Erweiterung (ursprünglicher Quellenname)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1117"/>
+        <location filename="../NgPost_Config.cpp" line="1122"/>
         <source>name of the archive files (in case of obfuscation)</source>
         <translation>Name der Archiv-Datei (bei aktivierter Verschleierung)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1118"/>
+        <location filename="../NgPost_Config.cpp" line="1123"/>
         <source>archive password</source>
         <translation>Archiv-Passwort</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1119"/>
+        <location filename="../NgPost_Config.cpp" line="1124"/>
         <source>size of the post (before yEnc encoding)</source>
         <translation>Grösse des Posts (vor der yEnc-Kodierung)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1121"/>
+        <location filename="../NgPost_Config.cpp" line="1126"/>
         <source>number of files in the post</source>
         <translation>Anzahl der Dateien im Post</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1122"/>
+        <location filename="../NgPost_Config.cpp" line="1127"/>
         <source>number of Articles</source>
         <translation>Anzahl der Artikel</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1123"/>
+        <location filename="../NgPost_Config.cpp" line="1128"/>
         <source>number of Articles that failed to be posted</source>
         <translation>Anzahl der Artikel die nicht gepostet werden konnten</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1139"/>
+        <location filename="../NgPost_Config.cpp" line="1144"/>
         <source>## for monitoring, extension file filter for new incoming files (coma separated, no dot)</source>
         <translation>## für das Überwachen, Erweiterungsdateifilter für neu eingehende Dateien (Komma getrennt, kein Punkt)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1145"/>
+        <location filename="../NgPost_Config.cpp" line="1150"/>
         <source>## for monitoring, delay to check the size of an incoming file/folder to make sure it is fully arrived before posting it</source>
         <translation>## bei der Überwachung: Wartezeit, um die Größe einer eingehenden Datei/eines Ordners zu prüfen und sicherzustellen, dass sie vollständig ist, bevor sie gepostet wird</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1146"/>
+        <location filename="../NgPost_Config.cpp" line="1151"/>
         <source>## must be between 1sec and 120sec (otherwise default: 1sec)</source>
         <translation>## muss zwischen 1 s und 120 s liegen (sonst Standard: 1 s)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1149"/>
+        <location filename="../NgPost_Config.cpp" line="1154"/>
         <source>## Default folder to open to select files from the HMI</source>
         <translation>## Zu öffnender Standardordner zur Auswahl von Dateien von der HMI</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1152"/>
+        <location filename="../NgPost_Config.cpp" line="1157"/>
         <source>## History of the uploads (shown in the History page): ON or OFF</source>
         <translation>## Verlauf der Uploads (auf der Seite Verlauf angezeigt): ON oder OFF</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1153"/>
+        <location filename="../NgPost_Config.cpp" line="1158"/>
         <source>## the file contains the archive passwords in clear text: keep it private</source>
         <translation>## die Datei enthält die Archivpasswörter im Klartext: halte sie privat</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1155"/>
+        <location filename="../NgPost_Config.cpp" line="1160"/>
         <source>## by default the history is saved in ngPost_history.csv next to this file</source>
         <translation>## standardmäßig wird der Verlauf in ngPost_history.csv neben dieser Datei gespeichert</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1190"/>
+        <location filename="../NgPost_Config.cpp" line="1195"/>
         <source>## Version whose What&apos;s new was seen (the Home shows a notice when the program is newer)</source>
-        <translation type="unfinished"></translation>
+        <translation>## Version, deren Neuigkeiten gesehen wurden (die Startseite zeigt einen Hinweis, wenn das Programm neuer ist)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1193"/>
+        <location filename="../NgPost_Config.cpp" line="1198"/>
         <source>## Page shown when the program starts: ON the Home, OFF the page Posts</source>
         <translation>## Beim Start des Programms angezeigte Seite: ON die Startseite, OFF die Seite Posts</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1196"/>
+        <location filename="../NgPost_Config.cpp" line="1201"/>
         <source>## Icon in the notification area (menu, speed, pause all), and keep running there when the window is closed</source>
         <translation>## Symbol im Infobereich (Menü, Geschwindigkeit, alle pausieren) und dort weiterlaufen, wenn das Fenster geschlossen wird</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1199"/>
+        <location filename="../NgPost_Config.cpp" line="1204"/>
         <source>## Search on the indexers: folder of the NZB files found (default: the Downloads folder), and open them with their program (SABnzbd, NZBGet...)</source>
         <translation>## Suche bei den Indexern: Ordner der gefundenen NZB-Dateien (Standard: der Ordner Downloads) und Öffnen mit ihrem Programm (SABnzbd, NZBGet...)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1203"/>
+        <location filename="../NgPost_Config.cpp" line="1208"/>
         <source>## Reduce animations: no fade between the pages and no animation of the windows</source>
         <translation>## Animationen reduzieren: kein Überblenden zwischen den Seiten und keine Animation der Fenster</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1267"/>
+        <location filename="../NgPost_Config.cpp" line="1240"/>
+        <source>## SFV check file (the CRC32 of each file): posted with the files and written next to the nzb (ON or OFF)</source>
+        <translation>## SFV-Prüfdatei (die CRC32-Prüfsumme jeder Datei): mit den Dateien gepostet und neben der nzb gespeichert (ON oder OFF)</translation>
+    </message>
+    <message>
+        <location filename="../NgPost_Config.cpp" line="1274"/>
         <source>## The page Search suggests the last 50 texts searched, kept in ngPost_search_history.json next to this file (ON or OFF)</source>
         <translation>## Die Seite Suche schlägt die letzten 50 gesuchten Texte vor, gespeichert in ngPost_search_history.json neben dieser Datei (ON oder OFF)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1275"/>
+        <location filename="../NgPost_Config.cpp" line="1282"/>
         <source>## History posting file</source>
         <translation>## Verlauf Posting-Datei</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1276"/>
+        <location filename="../NgPost_Config.cpp" line="1283"/>
         <source>## each succesful post will append a line with the date, the file name, the archive name, the password...</source>
         <translation>## jeder erfolgreiche Beitrag wird eine Zeile mit dem Datum, dem Dateinamen, dem Archivnamen und dem Passwort angehängt...</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1285"/>
+        <location filename="../NgPost_Config.cpp" line="1292"/>
         <source>## If you give several Groups (comma separated) you&apos;ve 3 policies for posting:</source>
         <translation>## wenn mehrere Gruppen (mit Kommas unterteilt) angeben werden, gibt es 3 mögliche Gruppen-Richtlinien fürs Posten:</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1286"/>
+        <location filename="../NgPost_Config.cpp" line="1293"/>
         <source>##    ALL       : everything is posted on ALL the Groups</source>
         <translation>## ALL : alles wird in ALLEN Gruppen gepostet</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1287"/>
+        <location filename="../NgPost_Config.cpp" line="1294"/>
         <source>##    EACH_POST : each Post will be posted on a random Group from the list</source>
         <translation>## EACH_POST : jeder Post wird in eine zufällig ausgewählte Gruppe aus der Liste gepostet</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1288"/>
+        <location filename="../NgPost_Config.cpp" line="1295"/>
         <source>##    EACH_FILE : each File will be posted on a random Group from the list</source>
         <translation>## EACH_FILE : jede Datei wird in eine zufällig ausgewählte Gruppe aus der Liste gepostet</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1292"/>
+        <location filename="../NgPost_Config.cpp" line="1299"/>
         <source>## uncomment the next line if you want a fixed uploader email (in the nzb and in the header of each articles)</source>
         <translation>## Kommentieren Sie die nächste Zeile aus, wenn Sie eine fixe Uploader-E-Mail wünschen (im nzb und im header jedes Artikels)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1301"/>
+        <location filename="../NgPost_Config.cpp" line="1308"/>
         <source>## uncomment the next line to limit the number of threads,  (by default it&apos;ll use the number of cores)</source>
         <translation>## Kommentieren Sie die nächste Zeile aus, um die Anzahl der Threads zu begrenzen (standardmäßig wird die Anzahl der Kerne verwendet)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1302"/>
+        <location filename="../NgPost_Config.cpp" line="1309"/>
         <source>## all the connections are spread equally on those posting threads</source>
         <translation>## alle Verbindungen sind gleichmäßig auf diese Posting-Threads verteilt</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1306"/>
+        <location filename="../NgPost_Config.cpp" line="1313"/>
         <source>## How to display progressbar in command line: NONE, BAR, FILES</source>
         <translation>## Wie die Fortschrittsleiste in der Befehlszeile angezeigt wird: KEINE, BAR, DATEIEN</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1311"/>
+        <location filename="../NgPost_Config.cpp" line="1318"/>
         <source>## suffix of the msg_id for all the articles (cf nzb file)</source>
         <translation>## Suffix der msg_id für alle Artikel (vgl. nzb-Datei)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1314"/>
+        <location filename="../NgPost_Config.cpp" line="1321"/>
         <source>## article size (default 700k)</source>
         <translation>## Artikelgröße (Standard 700k)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1317"/>
+        <location filename="../NgPost_Config.cpp" line="1324"/>
         <source>## number of retry to post an Article in case of failure (probably due to an already existing msg-id)</source>
         <translation>## Anzahl der wiederholten Versuche, einen Artikel im Falle eines Fehlschlags zu posten (wahrscheinlich aufgrund einer bereits vorhandenen msg-id)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1321"/>
+        <location filename="../NgPost_Config.cpp" line="1328"/>
         <source>## uncomment the following line to obfuscate the subjects of each Article</source>
         <translation>## Kommentieren Sie die folgende Zeile aus, um die Betreffs der einzelnen Artikel zu verschleiern</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1322"/>
+        <location filename="../NgPost_Config.cpp" line="1329"/>
         <source>## /!\ CAREFUL you won&apos;t find your post if you lose the nzb file /!\</source>
         <translation>## /!\ ACHTUNG Sie werden Ihren Beitrag nicht finden, wenn Sie die nzb-Datei verlieren /!\</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1332"/>
+        <location filename="../NgPost_Config.cpp" line="1339"/>
         <source>## Time to wait (seconds) before trying to resume a Post automatically in case of loss of Network (min: %1)</source>
         <translation>## Wartezeit (Sekunden), bevor versucht wird, einen Post automatisch wieder aufzunehmen, falls die Netzwerkverbindung verloren geht (min: %1)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1345"/>
+        <location filename="../NgPost_Config.cpp" line="1352"/>
         <source>## when several Posts are queued, prepare the packing of the next Post while uploading the current one</source>
         <translation>## wenn mehrere Posts in der Warteschlange sind, das Packen des nächsten Posts vorbereiten, während der aktuelle Post hochgeladen wird</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1348"/>
+        <location filename="../NgPost_Config.cpp" line="1355"/>
         <source>## For GUI ONLY, save the logs in a file (to debug potential crashes)</source>
         <translation>## NUR für GUI, speichern Sie die Protokolle in einer Datei (um mögliche Abstürze zu beheben)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1349"/>
+        <location filename="../NgPost_Config.cpp" line="1356"/>
         <source>## ~/ngPost.log on Linux and MacOS, in the executable folder for Windows</source>
         <translation>## ~/ngPost.log unter Linux und MacOS, im ausführbaren Ordner für Windows</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1350"/>
+        <location filename="../NgPost_Config.cpp" line="1357"/>
         <source>## The log is overwritten each time ngPost is launched</source>
         <translation>## Das Protokoll wird bei jedem Start von ngPost überschrieben</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1351"/>
+        <location filename="../NgPost_Config.cpp" line="1358"/>
         <source>## =&gt; after a crash, please SAVE the log before relaunching ngPost</source>
         <translation>## =&gt; SPEICHERN Sie nach einem Absturz bitte das Protokoll, bevor Sie ngPost neu starten</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1361"/>
+        <location filename="../NgPost_Config.cpp" line="1368"/>
         <source>## Shortcut for automatic packing for both GUI and CMD using --pack</source>
         <translation>## Verknüpfung zum automatischen Packen für GUI und CMD mit –pack</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1362"/>
+        <location filename="../NgPost_Config.cpp" line="1369"/>
         <source>## coma separated list using the keywords COMPRESS, GEN_NAME, GEN_PASS and GEN_PAR2</source>
         <translation>## Komma-separierte Liste mit den Schlüsselwörtern COMPRESS, GEN_NAME, GEN_PASS und GEN_PAR2</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1363"/>
+        <location filename="../NgPost_Config.cpp" line="1370"/>
         <source>## For Auto posting and Monitoring if you don&apos;t use COMPRESS you need GEN_PA2</source>
         <translation>## Für Auto-Posting und Monitoring, wenn Sie COMPRESS nicht verwenden, benötigen Sie GEN_PA2</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1364"/>
+        <location filename="../NgPost_Config.cpp" line="1371"/>
         <source>#PACK = COMPRESS, GEN_NAME, GEN_PASS, GEN_PAR2</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1365"/>
+        <location filename="../NgPost_Config.cpp" line="1372"/>
         <source>#PACK = GEN_PAR2</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1376"/>
+        <location filename="../NgPost_Config.cpp" line="1383"/>
         <source>## temporary folder where the compressed files and par2 will be stored</source>
         <translation>## Temporärer Ordner, in dem die komprimierten Dateien und par2 gespeichert werden</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1377"/>
+        <location filename="../NgPost_Config.cpp" line="1384"/>
         <source>## so we can post directly a compressed (obfuscated or not) archive of the selected files</source>
         <translation>## So dass wir direkt ein komprimiertes (verschleiertes oder nicht verschleiertes) Archiv der ausgewählten Dateien veröffentlichen können</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1378"/>
+        <location filename="../NgPost_Config.cpp" line="1385"/>
         <source>## /!\ The directory MUST HAVE WRITE PERMISSION /!\</source>
         <translation>## /!\ Das Verzeichnis MUSS SCHREIBERECHTIGUNG HABEN /!\</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1379"/>
-        <location filename="../NgPost_Config.cpp" line="1396"/>
+        <location filename="../NgPost_Config.cpp" line="1386"/>
+        <location filename="../NgPost_Config.cpp" line="1403"/>
         <source>## this is set for Linux environment, Windows users MUST change it</source>
         <translation>## Dies ist für die Linux-Umgebung eingestellt, Windows-Benutzer MÜSSEN es ändern</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1395"/>
+        <location filename="../NgPost_Config.cpp" line="1402"/>
         <source>## /!\ The file MUST EXIST and BE EXECUTABLE /!\</source>
         <translation>## /!\ Die Datei MUSS EXISTIEREN und AUSFÜHRBAR SEIN /!\</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1399"/>
+        <location filename="../NgPost_Config.cpp" line="1406"/>
         <source>## RAR EXTRA options (the first &apos;a&apos; and &apos;-idp&apos; will be added automatically)</source>
         <translation>## RAR EXTRA-Optionen (die ersten &apos;a&apos; und &apos;-idp&apos; werden automatisch hinzugefügt)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1400"/>
+        <location filename="../NgPost_Config.cpp" line="1407"/>
         <source>## -hp will be added if you use a password with --gen_pass, --rar_pass or using the HMI</source>
         <translation>## -hp wird hinzugefügt, wenn Sie ein Passwort mit --gen_pass, --rar_pass oder über die HMI verwenden</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1401"/>
+        <location filename="../NgPost_Config.cpp" line="1408"/>
         <source>## -v42m will be added with --rar_size or using the HMI</source>
         <translation>## -v42m wird mit --rar_size oder unter Verwendung der HMI hinzugefügt</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1402"/>
+        <location filename="../NgPost_Config.cpp" line="1409"/>
         <source>## you could change the compression level, lock the archive, add redundancy...</source>
         <translation>## Sie könnten die Kompressionsstufe ändern, das Archiv sperren, Redundanz hinzufügen...</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1407"/>
+        <location filename="../NgPost_Config.cpp" line="1414"/>
         <source>## size in MB of the RAR volumes (0 by default meaning NO split)</source>
         <translation>## Größe der RAR-Volumes in MB (0 bedeutet standardmäßig NO-Split)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1408"/>
+        <location filename="../NgPost_Config.cpp" line="1415"/>
         <source>## feel free to change the value or to comment the next line if you don&apos;t want to split the archive</source>
         <translation>## Sie können den Wert ändern oder die nächste Zeile kommentieren, wenn Sie das Archiv nicht teilen wollen</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1411"/>
+        <location filename="../NgPost_Config.cpp" line="1418"/>
         <source>## maximum number of archive volumes</source>
         <translation>## Maximale Anzahl von Archivvolumen</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1412"/>
+        <location filename="../NgPost_Config.cpp" line="1419"/>
         <source>## we&apos;ll use RAR_SIZE except if it genereates too many volumes</source>
         <translation>## Wir verwenden RAR_SIZE, außer wenn es zu viele Bände erzeugt</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1413"/>
+        <location filename="../NgPost_Config.cpp" line="1420"/>
         <source>## in that case we&apos;ll update rar_size to be &lt;size of post&gt; / rar_max</source>
         <translation>## In diesem Fall aktualisieren wir rar_size auf die &lt;size of post&gt; / rar_max</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1416"/>
+        <location filename="../NgPost_Config.cpp" line="1423"/>
         <source>##  keep rar folder after posting (otherwise it is automatically deleted uppon successful post)</source>
         <translation>## Rar-Ordner nach der Veröffentlichung behalten (sonst wird er nach erfolgreicher Veröffentlichung automatisch gelöscht)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1422"/>
+        <location filename="../NgPost_Config.cpp" line="1429"/>
         <source>## par2 redundancy percentage (0 by default meaning NO par2 generation)</source>
         <translation>## Par2-Redundanzprozentsatz (0 bedeutet standardmäßig KEINE par2-Generierung)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1425"/>
+        <location filename="../NgPost_Config.cpp" line="1432"/>
         <source>## par2 (or alternative) absolute file path</source>
         <translation>## par2 (oder alternativer) absoluter Dateipfad</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1426"/>
+        <location filename="../NgPost_Config.cpp" line="1433"/>
         <source>## this is only useful if you compile from source (as par2 is included on Windows and the AppImage)</source>
         <translation>## Dies ist nur nützlich, wenn Sie aus den Quellen kompilieren (da par2 unter Windows und im AppImage enthalten ist)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1427"/>
+        <location filename="../NgPost_Config.cpp" line="1434"/>
         <source>## or if you wish to use an alternative to par2 (for exemple Multipar on Windows)</source>
         <translation>## Oder wenn Sie eine Alternative zu par2 verwenden möchten (z.B. Multipar unter Windows)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1428"/>
+        <location filename="../NgPost_Config.cpp" line="1435"/>
         <source>## (in that case, you may need to set also PAR2_ARGS)</source>
         <translation>## (in diesem Fall müssen Sie möglicherweise auch PAR2_ARGS setzen)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1439"/>
+        <location filename="../NgPost_Config.cpp" line="1446"/>
         <source>## fixed parameters for the par2 (or alternative) command</source>
         <translation>## feste Parameter für den par2 Befehl (oder alternativen)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1440"/>
+        <location filename="../NgPost_Config.cpp" line="1447"/>
         <source>## you could for exemple use Multipar on Windows</source>
         <translation>## Sie könnten z.B. Multipar unter Windows verwenden</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1447"/>
+        <location filename="../NgPost_Config.cpp" line="1454"/>
         <source>## length of the random generated archive&apos;s file name</source>
         <translation>## Länge des Dateinamens des zufällig generierten Archivs</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1493"/>
+        <location filename="../NgPost_Config.cpp" line="1500"/>
         <source>## Indexers of the page Search (Newznab API). Keep these sections at the end of the file.</source>
         <translation>## Indexer der Seite Suche (Newznab-API). Lassen Sie diese Abschnitte am Ende der Datei.</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1494"/>
+        <location filename="../NgPost_Config.cpp" line="1501"/>
         <source>## Be careful: the API key is written in clear text, like the passwords of the servers.</source>
         <translation>## Achtung: Der API-Schlüssel steht im Klartext, wie die Passwörter der Server.</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1510"/>
+        <location filename="../NgPost_Config.cpp" line="1517"/>
         <source>## SABnzbd or NZBGet: the page Search sends them the NZB files (type = sabnzbd or nzbget).</source>
         <translation>## SABnzbd oder NZBGet: Die Seite Suche sendet ihnen die NZB-Dateien (type = sabnzbd oder nzbget).</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1511"/>
+        <location filename="../NgPost_Config.cpp" line="1518"/>
         <source>## SABnzbd needs its API key, NZBGet its username and password. Keep these sections at the end of the file.</source>
         <translation>## SABnzbd braucht seinen API-Schlüssel, NZBGet seinen Benutzernamen und sein Passwort. Lassen Sie diese Abschnitte am Ende der Datei.</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1534"/>
+        <location filename="../NgPost_Config.cpp" line="1541"/>
         <source>the config &apos;%1&apos; file has been updated</source>
         <translation>Die Konfigurationsdatei &apos;%1&apos; wurde aktualisiert</translation>
     </message>
@@ -5582,8 +5602,8 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>NZB-Datei</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1532"/>
-        <location filename="../NgPost_Config.cpp" line="1537"/>
+        <location filename="../NgPost_Config.cpp" line="1539"/>
+        <location filename="../NgPost_Config.cpp" line="1544"/>
         <source>Error: Couldn&apos;t write default configuration file: %1</source>
         <translation>Fehler: Konnte keine Standardkonfigurationsdatei schreiben: %1</translation>
     </message>
@@ -5598,72 +5618,72 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>Quick Post</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="943"/>
+        <location filename="../NgPost.h" line="944"/>
         <source>PACKing auto using: %1</source>
         <translation>PACKing automatisch mit: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="969"/>
+        <location filename="../NgPost.h" line="970"/>
         <source>is a CMD/GUI Usenet binary poster developped in C++11/Qt5:</source>
         <translation>Ist ein binärer CMD/GUI Usenet-Poster, der in C++11/Qt5 entwickelt wurde:</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="970"/>
+        <location filename="../NgPost.h" line="971"/>
         <source>It is designed to be as fast as possible and offer all the main features to post data easily and safely.</source>
         <translation>Es ist so konzipiert, dass es schnell ist und alle wichtigen Funktionen bietet, um Daten einfach und sicher zu veröffentlichen.</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="971"/>
+        <location filename="../NgPost.h" line="972"/>
         <source>Here are the main features and advantages of ngPost:</source>
         <translation>Hier sind die wichtigsten Merkmale und Vorteile von ngPost:</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="972"/>
+        <location filename="../NgPost.h" line="973"/>
         <source>compress (using your external rar binary) and generate the par2 before posting!</source>
         <translation>Komprimieren (mit Ihrer externen Rar-Binärdatei) und vor dem Posting das Par2 erzeugen!</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="973"/>
+        <location filename="../NgPost.h" line="974"/>
         <source>scan folder(s) and post each file/folder individually after having them compressed</source>
         <translation>Ordner scannen und jede Datei/jeden Ordner nach der Komprimierung einzeln posten</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="974"/>
+        <location filename="../NgPost.h" line="975"/>
         <source>monitor folder(s) to post each new file/folder individually after having them compressed</source>
         <translation>Ordner überwachen, um jede neue Datei/Ordner nach der Komprimierung einzeln zu veröffentlichen</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="975"/>
+        <location filename="../NgPost.h" line="976"/>
         <source>auto delete files/folders once posted (only in command line with --auto or --monitor)</source>
         <translation>automatisches Löschen von Dateien/Ordnern nach der Veröffentlichung (nur in der Befehlszeile mit --auto oder --monitor)</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="976"/>
+        <location filename="../NgPost.h" line="977"/>
         <source>generate the nzb</source>
         <translation>Erzeuge die nzb</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="977"/>
+        <location filename="../NgPost.h" line="978"/>
         <source>invisible mode: full article obfuscation, unique feature making all Articles completely unrecognizable without the nzb</source>
         <translation>Unsichtbarer Modus: vollständige Artikel-Verschleierung, einzigartiges Merkmal, das alle Artikel ohne die nzb völlig unkenntlich macht</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="979"/>
+        <location filename="../NgPost.h" line="980"/>
         <source>for more details, cf %1</source>
         <translation>Für weitere Einzelheiten, siehe %1</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1270"/>
+        <location filename="../NgPost_Config.cpp" line="1277"/>
         <source>## Queue of the posts: the posts that are not finished are saved in ngPost_queue.json next to this file</source>
         <translation>## Warteschlange der Posts: Nicht abgeschlossene Posts werden in ngPost_queue.json neben dieser Datei gespeichert</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1273"/>
+        <location filename="../NgPost_Config.cpp" line="1280"/>
         <source>## command line / Docker: post again the unfinished posts at the start (same as --resume_queue)</source>
         <translation>## Befehlszeile / Docker: nicht abgeschlossene Posts beim Start erneut posten (wie --resume_queue)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1271"/>
+        <location filename="../NgPost_Config.cpp" line="1278"/>
         <source>## so they can be posted again after a restart (ON or OFF). It contains the archive passwords in clear text</source>
         <translation>## damit sie nach einem Neustart erneut gepostet werden können (ON oder OFF). Enthält die Archivpasswörter im Klartext</translation>
     </message>
@@ -5673,7 +5693,7 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>Warteschlange: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="814"/>
+        <location filename="../NgPost_CommandLine.cpp" line="816"/>
         <source>Queue: %1 unfinished post(s) are waiting, use --resume_queue (or resume_queue = on in the config) to post them again</source>
         <translation>Warteschlange: %1 nicht abgeschlossene(r) Post(s) warten, mit --resume_queue (oder resume_queue = on in der Konfiguration) erneut posten</translation>
     </message>
@@ -5738,63 +5758,63 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>die NZB-Datei ist nicht mehr vorhanden: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="832"/>
+        <location filename="../NgPost.cpp" line="833"/>
         <source>Compression</source>
         <translation>Komprimierung</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="833"/>
+        <location filename="../NgPost.cpp" line="834"/>
         <source>par2</source>
         <translation>par2</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="834"/>
+        <location filename="../NgPost.cpp" line="835"/>
         <source>Paused</source>
         <translation>Pausiert</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="834"/>
+        <location filename="../NgPost.cpp" line="835"/>
         <source>Upload</source>
         <translation>Upload</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="842"/>
+        <location filename="../NgPost.cpp" line="843"/>
         <source>Completed</source>
         <translation>Abgeschlossen</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="842"/>
+        <location filename="../NgPost.cpp" line="843"/>
         <source>Completed, %1 Article(s) failed</source>
         <translation>Abgeschlossen, %1 Artikel fehlgeschlagen</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="844"/>
+        <location filename="../NgPost.cpp" line="845"/>
         <source>Stopped</source>
         <translation>Gestoppt</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="849"/>
-        <location filename="../NgPost.cpp" line="896"/>
+        <location filename="../NgPost.cpp" line="850"/>
+        <location filename="../NgPost.cpp" line="897"/>
         <source>ETA %1</source>
         <translation>Noch %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1027"/>
+        <location filename="../NgPost.cpp" line="1028"/>
         <source>The address must start with http://, https:// or ftp:// and have a host.</source>
         <translation>Die Adresse muss mit http://, https:// oder ftp:// beginnen und einen Host haben.</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1060"/>
+        <location filename="../NgPost.cpp" line="1061"/>
         <source>The NZB is not sent: the post is not complete (Articles missing). Once they are posted again, it will be sent.</source>
         <translation>Die NZB wird nicht gesendet: Der Post ist nicht vollständig (Artikel fehlen). Sobald sie erneut gepostet sind, wird sie gesendet.</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1943"/>
+        <location filename="../NgPost.cpp" line="1944"/>
         <source>%1 is already in the history (posted on %2): skipped. Use --allow_repost (or warn_duplicates = off in the config) to post it again.</source>
         <translation>%1 ist bereits im Verlauf (gepostet am %2): übersprungen. Mit --allow_repost (oder warn_duplicates = off in der Konfiguration) erneut posten.</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="233"/>
+        <location filename="../NgPost.cpp" line="234"/>
         <source>post again the files that are already in the history (by default they are skipped)</source>
         <translation>Dateien erneut posten, die bereits im Verlauf sind (standardmäßig werden sie übersprungen)</translation>
     </message>
@@ -5804,7 +5824,7 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>Originalgröße</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1264"/>
+        <location filename="../NgPost_Config.cpp" line="1271"/>
         <source>## Warn when a post is already in the history (same name and size): the GUI asks, the auto posting and the command line skip it (ON or OFF)</source>
         <translation>## Warnen, wenn ein Post bereits im Verlauf ist (gleicher Name und gleiche Größe): die GUI fragt nach, Auto-Posting und Kommandozeile überspringen ihn (ON oder OFF)</translation>
     </message>
@@ -5819,27 +5839,27 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>die NFO-Datei auch mit den Dateien posten (impliziert --gen_nfo)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="227"/>
+        <location filename="../NgPost.cpp" line="228"/>
         <source>write the password of the archive in the NFO file</source>
         <translation>das Passwort des Archivs in die NFO-Datei schreiben</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="232"/>
+        <location filename="../NgPost.cpp" line="233"/>
         <source>text file whose content is added at the end of the NFO file</source>
         <translation>Textdatei, deren Inhalt am Ende der NFO-Datei angehängt wird</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="338"/>
+        <location filename="../NgPost_CommandLine.cpp" line="340"/>
         <source>Error: can&apos;t read the file of the option --nfo_text: %1</source>
         <translation>Fehler: Die Datei der Option --nfo_text kann nicht gelesen werden: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1232"/>
+        <location filename="../NgPost_Config.cpp" line="1237"/>
         <source>## NFO file: written next to the nzb (gen_nfo), also posted with the files (nfo_in_post),</source>
         <translation>## NFO-Datei: neben der nzb geschrieben (gen_nfo), auch mit den Dateien gepostet (nfo_in_post),</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1233"/>
+        <location filename="../NgPost_Config.cpp" line="1238"/>
         <source>## with the password of the archive (nfo_password) and a text of yours (nfo_text, one line, \n = new line)</source>
         <translation>## mit dem Passwort des Archivs (nfo_password) und einem eigenen Text (nfo_text, eine Zeile, \n = Zeilenumbruch)</translation>
     </message>
@@ -5869,22 +5889,22 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>benachrichtigen &quot;each&quot; (nach jedem Post) oder &quot;all_done&quot; (einmal, wenn alle Posts fertig sind, Standard)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1161"/>
+        <location filename="../NgPost_Config.cpp" line="1166"/>
         <source>## Notifications when the posts end: events (notify_ok, notify_errors), system notification (notify_tray, GUI only),</source>
         <translation>## Benachrichtigungen am Ende der Posts: Ereignisse (notify_ok, notify_errors), Systembenachrichtigung (notify_tray, nur GUI),</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1162"/>
+        <location filename="../NgPost_Config.cpp" line="1167"/>
         <source>## notify_when = all_done (one message when all the posts are done) or each (after each post)</source>
         <translation>## notify_when = all_done (eine Nachricht, wenn alle Posts fertig sind) oder each (nach jedem Post)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="228"/>
+        <location filename="../NgPost.cpp" line="229"/>
         <source>don&apos;t write the media information (MediaInfo) in the NFO file</source>
         <translation>schreibt keine Medieninformationen (MediaInfo) in die NFO-Datei</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="231"/>
+        <location filename="../NgPost.cpp" line="232"/>
         <source>path of the MediaInfo program (default: automatic)</source>
         <translation>Pfad des Programms MediaInfo (Standard: automatisch)</translation>
     </message>
@@ -5894,12 +5914,12 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>Datei/Ordner nach dem Posten in diesen Ordner verschieben (ein Name wie Posted wird neben jeder Datei/jedem Ordner angelegt, ein vollständiger Pfad wird unverändert verwendet). Sie müssen --auto oder --monitor mit dieser Option verwenden.</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="365"/>
+        <location filename="../NgPost_CommandLine.cpp" line="367"/>
         <source>Error syntax: --move_posted option is only available with --auto or --monitor</source>
         <translation>Syntaxfehler: Die Option --move_posted ist nur mit --auto oder --monitor verfügbar</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="375"/>
+        <location filename="../NgPost_CommandLine.cpp" line="377"/>
         <source>Error syntax: --rm_posted and --move_posted can&apos;t be used together</source>
         <translation>Syntaxfehler: --rm_posted und --move_posted können nicht zusammen verwendet werden</translation>
     </message>
@@ -5909,12 +5929,12 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>Der Ordner Posted %1 wird ignoriert</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1227"/>
+        <location filename="../NgPost_Config.cpp" line="1232"/>
         <source>## Auto Posting: last mode used (choose, scan or watch) and the folder where the posted files are moved</source>
         <translation>## Auto Posting: zuletzt verwendeter Modus (choose, scan oder watch) und Ordner, in den gepostete Dateien verschoben werden</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1228"/>
+        <location filename="../NgPost_Config.cpp" line="1233"/>
         <source>## (a name like Posted is created next to each file/folder, a full path is used as it is; without it nothing is moved)</source>
         <translation>## (ein Name wie Posted wird neben jeder Datei/jedem Ordner angelegt, ein vollständiger Pfad wird unverändert verwendet; ohne Angabe wird nichts verschoben)</translation>
     </message>
@@ -5934,7 +5954,7 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>Überwachung fortgesetzt</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1187"/>
+        <location filename="../NgPost_Config.cpp" line="1192"/>
         <source>## New versions: the GUI looks once a day for a newer release on GitHub and only tells you (nothing is downloaded)</source>
         <translation>## Neue Versionen: Die GUI sucht einmal am Tag auf GitHub nach einer neueren Version und informiert nur (es wird nichts heruntergeladen)</translation>
     </message>
@@ -5954,7 +5974,7 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>Art</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1207"/>
+        <location filename="../NgPost_Config.cpp" line="1212"/>
         <source>## Guided Post: the last choices (kind of post, options, what happens after the post) and whether to skip the step &quot;Where to post&quot; when everything is set</source>
         <translation>## Geführter Post: die letzte Auswahl (Art des Posts, Optionen, was nach dem Post passiert) und ob der Schritt „Wohin gepostet wird“ übersprungen wird, wenn alles eingerichtet ist</translation>
     </message>
@@ -5969,7 +5989,7 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>Quelle</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="237"/>
+        <location filename="../NgPost.cpp" line="238"/>
         <source>limit the upload speed to this number of MB/s for all the connections (0: no limit)</source>
         <translation>die Upload-Geschwindigkeit für alle Verbindungen auf diese Anzahl MB/s begrenzen (0: keine Begrenzung)</translation>
     </message>
@@ -5979,28 +5999,28 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>Geben Sie für die Geschwindigkeitsbegrenzung eine Anzahl MB/s an (Option --max_speed), 0 für keine Begrenzung</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1244"/>
+        <location filename="../NgPost_Config.cpp" line="1251"/>
         <source>## Speed limit: maximum upload speed in MB/s for all the connections together (limit_speed ON or OFF, same as --max_speed)</source>
         <translation>## Geschwindigkeitsbegrenzung: maximale Upload-Geschwindigkeit in MB/s für alle Verbindungen zusammen (limit_speed ON oder OFF, wie --max_speed)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="854"/>
+        <location filename="../NgPost.cpp" line="855"/>
         <source>(max %1 MB/s)</source>
         <translation>(max. %1 MB/s)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1211"/>
+        <location filename="../NgPost_Config.cpp" line="1216"/>
         <source>## Quick Post and Auto Posting: the options of the last session (compress|random name|random password|par2|par2 %|keep the archives, 1 or 0)</source>
         <translation>## Quick Post und Auto Posting: die Optionen der letzten Sitzung (komprimieren|zufälliger Name|zufälliges Passwort|par2|par2 %|Archive behalten, 1 oder 0)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1214"/>
+        <location filename="../NgPost_Config.cpp" line="1219"/>
         <source>Profile chosen when the program was closed (a name of the list of profiles, Recommended, or empty = Custom)</source>
         <translation>Beim Beenden gewähltes Profil (ein Name aus der Profilliste, Recommended, oder leer = Custom)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1717"/>
-        <location filename="../NgPost.cpp" line="1733"/>
+        <location filename="../NgPost.cpp" line="1718"/>
+        <location filename="../NgPost.cpp" line="1734"/>
         <source>Cancelled before it started</source>
         <translation>Abgebrochen, bevor er begonnen hat</translation>
     </message>
@@ -6010,7 +6030,7 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>Die fehlenden Artikel von %1 können nicht erneut gepostet werden: %2</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1986"/>
+        <location filename="../NgPost.cpp" line="1987"/>
         <source>Added paused: it starts when you resume it</source>
         <translation>Pausiert hinzugefügt: er startet, wenn Sie ihn fortsetzen</translation>
     </message>
@@ -6030,37 +6050,37 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>Fortgesetzt</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1224"/>
+        <location filename="../NgPost_Config.cpp" line="1229"/>
         <source>Last number used by {n} in a name template</source>
         <translation>Letzte von {n} in einer Namensvorlage verwendete Nummer</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1220"/>
+        <location filename="../NgPost_Config.cpp" line="1225"/>
         <source>Newsgroups marked as favorites (shown first in the suggestions)</source>
         <translation>Als Favoriten markierte Newsgroups (zuerst in den Vorschlägen)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1217"/>
+        <location filename="../NgPost_Config.cpp" line="1222"/>
         <source>Newsgroups, servers, NZB folder and name template of the last session (groups|servers|NZB folder|template, empty = the ones of the Settings)</source>
         <translation>Newsgroups, Server, NZB-Ordner und Namensvorlage der letzten Sitzung (Gruppen|Server|NZB-Ordner|Vorlage, leer = die der Einstellungen)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="229"/>
+        <location filename="../NgPost.cpp" line="230"/>
         <source>look of the NFO file: classic, clean, box, scene (default), elegant or retro</source>
         <translation>Aussehen der NFO-Datei: classic, clean, box, scene (Standard), elegant oder retro</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="230"/>
+        <location filename="../NgPost.cpp" line="231"/>
         <source>only ASCII characters in the NFO file (for old systems and viewers)</source>
         <translation>nur ASCII-Zeichen in der NFO-Datei (für alte Systeme und Betrachter)</translation>
     </message>
     <message>
-        <location filename="../NgPost_CommandLine.cpp" line="322"/>
+        <location filename="../NgPost_CommandLine.cpp" line="324"/>
         <source>Error: unknown value of the option --nfo_style: %1 (classic, clean, box, scene, elegant or retro)</source>
         <translation>Fehler: unbekannter Wert der Option --nfo_style: %1 (classic, clean, box, scene, elegant oder retro)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1238"/>
+        <location filename="../NgPost_Config.cpp" line="1245"/>
         <source>## Look of the NFO file (nfo_style: classic, clean, box, scene, elegant or retro) and nfo_ascii to use only ASCII characters</source>
         <translation>## Aussehen der NFO-Datei (nfo_style: classic, clean, box, scene, elegant oder retro) und nfo_ascii für nur ASCII-Zeichen</translation>
     </message>
@@ -6085,34 +6105,34 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>Einstellungen importiert: %1 Einstellungen, %2 neue Profile, %3 neue Server (%4 nach Eingabe des Passworts einzuschalten). Die alte Konfiguration bleibt als %5 erhalten</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="963"/>
+        <location filename="../NgPost_Config.cpp" line="968"/>
         <source>Can&apos;t read the config file %1</source>
         <translation>Die Konfigurationsdatei %1 kann nicht gelesen werden</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="969"/>
-        <location filename="../NgPost_Config.cpp" line="975"/>
+        <location filename="../NgPost_Config.cpp" line="974"/>
+        <location filename="../NgPost_Config.cpp" line="980"/>
         <source>Can&apos;t write the file %1</source>
         <translation>Die Datei %1 kann nicht geschrieben werden</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="987"/>
+        <location filename="../NgPost_Config.cpp" line="992"/>
         <source>Can&apos;t read the file %1</source>
         <translation>Die Datei %1 kann nicht gelesen werden</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="993"/>
+        <location filename="../NgPost_Config.cpp" line="998"/>
         <source>%1 is not a file of settings exported by ngPost Deluxe</source>
         <translation>%1 ist keine von ngPost Deluxe exportierte Einstellungsdatei</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1014"/>
+        <location filename="../NgPost_Config.cpp" line="1019"/>
         <source>Can&apos;t make a copy of the config file: nothing was changed</source>
         <translation>Die Konfigurationsdatei kann nicht kopiert werden: nichts wurde geändert</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1022"/>
-        <location filename="../NgPost_Config.cpp" line="1028"/>
+        <location filename="../NgPost_Config.cpp" line="1027"/>
+        <location filename="../NgPost_Config.cpp" line="1033"/>
         <source>Can&apos;t write the config file %1</source>
         <translation>Die Konfigurationsdatei %1 kann nicht geschrieben werden</translation>
     </message>
@@ -6187,67 +6207,67 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>Adresse, die die Benachrichtigungen erhält (mehrere: durch Komma getrennt)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1163"/>
+        <location filename="../NgPost_Config.cpp" line="1168"/>
         <source>## Discord / Telegram / Slack / ntfy / Gotify / Pushover / email / webhook addresses, tokens and passwords are secrets, like the passwords: keep this file private</source>
         <translation>## Die Adressen, Token und Passwörter von Discord / Telegram / Slack / ntfy / Gotify / Pushover / E-Mail / Webhook sind Geheimnisse, wie die Passwörter: Halten Sie diese Datei privat</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1222"/>
+        <location filename="../NgPost_Config.cpp" line="1227"/>
         <source>Folders watched by Auto Posting when the program was closed (offered again at the next start), one line each</source>
         <translation>Von Auto Posting überwachte Ordner beim Schließen des Programms (beim nächsten Start erneut angeboten), je eine Zeile</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="236"/>
+        <location filename="../NgPost.cpp" line="237"/>
         <source>once the post is uploaded, check that its Articles are on the server (servers with nzbCheck = true, else the servers of the post) and post again what is missing</source>
         <translation>nach dem Upload prüfen, ob die Artikel auf dem Server sind (Server mit nzbCheck = true, sonst die Server des Posts), und Fehlendes erneut posten</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="837"/>
+        <location filename="../NgPost.cpp" line="838"/>
         <source>Verification: waiting for the server</source>
         <translation>Prüfung: warten auf den Server</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="839"/>
+        <location filename="../NgPost.cpp" line="840"/>
         <source>Verification %1/%2</source>
         <translation>Prüfung %1/%2</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1651"/>
+        <location filename="../NgPost.cpp" line="1652"/>
         <source>Posting again the %1 missing Article(s) of %2</source>
         <translation>Die %1 fehlenden Artikel von %2 werden erneut gepostet</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="572"/>
+        <location filename="../NgPost_Config.cpp" line="577"/>
         <source>verify_wait must be a number of seconds between 0 and 3600</source>
         <translation>verify_wait muss eine Zahl von Sekunden zwischen 0 und 3600 sein</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="581"/>
+        <location filename="../NgPost_Config.cpp" line="586"/>
         <source>verify_tries must be a number between 1 and 10</source>
         <translation>verify_tries muss eine Zahl zwischen 1 und 10 sein</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1248"/>
+        <location filename="../NgPost_Config.cpp" line="1255"/>
         <source>## Verification: once a post is uploaded, check that its Articles are on the server (ON or OFF, same as --verify).</source>
         <translation>## Prüfung: nach dem Upload prüfen, ob die Artikel des Posts auf dem Server sind (ON oder OFF, wie --verify).</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1249"/>
+        <location filename="../NgPost_Config.cpp" line="1256"/>
         <source>## The servers with nzbCheck = true are asked (a server of another provider shows that the post has spread),</source>
         <translation>## Gefragt werden die Server mit nzbCheck = true (ein Server eines anderen Anbieters zeigt, dass sich der Post verbreitet hat),</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1250"/>
+        <location filename="../NgPost_Config.cpp" line="1257"/>
         <source>## else the servers of the post. The files are deleted or moved only after the verification.</source>
         <translation>## sonst die Server des Posts. Die Dateien werden erst nach der Prüfung gelöscht oder verschoben.</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1252"/>
+        <location filename="../NgPost_Config.cpp" line="1259"/>
         <source>## seconds to wait before the check and between the tries, and number of tries before an Article is declared missing</source>
         <translation>## Sekunden Wartezeit vor der Prüfung und zwischen den Versuchen, und Anzahl der Versuche, bevor ein Artikel als fehlend gilt</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1255"/>
+        <location filename="../NgPost_Config.cpp" line="1262"/>
         <source>## post again by itself what is missing, and fix the nzb (ON or OFF)</source>
         <translation>## Fehlendes automatisch erneut posten und die nzb korrigieren (ON oder OFF)</translation>
     </message>
@@ -6257,7 +6277,7 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>geprüft</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="235"/>
+        <location filename="../NgPost.cpp" line="236"/>
         <source>check again that the old posts of the history are still on the servers (the ones not checked for check_old_days days, check_old_sample Articles each), then exit; the exit code is the number of posts with missing Articles</source>
         <translation>prüfen, ob die alten Posts des Verlaufs noch auf den Servern sind (die seit check_old_days Tagen nicht geprüften, je check_old_sample Artikel), dann beenden; der Exit-Code ist die Zahl der Posts mit fehlenden Artikeln</translation>
     </message>
@@ -6272,17 +6292,17 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>check_old_sample muss eine Zahl von Artikeln sein (0: alle)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1257"/>
+        <location filename="../NgPost_Config.cpp" line="1264"/>
         <source>## Availability of the old posts: check again from time to time that the posts of the history are still there</source>
         <translation>## Verfügbarkeit der alten Posts: von Zeit zu Zeit prüfen, ob die Posts des Verlaufs noch da sind</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1258"/>
+        <location filename="../NgPost_Config.cpp" line="1265"/>
         <source>## (ON or OFF; with the window or watched folders, when nothing is posted; --check_old for one check).</source>
         <translation>## (ON oder OFF; mit dem Fenster oder überwachten Ordnern, wenn nichts gepostet wird; --check_old für eine einzelne Prüfung).</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1259"/>
+        <location filename="../NgPost_Config.cpp" line="1266"/>
         <source>## A post is checked again after check_old_days days, with check_old_sample Articles (0: all of them)</source>
         <translation>## Ein Post wird nach check_old_days Tagen erneut geprüft, mit check_old_sample Artikeln (0: alle)</translation>
     </message>
@@ -6302,72 +6322,72 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>Warteschlange: %1 wird dort fortgesetzt, wo es aufgehört hat (%2 Artikel schon gepostet)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1485"/>
+        <location filename="../NgPost_Config.cpp" line="1492"/>
         <source>## backup = true: used only if the connections to the other servers are lost (in the order of the list)</source>
         <translation>## backup = true: nur verwendet, wenn die Verbindungen zu den anderen Servern verloren sind (in der Reihenfolge der Liste)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="234"/>
+        <location filename="../NgPost.cpp" line="235"/>
         <source>speed test of each enabled server: posts Articles of random data in alt.binaries.test with 1, 2, 4... connections (up to the connections of the server), then gives the number of connections and the Article size to use, and exits</source>
         <translation>Geschwindigkeitstest jedes aktivierten Servers: postet Artikel mit Zufallsdaten in alt.binaries.test mit 1, 2, 4... Verbindungen (bis zu den Verbindungen des Servers), nennt dann die zu verwendende Zahl der Verbindungen und Artikelgröße und beendet sich</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="441"/>
+        <location filename="../NgPost.cpp" line="442"/>
         <source>NZB %1 sent to %2</source>
         <translation>NZB %1 an %2 gesendet</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="457"/>
+        <location filename="../NgPost.cpp" line="458"/>
         <source>The NZB %1 could not be sent to %2: %3. It is still in %4</source>
         <translation>Die NZB %1 konnte nicht an %2 gesendet werden: %3. Sie liegt noch in %4</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="458"/>
+        <location filename="../NgPost.cpp" line="459"/>
         <source>The NZB %1 could not be sent to %2: %3. Next try in %4 s</source>
         <translation>Die NZB %1 konnte nicht an %2 gesendet werden: %3. Nächster Versuch in %4 s</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="462"/>
+        <location filename="../NgPost.cpp" line="463"/>
         <source>The NZB was not sent</source>
         <translation>Die NZB wurde nicht gesendet</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="530"/>
+        <location filename="../NgPost.cpp" line="531"/>
         <source>Speed test of %1:</source>
         <translation>Geschwindigkeitstest von %1:</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="532"/>
+        <location filename="../NgPost.cpp" line="533"/>
         <source>  %1 connection(s): %2 MB/s</source>
         <translation>  %1 Verbindung(en): %2 MB/s</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="534"/>
+        <location filename="../NgPost.cpp" line="535"/>
         <source>  time to connect: %1 ms, round trip: %2 ms</source>
         <translation>  Verbindungszeit: %1 ms, Umlaufzeit: %2 ms</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="536"/>
+        <location filename="../NgPost.cpp" line="537"/>
         <source>  the server accepted only %1 connection(s)</source>
         <translation>  der Server hat nur %1 Verbindung(en) angenommen</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="541"/>
+        <location filename="../NgPost.cpp" line="542"/>
         <source>  advice: %1 connection(s) (now %2), Article size %3 bytes (now %4)</source>
         <translation>  Empfehlung: %1 Verbindung(en) (jetzt %2), Artikelgröße %3 Bytes (jetzt %4)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="545"/>
+        <location filename="../NgPost.cpp" line="546"/>
         <source>  no advice: nothing could be posted</source>
         <translation>  keine Empfehlung: nichts konnte gepostet werden</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="557"/>
+        <location filename="../NgPost.cpp" line="558"/>
         <source>No enabled server to test</source>
         <translation>Kein aktivierter Server zum Testen</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="575"/>
+        <location filename="../NgPost.cpp" line="576"/>
         <source>Speed test of %1: up to %2 connection(s), at most %3 of random data posted in %4</source>
         <translation>Geschwindigkeitstest von %1: bis zu %2 Verbindung(en), höchstens %3 Zufallsdaten in %4 gepostet</translation>
     </message>
@@ -7285,578 +7305,627 @@ Beispiel: {name} [{date}]. Leer: der Name der Datei oder des Ordners.</translati
 <context>
     <name>PostingJob</name>
     <message>
-        <location filename="../PostingJob.cpp" line="275"/>
+        <location filename="../PostingJob.cpp" line="276"/>
         <source>&lt;h3&gt;Start Post #%1: %2&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;Start-Post #%1: %2&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="425"/>
+        <location filename="../PostingJob.cpp" line="437"/>
         <source>Error: there are no NntpConnection...</source>
         <translation>Fehler: es gibt keine NntpConnection...</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="436"/>
+        <location filename="../PostingJob.cpp" line="448"/>
         <source>Error: Can&apos;t create nzb output file: %1</source>
         <translation>Fehler: Kann keine nzb-Ausgabedatei erstellen: %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="551"/>
+        <location filename="../PostingJob.cpp" line="570"/>
         <source>killing external process...</source>
         <translation>Beenden externer Prozesse...</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="569"/>
+        <location filename="../PostingJob.cpp" line="588"/>
         <source>Error: disconnected connection: #%1
 </source>
         <translation>Fehler: Verbindung getrennt: #%1
 </translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="648"/>
+        <location filename="../PostingJob.cpp" line="667"/>
         <source>we lost all the connections...</source>
         <translation>alle Verbindungen verloren...</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="231"/>
+        <location filename="../PostingJob.cpp" line="232"/>
         <source>Try to resume posting</source>
         <translation>Versuche Posting wieder aufzunehmen</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="279"/>
+        <location filename="../PostingJob.cpp" line="280"/>
         <source>Start posting</source>
         <translation>Beginne mit Posting</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="306"/>
+        <location filename="../PostingJob.cpp" line="307"/>
         <source>Using TMP_RAM path as temporary folder. Post size: %1</source>
         <translation>TMP_RAM wird als temporären Ordner verwendet. Grösse des Posts: %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="311"/>
+        <location filename="../PostingJob.cpp" line="312"/>
         <source>Couldn&apos;t use TMP_RAM as there is not enough space: %1 available for a Post with ratio of %2</source>
         <translation>TMP_RAM konnte nicht verwendet werden, da nicht genügend freier Speicherplatz verfügbar ist: %1 verfügbar für einen Post mit einem Verhältnis von %2</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="338"/>
+        <location filename="../PostingJob.cpp" line="339"/>
         <source>Using TMP_RAM path as temporary folder for par2. Post size: %1</source>
         <translation>Verwenden des TMP_RAM-Pfads als temporärer Ordner für par2. Betandgrosse %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="343"/>
+        <location filename="../PostingJob.cpp" line="344"/>
         <source>Couldn&apos;t use TMP_RAM as there is not enough space: %1 available for a par2 volume using TMP_RAM_RATIO of %2</source>
         <translation>TMP_RAM konnte nicht verwendet werden, da nicht genügend Speicherplatz vorhanden ist: %1 verfügbar für ein par2-Volume mit TMP_RAM_RATIO von %2</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="652"/>
+        <location filename="../PostingJob.cpp" line="671"/>
         <source>Sleep for %1 sec before trying to reconnect</source>
         <translation>Wartet %1 Sekunde lang, bevor versucht wird, die Verbindung wieder herzustellen</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="804"/>
-        <location filename="../PostingJob.cpp" line="831"/>
+        <location filename="../PostingJob.cpp" line="823"/>
+        <location filename="../PostingJob.cpp" line="850"/>
         <source>avg. speed</source>
         <translation>Durchschnittsgeschwindigkeit</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="884"/>
+        <location filename="../PostingJob.cpp" line="903"/>
         <source>[avg. speed: %1] &lt;&lt;&lt;&lt;&lt; %2</source>
         <translation>[Durchschnittsgeschwindigkeit: %1] &lt;&lt;&lt;&lt;&lt;&lt;&lt; %2</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="979"/>
+        <location filename="../PostingJob.cpp" line="998"/>
         <source>Number of available Nntp Connections: %1</source>
         <translation>Anzahl der verfügbaren Nntp-Verbindungen: %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="981"/>
+        <location filename="../PostingJob.cpp" line="1000"/>
         <source>Number of available Nntp Connections</source>
         <translation>Anzahl der verfügbaren Nntp-Verbindungen</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1051"/>
+        <location filename="../PostingJob.cpp" line="1070"/>
         <source>Deleting posted %1: %2</source>
         <translation>Löschen von Post %1: %2</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1046"/>
-        <location filename="../PostingJob.cpp" line="1051"/>
+        <location filename="../PostingJob.cpp" line="1065"/>
+        <location filename="../PostingJob.cpp" line="1070"/>
         <source>folder</source>
         <translation>Ordner</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1046"/>
-        <location filename="../PostingJob.cpp" line="1051"/>
+        <location filename="../PostingJob.cpp" line="1065"/>
+        <location filename="../PostingJob.cpp" line="1070"/>
         <source>file</source>
         <translation>Datei</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1074"/>
+        <location filename="../PostingJob.cpp" line="1093"/>
         <source>[%1] No more file to post...</source>
         <translation>[%1] Keine Datei mehr zu posten...</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1086"/>
+        <location filename="../PostingJob.cpp" line="1105"/>
         <source>[%1] starting processing file %2</source>
         <translation>[%1] Starte mit der Bearbeitung der Datei %2</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1092"/>
+        <location filename="../PostingJob.cpp" line="1111"/>
         <source>[%1] Error: couldn&apos;t open file %2</source>
         <translation>[%1] Fehler: Datei konnte nicht geöffnet werden %2</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1094"/>
+        <location filename="../PostingJob.cpp" line="1113"/>
         <source>Error: couldn&apos;t open file %1</source>
         <translation>Fehler: Datei konnte nicht geöffnet werden %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1145"/>
+        <location filename="../PostingJob.cpp" line="1164"/>
         <source>[%1] we&apos;ve read %2 bytes from %3 (=&gt; new pos: %4)</source>
         <translation>[%1] wir haben %2 Bytes von %3 gelesen (=&gt; neue Position: %4)</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1155"/>
+        <location filename="../PostingJob.cpp" line="1174"/>
         <source>[%1] finished processing file %2</source>
         <translation>[%1] Bearbeitung der Datei abgeschlossen %2</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1444"/>
+        <location filename="../PostingJob.cpp" line="1571"/>
         <source>ERROR: there were %1 on %2 that havn&apos;t been posted:</source>
         <translation>FEHLER: Es gab %1 auf %2, die nicht veröffentlicht wurden:</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1468"/>
+        <location filename="../PostingJob.cpp" line="1595"/>
         <source>you can try to repost only those and concatenate the nzb with the current one ;)</source>
         <translation>Sie können versuchen, nur diese wieder zu posten und die nzb mit der aktuellen zu verknüpfen ;)</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2019"/>
+        <location filename="../PostingJob.cpp" line="2146"/>
         <source>Upload size: %1 in %2 (%3 sec)                  =&gt; average speed: %4 (%5 connections on %6 threads)
 </source>
         <translation>Upload-Größe: %1 in %2 (%3 Sekunden) =&gt; durchschnittliche Geschwindigkeit: %4 (%5 Verbindungen auf %6 Threads)
 </translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2321"/>
-        <location filename="../PostingJob.cpp" line="2323"/>
+        <location filename="../PostingJob.cpp" line="2448"/>
+        <location filename="../PostingJob.cpp" line="2450"/>
         <source>Compressing files</source>
         <translation>Dateien komprimieren</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2575"/>
+        <location filename="../PostingJob.cpp" line="2702"/>
         <source>you can&apos;t post folders without compression...</source>
         <translation>Sie können keine Ordner ohne Komprimierung veröffentlichen ...</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2582"/>
+        <location filename="../PostingJob.cpp" line="2709"/>
         <source>only ParPar allows to generate par2 for files from different folders... you should consider using it ;)</source>
         <translation>nur Vorbereiten erlaubt das Generieren von par2 für Dateien aus verschiedenen Ordnern ... Sie sollten es in Betracht ziehen, es zu verwenden ;)</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2603"/>
-        <location filename="../PostingJob.cpp" line="2605"/>
+        <location filename="../PostingJob.cpp" line="2730"/>
+        <location filename="../PostingJob.cpp" line="2732"/>
         <source>Generating par2</source>
         <translation>Erzeugen von Par2</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2037"/>
+        <location filename="../PostingJob.cpp" line="2164"/>
         <source>%1 / %2 articles FAILED to be uploaded (even with %3 retries)...
 </source>
         <translation>%1 / %2 Artikel können nicht hochgeladen werden (auch nicht mit %3 Wiederholungsversuchen)...
 </translation>
     </message>
+    <message numerus="yes">
+        <location filename="../PostingJob.cpp" line="1336"/>
+        <source>Computing the CRC32 of %n file(s) for the SFV check file...</source>
+        <translation>
+            <numerusform>Berechne die CRC32-Prüfsumme von %n Datei für die SFV-Prüfdatei...</numerusform>
+            <numerusform>Berechne die CRC32-Prüfsumme von %n Dateien für die SFV-Prüfdatei...</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../PostingJob.cpp" line="1386"/>
+        <source>Error: %n file(s) couldn&apos;t be read for the SFV check file: they are not in it</source>
+        <translation>
+            <numerusform>Fehler: %n Datei konnte für die SFV-Prüfdatei nicht gelesen werden: sie ist nicht enthalten</numerusform>
+            <numerusform>Fehler: %n Dateien konnten für die SFV-Prüfdatei nicht gelesen werden: sie sind nicht enthalten</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../PostingJob.cpp" line="1390"/>
+        <source>SFV check file ready: %n file(s)</source>
+        <translation>
+            <numerusform>SFV-Prüfdatei bereit: %n Datei</numerusform>
+            <numerusform>SFV-Prüfdatei bereit: %n Dateien</numerusform>
+        </translation>
+    </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2059"/>
+        <location filename="../PostingJob.cpp" line="1395"/>
+        <source>The SFV check file is not posted with the files (their names are hidden), it is only written next to the nzb</source>
+        <translation>Die SFV-Prüfdatei wird nicht mit den Dateien gepostet (deren Namen sind verborgen), sie wird nur neben der nzb gespeichert</translation>
+    </message>
+    <message>
+        <location filename="../PostingJob.cpp" line="1400"/>
+        <source>Couldn&apos;t create a temporary folder for the SFV file: it is not posted</source>
+        <translation>Es konnte kein temporärer Ordner für die SFV-Datei erstellt werden: sie wird nicht gepostet</translation>
+    </message>
+    <message>
+        <location filename="../PostingJob.cpp" line="1410"/>
+        <source>Couldn&apos;t write the SFV file: it is not posted</source>
+        <translation>Die SFV-Datei konnte nicht geschrieben werden: sie wird nicht gepostet</translation>
+    </message>
+    <message>
+        <location filename="../PostingJob.cpp" line="1420"/>
+        <source>SFV file written: %1</source>
+        <translation>SFV-Datei gespeichert: %1</translation>
+    </message>
+    <message>
+        <location filename="../PostingJob.cpp" line="1422"/>
+        <source>Couldn&apos;t write the SFV file next to the nzb: %1</source>
+        <translation>Die SFV-Datei neben der nzb konnte nicht geschrieben werden: %1</translation>
+    </message>
+    <message>
+        <location filename="../PostingJob.cpp" line="2186"/>
         <source>nzb file: %1
 </source>
         <translation>nzb-Datei: %1
 </translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2064"/>
+        <location filename="../PostingJob.cpp" line="2191"/>
         <source>file: %1, rar name: %2</source>
         <translation>Datei %1, Rar Name: %2</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2066"/>
+        <location filename="../PostingJob.cpp" line="2193"/>
         <source>, rar pass: %1</source>
         <translation>, rar pass: %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2244"/>
-        <location filename="../PostingJob.cpp" line="2247"/>
+        <location filename="../PostingJob.cpp" line="2371"/>
+        <location filename="../PostingJob.cpp" line="2374"/>
         <source>postSize: %1 MB =&gt; volSize: %2</source>
         <translation>postGröße: %1 MB =&gt; volGröße: %2</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2276"/>
+        <location filename="../PostingJob.cpp" line="2403"/>
         <source>Couldn&apos;t rename file %1</source>
         <translation>Konnte die Datei nicht umbenennen %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2415"/>
+        <location filename="../PostingJob.cpp" line="2542"/>
         <source>=&gt; rar exit code: %1
 </source>
         <translation>=&gt; rar exit code: %1
 </translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2435"/>
+        <location filename="../PostingJob.cpp" line="2562"/>
         <source>Error during compression: %1</source>
         <translation>Fehler während Kompression: %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2442"/>
+        <location filename="../PostingJob.cpp" line="2569"/>
         <source>ERROR: the RAR archive has been created WITHOUT the password. The post is stopped: nothing has been uploaded. Update RAR or use 7-Zip (see the Compression settings).</source>
         <translation>FEHLER: Das RAR-Archiv wurde OHNE das Passwort erstellt. Der Post wird gestoppt: Es wurde nichts hochgeladen. Aktualisieren Sie RAR oder verwenden Sie 7-Zip (siehe die Komprimierungseinstellungen).</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2634"/>
+        <location filename="../PostingJob.cpp" line="2761"/>
         <source>=&gt; par2 exit code: %1
 </source>
         <translation>=&gt; par2 exit code: %1
 </translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2644"/>
+        <location filename="../PostingJob.cpp" line="2771"/>
         <source>Error during par2 generation: %1</source>
         <translation>Fehler während par2 Generierung: %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2664"/>
+        <location filename="../PostingJob.cpp" line="2791"/>
         <source>External process deleted.</source>
         <translation>Externer Prozess gelöscht.</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2672"/>
+        <location filename="../PostingJob.cpp" line="2799"/>
         <source>Compressed files deleted.</source>
         <translation>Komprimierte Dateien gelöscht.</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2687"/>
+        <location filename="../PostingJob.cpp" line="2814"/>
         <source>The temporary directory &apos;%1&apos; already exists... (either remove it or change the archive name)</source>
         <translation>Das temporäre Verzeichnis &apos;%1&apos; existiert bereits... (entweder entfernen Sie es oder ändern Sie den Archivnamen)</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2696"/>
+        <location filename="../PostingJob.cpp" line="2823"/>
         <source>Couldn&apos;t create the temporary folder: &apos;%1&apos;...</source>
         <translation>Konnte den temporären Ordner nicht erstellen: &apos;%1&apos;...</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2758"/>
+        <location filename="../PostingJob.cpp" line="2885"/>
         <source>NO_POSSIBLE_COMPRESSION: You must define the temporary directory...</source>
         <translation>NO_POSSIBLE_COMPRESSION: Sie müssen das temporäre Verzeichnis definieren...</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2765"/>
+        <location filename="../PostingJob.cpp" line="2892"/>
         <source>ERROR: the temporary directory must be a WRITABLE directory...</source>
         <translation>FEHLER: Das temporäre Verzeichnis muss ein WRITABLE-Verzeichnis sein...</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2796"/>
+        <location filename="../PostingJob.cpp" line="2923"/>
         <source>ERROR: the RAR path is not executable...</source>
         <translation>ERROR: der RAR-Pfad ist nicht ausführbar...</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2813"/>
+        <location filename="../PostingJob.cpp" line="2940"/>
         <source>ERROR: par2 is not available...</source>
         <translation>ERROR: par2 ist nicht verfügbar...</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="273"/>
+        <location filename="../PostingJob.cpp" line="274"/>
         <source>&lt;h3&gt;Post again the missing Articles #%1: %2&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;Fehlende Artikel erneut posten #%1: %2&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="279"/>
+        <location filename="../PostingJob.cpp" line="280"/>
         <source>Post again the missing Articles</source>
         <translation>Fehlende Artikel erneut posten</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1117"/>
+        <location filename="../PostingJob.cpp" line="1136"/>
         <source>Error: couldn&apos;t read the Article %1 of %2 (has the file been modified or the Article size changed?)</source>
         <translation>Fehler: Artikel %1 von %2 konnte nicht gelesen werden (wurde die Datei geändert oder die Artikelgröße angepasst?)</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1492"/>
+        <location filename="../PostingJob.cpp" line="1619"/>
         <source>The original files have NOT been deleted because some Articles couldn&apos;t be posted.</source>
         <translation>Die Originaldateien wurden NICHT gelöscht, weil einige Artikel nicht gepostet werden konnten.</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1913"/>
+        <location filename="../PostingJob.cpp" line="2040"/>
         <source>Error: can&apos;t read the nzb file to fix it: %1</source>
         <translation>Fehler: Die NZB-Datei kann zum Korrigieren nicht gelesen werden: %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1924"/>
+        <location filename="../PostingJob.cpp" line="2051"/>
         <source>Error: the Message-ID of an Article is not in the nzb file: %1</source>
         <translation>Fehler: Die Message-ID eines Artikels ist nicht in der NZB-Datei: %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1937"/>
+        <location filename="../PostingJob.cpp" line="2064"/>
         <source>Error: can&apos;t write the fixed nzb file: %1</source>
         <translation>Fehler: Die korrigierte NZB-Datei kann nicht geschrieben werden: %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1971"/>
+        <location filename="../PostingJob.cpp" line="2098"/>
         <source>%1 missing Articles posted, the nzb file has been updated: %2</source>
         <translation>%1 fehlende Artikel gepostet, die NZB-Datei wurde aktualisiert: %2</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1976"/>
+        <location filename="../PostingJob.cpp" line="2103"/>
         <source>%1 Articles are still missing: they can be posted again.</source>
         <translation>%1 Artikel fehlen noch: Sie können erneut gepostet werden.</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1980"/>
+        <location filename="../PostingJob.cpp" line="2107"/>
         <source>All the Articles are now posted.</source>
         <translation>Alle Artikel sind jetzt gepostet.</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1984"/>
+        <location filename="../PostingJob.cpp" line="2111"/>
         <source>Temporary files deleted.</source>
         <translation>Temporäre Dateien gelöscht.</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2682"/>
+        <location filename="../PostingJob.cpp" line="2809"/>
         <source>Removing the temporary folder of the interrupted post: %1</source>
         <translation>Der temporäre Ordner des unterbrochenen Posts wird entfernt: %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1789"/>
+        <location filename="../PostingJob.cpp" line="1916"/>
         <source>the files to post are not there anymore: %1</source>
         <translation>die zu postenden Dateien sind nicht mehr vorhanden: %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="760"/>
+        <location filename="../PostingJob.cpp" line="779"/>
         <source>%1 Article(s) could not be posted: new attempt in %2 seconds</source>
         <translation>%1 Artikel konnten nicht gepostet werden: neuer Versuch in %2 Sekunden</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2110"/>
+        <location filename="../PostingJob.cpp" line="2237"/>
         <source>%1 h %2 min</source>
         <translation>%1 Std. %2 Min.</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2109"/>
+        <location filename="../PostingJob.cpp" line="2236"/>
         <source>%1 min %2 s</source>
         <translation>%1 Min. %2 s</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2103"/>
-        <location filename="../PostingJob.cpp" line="2106"/>
+        <location filename="../PostingJob.cpp" line="2230"/>
+        <location filename="../PostingJob.cpp" line="2233"/>
         <source>%1 s</source>
         <translation>%1 s</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="641"/>
+        <location filename="../PostingJob.cpp" line="660"/>
         <source>Authentication failed on all the connections: the server refused the user name or password. Post stopped.</source>
         <translation>Authentifizierung auf allen Verbindungen fehlgeschlagen: Der Server hat Benutzername oder Passwort abgelehnt. Post gestoppt.</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2045"/>
+        <location filename="../PostingJob.cpp" line="2172"/>
         <source>Compression %1</source>
         <translation>Komprimierung %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2419"/>
+        <location filename="../PostingJob.cpp" line="2546"/>
         <source>Compression done in %1</source>
         <translation>Komprimierung abgeschlossen in %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="614"/>
+        <location filename="../PostingJob.cpp" line="633"/>
         <source>Error: the last files were never confirmed as posted, closing the Post</source>
         <translation>Fehler: Die letzten Dateien wurden nie als gepostet bestätigt, der Post wird geschlossen</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="840"/>
+        <location filename="../PostingJob.cpp" line="859"/>
         <source>Error: the nzb is already closed, %1 is not in it</source>
         <translation>Fehler: Die NZB-Datei ist bereits geschlossen, %1 ist nicht darin enthalten</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="696"/>
+        <location filename="../PostingJob.cpp" line="715"/>
         <source>More than %1 Articles failed: there won&apos;t be a second attempt, they are counted as failed</source>
         <translation>Mehr als %1 Artikel sind fehlgeschlagen: Es gibt keinen zweiten Versuch, sie zählen als fehlgeschlagen</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="770"/>
+        <location filename="../PostingJob.cpp" line="789"/>
         <source>Second attempt for the Articles that could not be posted</source>
         <translation>Zweiter Versuch für die Artikel, die nicht gepostet werden konnten</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2049"/>
+        <location filename="../PostingJob.cpp" line="2176"/>
         <source>Total %1</source>
         <translation>Gesamt %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2048"/>
+        <location filename="../PostingJob.cpp" line="2175"/>
         <source>Upload %1</source>
         <translation>Upload %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="681"/>
+        <location filename="../PostingJob.cpp" line="700"/>
         <source>[%1] Article given to another connection: %2</source>
         <translation>[%1] Artikel an eine andere Verbindung übergeben: %2</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="692"/>
+        <location filename="../PostingJob.cpp" line="711"/>
         <source>[%1] Article kept for a second attempt: %2</source>
         <translation>[%1] Artikel für einen zweiten Versuch aufbewahrt: %2</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="702"/>
-        <location filename="../PostingJob.cpp" line="788"/>
-        <location filename="../PostingJob.cpp" line="794"/>
+        <location filename="../PostingJob.cpp" line="721"/>
+        <location filename="../PostingJob.cpp" line="807"/>
+        <location filename="../PostingJob.cpp" line="813"/>
         <source>give up on Article: %1</source>
         <translation>Artikel wird aufgegeben: %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2047"/>
+        <location filename="../PostingJob.cpp" line="2174"/>
         <source>par2 %1</source>
         <translation>par2 %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2638"/>
+        <location filename="../PostingJob.cpp" line="2765"/>
         <source>par2 generated in %1</source>
         <translation>par2 erzeugt in %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1351"/>
+        <location filename="../PostingJob.cpp" line="1478"/>
         <source>Couldn&apos;t create a temporary folder for the NFO file: it is not posted</source>
         <translation>Temporärer Ordner für die NFO-Datei konnte nicht erstellt werden: sie wird nicht gepostet</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1364"/>
+        <location filename="../PostingJob.cpp" line="1491"/>
         <source>Couldn&apos;t write the NFO file: it is not posted</source>
         <translation>NFO-Datei konnte nicht geschrieben werden: sie wird nicht gepostet</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1379"/>
+        <location filename="../PostingJob.cpp" line="1506"/>
         <source>NFO file written: %1</source>
         <translation>NFO-Datei geschrieben: %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1381"/>
+        <location filename="../PostingJob.cpp" line="1508"/>
         <source>Couldn&apos;t write the NFO file next to the nzb: %1</source>
         <translation>NFO-Datei neben der nzb konnte nicht geschrieben werden: %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1267"/>
+        <location filename="../PostingJob.cpp" line="1286"/>
         <source>MediaInfo was not found: the NFO file has no media information</source>
         <translation>MediaInfo wurde nicht gefunden: die NFO-Datei enthält keine Medieninformationen</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1046"/>
+        <location filename="../PostingJob.cpp" line="1065"/>
         <source>Moved the posted %1 %2 to %3</source>
         <translation>Gepostet: %1 %2 nach %3 verschoben</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1048"/>
+        <location filename="../PostingJob.cpp" line="1067"/>
         <source>Couldn&apos;t move the posted %1: %2</source>
         <translation>Gepostetes %1 konnte nicht verschoben werden: %2</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1493"/>
+        <location filename="../PostingJob.cpp" line="1620"/>
         <source>The original files have NOT been moved because some Articles couldn&apos;t be posted.</source>
         <translation>Die Originaldateien wurden NICHT verschoben, weil einige Artikel nicht gepostet werden konnten.</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="983"/>
+        <location filename="../PostingJob.cpp" line="1002"/>
         <source>Upload speed limited to %1 MB/s (all the connections together)</source>
         <translation>Upload-Geschwindigkeit auf %1 MB/s begrenzt (alle Verbindungen zusammen)</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2130"/>
+        <location filename="../PostingJob.cpp" line="2257"/>
         <source>ERROR: %1 doesn&apos;t exist anymore (moved or deleted?). Remove it from the list and add it again.</source>
         <translation>FEHLER: %1 existiert nicht mehr (verschoben oder gelöscht?). Entfernen Sie es aus der Liste und fügen Sie es erneut hinzu.</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="2743"/>
+        <location filename="../PostingJob.cpp" line="2870"/>
         <source>... more messages from the compression program are not shown (see the diagnostic report).</source>
         <translation>... weitere Meldungen des Komprimierungsprogramms werden nicht angezeigt (siehe Diagnosebericht).</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="947"/>
+        <location filename="../PostingJob.cpp" line="966"/>
         <source>Servers of this post: %1</source>
         <translation>Server dieses Posts: %1</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="944"/>
+        <location filename="../PostingJob.cpp" line="963"/>
         <source>The servers chosen for this post are not in the list of servers anymore (%1): the enabled servers are used</source>
         <translation>Die für diesen Post gewählten Server sind nicht mehr in der Serverliste (%1): die aktivierten Server werden verwendet</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1488"/>
+        <location filename="../PostingJob.cpp" line="1615"/>
         <source>The original files have NOT been deleted because some Articles are missing on the server.</source>
         <translation>Die Originaldateien wurden NICHT gelöscht, weil einige Artikel auf dem Server fehlen.</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1489"/>
+        <location filename="../PostingJob.cpp" line="1616"/>
         <source>The original files have NOT been moved because some Articles are missing on the server.</source>
         <translation>Die Originaldateien wurden NICHT verschoben, weil einige Artikel auf dem Server fehlen.</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1547"/>
+        <location filename="../PostingJob.cpp" line="1674"/>
         <source>The Articles are not verified: no server can be used to check them</source>
         <translation>Die Artikel werden nicht geprüft: kein Server kann dafür verwendet werden</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1553"/>
+        <location filename="../PostingJob.cpp" line="1680"/>
         <source>Verification: waiting %1 s so that the Articles reach the server...</source>
         <translation>Prüfung: %1 s warten, bis die Artikel den Server erreichen...</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1561"/>
+        <location filename="../PostingJob.cpp" line="1688"/>
         <source>Verification of %1 Articles on %2</source>
         <translation>Prüfung von %1 Artikeln auf %2</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1573"/>
+        <location filename="../PostingJob.cpp" line="1700"/>
         <source>Verification done: the %1 Articles are on the server</source>
         <translation>Prüfung fertig: die %1 Artikel sind auf dem Server</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1578"/>
+        <location filename="../PostingJob.cpp" line="1705"/>
         <source>Verification: %1 Article(s) on %2 are missing on the server</source>
         <translation>Prüfung: %1 von %2 Artikeln fehlen auf dem Server</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1583"/>
+        <location filename="../PostingJob.cpp" line="1710"/>
         <source>Verification stopped: %1 Article(s) on %2 not checked</source>
         <translation>Prüfung gestoppt: %1 von %2 Artikeln nicht geprüft</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1584"/>
+        <location filename="../PostingJob.cpp" line="1711"/>
         <source>Verification: %1 Article(s) on %2 could not be checked</source>
         <translation>Prüfung: %1 von %2 Artikeln konnten nicht geprüft werden</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1587"/>
+        <location filename="../PostingJob.cpp" line="1714"/>
         <source>Verification: %1 more Article(s) could not be checked</source>
         <translation>Prüfung: %1 weitere Artikel konnten nicht geprüft werden</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="283"/>
+        <location filename="../PostingJob.cpp" line="284"/>
         <source>Continuing the post: %1 Article(s) were already on the server, the files prepared before are used again</source>
         <translation>Der Post wird fortgesetzt: %1 Artikel waren schon auf dem Server, die vorher vorbereiteten Dateien werden wiederverwendet</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1004"/>
+        <location filename="../PostingJob.cpp" line="1023"/>
         <source>All the connections to the servers are lost: the post continues on the backup server %1 (%2 connections)</source>
         <translation>Alle Verbindungen zu den Servern sind verloren: der Post geht auf dem Ersatzserver %1 weiter (%2 Verbindungen)</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1829"/>
+        <location filename="../PostingJob.cpp" line="1956"/>
         <source>the Article size has changed</source>
         <translation>die Artikelgröße hat sich geändert</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1843"/>
+        <location filename="../PostingJob.cpp" line="1970"/>
         <source>%1 is not there any more or has changed</source>
         <translation>%1 ist nicht mehr da oder hat sich geändert</translation>
     </message>
     <message>
-        <location filename="../PostingJob.cpp" line="1868"/>
+        <location filename="../PostingJob.cpp" line="1995"/>
         <source>%1 can&apos;t continue where it stopped (%2): it is posted again from the beginning</source>
         <translation>%1 kann nicht dort fortgesetzt werden, wo es aufgehört hat (%2): es wird von vorne gepostet</translation>
     </message>
@@ -8389,7 +8458,7 @@ Möchten Sie ihn erneut posten?</translation>
         <translation>Kommandozeile</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2438"/>
+        <location filename="../hmi/MainWindow.cpp" line="2446"/>
         <location filename="../hmi/PostsWidget.cpp" line="519"/>
         <source>Posts</source>
         <translation>Posts</translation>
@@ -8703,7 +8772,7 @@ In der Liste behalten?</translation>
         <translation>Auch entfernen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2439"/>
+        <location filename="../hmi/MainWindow.cpp" line="2447"/>
         <source>Remove from the page Posts the posts finished without errors</source>
         <translation>Ohne Fehler beendete Posts von der Seite Posts entfernen</translation>
     </message>
