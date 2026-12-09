@@ -20,6 +20,7 @@
 #include "MainWindow.h"
 #include "AfterPostWidget.h"
 #include "ServersWidget.h"
+#include "ProfileBar.h"
 #include "NgPost.h"
 #include "utils/NfoWriter.h"
 #include "utils/MediaInfoReader.h"
@@ -79,7 +80,7 @@ GuidedPostWidget::GuidedPostWidget(NgPost *ngPost, MainWindow *hmi, QWidget *par
     _req.folder.clear();
     _build();
     connect(_ngPost, &NgPost::profilesChanged, this, [this](){
-        QString sel = _profileCombo->currentIndex() >= 2 ? _profileCombo->currentText() : QString();
+        QString sel = _profileCombo->currentIndex() >= ProfileBar::firstUserIndex() ? _profileCombo->currentText() : QString();
         _loadProfiles(sel);
     });
     _fillFromRequest();
@@ -519,10 +520,10 @@ void GuidedPostWidget::retranslate()
     _afterCombo->setItemText(1, tr("Move them to a \"Posted\" folder"));
     _afterCombo->setItemText(2, tr("Delete them"));
     _moveToEdit->setPlaceholderText(tr("Posted (a name, or a full path)"));
-    QString sel = _profileCombo->currentIndex() >= 2 ? _profileCombo->currentText() : QString();
+    QString sel = _profileCombo->currentIndex() >= ProfileBar::firstUserIndex() ? _profileCombo->currentText() : QString();
     int idx = _profileCombo->currentIndex();
     _loadProfiles(sel);
-    if (sel.isEmpty() && idx >= 0 && idx < 2)
+    if (sel.isEmpty() && idx >= 0 && idx < ProfileBar::firstUserIndex())
         _profileCombo->setCurrentIndex(idx);
 
     _serversTitle->setText(tr("Servers"));
@@ -638,7 +639,7 @@ QString GuidedPostWidget::_describe(const PostRequest &r) const
 void GuidedPostWidget::showEvent(QShowEvent *event)
 {
     QWidget::showEvent(event);
-    _loadProfiles(_profileCombo->currentIndex() >= 2 ? _profileCombo->currentText() : QString());
+    _loadProfiles(_profileCombo->currentIndex() >= ProfileBar::firstUserIndex() ? _profileCombo->currentText() : QString());
     _refreshWhere();
     if (_step == STEP_SUMMARY)
         _refreshSummary();
@@ -874,7 +875,8 @@ void GuidedPostWidget::_loadProfiles(const QString &select)
     QSignalBlocker block(_profileCombo);
     _profileCombo->clear();
     _profileCombo->addItem(tr("Custom"));
-    _profileCombo->addItem(tr("Recommended (compression, random name and password, par2 10 %)"));
+    for (const PostProfile &b : PostProfile::builtIn())
+        _profileCombo->addItem(ProfileBar::builtInTitle(b.name));
     for (const PostProfile &p : _ngPost->_profiles)
         _profileCombo->addItem(p.name);
     int idx = 0;
@@ -884,9 +886,11 @@ void GuidedPostWidget::_loadProfiles(const QString &select)
     {
         for (int i = 0; i < _ngPost->_profiles.size(); ++i)
             if (_ngPost->_profiles.at(i).name == _req.profile.name && sameOptions(_ngPost->_profiles.at(i), _req.profile))
-                idx = i + 2;
-        if (idx == 0 && sameOptions(_req.profile, PostProfile::recommended()))
-            idx = 1;
+                idx = i + ProfileBar::firstUserIndex();
+        const QList<PostProfile> builtIn = PostProfile::builtIn();
+        for (int i = 0; i < builtIn.size() && idx == 0; ++i)
+            if (sameOptions(builtIn.at(i), _req.profile))
+                idx = i + 1;
     }
     _profileCombo->setCurrentIndex(idx < 0 ? 0 : idx);
     _updateProfileDesc();
@@ -896,7 +900,8 @@ void GuidedPostWidget::_profileChosen(int index)
 {
     if (index == 0)
         return; // Custom: the options are left as they are
-    PostProfile p = index == 1 ? PostProfile::recommended() : _ngPost->_profiles.value(index - 2);
+    const QList<PostProfile> builtIn = PostProfile::builtIn();
+    PostProfile p = index <= builtIn.size() ? builtIn.at(index - 1) : _ngPost->_profiles.value(index - ProfileBar::firstUserIndex());
     _req.profile = p;
     _loading = true;
     _compressCB->setChecked(p.compress);
@@ -918,7 +923,9 @@ void GuidedPostWidget::_optionsEdited()
     _readOptions();
     // the options are no longer those of the chosen profile
     int idx = _profileCombo->currentIndex();
-    PostProfile chosen = idx == 1 ? PostProfile::recommended() : idx >= 2 ? _ngPost->_profiles.value(idx - 2) : PostProfile();
+    const QList<PostProfile> builtIn = PostProfile::builtIn();
+    PostProfile chosen = idx >= 1 && idx <= builtIn.size() ? builtIn.at(idx - 1)
+                       : idx > builtIn.size() ? _ngPost->_profiles.value(idx - ProfileBar::firstUserIndex()) : PostProfile();
     if (idx > 0 && !sameOptions(chosen, _req.profile))
     {
         QSignalBlocker block(_profileCombo);
@@ -1346,8 +1353,7 @@ void GuidedPostWidget::_onPost()
     {
         QString name = PostProfile::cleanName(_profileName->text());
         if (name.isEmpty()
-                || name.compare("Custom", Qt::CaseInsensitive) == 0 || name.compare(tr("Custom"), Qt::CaseInsensitive) == 0
-                || name.compare("Recommended", Qt::CaseInsensitive) == 0 || name.startsWith("Recommended ", Qt::CaseInsensitive))
+                || name.compare(tr("Custom"), Qt::CaseInsensitive) == 0 || PostProfile::isReservedName(name))
         {
             QMessageBox::information(this, tr("Save as profile"), tr("Choose a name for the profile (\"Custom\" and \"Recommended\" are reserved)."));
             _refreshSummary();

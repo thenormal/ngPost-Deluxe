@@ -42,6 +42,10 @@ Estas filas se recuerdan al cerrar el programa.
 El menú **Perfil** sobre las tarjetas ajusta todas las opciones de una vez.
 
 - **Recomendado**: compresión, nombre y contraseña aleatorios, par2 con un 10 % de redundancia. Es la opción de una instalación nueva.
+- **Rápido**: sin compresión, sin nombre ni contraseña aleatorios, sin par2. Para archivos ya comprimidos o para una prueba rápida. Si falta un artículo, no hay nada para repararlo.
+- **Máxima protección**: como Recomendado, pero con par2 al 20 % de redundancia. Para posts que deben durar. Tarda más y ocupa más espacio.
+- **Nombre oculto, sin contraseña**: compresión y nombre aleatorio, par2 10 %, pero sin contraseña.
+- **Conservar los archivos**: como Recomendado, pero los archivos se quedan en el disco tras el post, para volver a publicar o comprobar sin comprimir de nuevo. Ocupa más espacio en disco.
 - **Personalizado**: se muestra cuando cambias una opción a mano.
 - **Tus propios perfiles**: ajusta las opciones, pulsa **Guardar como perfil...** y ponle un nombre. **Eliminar** borra el perfil elegido. Los perfiles se guardan en el archivo de configuración (clave `profile`) y son los mismos en Publicación Rápida y en Publicación Automática.
 

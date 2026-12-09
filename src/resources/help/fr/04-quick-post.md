@@ -42,6 +42,10 @@ Ces lignes sont mémorisées à la fermeture du programme.
 Le menu **Profil** au-dessus des cartes règle toutes les options d'un coup.
 
 - **Recommandé** : compression, nom et mot de passe aléatoires, par2 avec 10 % de redondance. C'est le choix d'une nouvelle installation.
+- **Rapide** : pas de compression, pas de nom ni de mot de passe aléatoires, pas de par2. Pour des fichiers déjà compressés ou pour un test rapide. Si un article manque, rien ne permet de le réparer.
+- **Protection maximale** : comme Recommandé, mais avec par2 à 20 % de redondance. Pour les posts qui doivent durer. Cela prend plus de temps et de place.
+- **Nom masqué, sans mot de passe** : compression et nom aléatoire, par2 10 %, mais pas de mot de passe.
+- **Garder les archives** : comme Recommandé, mais les archives restent sur le disque après le post, pour reposter ou vérifier sans recompresser. Cela occupe plus d'espace disque.
 - **Personnalisé** : affiché quand vous changez une option à la main.
 - **Vos propres profils** : réglez les options, cliquez sur **Enregistrer comme profil...** et donnez-lui un nom. **Supprimer** retire le profil choisi. Les profils sont enregistrés dans le fichier de configuration (clé `profile`) et sont les mêmes dans Post Rapide et Post Auto.
 

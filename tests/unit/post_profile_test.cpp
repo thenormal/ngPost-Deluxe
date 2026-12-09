@@ -67,6 +67,30 @@ int main(int argc, char *argv[])
     CHECK(PostTargets::applyTemplate("///", "Movie", when, 1) == "Movie"); // nothing left: the name
     CHECK(PostTargets::usesCounter("Ep {N}") && !PostTargets::usesCounter("{name}"));
 
+    // the profiles that come with the program
+    const QList<PostProfile> builtIn = PostProfile::builtIn();
+    CHECK(builtIn.size() == 5);
+    CHECK(builtIn.at(0).name == "Recommended" && builtIn.at(0).compress && builtIn.at(0).genName && builtIn.at(0).genPass
+          && builtIn.at(0).par2 && builtIn.at(0).par2Pct == 10 && !builtIn.at(0).keepRar);
+    CHECK(builtIn.at(1).name == "builtin:fast" && !builtIn.at(1).compress && !builtIn.at(1).par2);
+    CHECK(builtIn.at(2).name == "builtin:max" && builtIn.at(2).par2 && builtIn.at(2).par2Pct == 20 && builtIn.at(2).genPass);
+    CHECK(builtIn.at(3).name == "builtin:nopass" && builtIn.at(3).genName && !builtIn.at(3).genPass && builtIn.at(3).par2Pct == 10);
+    CHECK(builtIn.at(4).name == "builtin:keep" && builtIn.at(4).keepRar && builtIn.at(4).compress);
+    QStringList ids;
+    for (const PostProfile &b : builtIn)
+    {
+        CHECK(PostProfile::isBuiltInId(b.name));
+        CHECK(PostProfile::isReservedName(b.name));
+        CHECK(!ids.contains(b.name));
+        CHECK(b.targets.isEmpty()); // they never change the newsgroups, the servers, the folder
+        ids << b.name;
+        PostProfile back;                       // the name survives the config file
+        CHECK(PostProfile::fromLine(b.toLine(), back) && back.name == b.name);
+    }
+    CHECK(PostProfile::isReservedName("Custom") && PostProfile::isReservedName("recommended 2"));
+    CHECK(!PostProfile::isReservedName("Fast") && !PostProfile::isReservedName("My profile"));
+    CHECK(!PostProfile::isBuiltInId("Fast"));
+
     if (failures)
         std::printf("%d check(s) failed\n", failures);
     else

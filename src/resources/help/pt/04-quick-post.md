@@ -42,6 +42,10 @@ Estas linhas são lembradas ao fechar o programa.
 O menu **Perfil** por cima dos cartões define todas as opções de uma só vez.
 
 - **Recomendado**: compressão, nome e palavra-passe aleatórios, par2 com 10 % de redundância. É a escolha de uma instalação nova.
+- **Rápido**: sem compressão, sem nome nem senha aleatórios, sem par2. Para ficheiros já comprimidos ou para um teste rápido. Se faltar um artigo, não há nada para o reparar.
+- **Proteção máxima**: como Recomendado, mas com par2 a 20 % de redundância. Para publicações que devem durar. Demora mais e ocupa mais espaço.
+- **Nome oculto, sem senha**: compressão e nome aleatório, par2 10 %, mas sem senha.
+- **Manter os arquivos**: como Recomendado, mas os arquivos ficam no disco depois da publicação, para voltar a publicar ou verificar sem comprimir de novo. Ocupa mais espaço em disco.
 - **Personalizado**: aparece quando muda uma opção à mão.
 - **Os seus próprios perfis**: defina as opções, carregue em **Salvar como perfil...** e dê-lhe um nome. **Excluir** remove o perfil escolhido. Os perfis são guardados no ficheiro de configuração (chave `profile`) e são os mesmos na Postagem Rápida e na Postagem Automática.
 

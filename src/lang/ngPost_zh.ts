@@ -1434,540 +1434,535 @@ Decide later: it will be offered again at the next start.</source>
 <context>
     <name>GuidedPostWidget</name>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="248"/>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="501"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="249"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="502"/>
         <source>Select Files</source>
         <translation>选择文件</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="254"/>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="268"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="255"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="269"/>
         <source>Select a Folder</source>
         <translation>选择一个文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="483"/>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="765"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="484"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="766"/>
         <source>Guided Post</source>
         <translation>引导发布</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="484"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="485"/>
         <source>Answer a few questions and the post is prepared for you. It is made by Quick Post or Auto Posting, with the same checks.</source>
         <translation>回答几个问题, 发布就会为您准备好. 它由 Quick Post 或自动发布完成, 检查项目相同.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="486"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="487"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="487"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="488"/>
         <source>Back</source>
         <translation>上一步</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="488"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="489"/>
         <source>Next</source>
         <translation>下一步</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="489"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="490"/>
         <source>Add another post</source>
         <translation>再添加一个发布</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="491"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="492"/>
         <source>Post these files or folders as one release</source>
         <translation>将这些文件或文件夹作为一个发布来上传</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="492"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="493"/>
         <source>One NZB file and, with compression, one archive for everything.</source>
         <translation>一个 NZB 文件; 启用压缩时, 所有内容放进一个压缩包.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="493"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="494"/>
         <source>Post each file or folder as its own release</source>
         <translation>将每个文件或文件夹作为单独的发布上传</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="494"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="495"/>
         <source>Each item becomes a post with its own NZB file.</source>
         <translation>每个项目成为一个带有自己 NZB 文件的发布.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="495"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="496"/>
         <source>Scan a folder once and post what is inside</source>
         <translation>扫描一次文件夹并上传其中的内容</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="496"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="497"/>
         <source>Each file or folder inside it becomes a post.</source>
         <translation>其中的每个文件或文件夹都成为一个发布.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="497"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="498"/>
         <source>Watch a folder and post what arrives</source>
         <translation>监视文件夹并发布新文件</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="498"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="499"/>
         <source>New files and folders are posted by themselves, until you stop watching.</source>
         <translation>新文件和新文件夹会自动上传, 直到您停止监视.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="500"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="501"/>
         <source>Files and folders to post</source>
         <translation>要发布的文件和文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="502"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="503"/>
         <source>Select Folder</source>
         <translation>选择文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="503"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="504"/>
         <source>Remove All</source>
         <translation>全部移除</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="504"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="505"/>
         <source>Choose...</source>
         <translation>选择...</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="506"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="507"/>
         <source>Profile:</source>
         <translation>配置：</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="507"/>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="941"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="508"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="948"/>
         <source>Hide the options</source>
         <translation>隐藏选项</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="507"/>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="941"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="508"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="948"/>
         <source>Customize</source>
         <translation>自定义</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="508"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="509"/>
         <source>Compress</source>
         <translation>压缩</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="509"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="510"/>
         <source>Random name</source>
         <translation>随机名称</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="510"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="511"/>
         <source>Random password</source>
         <translation>随机密码</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="511"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="512"/>
         <source>par2</source>
         <translation>par2</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="512"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="513"/>
         <source>Keep the archives</source>
         <translation>保留压缩包</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="513"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="514"/>
         <source>Write an NFO file next to the NZB</source>
         <translation>在 NZB 旁生成 NFO 文件</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="514"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="515"/>
         <source>Also post the NFO file with the files</source>
         <translation>同时将 NFO 文件与文件一起发布</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="515"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="516"/>
         <source>Write the password of the archive in the NFO file</source>
         <translation>在 NFO 中写入压缩包的密码</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="516"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="517"/>
         <source>Media information (MediaInfo)</source>
         <translation>媒体信息 (MediaInfo)</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="517"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="518"/>
         <source>After posting:</source>
         <translation>发布后：</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="518"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="519"/>
         <source>Do nothing with the files</source>
         <translation>不处理文件</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="519"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="520"/>
         <source>Move them to a &quot;Posted&quot; folder</source>
         <translation>移动到“Posted”文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="520"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="521"/>
         <source>Delete them</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="521"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="522"/>
         <source>Posted (a name, or a full path)</source>
         <translation>Posted (名称或完整路径)</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="528"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="529"/>
         <source>Servers</source>
         <translation>服务器</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="529"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="530"/>
         <source>Newsgroups</source>
         <translation>新闻组</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="530"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="531"/>
         <source>Folder of the NZB files</source>
         <translation>NZB 文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="531"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="532"/>
         <source>Open Servers</source>
         <translation>打开服务器</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="532"/>
         <location filename="../hmi/GuidedPostWidget.cpp" line="533"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="534"/>
         <source>Open Settings</source>
         <translation>打开设置</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="534"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="535"/>
         <source>Skip this step when everything is set</source>
         <translation>一切就绪时跳过此步骤</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="536"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="537"/>
         <source>Posts ready</source>
         <translation>已准备的发布</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="537"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="538"/>
         <source>Edit</source>
         <translation>编辑</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="538"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="539"/>
         <source>Remove</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="539"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="540"/>
         <source>This post</source>
         <translation>当前发布</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="540"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="541"/>
         <source>Checks</source>
         <translation>检查</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="541"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="542"/>
         <source>Save these choices as a profile</source>
         <translation>将这些选择保存为配置</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="542"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="543"/>
         <source>Name of the profile</source>
         <translation>配置名称</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="553"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="554"/>
         <source>Step %1 of %2</source>
         <translation>第 %1 步, 共 %2 步</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="559"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="560"/>
         <source>What do you want to do?</source>
         <translation>您想做什么?</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="560"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="561"/>
         <source>Choose how the files will be posted.</source>
         <translation>选择文件的上传方式.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="563"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="564"/>
         <source>What to post</source>
         <translation>要上传的内容</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="564"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="565"/>
         <source>Add the files or folders you want to post. Double click an item to remove it.</source>
         <translation>添加要上传的文件或文件夹. 双击某一项可将其移除.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="565"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="566"/>
         <source>Choose the folder.</source>
         <translation>选择文件夹.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="568"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="569"/>
         <source>Options</source>
         <translation>选项</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="569"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="570"/>
         <source>Choose how the post is prepared. You can leave the suggested profile.</source>
         <translation>选择发布的准备方式. 可以保留建议的配置.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="572"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="573"/>
         <source>Where to post</source>
         <translation>上传到哪里</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="573"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="574"/>
         <source>The servers, the newsgroups and the folder of the NZB files are those of the program.</source>
         <translation>服务器、新闻组和 NZB 文件夹均为程序中的设置.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="576"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="577"/>
         <source>Summary</source>
         <translation>摘要</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="577"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="578"/>
         <source>Check what will be posted, then press Post.</source>
         <translation>检查将要上传的内容, 然后点击“上传”.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="591"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="592"/>
         <source>compression</source>
         <translation>压缩</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="593"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="594"/>
         <source>random name</source>
         <translation>随机名称</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="595"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="596"/>
         <source>random password</source>
         <translation>随机密码</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="597"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="598"/>
         <source>par2 %1 %</source>
         <translation>par2 %1 %</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="599"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="600"/>
         <source>the archives are kept</source>
         <translation>保留压缩包</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="601"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="602"/>
         <source>The files are posted as they are.</source>
         <translation>文件将按原样上传.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="602"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="603"/>
         <source>Uses: %1.</source>
         <translation>使用: %1.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="610"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="611"/>
         <source>Folder: %1</source>
         <translation>文件夹: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="618"/>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="998"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="619"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1005"/>
         <source>%1 item(s), %2</source>
         <translation>%1 项，%2</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="622"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="623"/>
         <source>An NFO file is written next to the NZB.</source>
         <translation>将在 NZB 旁生成 NFO 文件.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="626"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="627"/>
         <source>Once posted, the files are moved to &quot;%1&quot;.</source>
         <translation>上传后, 文件将移动到“%1”.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="628"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="629"/>
         <source>Once posted, the files are deleted.</source>
         <translation>上传后, 文件将被删除.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="690"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="691"/>
         <source>Add at least one file or folder.</source>
         <translation>请至少添加一个文件或文件夹.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="699"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="700"/>
         <source>Choose a folder that exists.</source>
         <translation>请选择一个已存在的文件夹.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="708"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="709"/>
         <source>A folder can only be watched with compression.</source>
         <translation>只有启用压缩才能监视文件夹.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="734"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="735"/>
         <source>Post all (%1)</source>
         <translation>全部上传 (%1)</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="736"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="737"/>
         <source>Start watching</source>
         <translation>开始监视</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="738"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="739"/>
         <source>Post</source>
         <translation>发布</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="744"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="745"/>
         <source>%1 post(s) are already prepared: this is another one.</source>
         <translation>已准备 %1 个发布: 这是另一个.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="766"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="767"/>
         <source>Cancel the %1 post(s) already prepared?</source>
         <translation>取消已准备的 %1 个发布?</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="876"/>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1349"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="877"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1356"/>
         <source>Custom</source>
         <translation>自定义</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="877"/>
-        <source>Recommended (compression, random name and password, par2 10 %)</source>
-        <translation>推荐（压缩、随机名称和密码、par2 10 %）</translation>
-    </message>
-    <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="967"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="974"/>
         <source>Folder to watch</source>
         <translation>要监视的文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="967"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="974"/>
         <source>Folder to scan</source>
         <translation>要扫描的文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="991"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="998"/>
         <source>Nothing added yet.</source>
         <translation>尚未添加任何内容.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1000"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1007"/>
         <source>about %1 to upload</source>
         <translation>约 %1 待上传</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1012"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1019"/>
         <source>Choose a folder.</source>
         <translation>请选择文件夹.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1017"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1024"/>
         <source>This folder does not exist.</source>
         <translation>该文件夹不存在.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1034"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1041"/>
         <source>The folder is empty.</source>
         <translation>文件夹为空.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1034"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1041"/>
         <source>%1 item(s) in the folder.</source>
         <translation>文件夹中有 %1 项.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1114"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1121"/>
         <source>The last connection test failed on every enabled server: check them in Servers.</source>
         <translation>所有已启用的服务器上次连接测试均失败: 请在“服务器”中检查.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1127"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1134"/>
         <source> (off)</source>
         <translation> (已关闭)</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1127"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1134"/>
         <source> (the test succeeded)</source>
         <translation> (测试成功)</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1128"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1135"/>
         <source> (the last test failed)</source>
         <translation> (上次测试失败)</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1131"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1138"/>
         <source>No server yet.</source>
         <translation>尚无服务器.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1133"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1140"/>
         <source>No newsgroup yet.</source>
         <translation>尚无新闻组.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1134"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1141"/>
         <source>Not set: the NZB files are written in the default folder.</source>
         <translation>未设置: NZB 文件将写入默认文件夹.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1138"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1145"/>
         <source>Everything is ready.</source>
         <translation>一切就绪.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1207"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1214"/>
         <source>Everything is fine.</source>
         <translation>一切正常.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1207"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1214"/>
         <source>Nothing to check yet.</source>
         <translation>暂无可检查的内容.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1269"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1276"/>
         <source>%1 item(s)</source>
         <translation>%1 项</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1274"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1281"/>
         <source>Nothing is being prepared: add another post or press Post.</source>
         <translation>没有正在准备的发布: 请添加另一个发布或点击“上传”.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1334"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1341"/>
         <source>Deleting files/folders once posted</source>
         <translation>发布后删除文件/文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1335"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1342"/>
         <source>You&apos;re about to delete files from your computer once they&apos;ve been posted!
 Use it at your own risk!
 It will be irreversible...</source>
@@ -1976,22 +1971,22 @@ It will be irreversible...</source>
 这个删除过程是不可逆的...</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1352"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1358"/>
         <source>Save as profile</source>
         <translation>另存为配置</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1352"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1358"/>
         <source>Choose a name for the profile (&quot;Custom&quot; and &quot;Recommended&quot; are reserved).</source>
         <translation>请为配置选择名称 (“Custom”和“Recommended”为保留名称).</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1387"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1393"/>
         <source>Guided Post: %1 post(s) started</source>
         <translation>引导发布: 已开始 %1 个发布</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1392"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1398"/>
         <source>Guided Post: %1 of %2 post(s) started, the others are still prepared in Guided Post</source>
         <translation>引导发布: 已开始 %1 个 (共 %2 个) 发布, 其余仍保留在引导发布中</translation>
     </message>
@@ -9124,7 +9119,7 @@ The post is uploaded: its Articles will be shown as not checked.</source>
     </message>
     <message>
         <location filename="../hmi/ProfileBar.cpp" line="74"/>
-        <location filename="../hmi/ProfileBar.cpp" line="342"/>
+        <location filename="../hmi/ProfileBar.cpp" line="380"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
@@ -9134,34 +9129,34 @@ The post is uploaded: its Articles will be shown as not checked.</source>
         <translation>删除所选配置</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="88"/>
-        <location filename="../hmi/ProfileBar.cpp" line="308"/>
+        <location filename="../hmi/ProfileBar.cpp" line="106"/>
+        <location filename="../hmi/ProfileBar.cpp" line="346"/>
         <source>Custom</source>
         <translation>自定义</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="89"/>
+        <location filename="../hmi/ProfileBar.cpp" line="93"/>
         <source>Recommended (compression, random name and password, par2 10 %)</source>
         <translation>推荐（压缩、随机名称和密码、par2 10 %）</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="255"/>
-        <location filename="../hmi/ProfileBar.cpp" line="311"/>
+        <location filename="../hmi/ProfileBar.cpp" line="293"/>
+        <location filename="../hmi/ProfileBar.cpp" line="348"/>
         <source>Save as profile</source>
         <translation>另存为配置</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="260"/>
+        <location filename="../hmi/ProfileBar.cpp" line="298"/>
         <source>Name of the profile:</source>
         <translation>配置名称：</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="311"/>
+        <location filename="../hmi/ProfileBar.cpp" line="348"/>
         <source>This name is reserved: choose another one.</source>
         <translation>此名称已被保留：请选择其他名称。</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="342"/>
+        <location filename="../hmi/ProfileBar.cpp" line="380"/>
         <source>Delete the profile &quot;%1&quot;?</source>
         <translation>删除配置&quot;%1&quot;？</translation>
     </message>
@@ -9171,87 +9166,107 @@ The post is uploaded: its Articles will be shown as not checked.</source>
         <translation>以一个名称保存当前选项（压缩、随机名称和密码、par2、保留压缩包），并可选择同时保存名称模板、新闻组、服务器和 NZB 文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="135"/>
+        <location filename="../hmi/ProfileBar.cpp" line="86"/>
+        <source>Fast (no compression, no par2)</source>
+        <translation>快速（不压缩，不使用 par2）</translation>
+    </message>
+    <message>
+        <location filename="../hmi/ProfileBar.cpp" line="88"/>
+        <source>Maximum protection (compression, random name and password, par2 20 %)</source>
+        <translation>最高保护（压缩、随机名称和密码、par2 20 %）</translation>
+    </message>
+    <message>
+        <location filename="../hmi/ProfileBar.cpp" line="90"/>
+        <source>Hidden name, no password (compression, random name, par2 10 %)</source>
+        <translation>隐藏名称，无密码（压缩、随机名称、par2 10 %）</translation>
+    </message>
+    <message>
+        <location filename="../hmi/ProfileBar.cpp" line="92"/>
+        <source>Keep the archives (like Recommended, the archives stay after the post)</source>
+        <translation>保留压缩包（与推荐相同，发布后压缩包会保留）</translation>
+    </message>
+    <message>
+        <location filename="../hmi/ProfileBar.cpp" line="157"/>
         <source>yes</source>
         <translation>是</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="135"/>
+        <location filename="../hmi/ProfileBar.cpp" line="157"/>
         <source>no</source>
         <translation>否</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="137"/>
+        <location filename="../hmi/ProfileBar.cpp" line="159"/>
         <source>Compress: %1, random name: %2, random password: %3</source>
         <translation>压缩：%1，随机名称：%2，随机密码：%3</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="138"/>
+        <location filename="../hmi/ProfileBar.cpp" line="160"/>
         <source>par2: %1 %</source>
         <translation>par2：%1 %</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="138"/>
+        <location filename="../hmi/ProfileBar.cpp" line="160"/>
         <source>par2: no</source>
         <translation>par2：否</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="140"/>
+        <location filename="../hmi/ProfileBar.cpp" line="162"/>
         <source>Keep the archives</source>
         <translation>保留压缩包</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="142"/>
+        <location filename="../hmi/ProfileBar.cpp" line="164"/>
         <source>Name: %1</source>
         <translation>名称：%1</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="144"/>
+        <location filename="../hmi/ProfileBar.cpp" line="166"/>
         <source>Newsgroups: %1</source>
         <translation>新闻组：%1</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="146"/>
+        <location filename="../hmi/ProfileBar.cpp" line="168"/>
         <source>Servers: %1</source>
         <translation>服务器：%1</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="148"/>
+        <location filename="../hmi/ProfileBar.cpp" line="170"/>
         <source>NZB folder: %1</source>
         <translation>NZB 文件夹：%1</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="262"/>
+        <location filename="../hmi/ProfileBar.cpp" line="300"/>
         <source>The options of the archive are always saved. Also save in the profile:</source>
         <translation>压缩包选项总会保存。同时保存到配置中：</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="269"/>
+        <location filename="../hmi/ProfileBar.cpp" line="307"/>
         <source>Empty: the profile doesn&apos;t change it</source>
         <translation>留空：此配置不会更改它</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="273"/>
+        <location filename="../hmi/ProfileBar.cpp" line="311"/>
         <source>Name template</source>
         <translation>名称模板</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="274"/>
+        <location filename="../hmi/ProfileBar.cpp" line="312"/>
         <source>Newsgroups</source>
         <translation>新闻组</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="275"/>
+        <location filename="../hmi/ProfileBar.cpp" line="313"/>
         <source>Servers</source>
         <translation>服务器</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="276"/>
+        <location filename="../hmi/ProfileBar.cpp" line="314"/>
         <source>NZB folder</source>
         <translation>NZB 文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="277"/>
+        <location filename="../hmi/ProfileBar.cpp" line="315"/>
         <source>A part that is not saved is not changed when the profile is chosen.</source>
         <translation>未保存的部分在选择此配置时不会被更改。</translation>
     </message>

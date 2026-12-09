@@ -1434,540 +1434,535 @@ Decidir depois: será proposta de novo no próximo arranque.</translation>
 <context>
     <name>GuidedPostWidget</name>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="248"/>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="501"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="249"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="502"/>
         <source>Select Files</source>
         <translation>Selecionar ficheiros</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="254"/>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="268"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="255"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="269"/>
         <source>Select a Folder</source>
         <translation>Selecione uma Pasta</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="483"/>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="765"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="484"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="766"/>
         <source>Guided Post</source>
         <translation>Postagem guiada</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="484"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="485"/>
         <source>Answer a few questions and the post is prepared for you. It is made by Quick Post or Auto Posting, with the same checks.</source>
         <translation>Responda a algumas perguntas e a postagem é preparada para você. É feita pelo Quick Post ou pela Postagem Automática, com as mesmas verificações.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="486"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="487"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="487"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="488"/>
         <source>Back</source>
         <translation>Voltar</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="488"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="489"/>
         <source>Next</source>
         <translation>Avançar</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="489"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="490"/>
         <source>Add another post</source>
         <translation>Adicionar outra postagem</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="491"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="492"/>
         <source>Post these files or folders as one release</source>
         <translation>Postar estes arquivos ou pastas como um único lançamento</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="492"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="493"/>
         <source>One NZB file and, with compression, one archive for everything.</source>
         <translation>Um único arquivo NZB e, com compactação, um único arquivo compactado para tudo.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="493"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="494"/>
         <source>Post each file or folder as its own release</source>
         <translation>Postar cada arquivo ou pasta como um lançamento separado</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="494"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="495"/>
         <source>Each item becomes a post with its own NZB file.</source>
         <translation>Cada item vira uma postagem com seu próprio arquivo NZB.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="495"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="496"/>
         <source>Scan a folder once and post what is inside</source>
         <translation>Examinar uma pasta uma vez e postar o conteúdo</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="496"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="497"/>
         <source>Each file or folder inside it becomes a post.</source>
         <translation>Cada arquivo ou pasta dentro dela vira uma postagem.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="497"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="498"/>
         <source>Watch a folder and post what arrives</source>
         <translation>Vigiar uma pasta e publicar o que chegar</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="498"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="499"/>
         <source>New files and folders are posted by themselves, until you stop watching.</source>
         <translation>Novos arquivos e pastas são postados sozinhos, até você parar de monitorar.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="500"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="501"/>
         <source>Files and folders to post</source>
         <translation>Ficheiros e pastas a publicar</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="502"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="503"/>
         <source>Select Folder</source>
         <translation>Selecione uma pasta</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="503"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="504"/>
         <source>Remove All</source>
         <translation>Remover tudo</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="504"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="505"/>
         <source>Choose...</source>
         <translation>Escolher...</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="506"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="507"/>
         <source>Profile:</source>
         <translation>Perfil:</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="507"/>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="941"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="508"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="948"/>
         <source>Hide the options</source>
         <translation>Ocultar as opções</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="507"/>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="941"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="508"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="948"/>
         <source>Customize</source>
         <translation>Personalizar</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="508"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="509"/>
         <source>Compress</source>
         <translation>Comprimir</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="509"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="510"/>
         <source>Random name</source>
         <translation>Nome aleatório</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="510"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="511"/>
         <source>Random password</source>
         <translation>Senha aleatória</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="511"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="512"/>
         <source>par2</source>
         <translation>par2</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="512"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="513"/>
         <source>Keep the archives</source>
         <translation>Manter os arquivos compactados</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="513"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="514"/>
         <source>Write an NFO file next to the NZB</source>
         <translation>Gravar um arquivo NFO ao lado do NZB</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="514"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="515"/>
         <source>Also post the NFO file with the files</source>
         <translation>Postar também o arquivo NFO junto com os arquivos</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="515"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="516"/>
         <source>Write the password of the archive in the NFO file</source>
         <translation>Escrever no NFO a senha do arquivo compactado</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="516"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="517"/>
         <source>Media information (MediaInfo)</source>
         <translation>Informações de mídia (MediaInfo)</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="517"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="518"/>
         <source>After posting:</source>
         <translation>Depois de publicar:</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="518"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="519"/>
         <source>Do nothing with the files</source>
         <translation>Não fazer nada com os arquivos</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="519"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="520"/>
         <source>Move them to a &quot;Posted&quot; folder</source>
         <translation>Movê-los para uma pasta &quot;Posted&quot;</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="520"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="521"/>
         <source>Delete them</source>
         <translation>Excluí-los</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="521"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="522"/>
         <source>Posted (a name, or a full path)</source>
         <translation>Posted (um nome ou um caminho completo)</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="528"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="529"/>
         <source>Servers</source>
         <translation>Servidores</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="529"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="530"/>
         <source>Newsgroups</source>
         <translation>Newsgroups</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="530"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="531"/>
         <source>Folder of the NZB files</source>
         <translation>Pasta dos arquivos NZB</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="531"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="532"/>
         <source>Open Servers</source>
         <translation>Abrir Servidores</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="532"/>
         <location filename="../hmi/GuidedPostWidget.cpp" line="533"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="534"/>
         <source>Open Settings</source>
         <translation>Abrir Definições</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="534"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="535"/>
         <source>Skip this step when everything is set</source>
         <translation>Pular esta etapa quando tudo estiver configurado</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="536"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="537"/>
         <source>Posts ready</source>
         <translation>Postagens prontas</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="537"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="538"/>
         <source>Edit</source>
         <translation>Editar</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="538"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="539"/>
         <source>Remove</source>
         <translation>Remover</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="539"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="540"/>
         <source>This post</source>
         <translation>Esta postagem</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="540"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="541"/>
         <source>Checks</source>
         <translation>Verificações</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="541"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="542"/>
         <source>Save these choices as a profile</source>
         <translation>Salvar estas escolhas como perfil</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="542"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="543"/>
         <source>Name of the profile</source>
         <translation>Nome do perfil</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="553"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="554"/>
         <source>Step %1 of %2</source>
         <translation>Etapa %1 de %2</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="559"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="560"/>
         <source>What do you want to do?</source>
         <translation>O que você quer fazer?</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="560"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="561"/>
         <source>Choose how the files will be posted.</source>
         <translation>Escolha como os arquivos serão postados.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="563"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="564"/>
         <source>What to post</source>
         <translation>O que postar</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="564"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="565"/>
         <source>Add the files or folders you want to post. Double click an item to remove it.</source>
         <translation>Adicione os arquivos ou pastas que deseja postar. Clique duas vezes em um item para removê-lo.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="565"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="566"/>
         <source>Choose the folder.</source>
         <translation>Escolha a pasta.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="568"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="569"/>
         <source>Options</source>
         <translation>Opções</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="569"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="570"/>
         <source>Choose how the post is prepared. You can leave the suggested profile.</source>
         <translation>Escolha como a postagem é preparada. Você pode manter o perfil sugerido.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="572"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="573"/>
         <source>Where to post</source>
         <translation>Onde postar</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="573"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="574"/>
         <source>The servers, the newsgroups and the folder of the NZB files are those of the program.</source>
         <translation>Os servidores, os grupos de notícias e a pasta dos arquivos NZB são os do programa.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="576"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="577"/>
         <source>Summary</source>
         <translation>Resumo</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="577"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="578"/>
         <source>Check what will be posted, then press Post.</source>
         <translation>Confira o que será postado e pressione Postar.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="591"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="592"/>
         <source>compression</source>
         <translation>compactação</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="593"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="594"/>
         <source>random name</source>
         <translation>nome aleatório</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="595"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="596"/>
         <source>random password</source>
         <translation>palavra-passe aleatória</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="597"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="598"/>
         <source>par2 %1 %</source>
         <translation>par2 %1 %</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="599"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="600"/>
         <source>the archives are kept</source>
         <translation>os arquivos compactados são mantidos</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="601"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="602"/>
         <source>The files are posted as they are.</source>
         <translation>Os arquivos são postados como estão.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="602"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="603"/>
         <source>Uses: %1.</source>
         <translation>Usa: %1.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="610"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="611"/>
         <source>Folder: %1</source>
         <translation>Pasta: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="618"/>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="998"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="619"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1005"/>
         <source>%1 item(s), %2</source>
         <translation>%1 item(ns), %2</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="622"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="623"/>
         <source>An NFO file is written next to the NZB.</source>
         <translation>Um arquivo NFO é gravado ao lado do NZB.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="626"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="627"/>
         <source>Once posted, the files are moved to &quot;%1&quot;.</source>
         <translation>Depois de postados, os arquivos são movidos para &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="628"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="629"/>
         <source>Once posted, the files are deleted.</source>
         <translation>Depois de postados, os arquivos são excluídos.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="690"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="691"/>
         <source>Add at least one file or folder.</source>
         <translation>Adicione pelo menos um arquivo ou pasta.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="699"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="700"/>
         <source>Choose a folder that exists.</source>
         <translation>Escolha uma pasta que exista.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="708"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="709"/>
         <source>A folder can only be watched with compression.</source>
         <translation>Uma pasta só pode ser monitorada com compactação.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="734"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="735"/>
         <source>Post all (%1)</source>
         <translation>Postar tudo (%1)</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="736"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="737"/>
         <source>Start watching</source>
         <translation>Começar a vigiar</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="738"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="739"/>
         <source>Post</source>
         <translation>Publicar</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="744"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="745"/>
         <source>%1 post(s) are already prepared: this is another one.</source>
         <translation>%1 postagem(ns) já está(ão) preparada(s): esta é mais uma.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="766"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="767"/>
         <source>Cancel the %1 post(s) already prepared?</source>
         <translation>Cancelar as %1 postagem(ns) já preparada(s)?</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="876"/>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1349"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="877"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1356"/>
         <source>Custom</source>
         <translation>Personalizado</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="877"/>
-        <source>Recommended (compression, random name and password, par2 10 %)</source>
-        <translation>Recomendado (compressão, nome e senha aleatórios, par2 10 %)</translation>
-    </message>
-    <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="967"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="974"/>
         <source>Folder to watch</source>
         <translation>Pasta a vigiar</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="967"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="974"/>
         <source>Folder to scan</source>
         <translation>Pasta a analisar</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="991"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="998"/>
         <source>Nothing added yet.</source>
         <translation>Nada foi adicionado ainda.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1000"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1007"/>
         <source>about %1 to upload</source>
         <translation>cerca de %1 a enviar</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1012"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1019"/>
         <source>Choose a folder.</source>
         <translation>Escolha uma pasta.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1017"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1024"/>
         <source>This folder does not exist.</source>
         <translation>Esta pasta não existe.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1034"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1041"/>
         <source>The folder is empty.</source>
         <translation>A pasta está vazia.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1034"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1041"/>
         <source>%1 item(s) in the folder.</source>
         <translation>%1 item(ns) na pasta.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1114"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1121"/>
         <source>The last connection test failed on every enabled server: check them in Servers.</source>
         <translation>O último teste de conexão falhou em todos os servidores ativados: verifique-os em Servidores.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1127"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1134"/>
         <source> (off)</source>
         <translation> (desativado)</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1127"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1134"/>
         <source> (the test succeeded)</source>
         <translation> (o teste foi bem-sucedido)</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1128"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1135"/>
         <source> (the last test failed)</source>
         <translation> (o último teste falhou)</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1131"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1138"/>
         <source>No server yet.</source>
         <translation>Nenhum servidor ainda.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1133"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1140"/>
         <source>No newsgroup yet.</source>
         <translation>Nenhum grupo de notícias ainda.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1134"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1141"/>
         <source>Not set: the NZB files are written in the default folder.</source>
         <translation>Não definida: os arquivos NZB são gravados na pasta padrão.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1138"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1145"/>
         <source>Everything is ready.</source>
         <translation>Tudo está pronto.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1207"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1214"/>
         <source>Everything is fine.</source>
         <translation>Tudo certo.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1207"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1214"/>
         <source>Nothing to check yet.</source>
         <translation>Nada para verificar ainda.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1269"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1276"/>
         <source>%1 item(s)</source>
         <translation>%1 item(ns)</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1274"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1281"/>
         <source>Nothing is being prepared: add another post or press Post.</source>
         <translation>Nada está sendo preparado: adicione outra postagem ou pressione Postar.</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1334"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1341"/>
         <source>Deleting files/folders once posted</source>
         <translation>Excluindo arquivos/pastas depois de postados</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1335"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1342"/>
         <source>You&apos;re about to delete files from your computer once they&apos;ve been posted!
 Use it at your own risk!
 It will be irreversible...</source>
@@ -1976,22 +1971,22 @@ Use pelo seu próprio risco!
 Isso Será irreversível...</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1352"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1358"/>
         <source>Save as profile</source>
         <translation>Salvar como perfil</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1352"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1358"/>
         <source>Choose a name for the profile (&quot;Custom&quot; and &quot;Recommended&quot; are reserved).</source>
         <translation>Escolha um nome para o perfil (&quot;Custom&quot; e &quot;Recommended&quot; são reservados).</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1387"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1393"/>
         <source>Guided Post: %1 post(s) started</source>
         <translation>Postagem guiada: %1 postagem(ns) iniciada(s)</translation>
     </message>
     <message>
-        <location filename="../hmi/GuidedPostWidget.cpp" line="1392"/>
+        <location filename="../hmi/GuidedPostWidget.cpp" line="1398"/>
         <source>Guided Post: %1 of %2 post(s) started, the others are still prepared in Guided Post</source>
         <translation>Postagem guiada: %1 de %2 postagem(ns) iniciada(s), as outras continuam preparadas na Postagem guiada</translation>
     </message>
@@ -9138,7 +9133,7 @@ A publicação está enviada: os seus artigos aparecerão como não verificados.
     </message>
     <message>
         <location filename="../hmi/ProfileBar.cpp" line="74"/>
-        <location filename="../hmi/ProfileBar.cpp" line="342"/>
+        <location filename="../hmi/ProfileBar.cpp" line="380"/>
         <source>Delete</source>
         <translation>Excluir</translation>
     </message>
@@ -9148,34 +9143,34 @@ A publicação está enviada: os seus artigos aparecerão como não verificados.
         <translation>Exclui o perfil escolhido</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="88"/>
-        <location filename="../hmi/ProfileBar.cpp" line="308"/>
+        <location filename="../hmi/ProfileBar.cpp" line="106"/>
+        <location filename="../hmi/ProfileBar.cpp" line="346"/>
         <source>Custom</source>
         <translation>Personalizado</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="89"/>
+        <location filename="../hmi/ProfileBar.cpp" line="93"/>
         <source>Recommended (compression, random name and password, par2 10 %)</source>
         <translation>Recomendado (compressão, nome e senha aleatórios, par2 10 %)</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="255"/>
-        <location filename="../hmi/ProfileBar.cpp" line="311"/>
+        <location filename="../hmi/ProfileBar.cpp" line="293"/>
+        <location filename="../hmi/ProfileBar.cpp" line="348"/>
         <source>Save as profile</source>
         <translation>Salvar como perfil</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="260"/>
+        <location filename="../hmi/ProfileBar.cpp" line="298"/>
         <source>Name of the profile:</source>
         <translation>Nome do perfil:</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="311"/>
+        <location filename="../hmi/ProfileBar.cpp" line="348"/>
         <source>This name is reserved: choose another one.</source>
         <translation>Este nome é reservado: escolha outro.</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="342"/>
+        <location filename="../hmi/ProfileBar.cpp" line="380"/>
         <source>Delete the profile &quot;%1&quot;?</source>
         <translation>Excluir o perfil &quot;%1&quot;?</translation>
     </message>
@@ -9185,87 +9180,107 @@ A publicação está enviada: os seus artigos aparecerão como não verificados.
         <translation>Guarda as opções atuais (compressão, nome e palavra-passe aleatórios, par2, manter os arquivos) com um nome e, se quiser, o modelo de nome, os newsgroups, os servidores e a pasta NZB</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="135"/>
+        <location filename="../hmi/ProfileBar.cpp" line="86"/>
+        <source>Fast (no compression, no par2)</source>
+        <translation>Rápido (sem compressão, sem par2)</translation>
+    </message>
+    <message>
+        <location filename="../hmi/ProfileBar.cpp" line="88"/>
+        <source>Maximum protection (compression, random name and password, par2 20 %)</source>
+        <translation>Proteção máxima (compressão, nome e senha aleatórios, par2 20 %)</translation>
+    </message>
+    <message>
+        <location filename="../hmi/ProfileBar.cpp" line="90"/>
+        <source>Hidden name, no password (compression, random name, par2 10 %)</source>
+        <translation>Nome oculto, sem senha (compressão, nome aleatório, par2 10 %)</translation>
+    </message>
+    <message>
+        <location filename="../hmi/ProfileBar.cpp" line="92"/>
+        <source>Keep the archives (like Recommended, the archives stay after the post)</source>
+        <translation>Manter os arquivos (como Recomendado, os arquivos ficam depois do post)</translation>
+    </message>
+    <message>
+        <location filename="../hmi/ProfileBar.cpp" line="157"/>
         <source>yes</source>
         <translation>sim</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="135"/>
+        <location filename="../hmi/ProfileBar.cpp" line="157"/>
         <source>no</source>
         <translation>não</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="137"/>
+        <location filename="../hmi/ProfileBar.cpp" line="159"/>
         <source>Compress: %1, random name: %2, random password: %3</source>
         <translation>Comprimir: %1, nome aleatório: %2, palavra-passe aleatória: %3</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="138"/>
+        <location filename="../hmi/ProfileBar.cpp" line="160"/>
         <source>par2: %1 %</source>
         <translation>par2: %1 %</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="138"/>
+        <location filename="../hmi/ProfileBar.cpp" line="160"/>
         <source>par2: no</source>
         <translation>par2: não</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="140"/>
+        <location filename="../hmi/ProfileBar.cpp" line="162"/>
         <source>Keep the archives</source>
         <translation>Manter os arquivos</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="142"/>
+        <location filename="../hmi/ProfileBar.cpp" line="164"/>
         <source>Name: %1</source>
         <translation>Nome: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="144"/>
+        <location filename="../hmi/ProfileBar.cpp" line="166"/>
         <source>Newsgroups: %1</source>
         <translation>Newsgroups: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="146"/>
+        <location filename="../hmi/ProfileBar.cpp" line="168"/>
         <source>Servers: %1</source>
         <translation>Servidores: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="148"/>
+        <location filename="../hmi/ProfileBar.cpp" line="170"/>
         <source>NZB folder: %1</source>
         <translation>Pasta NZB: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="262"/>
+        <location filename="../hmi/ProfileBar.cpp" line="300"/>
         <source>The options of the archive are always saved. Also save in the profile:</source>
         <translation>As opções do arquivo são sempre guardadas. Guardar também no perfil:</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="269"/>
+        <location filename="../hmi/ProfileBar.cpp" line="307"/>
         <source>Empty: the profile doesn&apos;t change it</source>
         <translation>Vazio: o perfil não o altera</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="273"/>
+        <location filename="../hmi/ProfileBar.cpp" line="311"/>
         <source>Name template</source>
         <translation>Modelo de nome</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="274"/>
+        <location filename="../hmi/ProfileBar.cpp" line="312"/>
         <source>Newsgroups</source>
         <translation>Newsgroups</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="275"/>
+        <location filename="../hmi/ProfileBar.cpp" line="313"/>
         <source>Servers</source>
         <translation>Servidores</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="276"/>
+        <location filename="../hmi/ProfileBar.cpp" line="314"/>
         <source>NZB folder</source>
         <translation>Pasta NZB</translation>
     </message>
     <message>
-        <location filename="../hmi/ProfileBar.cpp" line="277"/>
+        <location filename="../hmi/ProfileBar.cpp" line="315"/>
         <source>A part that is not saved is not changed when the profile is chosen.</source>
         <translation>Uma parte que não é guardada não é alterada quando o perfil é escolhido.</translation>
     </message>
