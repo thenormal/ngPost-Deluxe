@@ -222,6 +222,7 @@ public:
     QStringList groupsList() const;  //!< the newsgroups of the settings
     enum SettingsCategory { CAT_GENERAL, CAT_POST, CAT_NZB, CAT_NOTIFY, CAT_HISTORY, NB_CATS };
     void showSettingsPage(int category = -1); //!< -1: the category that was open
+    void showWhatsNew();                      //!< opens the page What's new of the Help and closes the notice of the Home
     void updateFirstSteps();                  //!< shows what is missing before a first post (server, newsgroup), hides it when done
     bool checkGroups(); //!< false (and a message in the log) if the newsgroups can't be used to post
     void updateParams();
@@ -299,7 +300,8 @@ private slots:
     void onThemeButtonClicked();
     void onHistoryToggled(bool checked);
     void onQueueToggled(bool checked);
-    void _startUpdateCheck();   //!< once a day, if the user did not turn it off: is there a newer release?
+    void _startUpdateCheck();
+    void _updateWhatsNew();                   //!< shows or hides the notice of the Home for the new version   //!< once a day, if the user did not turn it off: is there a newer release?
     void _offerQueue();   //!< at the start: the posts that were not finished (Resume / Discard / Decide later)
     void onHistoryPathClicked();
     void onAutoSave();

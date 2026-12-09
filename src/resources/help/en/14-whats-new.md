@@ -1,0 +1,23 @@
+# What's new
+
+A short list of what changed in each version. The full story is in the changelog on the project page.
+
+## Version 1.7
+
+- **Home**: the page the program opens on. The numbers of the day, the graph of the total speed, the notices (for example missing Articles, with the buttons to check again or post again), the running posts and the last posts. At the first start it shows three steps to get ready. See [First steps](01-first-steps.md).
+- **Quick search (Ctrl+K)**: one box to go to a page, a post, the History or an action.
+- **Search**: find posts on Usenet with your indexers, send their NZB to SABnzbd or NZBGet, or save it. You can save a search and be told when new posts appear. See [Search](08b-search.md).
+- **NZB tools**: see what is inside an NZB, change its title or password, merge, split, and remove the files that are twice. See [NZB tools](09c-nzb-tools.md).
+- **After the post**: once a post is complete, its NZB can be copied in a folder, sent to an address or sent to SABnzbd or NZBGet. In the History, the column **NZB sent** shows how it went. See [NZB files](09-nzb-files.md).
+- **Search of newsgroups on the server**: while you type in a newsgroups box, the first active server suggests the groups that match.
+- **Notification area**: an icon with the speed and a menu, and the posts can go on when the window is closed. A click on a notification opens that post.
+- **Posts page and log**: filters by state, the servers of each post, and a log with filters and a button to copy it for a report.
+- **Light animations** (you can reduce them in the Settings), a light theme for new users, and the interface and the Help in 8 languages.
+
+## Earlier versions
+
+- **1.6**: verification of the posts, a post that continues where it stopped, Check an NZB, availability of the old posts, backup servers, speed test of a server, much faster encoding.
+- **1.5**: one list of all the posts with a log for each, priority and pause, complete profiles, favorite newsgroups, NFO file in six styles, more notifications, export and import of the settings.
+- **1.4**: Guided Post, Statistics, bandwidth limit.
+- **1.3**: redesigned Auto Posting, profiles, checks before posting, NFO file with MediaInfo, notifications, Help in 8 languages.
+- **1.2 and before**: Failed Articles recovered with Repost missing Articles, a queue that survives a restart, History page, Servers page with Test connection, the new interface with light and dark themes.

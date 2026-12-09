@@ -46,6 +46,7 @@ public:
     void refresh();         //!< shows the posts of the session and the speed
     void setGuide(bool hasServer, bool hasGroups);  //!< first start guide: shown until a server and a newsgroup are set
     void refreshColors();   //!< the theme changed
+    void setWhatsNew(const QString &version);   //!< shows the notice "new in version ..." (empty: hides it)
 
 signals:
     void newPostRequested();
@@ -57,6 +58,8 @@ signals:
     void addServerRequested();      //!< first start guide, step 1
     void addGroupRequested();       //!< first start guide, step 2
     void importRequested();         //!< first start guide: import a configuration
+    void whatsNewRequested();       //!< the notice of the new version: open the page What's new
+    void whatsNewClosed();          //!< the notice of the new version was closed
 
 protected:
     void showEvent(QShowEvent *event) override;
@@ -83,6 +86,10 @@ private:
     QLabel      *_title, *_subtitle;
     QPushButton *_checkNzbButton, *_newPostButton;
     QWidget     *_dashboard = nullptr;       //!< the numbers, the graph and the lists
+    QFrame      *_news = nullptr;            //!< notice of a new version
+    QLabel      *_newsText = nullptr;
+    QPushButton *_newsButton = nullptr, *_newsClose = nullptr;
+    QString      _newsVersion;
     QFrame      *_guide = nullptr;           //!< the first start guide
     QLabel      *_guideTitle = nullptr, *_guideText = nullptr, *_stepMark[3], *_stepTitle[3], *_stepHint[3];
     QPushButton *_stepButton[3], *_importButton = nullptr;

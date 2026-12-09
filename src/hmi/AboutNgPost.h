@@ -38,6 +38,7 @@ public:
 
 signals:
     void saveReportRequested();
+    void whatsNewRequested();   //!< the button What's new was pressed
 
 protected:
     void keyPressEvent(QKeyEvent *e) override;
