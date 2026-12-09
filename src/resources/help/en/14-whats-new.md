@@ -8,6 +8,7 @@ A short list of what changed in each version. The full story is in the changelog
 - **Quick search (Ctrl+K)**: one box to go to a page, a post, the History or an action.
 - **Search**: find posts on Usenet with your indexers, send their NZB to SABnzbd or NZBGet, or save it. You can save a search and be told when new posts appear. See [Search](08b-search.md).
 - **NZB tools**: see what is inside an NZB, change its title or password, merge, split, and remove the files that are twice. See [NZB tools](09c-nzb-tools.md).
+- **SFV check file**: the new option **Add an SFV check file to the post** (Settings > NZB files) adds the CRC32 of each file to the post, and the tab **Verify** of NZB tools checks what you downloaded. See [NZB files](09-nzb-files.md) and [NZB tools](09c-nzb-tools.md).
 - **After the post**: once a post is complete, its NZB can be copied in a folder, sent to an address or sent to SABnzbd or NZBGet. In the History, the column **NZB sent** shows how it went. See [NZB files](09-nzb-files.md).
 - **Search of newsgroups on the server**: while you type in a newsgroups box, the first active server suggests the groups that match.
 - **Notification area**: an icon with the speed and a menu, and the posts can go on when the window is closed. A click on a notification opens that post.

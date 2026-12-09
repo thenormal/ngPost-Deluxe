@@ -24,6 +24,12 @@ Il titolo e la password sono scritti nell'intestazione dell'NZB. Cambiali, oppur
 
 **Trova** cerca nell'NZB selezionato i file che sono doppi: stesso nome e stessi Articles. Con **Anche i file con lo stesso nome e la stessa dimensione ma altri Articles** trova anche un file che è stato postato di nuovo. Il primo file di ogni gruppo viene tenuto; spunta quelli che vuoi togliere e premi **Salva senza i file spuntati**: `nome_nodup.nzb`.
 
+## Verifica
+
+**Verifica** controlla i file che hai scaricato con il file SFV del post (vedi [File NZB](09-nzb-files.md)). Scegli il file SFV con **Scegli SFV...** o trascinalo sulla pagina, controlla la cartella con i file scaricati (per impostazione predefinita è la cartella del file SFV, cambiala con **Scegli cartella...**) e premi **Verifica i file**.
+
+Il CRC32 di ogni file viene calcolato e confrontato con il file SFV. La tabella mostra per ogni file **OK**, **Diverso** (il file è danneggiato o incompleto: appoggia il mouse per vedere il CRC32 atteso e quello trovato) o **Mancante**. Alla fine una riga dice quanti file sono corretti. **Ferma** interrompe il controllo. Non viene cambiato nulla; per riparare un file diverso servono i file par2. Un nome di file nel file SFV che cerca di uscire dalla cartella non viene mai letto.
+
 ## Da sapere
 
 - Dopo ogni modifica i numeri nei subject (`[1/10]`, `[2/10]`...) vengono riscritti, così SABnzbd e NZBGet mostrano il conteggio giusto.

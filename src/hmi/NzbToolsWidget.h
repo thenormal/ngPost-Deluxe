@@ -23,6 +23,8 @@
 #include <QWidget>
 #include <QList>
 #include "utils/NzbEditor.h"
+#include "utils/SfvFile.h"
+#include <atomic>
 
 class QLabel;
 class QListWidget;
@@ -33,6 +35,8 @@ class QLineEdit;
 class QSpinBox;
 class QCheckBox;
 class QComboBox;
+class QProgressBar;
+class QThread;
 
 /*!
  * \brief The page "NZB tools": see the content of NZB files, change the title and the password, merge, split, find the
@@ -46,7 +50,9 @@ class NzbToolsWidget : public QWidget
 public:
     explicit NzbToolsWidget(QWidget *parent = nullptr);
 
-    void addFiles(const QStringList &paths);
+    ~NzbToolsWidget() override;
+
+    void addFiles(const QStringList &paths);   //!< NZB files; an .sfv file goes to the tab Verify
     void retranslate();
 
 protected:
@@ -71,6 +77,13 @@ private:
     void _saved(const QStringList &paths);
     void _failed(const QString &error);
     void _updateButtons();
+    void _setSfv(const QString &path);
+    void _chooseSfv();
+    void _chooseVerifyFolder();
+    void _startVerify();
+    void _stopVerify();
+    void _verifyResult(const SfvFile::Result &r);
+    void _verifyDone(bool cancelled);
     qint64 _splitBytes() const;
     static QString _size(qint64 bytes);
 
@@ -102,6 +115,16 @@ private:
     QCheckBox    *_dupSizeCB;
     QPushButton  *_dupFindButton, *_dupSaveButton;
     QTableWidget *_dupTable;
+    // verify (SFV)
+    QLabel       *_verHint, *_verSfvLbl, *_verFolderLbl, *_verSummary;
+    QLineEdit    *_verSfvEdit, *_verFolderEdit;
+    QPushButton  *_verSfvButton, *_verFolderButton, *_verStartButton, *_verStopButton;
+    QProgressBar *_verProgress;
+    QTableWidget *_verTable;
+    QThread      *_verThread = nullptr;
+    std::atomic_bool _verCancel{false};
+    QList<SfvFile::Entry> _verEntries;
+    int           _verOk = 0, _verMissing = 0, _verWrong = 0;
     QString       _lastFolder;
 };
 

@@ -24,6 +24,12 @@ The title and the password are written in the head of the NZB. Change them, or l
 
 **Find** looks in the selected NZB for files that are twice: the same name and the same Articles. With **Also the files with the same name and size but other Articles** it also finds a file that was posted again. The first file of each group is kept; check the ones you want to remove and press **Save without the checked files**: `name_nodup.nzb`.
 
+## Verify
+
+**Verify** checks the files you downloaded with the SFV file of the post (see [NZB files](09-nzb-files.md)). Choose the SFV file with **Choose SFV...** or drop it on the page, check the folder with the downloaded files (it is the folder of the SFV file by default, change it with **Choose folder...**) and press **Verify the files**.
+
+The CRC32 of each file is computed and compared with the SFV file. The table shows for each file **OK**, **Different** (the file is damaged or incomplete: put the mouse on it to see the expected and the found CRC32) or **Missing**. At the end a line tells how many files are correct. **Stop** ends the check. Nothing is changed; to repair a file that is different you need the par2 files. A file name in the SFV file that tries to go out of the folder is never read.
+
 ## Good to know
 
 - After every change the numbers in the subjects (`[1/10]`, `[2/10]`...) are written again, so SABnzbd and NZBGet show the right count.

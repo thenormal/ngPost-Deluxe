@@ -24,6 +24,12 @@ De titel en het wachtwoord staan in de kop van de NZB. Wijzig ze, of laat een ve
 
 **Zoeken** zoekt in de geselecteerde NZB naar bestanden die dubbel zijn: dezelfde naam en dezelfde Articles. Met **Ook bestanden met dezelfde naam en grootte maar andere Articles** vindt het ook een bestand dat opnieuw is geplaatst. Het eerste bestand van elke groep blijft; vink aan wat u wilt verwijderen en druk op **Opslaan zonder de aangevinkte bestanden**: `naam_nodup.nzb`.
 
+## Controleren
+
+**Controleren** controleert de bestanden die je hebt gedownload met het SFV-bestand van de post (zie [NZB-bestanden](09-nzb-files.md)). Kies het SFV-bestand met **SFV kiezen...** of sleep het naar de pagina, controleer de map met de gedownloade bestanden (standaard de map van het SFV-bestand, te wijzigen met **Map kiezen...**) en klik op **Bestanden controleren**.
+
+De CRC32 van elk bestand wordt berekend en vergeleken met het SFV-bestand. De tabel toont voor elk bestand **OK**, **Afwijkend** (het bestand is beschadigd of onvolledig: houd de muis erboven om de verwachte en de gevonden CRC32 te zien) of **Ontbreekt**. Aan het eind zegt een regel hoeveel bestanden goed zijn. **Stoppen** beëindigt de controle. Er wordt niets gewijzigd; om een afwijkend bestand te herstellen heb je de par2-bestanden nodig. Een bestandsnaam in het SFV-bestand die de map probeert te verlaten, wordt nooit gelezen.
+
 ## Goed om te weten
 
 - Na elke wijziging worden de nummers in de onderwerpen (`[1/10]`, `[2/10]`...) opnieuw geschreven, zodat SABnzbd en NZBGet het juiste aantal tonen.

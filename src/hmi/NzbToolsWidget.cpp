@@ -24,6 +24,8 @@
 #include <QDesktopServices>
 #include <QDragEnterEvent>
 #include <QDropEvent>
+#include <QDir>
+#include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QHeaderView>
@@ -32,7 +34,9 @@
 #include <QListWidget>
 #include <QLocale>
 #include <QMimeData>
+#include <QProgressBar>
 #include <QPushButton>
+#include <QThread>
 #include <QSpinBox>
 #include <QTabWidget>
 #include <QTableWidget>
@@ -43,7 +47,7 @@
 
 namespace
 {
-enum Tab {TAB_CONTENT = 0, TAB_META, TAB_MERGE, TAB_SPLIT, TAB_DUPLICATES};
+enum Tab {TAB_CONTENT = 0, TAB_META, TAB_MERGE, TAB_SPLIT, TAB_DUPLICATES, TAB_VERIFY};
 const qint64 sMB = 1024LL * 1024;
 const qint64 sGB = 1024LL * 1024 * 1024;
 
@@ -224,6 +228,61 @@ NzbToolsWidget::NzbToolsWidget(QWidget *parent) : QWidget(parent)
     dv->addWidget(_dupSaveButton, 0, Qt::AlignLeft);
     _tabs->addTab(dup, QString());
 
+    // 6. verify what was downloaded with an SFV file
+    QWidget *ver = new QWidget(_tabs);
+    QVBoxLayout *vv = new QVBoxLayout(ver);
+    vv->setContentsMargins(0, 8, 0, 0);
+    _verHint = new QLabel(ver);
+    _verHint->setObjectName("hint");
+    _verHint->setWordWrap(true);
+    _verSfvLbl = new QLabel(ver);
+    _verSfvEdit = new QLineEdit(ver);
+    _verSfvEdit->setReadOnly(true);
+    _verSfvButton = new QPushButton(ver);
+    _verSfvButton->setCursor(Qt::PointingHandCursor);
+    _verFolderLbl = new QLabel(ver);
+    _verFolderEdit = new QLineEdit(ver);
+    _verFolderEdit->setReadOnly(true);
+    _verFolderButton = new QPushButton(ver);
+    _verFolderButton->setCursor(Qt::PointingHandCursor);
+    _verStartButton = new QPushButton(ver);
+    _verStartButton->setObjectName("accentButton");
+    _verStartButton->setCursor(Qt::PointingHandCursor);
+    _verStopButton = new QPushButton(ver);
+    _verStopButton->setCursor(Qt::PointingHandCursor);
+    _verStopButton->hide();
+    _verProgress = new QProgressBar(ver);
+    _verProgress->setRange(0, 1000);
+    _verProgress->setTextVisible(false);
+    _verProgress->hide();
+    _verSummary = new QLabel(ver);
+    _verSummary->setWordWrap(true);
+    _verSummary->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    _verTable = new QTableWidget(0, 3, ver);
+    _verTable->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    _verTable->setSelectionMode(QAbstractItemView::NoSelection);
+    _verTable->verticalHeader()->hide();
+    _verTable->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Stretch);
+    QHBoxLayout *vr1 = new QHBoxLayout();
+    vr1->addWidget(_verSfvEdit, 1);
+    vr1->addWidget(_verSfvButton);
+    QHBoxLayout *vr2 = new QHBoxLayout();
+    vr2->addWidget(_verFolderEdit, 1);
+    vr2->addWidget(_verFolderButton);
+    QHBoxLayout *vr3 = new QHBoxLayout();
+    vr3->addWidget(_verStartButton);
+    vr3->addWidget(_verStopButton);
+    vr3->addWidget(_verProgress, 1);
+    vv->addWidget(_verHint);
+    vv->addWidget(_verSfvLbl);
+    vv->addLayout(vr1);
+    vv->addWidget(_verFolderLbl);
+    vv->addLayout(vr2);
+    vv->addLayout(vr3);
+    vv->addWidget(_verSummary);
+    vv->addWidget(_verTable, 1);
+    _tabs->addTab(ver, QString());
+
     // result of the last action
     _status = new QLabel(this);
     _status->setWordWrap(true);
@@ -251,6 +310,10 @@ NzbToolsWidget::NzbToolsWidget(QWidget *parent) : QWidget(parent)
     connect(_splitSizeSpin, QOverload<int>::of(&QSpinBox::valueChanged), this, [this](){ _updateSplitInfo(); });
     connect(_splitUnitCB, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](){ _updateSplitInfo(); });
     connect(_dupTable, &QTableWidget::itemChanged, this, [this](){ _updateButtons(); });
+    connect(_verSfvButton, &QAbstractButton::clicked, this, &NzbToolsWidget::_chooseSfv);
+    connect(_verFolderButton, &QAbstractButton::clicked, this, &NzbToolsWidget::_chooseVerifyFolder);
+    connect(_verStartButton, &QAbstractButton::clicked, this, &NzbToolsWidget::_startVerify);
+    connect(_verStopButton, &QAbstractButton::clicked, this, &NzbToolsWidget::_stopVerify);
     connect(_openFolderButton, &QAbstractButton::clicked, this, [this](){
         if (!_lastFolder.isEmpty())
             QDesktopServices::openUrl(QUrl::fromLocalFile(_lastFolder));
@@ -292,6 +355,16 @@ void NzbToolsWidget::retranslate()
     _dupFindButton->setText(tr("Find"));
     _dupSaveButton->setText(tr("Save without the checked files"));
     _dupTable->setHorizontalHeaderLabels(QStringList() << tr("Remove") << tr("File") << tr("Size"));
+    _tabs->setTabText(TAB_VERIFY, tr("Verify"));
+    _verHint->setText(tr("Checks the files you downloaded with the SFV file of the post: the CRC32 of each file is computed and compared. "
+                         "A file that is different is damaged or incomplete (the par2 files can repair it). Nothing is changed."));
+    _verSfvLbl->setText(tr("SFV file (choose it or drop it on this page)"));
+    _verSfvButton->setText(tr("Choose SFV..."));
+    _verFolderLbl->setText(tr("Folder with the downloaded files (by default the folder of the SFV file)"));
+    _verFolderButton->setText(tr("Choose folder..."));
+    _verStartButton->setText(tr("Verify the files"));
+    _verStopButton->setText(tr("Stop"));
+    _verTable->setHorizontalHeaderLabels(QStringList() << tr("File") << tr("Result") << tr("Size"));
     _openFolderButton->setText(tr("Open the folder"));
     _showContent();
     _updateSplitInfo();
@@ -335,12 +408,27 @@ void NzbToolsWidget::_onChoose()
     addFiles(paths);
 }
 
+NzbToolsWidget::~NzbToolsWidget()
+{
+    _verCancel = true;
+    if (_verThread)
+    {
+        _verThread->wait();
+        delete _verThread;
+    }
+}
+
 void NzbToolsWidget::addFiles(const QStringList &paths)
 {
     QStringList errors;
     int lastAdded = -1;
     for (const QString &path : paths)
     {
+        if (path.endsWith(".sfv", Qt::CaseInsensitive))
+        {   // not an NZB: it is for the tab Verify
+            _setSfv(path);
+            continue;
+        }
         bool already = false;
         for (const Loaded &l : _loaded)
             already = already || QFileInfo(l.path) == QFileInfo(path);
@@ -364,6 +452,160 @@ void NzbToolsWidget::addFiles(const QStringList &paths)
         _list->setCurrentRow(lastAdded);
     if (!errors.isEmpty())
         _failed(errors.join("\n"));
+    _updateButtons();
+}
+
+void NzbToolsWidget::_setSfv(const QString &path)
+{
+    if (_verThread)
+        return; // a check is running
+    QFile f(path);
+    if (!f.open(QIODevice::ReadOnly))
+    {
+        _failed(tr("Couldn't read %1").arg(QDir::toNativeSeparators(path)));
+        return;
+    }
+    int skipped = 0;
+    _verEntries = SfvFile::parse(f.read(64 * 1024 * 1024), &skipped);
+    _verSfvEdit->setText(QDir::toNativeSeparators(path));
+    _verFolderEdit->setText(QDir::toNativeSeparators(QFileInfo(path).absolutePath()));
+    _verTable->setRowCount(0);
+    _verOk = _verMissing = _verWrong = 0;
+    _tabs->setCurrentIndex(TAB_VERIFY);
+    if (_verEntries.isEmpty())
+        _verSummary->setText(tr("No file with a CRC32 was found in this SFV file."));
+    else
+        _verSummary->setText(skipped ? tr("%n file(s) to check. %1 line(s) of the SFV file were ignored.", "", _verEntries.size()).arg(skipped)
+                                     : tr("%n file(s) to check.", "", _verEntries.size()));
+    _status->clear();
+    _openFolderButton->hide();
+    _updateButtons();
+}
+
+void NzbToolsWidget::_chooseSfv()
+{
+    const QString path = QFileDialog::getOpenFileName(this, tr("Choose the SFV file"), _verSfvEdit->text().isEmpty() ? _lastFolder : QFileInfo(_verSfvEdit->text()).absolutePath(),
+                                                      tr("SFV files (*.sfv);;All files (*)"));
+    if (!path.isEmpty())
+        _setSfv(path);
+}
+
+void NzbToolsWidget::_chooseVerifyFolder()
+{
+    const QString dir = QFileDialog::getExistingDirectory(this, tr("Choose the folder with the downloaded files"), _verFolderEdit->text());
+    if (!dir.isEmpty())
+    {
+        _verFolderEdit->setText(QDir::toNativeSeparators(dir));
+        _updateButtons();
+    }
+}
+
+void NzbToolsWidget::_startVerify()
+{
+    if (_verThread || _verEntries.isEmpty())
+        return;
+    const QString folder = QDir::fromNativeSeparators(_verFolderEdit->text());
+    if (!QFileInfo(folder).isDir())
+    {
+        _failed(tr("This folder doesn't exist: %1").arg(_verFolderEdit->text()));
+        return;
+    }
+    _verTable->setRowCount(0);
+    _verOk = _verMissing = _verWrong = 0;
+    _verCancel = false;
+    _status->clear();
+    _openFolderButton->hide();
+    _verProgress->setValue(0);
+    _verProgress->show();
+    _verStopButton->show();
+    _verStartButton->setEnabled(false);
+    _verSfvButton->setEnabled(false);
+    _verFolderButton->setEnabled(false);
+    _verSummary->setText(tr("Checking..."));
+
+    // the size of what is to read, for the progress bar
+    qint64 total = 0;
+    for (const SfvFile::Entry &e : _verEntries)
+        total += QFileInfo(SfvFile::localPath(folder, e.name)).size();
+    const QList<SfvFile::Entry> entries = _verEntries;
+    _verThread = QThread::create([this, entries, folder, total]() {
+        qint64 done = 0;
+        int lastPermille = -1;
+        for (const SfvFile::Entry &e : entries)
+        {
+            const qint64 base = done;
+            SfvFile::Result r = SfvFile::check(e, folder, &_verCancel, [&](qint64 n) {
+                const int permille = total > 0 ? static_cast<int>((base + n) * 1000 / total) : 0;
+                if (permille != lastPermille)
+                {
+                    lastPermille = permille;
+                    QMetaObject::invokeMethod(this, [this, permille]() { _verProgress->setValue(permille); }, Qt::QueuedConnection);
+                }
+            });
+            if (r.state == SfvFile::Result::Cancelled)
+                break;
+            done += r.size;
+            QMetaObject::invokeMethod(this, [this, r]() { _verifyResult(r); }, Qt::QueuedConnection);
+        }
+        const bool cancelled = _verCancel.load();
+        QMetaObject::invokeMethod(this, [this, cancelled]() { _verifyDone(cancelled); }, Qt::QueuedConnection);
+    });
+    _verThread->start();
+    _updateButtons();
+}
+
+void NzbToolsWidget::_stopVerify()
+{
+    _verCancel = true;
+}
+
+void NzbToolsWidget::_verifyResult(const SfvFile::Result &r)
+{
+    QString text;
+    QColor color;
+    switch (r.state)
+    {
+    case SfvFile::Result::Ok:      text = tr("OK");        color = QColor("#2e9e5b"); ++_verOk; break;
+    case SfvFile::Result::Wrong:   text = tr("Different"); color = QColor("#d64545"); ++_verWrong; break;
+    default:                       text = tr("Missing");   color = QColor("#d98a1f"); ++_verMissing; break;
+    }
+    const int row = _verTable->rowCount();
+    _verTable->insertRow(row);
+    _verTable->setItem(row, 0, new QTableWidgetItem(r.name));
+    QTableWidgetItem *res = new QTableWidgetItem(text);
+    res->setForeground(color);
+    if (r.state == SfvFile::Result::Wrong)
+        res->setToolTip(tr("Expected %1, found %2").arg(SfvFile::crcText(r.expected), SfvFile::crcText(r.actual)));
+    _verTable->setItem(row, 1, res);
+    QTableWidgetItem *sz = new QTableWidgetItem(r.size > 0 ? _size(r.size) : QString());
+    sz->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    _verTable->setItem(row, 2, sz);
+    _verTable->scrollToBottom();
+}
+
+void NzbToolsWidget::_verifyDone(bool cancelled)
+{
+    if (_verThread)
+    {
+        _verThread->wait();
+        delete _verThread;
+        _verThread = nullptr;
+    }
+    _verProgress->hide();
+    _verStopButton->hide();
+    _verSfvButton->setEnabled(true);
+    _verFolderButton->setEnabled(true);
+    const int checked = _verOk + _verWrong + _verMissing;
+    if (cancelled)
+        _verSummary->setText(tr("Stopped after %1 of %2 files: %3 OK, %4 different, %5 missing.")
+                             .arg(checked).arg(_verEntries.size()).arg(_verOk).arg(_verWrong).arg(_verMissing));
+    else if (!_verWrong && !_verMissing)
+        _verSummary->setText(tr("All %n file(s) are correct.", "", _verOk));
+    else
+        _verSummary->setText(tr("%1 OK, %2 different, %3 missing: the files that are different or missing must be downloaded again or repaired with the par2 files.")
+                             .arg(_verOk).arg(_verWrong).arg(_verMissing));
+    _lastFolder = QDir::fromNativeSeparators(_verFolderEdit->text());
+    _openFolderButton->show();
     _updateButtons();
 }
 
@@ -456,6 +698,7 @@ void NzbToolsWidget::_updateButtons()
     for (int r = 0; r < _dupTable->rowCount(); ++r)
         anyChecked = anyChecked || (_dupTable->item(r, 0) && _dupTable->item(r, 0)->checkState() == Qt::Checked);
     _dupSaveButton->setEnabled(one && anyChecked);
+    _verStartButton->setEnabled(!_verThread && !_verEntries.isEmpty() && !_verFolderEdit->text().isEmpty());
 }
 
 void NzbToolsWidget::_saved(const QStringList &paths)

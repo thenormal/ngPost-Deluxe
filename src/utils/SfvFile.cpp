@@ -20,7 +20,9 @@
 
 #include "SfvFile.h"
 #include "Yenc.h"
+#include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QRegExp>
 #include <QStringList>
 
@@ -106,4 +108,38 @@ bool SfvFile::fileCrc(const QString &path, quint32 &crc, const std::atomic_bool 
     }
     crc = value;
     return true;
+}
+
+QString SfvFile::localPath(const QString &folder, const QString &name)
+{
+    QString n = name;
+    n.replace('\\', '/');
+    if (n.isEmpty() || n.startsWith('/') || (n.size() > 1 && n[1] == ':'))
+        return QString();
+    for (const QString &part : n.split('/', QString::SkipEmptyParts))
+        if (part == "..")
+            return QString();
+    return QDir(folder).filePath(n);
+}
+
+SfvFile::Result SfvFile::check(const Entry &entry, const QString &folder, const std::atomic_bool *cancel,
+                               const std::function<void(qint64)> &progress)
+{
+    Result r;
+    r.name     = entry.name;
+    r.expected = entry.crc;
+    const QString path = localPath(folder, entry.name);
+    QFileInfo fi(path);
+    if (path.isEmpty() || !fi.isFile())
+        return r; // Missing
+    r.size = fi.size();
+    quint32 crc = 0;
+    if (!fileCrc(path, crc, cancel, progress))
+    {
+        r.state = (cancel && cancel->load()) ? Result::Cancelled : Result::Missing; // not readable: same as missing
+        return r;
+    }
+    r.actual = crc;
+    r.state  = crc == entry.crc ? Result::Ok : Result::Wrong;
+    return r;
 }
