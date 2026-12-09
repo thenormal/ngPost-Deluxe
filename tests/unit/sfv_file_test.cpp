@@ -4,6 +4,7 @@
 #include "Yenc.h"
 #include <QTemporaryDir>
 #include <QFile>
+#include <QDir>
 #include <cstdio>
 #include <string>
 
@@ -75,6 +76,24 @@ int main(int argc, char *argv[])
     check(back.size() == 3 && back[1].name == "sub/dir/file2.nfo", "other 2");
     check(back.size() == 3 && back[2].name == "quoted name.rar", "other 3");
     check(SfvFile::parse("", &skipped).isEmpty() && skipped == 0, "empty");
+
+    // verification of entries against a folder
+    QDir(dir.path()).mkpath("sub/dir");
+    { QFile f(dir.filePath("sub/dir/in.bin")); f.open(QIODevice::WriteOnly); f.write("123456789"); }
+    SfvFile::Entry good; good.name = "check.bin"; good.crc = 0xCBF43926;
+    SfvFile::Entry bad;  bad.name  = "check.bin"; bad.crc  = 0x12345678;
+    SfvFile::Entry gone; gone.name = "nothere.bin"; gone.crc = 1;
+    SfvFile::Entry deep; deep.name = "sub\\dir/in.bin"; deep.crc = 0xCBF43926;
+    SfvFile::Entry up;   up.name   = "../check.bin"; up.crc = 0xCBF43926;
+    SfvFile::Entry abs_; abs_.name = p; abs_.crc = 0xCBF43926;
+    check(SfvFile::check(good, dir.path()).state == SfvFile::Result::Ok, "check ok");
+    SfvFile::Result rb = SfvFile::check(bad, dir.path());
+    check(rb.state == SfvFile::Result::Wrong && rb.actual == 0xCBF43926 && rb.size == 9, "check wrong");
+    check(SfvFile::check(gone, dir.path()).state == SfvFile::Result::Missing, "check missing");
+    check(SfvFile::check(deep, dir.path()).state == SfvFile::Result::Ok, "check subfolder with backslash");
+    check(SfvFile::check(up, dir.filePath("sub")).state == SfvFile::Result::Missing, "'..' is never followed");
+    check(SfvFile::check(abs_, dir.path()).state == SfvFile::Result::Missing, "absolute path is never followed");
+    check(SfvFile::check(good, dir.path(), &cancel).state == SfvFile::Result::Cancelled, "check cancelled");
 
     if (!failures) std::printf("sfv_file_test: all good\n");
     return failures;

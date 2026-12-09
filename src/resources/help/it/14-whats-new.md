@@ -8,6 +8,7 @@ Un elenco breve di cosa è cambiato in ogni versione. La storia completa è nel 
 - **Ricerca rapida (Ctrl+K)**: un'unica casella per andare a una pagina, a un post, alla Cronologia o a un'azione.
 - **Cerca**: trova i post su Usenet con i tuoi indexer, invia il loro NZB a SABnzbd o NZBGet, oppure salvalo. Puoi salvare una ricerca e ricevere un avviso quando compaiono nuovi post. Vedi [Cerca](08b-search.md).
 - **Strumenti NZB**: guarda cosa c'è dentro un NZB, cambia il suo titolo o la sua password, uniscilo, dividilo e togli i file che sono doppi. Vedi [Strumenti NZB](09c-nzb-tools.md).
+- **File di controllo SFV**: la nuova opzione **Aggiungi al post un file di controllo SFV** (Impostazioni > File NZB) aggiunge al post il CRC32 di ogni file, e la scheda **Verifica** degli Strumenti NZB controlla quello che hai scaricato. Vedi [File NZB](09-nzb-files.md) e [Strumenti NZB](09c-nzb-tools.md).
 - **Dopo il post**: quando un post è completo, il suo NZB può essere copiato in una cartella, inviato a un indirizzo o inviato a SABnzbd o NZBGet. Nella Cronologia la colonna **NZB inviato** mostra com'è andata. Vedi [File NZB](09-nzb-files.md).
 - **Ricerca dei newsgroup sul server**: mentre scrivi in una casella dei newsgroup, il primo server attivo suggerisce i gruppi che corrispondono.
 - **Area di notifica**: un'icona con la velocità e un menu, e i post possono continuare quando la finestra è chiusa. Un clic su una notifica apre quel post.

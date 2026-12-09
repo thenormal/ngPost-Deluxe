@@ -6818,227 +6818,360 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
 <context>
     <name>NzbToolsWidget</name>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="265"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="328"/>
         <source>NZB tools</source>
         <translation>NZB 工具</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="266"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="329"/>
         <source>See what is inside an NZB, change its title or password, merge, split it or remove the files that are twice. The NZB you open is never changed: the result is a new file next to it.</source>
         <translation>查看 NZB 里有什么，修改它的标题或密码，合并、拆分，或删除重复的文件。您打开的 NZB 永远不会被修改：结果是它旁边的新文件。</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="268"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="331"/>
         <source>NZB files (choose them or drop them on this page)</source>
         <translation>NZB 文件（选择它们，或拖到此页面）</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="269"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="332"/>
         <source>Add NZB files...</source>
         <translation>添加 NZB 文件...</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="270"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="333"/>
         <source>Remove from the list</source>
         <translation>从列表中移除</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="271"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="334"/>
         <source>Content</source>
         <translation>内容</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="272"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="335"/>
         <source>Title and password</source>
         <translation>标题和密码</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="273"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="336"/>
         <source>Merge</source>
         <translation>合并</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="274"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="337"/>
         <source>Split</source>
         <translation>拆分</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="275"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="338"/>
         <source>Duplicate files</source>
         <translation>重复文件</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="276"/>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="294"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="339"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="357"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="367"/>
         <source>File</source>
         <translation>文件</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="276"/>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="294"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="339"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="357"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="367"/>
         <source>Size</source>
         <translation>大小</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="276"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="339"/>
         <source>Articles</source>
         <translation>文章</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="277"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="340"/>
         <source>The title and the password are written in the head of the NZB. Leave one empty to remove it.</source>
         <translation>标题和密码写在 NZB 的头部。将某一项留空即可删除它。</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="278"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="341"/>
         <source>Title</source>
         <translation>标题</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="279"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="342"/>
         <source>Password</source>
         <translation>密码</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="280"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="343"/>
         <source>Save as a new NZB</source>
         <translation>另存为新 NZB</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="281"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="344"/>
         <source>Puts all the NZB files of the list in one NZB (the title and the password are the ones of the first).</source>
         <translation>把列表中所有 NZB 文件合并为一个 NZB（标题和密码取自第一个）。</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="282"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="345"/>
         <source>Remove the files that are twice</source>
         <translation>删除重复的文件</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="283"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="346"/>
         <source>Merge the NZB files of the list</source>
         <translation>合并列表中的 NZB 文件</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="284"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="347"/>
         <source>Cuts the selected NZB in several NZB files. A part is closed as soon as one of the limits is reached; a file is never cut.</source>
         <translation>把所选 NZB 切成多个 NZB 文件。只要达到一个限制，该部分就会结束；一个文件不会被切开。</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="286"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="349"/>
         <source>At most this number of files in a part:</source>
         <translation>每部分最多这么多个文件：</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="287"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="350"/>
         <source>At most this size in a part:</source>
         <translation>每部分最大为这个大小：</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="288"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="351"/>
         <source>Split the selected NZB</source>
         <translation>拆分所选 NZB</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="289"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="352"/>
         <source>Finds the files that are twice in the selected NZB. The first one of each group is kept; check the ones you want to remove.</source>
         <translation>在所选 NZB 中查找重复的文件。每组的第一个会保留；请勾选您想删除的文件。</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="291"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="354"/>
         <source>Also the files with the same name and size but other Articles (posted again)</source>
         <translation>同时查找名称和大小相同但文章不同的文件（已重新发布）</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="292"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="355"/>
         <source>Find</source>
         <translation>查找</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="293"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="356"/>
         <source>Save without the checked files</source>
         <translation>保存时不含已勾选的文件</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="294"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="357"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="295"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="358"/>
+        <source>Verify</source>
+        <translation>校验</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="359"/>
+        <source>Checks the files you downloaded with the SFV file of the post: the CRC32 of each file is computed and compared. A file that is different is damaged or incomplete (the par2 files can repair it). Nothing is changed.</source>
+        <translation>用帖子的 SFV 文件检查你下载的文件：计算每个文件的 CRC32 并进行比较。不一致的文件已损坏或不完整（可用 par2 文件修复）。不会更改任何内容。</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="361"/>
+        <source>SFV file (choose it or drop it on this page)</source>
+        <translation>SFV 文件（选择它，或拖到此页面）</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="362"/>
+        <source>Choose SFV...</source>
+        <translation>选择 SFV...</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="363"/>
+        <source>Folder with the downloaded files (by default the folder of the SFV file)</source>
+        <translation>下载文件所在的文件夹（默认为 SFV 文件所在的文件夹）</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="364"/>
+        <source>Choose folder...</source>
+        <translation>选择文件夹...</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="365"/>
+        <source>Verify the files</source>
+        <translation>校验文件</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="366"/>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="367"/>
+        <source>Result</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="368"/>
         <source>Open the folder</source>
         <translation>打开文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="334"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="407"/>
         <source>Choose NZB files</source>
         <translation>选择 NZB 文件</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="334"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="407"/>
         <source>NZB files (*.nzb);;All files (*)</source>
         <translation>NZB 文件 (*.nzb);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="399"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="465"/>
+        <source>Couldn&apos;t read %1</source>
+        <translation>无法读取 %1</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="476"/>
+        <source>No file with a CRC32 was found in this SFV file.</source>
+        <translation>在此 SFV 文件中没有找到带 CRC32 的文件。</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../hmi/NzbToolsWidget.cpp" line="478"/>
+        <source>%n file(s) to check. %1 line(s) of the SFV file were ignored.</source>
+        <translation>
+            <numerusform>需要检查 %n 个文件。SFV 文件中有 %1 行被忽略。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../hmi/NzbToolsWidget.cpp" line="479"/>
+        <source>%n file(s) to check.</source>
+        <translation>
+            <numerusform>需要检查 %n 个文件。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="487"/>
+        <source>Choose the SFV file</source>
+        <translation>选择 SFV 文件</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="488"/>
+        <source>SFV files (*.sfv);;All files (*)</source>
+        <translation>SFV 文件 (*.sfv);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="495"/>
+        <source>Choose the folder with the downloaded files</source>
+        <translation>选择下载文件所在的文件夹</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="510"/>
+        <source>This folder doesn&apos;t exist: %1</source>
+        <translation>此文件夹不存在：%1</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="524"/>
+        <source>Checking...</source>
+        <translation>正在检查...</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="568"/>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="569"/>
+        <source>Different</source>
+        <translation>不一致</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="570"/>
+        <source>Missing</source>
+        <translation>缺失</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="578"/>
+        <source>Expected %1, found %2</source>
+        <translation>应为 %1，实际为 %2</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="600"/>
+        <source>Stopped after %1 of %2 files: %3 OK, %4 different, %5 missing.</source>
+        <translation>检查到 %2 个文件中的 %1 个后已停止：%3 个正确，%4 个不一致，%5 个缺失。</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../hmi/NzbToolsWidget.cpp" line="603"/>
+        <source>All %n file(s) are correct.</source>
+        <translation>
+            <numerusform>全部 %n 个文件都正确。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="605"/>
+        <source>%1 OK, %2 different, %3 missing: the files that are different or missing must be downloaded again or repaired with the par2 files.</source>
+        <translation>%1 个正确，%2 个不一致，%3 个缺失：不一致或缺失的文件需要重新下载，或用 par2 文件修复。</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="641"/>
         <source>No NZB file yet.</source>
         <translation>还没有 NZB 文件。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/NzbToolsWidget.cpp" line="404"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="646"/>
         <source>%n file(s), %1 Articles, %2</source>
         <translation>
             <numerusform>%n 个文件，%1 篇文章，%2</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="406"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="648"/>
         <source>Title: %1</source>
         <translation>标题：%1</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="408"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="650"/>
         <source>Password: %1</source>
         <translation>密码：%1</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="410"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="652"/>
         <source>Groups: %1</source>
         <translation>新闻组：%1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/NzbToolsWidget.cpp" line="443"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="685"/>
         <source>It gives %n NZB file(s).</source>
         <translation>
             <numerusform>将生成 %n 个 NZB 文件。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="470"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="713"/>
         <source>Saved: %1</source>
         <translation>已保存：%1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/NzbToolsWidget.cpp" line="521"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="764"/>
         <source>(%n identical file(s) removed)</source>
         <translation>
             <numerusform>（已删除 %n 个相同的文件）</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="563"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="806"/>
         <source>No file is twice.</source>
         <translation>没有重复的文件。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/NzbToolsWidget.cpp" line="563"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="806"/>
         <source>%n file(s) found twice (the first one of each group is kept).</source>
         <translation>
             <numerusform>发现 %n 个重复的文件（每组的第一个会保留）。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="571"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="814"/>
         <source>keep</source>
         <translation>保留</translation>
     </message>

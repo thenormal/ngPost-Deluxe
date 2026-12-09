@@ -24,6 +24,12 @@ O título e a palavra-passe estão escritos no cabeçalho do NZB. Altere-os, ou 
 
 **Procurar** procura no NZB selecionado os ficheiros que estão duplicados: mesmo nome e mesmos Articles. Com **Também os ficheiros com o mesmo nome e tamanho mas outros Articles** encontra também um ficheiro que foi publicado de novo. O primeiro ficheiro de cada grupo é mantido; assinale os que quer retirar e prima **Guardar sem os ficheiros assinalados**: `nome_nodup.nzb`.
 
+## Verificar
+
+**Verificar** verifica os ficheiros que descarregou com o ficheiro SFV da publicação (ver [Ficheiros NZB](09-nzb-files.md)). Escolha o ficheiro SFV com **Escolher SFV...** ou largue-o na página, confirme a pasta com os ficheiros descarregados (por predefinição é a pasta do ficheiro SFV; mude-a com **Escolher pasta...**) e prima **Verificar os ficheiros**.
+
+O CRC32 de cada ficheiro é calculado e comparado com o do ficheiro SFV. A tabela mostra, para cada ficheiro, **OK**, **Diferente** (o ficheiro está danificado ou incompleto: ponha o rato por cima para ver o CRC32 esperado e o encontrado) ou **Em falta**. No fim, uma linha diz quantos ficheiros estão corretos. **Parar** termina a verificação. Nada é alterado; para reparar um ficheiro diferente são precisos os ficheiros par2. Um nome de ficheiro do SFV que tente sair da pasta nunca é lido.
+
 ## Bom saber
 
 - Depois de cada alteração os números nos assuntos (`[1/10]`, `[2/10]`...) são reescritos, para o SABnzbd e o NZBGet mostrarem a contagem certa.

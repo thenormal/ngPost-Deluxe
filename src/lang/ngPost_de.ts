@@ -6823,174 +6823,310 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
 <context>
     <name>NzbToolsWidget</name>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="265"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="328"/>
         <source>NZB tools</source>
         <translation>NZB-Werkzeuge</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="266"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="329"/>
         <source>See what is inside an NZB, change its title or password, merge, split it or remove the files that are twice. The NZB you open is never changed: the result is a new file next to it.</source>
         <translation>Sehen Sie, was in einer NZB steckt, ändern Sie ihren Titel oder ihr Passwort, führen Sie NZBs zusammen, teilen Sie sie auf oder entfernen Sie doppelte Dateien. Die geöffnete NZB wird nie verändert: Das Ergebnis ist eine neue Datei daneben.</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="268"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="331"/>
         <source>NZB files (choose them or drop them on this page)</source>
         <translation>NZB-Dateien (wählen Sie sie aus oder legen Sie sie auf dieser Seite ab)</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="269"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="332"/>
         <source>Add NZB files...</source>
         <translation>NZB-Dateien hinzufügen...</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="270"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="333"/>
         <source>Remove from the list</source>
         <translation>Aus der Liste entfernen</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="271"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="334"/>
         <source>Content</source>
         <translation>Inhalt</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="272"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="335"/>
         <source>Title and password</source>
         <translation>Titel und Passwort</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="273"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="336"/>
         <source>Merge</source>
         <translation>Zusammenführen</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="274"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="337"/>
         <source>Split</source>
         <translation>Aufteilen</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="275"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="338"/>
         <source>Duplicate files</source>
         <translation>Doppelte Dateien</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="276"/>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="294"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="339"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="357"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="367"/>
         <source>File</source>
         <translation>Datei</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="276"/>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="294"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="339"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="357"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="367"/>
         <source>Size</source>
         <translation>Größe</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="276"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="339"/>
         <source>Articles</source>
         <translation>Artikel</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="277"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="340"/>
         <source>The title and the password are written in the head of the NZB. Leave one empty to remove it.</source>
         <translation>Titel und Passwort stehen im Kopf der NZB. Lassen Sie ein Feld leer, um es zu entfernen.</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="278"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="341"/>
         <source>Title</source>
         <translation>Titel</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="279"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="342"/>
         <source>Password</source>
         <translation>Passwort</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="280"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="343"/>
         <source>Save as a new NZB</source>
         <translation>Als neue NZB speichern</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="281"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="344"/>
         <source>Puts all the NZB files of the list in one NZB (the title and the password are the ones of the first).</source>
         <translation>Legt alle NZB-Dateien der Liste in eine NZB (Titel und Passwort sind die der ersten).</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="282"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="345"/>
         <source>Remove the files that are twice</source>
         <translation>Doppelte Dateien entfernen</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="283"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="346"/>
         <source>Merge the NZB files of the list</source>
         <translation>Die NZB-Dateien der Liste zusammenführen</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="284"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="347"/>
         <source>Cuts the selected NZB in several NZB files. A part is closed as soon as one of the limits is reached; a file is never cut.</source>
         <translation>Schneidet die ausgewählte NZB in mehrere NZB-Dateien. Ein Teil wird geschlossen, sobald eine der Grenzen erreicht ist; eine Datei wird nie zerschnitten.</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="286"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="349"/>
         <source>At most this number of files in a part:</source>
         <translation>Höchstens so viele Dateien in einem Teil:</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="287"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="350"/>
         <source>At most this size in a part:</source>
         <translation>Höchstens diese Größe in einem Teil:</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="288"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="351"/>
         <source>Split the selected NZB</source>
         <translation>Die ausgewählte NZB aufteilen</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="289"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="352"/>
         <source>Finds the files that are twice in the selected NZB. The first one of each group is kept; check the ones you want to remove.</source>
         <translation>Findet die doppelten Dateien in der ausgewählten NZB. Die erste jeder Gruppe bleibt erhalten; haken Sie die an, die Sie entfernen möchten.</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="291"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="354"/>
         <source>Also the files with the same name and size but other Articles (posted again)</source>
         <translation>Auch Dateien mit gleichem Namen und gleicher Größe, aber anderen Artikeln (erneut gepostet)</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="292"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="355"/>
         <source>Find</source>
         <translation>Suchen</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="293"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="356"/>
         <source>Save without the checked files</source>
         <translation>Ohne die angehakten Dateien speichern</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="294"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="357"/>
         <source>Remove</source>
         <translation>Entfernen</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="295"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="358"/>
+        <source>Verify</source>
+        <translation>Prüfen</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="359"/>
+        <source>Checks the files you downloaded with the SFV file of the post: the CRC32 of each file is computed and compared. A file that is different is damaged or incomplete (the par2 files can repair it). Nothing is changed.</source>
+        <translation>Prüft die heruntergeladenen Dateien mit der SFV-Datei des Posts: Die CRC32-Prüfsumme jeder Datei wird berechnet und verglichen. Eine abweichende Datei ist beschädigt oder unvollständig (die par2-Dateien können sie reparieren). Es wird nichts verändert.</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="361"/>
+        <source>SFV file (choose it or drop it on this page)</source>
+        <translation>SFV-Datei (auswählen oder auf diese Seite ziehen)</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="362"/>
+        <source>Choose SFV...</source>
+        <translation>SFV wählen...</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="363"/>
+        <source>Folder with the downloaded files (by default the folder of the SFV file)</source>
+        <translation>Ordner mit den heruntergeladenen Dateien (standardmäßig der Ordner der SFV-Datei)</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="364"/>
+        <source>Choose folder...</source>
+        <translation>Ordner wählen...</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="365"/>
+        <source>Verify the files</source>
+        <translation>Dateien prüfen</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="366"/>
+        <source>Stop</source>
+        <translation>Stoppen</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="367"/>
+        <source>Result</source>
+        <translation>Ergebnis</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="368"/>
         <source>Open the folder</source>
         <translation>Ordner öffnen</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="334"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="407"/>
         <source>Choose NZB files</source>
         <translation>NZB-Dateien wählen</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="334"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="407"/>
         <source>NZB files (*.nzb);;All files (*)</source>
         <translation>NZB-Dateien (*.nzb);;Alle Dateien (*)</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="399"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="465"/>
+        <source>Couldn&apos;t read %1</source>
+        <translation>%1 konnte nicht gelesen werden</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="476"/>
+        <source>No file with a CRC32 was found in this SFV file.</source>
+        <translation>In dieser SFV-Datei wurde keine Datei mit einer CRC32-Prüfsumme gefunden.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../hmi/NzbToolsWidget.cpp" line="478"/>
+        <source>%n file(s) to check. %1 line(s) of the SFV file were ignored.</source>
+        <translation>
+            <numerusform>%n Datei zu prüfen. %1 Zeile der SFV-Datei wurde ignoriert.</numerusform>
+            <numerusform>%n Dateien zu prüfen. %1 Zeile(n) der SFV-Datei wurden ignoriert.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../hmi/NzbToolsWidget.cpp" line="479"/>
+        <source>%n file(s) to check.</source>
+        <translation>
+            <numerusform>%n Datei zu prüfen.</numerusform>
+            <numerusform>%n Dateien zu prüfen.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="487"/>
+        <source>Choose the SFV file</source>
+        <translation>SFV-Datei wählen</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="488"/>
+        <source>SFV files (*.sfv);;All files (*)</source>
+        <translation>SFV-Dateien (*.sfv);;Alle Dateien (*)</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="495"/>
+        <source>Choose the folder with the downloaded files</source>
+        <translation>Ordner mit den heruntergeladenen Dateien wählen</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="510"/>
+        <source>This folder doesn&apos;t exist: %1</source>
+        <translation>Dieser Ordner existiert nicht: %1</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="524"/>
+        <source>Checking...</source>
+        <translation>Prüfung läuft...</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="568"/>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="569"/>
+        <source>Different</source>
+        <translation>Abweichend</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="570"/>
+        <source>Missing</source>
+        <translation>Fehlt</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="578"/>
+        <source>Expected %1, found %2</source>
+        <translation>Erwartet %1, gefunden %2</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="600"/>
+        <source>Stopped after %1 of %2 files: %3 OK, %4 different, %5 missing.</source>
+        <translation>Nach %1 von %2 Dateien angehalten: %3 korrekt, %4 abweichend, %5 fehlen.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../hmi/NzbToolsWidget.cpp" line="603"/>
+        <source>All %n file(s) are correct.</source>
+        <translation>
+            <numerusform>Die Datei ist korrekt.</numerusform>
+            <numerusform>Alle %n Dateien sind korrekt.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="605"/>
+        <source>%1 OK, %2 different, %3 missing: the files that are different or missing must be downloaded again or repaired with the par2 files.</source>
+        <translation>%1 korrekt, %2 abweichend, %3 fehlen: Abweichende oder fehlende Dateien müssen erneut heruntergeladen oder mit den par2-Dateien repariert werden.</translation>
+    </message>
+    <message>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="641"/>
         <source>No NZB file yet.</source>
         <translation>Noch keine NZB-Datei.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/NzbToolsWidget.cpp" line="404"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="646"/>
         <source>%n file(s), %1 Articles, %2</source>
         <translation>
             <numerusform>%n Datei, %1 Artikel, %2</numerusform>
@@ -6998,22 +7134,22 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="406"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="648"/>
         <source>Title: %1</source>
         <translation>Titel: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="408"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="650"/>
         <source>Password: %1</source>
         <translation>Passwort: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="410"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="652"/>
         <source>Groups: %1</source>
         <translation>Gruppen: %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/NzbToolsWidget.cpp" line="443"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="685"/>
         <source>It gives %n NZB file(s).</source>
         <translation>
             <numerusform>Ergibt %n NZB-Datei.</numerusform>
@@ -7021,12 +7157,12 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="470"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="713"/>
         <source>Saved: %1</source>
         <translation>Gespeichert: %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/NzbToolsWidget.cpp" line="521"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="764"/>
         <source>(%n identical file(s) removed)</source>
         <translation>
             <numerusform>(%n identische Datei entfernt)</numerusform>
@@ -7034,12 +7170,12 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="563"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="806"/>
         <source>No file is twice.</source>
         <translation>Keine Datei ist doppelt.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/NzbToolsWidget.cpp" line="563"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="806"/>
         <source>%n file(s) found twice (the first one of each group is kept).</source>
         <translation>
             <numerusform>%n Datei doppelt gefunden (die erste jeder Gruppe bleibt erhalten).</numerusform>
@@ -7047,7 +7183,7 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/NzbToolsWidget.cpp" line="571"/>
+        <location filename="../hmi/NzbToolsWidget.cpp" line="814"/>
         <source>keep</source>
         <translation>behalten</translation>
     </message>

@@ -54,6 +54,23 @@ public:
     static bool fileCrc(const QString &path, quint32 &crc, const std::atomic_bool *cancel = nullptr,
                         const std::function<void(qint64)> &progress = {});
 
+    struct Result {
+        enum State { Ok, Missing, Wrong, Cancelled };
+        QString name;
+        State   state    = Missing;
+        quint32 expected = 0;
+        quint32 actual   = 0;   //!< only for Ok and Wrong
+        qint64  size     = 0;   //!< size of the file on disk (0 if missing)
+    };
+
+    //! path of an entry of an SFV file inside `folder` (`/` or `\` separate the subfolders);
+    //! empty if the name tries to leave the folder (absolute path, ".."): such a file is never read
+    static QString localPath(const QString &folder, const QString &name);
+
+    //! checks one entry of an SFV file against the file in `folder`. `progress` gets the bytes read of this file.
+    static Result check(const Entry &entry, const QString &folder, const std::atomic_bool *cancel = nullptr,
+                        const std::function<void(qint64)> &progress = {});
+
     //! 8 hexadecimal digits, in capital letters
     static QString crcText(quint32 crc);
 };

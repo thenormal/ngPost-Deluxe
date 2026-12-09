@@ -8,6 +8,7 @@ Eine kurze Liste dessen, was sich in jeder Version geändert hat. Die ganze Gesc
 - **Schnellsuche (Strg+K)**: ein Feld, um zu einer Seite, einem Post, dem Verlauf oder einer Aktion zu springen.
 - **Suche**: Finden Sie Posts auf Usenet mit Ihren Indexern, senden Sie ihre NZB an SABnzbd oder NZBGet oder speichern Sie sie. Sie können eine Suche speichern und werden benachrichtigt, wenn neue Posts erscheinen. Siehe [Suche](08b-search.md).
 - **NZB-Werkzeuge**: Sehen Sie, was in einer NZB steckt, ändern Sie Titel oder Passwort, führen Sie NZBs zusammen, teilen Sie sie auf und entfernen Sie doppelte Dateien. Siehe [NZB-Werkzeuge](09c-nzb-tools.md).
+- **SFV-Prüfdatei**: Die neue Option **SFV-Prüfdatei zum Post hinzufügen** (Einstellungen > NZB-Dateien) fügt dem Post die CRC32-Prüfsumme jeder Datei hinzu, und der Reiter **Prüfen** der NZB-Werkzeuge kontrolliert, was Sie heruntergeladen haben. Siehe [NZB-Dateien](09-nzb-files.md) und [NZB-Werkzeuge](09c-nzb-tools.md).
 - **Nach dem Post**: Sobald ein Post vollständig ist, kann seine NZB in einen Ordner kopiert, an eine Adresse gesendet oder an SABnzbd oder NZBGet gesendet werden. Im Verlauf zeigt die Spalte **NZB gesendet**, wie es lief. Siehe [NZB-Dateien](09-nzb-files.md).
 - **Suche nach Newsgroups auf dem Server**: Während Sie in ein Newsgroup-Feld tippen, schlägt der erste aktive Server die passenden Gruppen vor.
 - **Infobereich**: ein Symbol mit der Geschwindigkeit und einem Menü; die Posts können weiterlaufen, wenn das Fenster geschlossen ist. Ein Klick auf eine Benachrichtigung öffnet diesen Post.

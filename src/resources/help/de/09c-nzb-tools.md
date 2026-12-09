@@ -24,6 +24,12 @@ Titel und Passwort stehen im Kopf der NZB. Ändern Sie sie, oder lassen Sie ein 
 
 **Suchen** sucht in der ausgewählten NZB nach Dateien, die doppelt vorkommen: gleicher Name und gleiche Articles. Mit **Auch Dateien mit gleichem Namen und gleicher Größe, aber anderen Articles** findet es auch eine Datei, die erneut gepostet wurde. Die erste Datei jeder Gruppe bleibt erhalten; haken Sie die zu entfernenden an und drücken Sie **Ohne die angehakten Dateien speichern**: `name_nodup.nzb`.
 
+## Prüfen
+
+**Prüfen** kontrolliert die heruntergeladenen Dateien mit der SFV-Datei des Posts (siehe [NZB-Dateien](09-nzb-files.md)). Wählen Sie die SFV-Datei mit **SFV wählen...** oder ziehen Sie sie auf die Seite, prüfen Sie den Ordner mit den heruntergeladenen Dateien (standardmäßig der Ordner der SFV-Datei, änderbar mit **Ordner wählen...**) und klicken Sie auf **Dateien prüfen**.
+
+Die CRC32-Prüfsumme jeder Datei wird berechnet und mit der SFV-Datei verglichen. Die Tabelle zeigt für jede Datei **OK**, **Abweichend** (die Datei ist beschädigt oder unvollständig: mit der Maus darüberfahren zeigt die erwartete und die gefundene CRC32) oder **Fehlt**. Am Ende zeigt eine Zeile, wie viele Dateien korrekt sind. **Stoppen** beendet die Prüfung. Es wird nichts verändert; um eine abweichende Datei zu reparieren, braucht man die par2-Dateien. Ein Dateiname in der SFV-Datei, der den Ordner verlassen will, wird nie gelesen.
+
 ## Gut zu wissen
 
 - Nach jeder Änderung werden die Nummern in den Betreffzeilen (`[1/10]`, `[2/10]`...) neu geschrieben, damit SABnzbd und NZBGet die richtige Anzahl anzeigen.
