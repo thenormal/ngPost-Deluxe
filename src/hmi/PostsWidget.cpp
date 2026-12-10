@@ -320,11 +320,20 @@ PostsWidget::PostsWidget(NgPost *ngPost, MainWindow *hmi, QWidget *parent) :
         _filterGroup->addButton(_filterButtons[i], i);
         chips->addWidget(_filterButtons[i]);
     }
-    _filterButtons[0]->setChecked(true);
+    _filter = qBound(0, _ngPost->_postsFilter, 4); // the one of the last session
+    _filterButtons[_filter]->setChecked(true);
     chips->addStretch();
     root->addLayout(chips);
     root->addSpacing(4);
-    connect(_filterGroup, QOverload<int>::of(&QButtonGroup::buttonClicked), this, [this](int id){ _filter = id; _applyFilter(); });
+    connect(_filterGroup, QOverload<int>::of(&QButtonGroup::buttonClicked), this, [this](int id){
+        _filter = id;
+        _applyFilter();
+        if (_ngPost->_postsFilter != id)
+        {
+            _ngPost->_postsFilter = id;
+            _hmi->scheduleAutoSave();
+        }
+    });
 
     _splitter = new QSplitter(Qt::Vertical, this);
     _splitter->setChildrenCollapsible(false);
@@ -727,7 +736,14 @@ void PostsWidget::_updateEmpty()
     const int counts[5] = {_list->count(), running, waiting, done, errors};
     const QString labels[5] = {tr("All"), tr("Running"), tr("Waiting"), tr("Done"), tr("With problems")};
     for (int i = 0; i < 5; ++i)
-        _filterButtons[i]->setText(QString("%1  %2").arg(labels[i]).arg(counts[i]));
+    {
+        const QString text = QString("%1  %2").arg(labels[i]).arg(counts[i]);
+        _filterButtons[i]->setText(text);
+        // the chosen chip is in bold: the room is for the bold text, or its end is cut
+        QFont bold = _filterButtons[i]->font();
+        bold.setBold(true);
+        _filterButtons[i]->setMinimumWidth(QFontMetrics(bold).horizontalAdvance(text) + 36);
+    }
     const QString sep = QString::fromUtf8("  ·  ");
     QStringList parts({tr("%1 post(s)").arg(_list->count()), tr("%1 running").arg(running),
                        tr("%1 waiting").arg(waiting)});

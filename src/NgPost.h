@@ -103,6 +103,7 @@ class NgPost : public QObject, public CmdOrGuiApp
     friend class HistoryWidget;
     friend class HomeWidget;
     friend class SearchWidget;
+    friend class PostsWidget;
     friend class IndexersWidget;
     friend class DownloadersWidget;
     friend class AfterPostWidget;
@@ -245,6 +246,7 @@ private:
     bool        _checkUpdates = true;  //!< key check_updates
     QList<Newznab::Indexer> _indexers;      //!< sections [indexer]: the indexers of the page Search
     QList<Downloader::Program> _downloaders; //!< sections [downloader]: SABnzbd / NZBGet that receive the NZB files
+    int         _postsFilter = 0;           //!< key posts_filter: chip chosen in the Posts page (0 all, 1 running, 2 waiting, 3 done, 4 problems)
     QString     _nzbDownloadPath;           //!< key nzb_download_path: where the NZB files found with the Search are saved
     bool        _openNzbAfterSave = false;  //!< key open_nzb_after_save: the NZB is opened with its program (SABnzbd, NZBGet...)
     bool        _reduceAnimations = false; //!< key reduce_animations: no fade between the pages, no animation

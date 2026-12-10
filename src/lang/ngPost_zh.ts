@@ -3015,8 +3015,8 @@ Each finished post will appear here.</source>
     </message>
     <message>
         <location filename="../hmi/MainWindow.ui" line="558"/>
-        <location filename="../hmi/MainWindow.cpp" line="1462"/>
-        <location filename="../hmi/MainWindow.cpp" line="1468"/>
+        <location filename="../hmi/MainWindow.cpp" line="1470"/>
+        <location filename="../hmi/MainWindow.cpp" line="1476"/>
         <source>Diagnostic report</source>
         <translation>诊断报告</translation>
     </message>
@@ -3042,18 +3042,18 @@ Each finished post will appear here.</source>
     </message>
     <message>
         <location filename="../hmi/MainWindow.cpp" line="212"/>
-        <location filename="../hmi/MainWindow.cpp" line="856"/>
+        <location filename="../hmi/MainWindow.cpp" line="864"/>
         <source>Default %1</source>
         <translation>默认 %1</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="521"/>
-        <location filename="../hmi/MainWindow.cpp" line="2549"/>
+        <location filename="../hmi/MainWindow.cpp" line="522"/>
+        <location filename="../hmi/MainWindow.cpp" line="2557"/>
         <source>History of the uploads</source>
         <translation>上传历史记录</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="522"/>
+        <location filename="../hmi/MainWindow.cpp" line="523"/>
         <source>ngPost Deluxe now keeps the history of your uploads (History page).
 
 Be careful: the history file also records the password of each archive in clear text, so you can always open your releases again. It stays on this computer and is never sent anywhere, but anyone using this computer can read it.
@@ -3070,83 +3070,83 @@ You can turn the history off in the Settings.</source>
 你可以在设置中关闭历史记录。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="819"/>
+        <location filename="../hmi/MainWindow.cpp" line="827"/>
         <source>close while still posting?</source>
         <translation>仍在发布，确认关闭?</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="820"/>
+        <location filename="../hmi/MainWindow.cpp" line="828"/>
         <source>ngPost is currently posting.
 Are you sure you want to quit?</source>
         <translation>ngPost正在发布文件.
 您确信要退出么?</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="848"/>
+        <location filename="../hmi/MainWindow.cpp" line="856"/>
         <source>Shutdown computer when all the current Posts are done (with command: %1)</source>
         <translation>完成所有当前发布后关闭计算机（使用命令: %1）</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="688"/>
-        <location filename="../hmi/MainWindow.cpp" line="2628"/>
+        <location filename="../hmi/MainWindow.cpp" line="689"/>
+        <location filename="../hmi/MainWindow.cpp" line="2636"/>
         <source>Log</source>
         <translation>日志</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1738"/>
+        <location filename="../hmi/MainWindow.cpp" line="1746"/>
         <source>Pause the uploads</source>
         <translation>暂停上传</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1738"/>
+        <location filename="../hmi/MainWindow.cpp" line="1746"/>
         <source>Resume the uploads</source>
         <translation>继续上传</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2472"/>
+        <location filename="../hmi/MainWindow.cpp" line="2480"/>
         <source>Auto Posting</source>
         <translation>Auto Posting</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2477"/>
-        <location filename="../hmi/MainWindow.cpp" line="2491"/>
+        <location filename="../hmi/MainWindow.cpp" line="2485"/>
+        <location filename="../hmi/MainWindow.cpp" line="2499"/>
         <source>Servers</source>
         <translation>服务器</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="949"/>
+        <location filename="../hmi/MainWindow.cpp" line="957"/>
         <source>Save a report of what ngPost did (durations, speeds, errors, anomalies) to analyse a problem. Passwords, usernames and file names are masked.</source>
         <translation>保存 ngPost 运行情况的报告（耗时、速度、错误、异常）以便分析问题。密码、用户名和文件名会被隐藏。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1205"/>
+        <location filename="../hmi/MainWindow.cpp" line="1213"/>
         <source>Ready</source>
         <translation>就绪</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2471"/>
-        <location filename="../hmi/MainWindow.cpp" line="3098"/>
+        <location filename="../hmi/MainWindow.cpp" line="2479"/>
+        <location filename="../hmi/MainWindow.cpp" line="3106"/>
         <source>Quick Post</source>
         <translation>Quick Post</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1314"/>
+        <location filename="../hmi/MainWindow.cpp" line="1322"/>
         <source>saved</source>
         <translation>已保存</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1451"/>
+        <location filename="../hmi/MainWindow.cpp" line="1459"/>
         <source>Save the diagnostic report</source>
         <translation>保存诊断报告</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1384"/>
-        <location filename="../hmi/MainWindow.cpp" line="1452"/>
+        <location filename="../hmi/MainWindow.cpp" line="1392"/>
+        <location filename="../hmi/MainWindow.cpp" line="1460"/>
         <source>Text files (*.txt)</source>
         <translation>文本文件 (*.txt)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1463"/>
+        <location filename="../hmi/MainWindow.cpp" line="1471"/>
         <source>The report has been saved:
 %1
 
@@ -3157,272 +3157,272 @@ Passwords, usernames and file names are masked.</source>
 密码、用户名和文件名已被隐藏。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1468"/>
+        <location filename="../hmi/MainWindow.cpp" line="1476"/>
         <source>Couldn&apos;t write the file %1</source>
         <translation>无法写入文件 %1</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1696"/>
+        <location filename="../hmi/MainWindow.cpp" line="1704"/>
         <source>Select a Folder</source>
         <translation>选择一个文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1718"/>
+        <location filename="../hmi/MainWindow.cpp" line="1726"/>
         <source>Automatic Shutdown?</source>
         <translation>自动关闭计算机?</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1720"/>
+        <location filename="../hmi/MainWindow.cpp" line="1728"/>
         <source>You&apos;re about to schedule the shutdown of the computer once all the current Postings will be finished</source>
         <translation>当前所有发布完成后，您将计划关闭计算机</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1721"/>
+        <location filename="../hmi/MainWindow.cpp" line="1729"/>
         <source>Are you sure you want to switch off the computer?</source>
         <translation>您确定要关闭计算机吗?</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2486"/>
-        <location filename="../hmi/MainWindow.cpp" line="2493"/>
+        <location filename="../hmi/MainWindow.cpp" line="2494"/>
+        <location filename="../hmi/MainWindow.cpp" line="2501"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2487"/>
+        <location filename="../hmi/MainWindow.cpp" line="2495"/>
         <source>About</source>
         <translation>关于</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2492"/>
+        <location filename="../hmi/MainWindow.cpp" line="2500"/>
         <source>The posts are uploaded on all the enabled servers. Test a server before using it.</source>
         <translation>帖子会上传到所有已启用的服务器。使用服务器前请先测试。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2494"/>
+        <location filename="../hmi/MainWindow.cpp" line="2502"/>
         <source>Default parameters of the posts and of the application.</source>
         <translation>帖子和应用程序的默认参数。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2514"/>
+        <location filename="../hmi/MainWindow.cpp" line="2522"/>
         <source>Poster</source>
         <translation>发布者</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2515"/>
+        <location filename="../hmi/MainWindow.cpp" line="2523"/>
         <source>Archives and password</source>
         <translation>压缩包和密码</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2516"/>
+        <location filename="../hmi/MainWindow.cpp" line="2524"/>
         <source>Newsgroups</source>
         <translation>新闻组</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2518"/>
+        <location filename="../hmi/MainWindow.cpp" line="2526"/>
         <source>Upload</source>
         <translation>上传</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2497"/>
-        <location filename="../hmi/MainWindow.cpp" line="2519"/>
+        <location filename="../hmi/MainWindow.cpp" line="2505"/>
+        <location filename="../hmi/MainWindow.cpp" line="2527"/>
         <source>NZB files</source>
         <translation>NZB 文件</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2523"/>
+        <location filename="../hmi/MainWindow.cpp" line="2531"/>
         <source>Privacy</source>
         <translation>隐私</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2548"/>
+        <location filename="../hmi/MainWindow.cpp" line="2556"/>
         <source>Interface</source>
         <translation>界面</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2594"/>
+        <location filename="../hmi/MainWindow.cpp" line="2602"/>
         <source>Support the project</source>
         <translation>支持本项目</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2595"/>
+        <location filename="../hmi/MainWindow.cpp" line="2603"/>
         <source>%1 is free. If it is useful to you, you can support its development with a donation on Ko-fi.</source>
         <translation>%1 是免费的。如果它对你有用，你可以在 Ko-fi 上捐赠以支持它的开发。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2596"/>
+        <location filename="../hmi/MainWindow.cpp" line="2604"/>
         <source>Support on Ko-fi</source>
         <translation>在 Ko-fi 上支持</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2598"/>
-        <location filename="../hmi/MainWindow.cpp" line="3099"/>
+        <location filename="../hmi/MainWindow.cpp" line="2606"/>
+        <location filename="../hmi/MainWindow.cpp" line="3107"/>
         <source>History</source>
         <translation>历史记录</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2602"/>
+        <location filename="../hmi/MainWindow.cpp" line="2610"/>
         <source>Save the history of the uploads</source>
         <translation>保存上传历史记录</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2609"/>
+        <location filename="../hmi/MainWindow.cpp" line="2617"/>
         <source>Suggest the last searches in the page Search</source>
         <translation>在搜索页面建议最近的搜索</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2610"/>
+        <location filename="../hmi/MainWindow.cpp" line="2618"/>
         <source>The last 50 texts searched are kept on this computer (not in the exported settings) and suggested while you type.</source>
         <translation>最近搜索的 50 条文字保存在本机（不在导出的设置中），并在您输入时给出建议。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2612"/>
+        <location filename="../hmi/MainWindow.cpp" line="2620"/>
         <source>Choose the history file</source>
         <translation>选择历史记录文件</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2613"/>
+        <location filename="../hmi/MainWindow.cpp" line="2621"/>
         <source>The history also records the password of each archive in clear text: it stays on this computer, but anyone using it can read the file.</source>
         <translation>历史记录还会以明文保存每个压缩包的密码：它保存在这台电脑上，但任何使用这台电脑的人都可以读取该文件。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2618"/>
+        <location filename="../hmi/MainWindow.cpp" line="2626"/>
         <source>Language</source>
         <translation>语言</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2619"/>
+        <location filename="../hmi/MainWindow.cpp" line="2627"/>
         <source>Folder</source>
         <translation>文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2620"/>
+        <location filename="../hmi/MainWindow.cpp" line="2628"/>
         <source>Theme</source>
         <translation>主题</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2622"/>
-        <location filename="../hmi/MainWindow.cpp" line="2745"/>
+        <location filename="../hmi/MainWindow.cpp" line="2630"/>
+        <location filename="../hmi/MainWindow.cpp" line="2753"/>
         <source>Light</source>
         <translation>浅色</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2623"/>
-        <location filename="../hmi/MainWindow.cpp" line="2745"/>
+        <location filename="../hmi/MainWindow.cpp" line="2631"/>
+        <location filename="../hmi/MainWindow.cpp" line="2753"/>
         <source>Dark</source>
         <translation>深色</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2624"/>
+        <location filename="../hmi/MainWindow.cpp" line="2632"/>
         <source>The settings are saved automatically after each change.</source>
         <translation>每次更改后设置都会自动保存。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1315"/>
-        <location filename="../hmi/MainWindow.cpp" line="2625"/>
+        <location filename="../hmi/MainWindow.cpp" line="1323"/>
+        <location filename="../hmi/MainWindow.cpp" line="2633"/>
         <source>Save now</source>
         <translation>立即保存</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2621"/>
+        <location filename="../hmi/MainWindow.cpp" line="2629"/>
         <source>Follow Windows</source>
         <translation>跟随 Windows</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2745"/>
+        <location filename="../hmi/MainWindow.cpp" line="2753"/>
         <source>Auto</source>
         <translation>自动</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2746"/>
+        <location filename="../hmi/MainWindow.cpp" line="2754"/>
         <source>Theme: %1</source>
         <translation>主题：%1</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3068"/>
+        <location filename="../hmi/MainWindow.cpp" line="3076"/>
         <source>The log has been copied (passwords, usernames and file names are masked).</source>
         <translation>日志已复制（密码、用户名和文件名已被隐藏）。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3098"/>
+        <location filename="../hmi/MainWindow.cpp" line="3106"/>
         <source>New post</source>
         <translation>新建发布</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3099"/>
+        <location filename="../hmi/MainWindow.cpp" line="3107"/>
         <source>Check an NZB...</source>
         <translation>检查 NZB...</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3101"/>
+        <location filename="../hmi/MainWindow.cpp" line="3109"/>
         <source>Resume the posts</source>
         <translation>恢复发布</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3101"/>
-        <location filename="../hmi/MainWindow.cpp" line="3138"/>
-        <location filename="../hmi/MainWindow.cpp" line="3199"/>
+        <location filename="../hmi/MainWindow.cpp" line="3109"/>
+        <location filename="../hmi/MainWindow.cpp" line="3146"/>
+        <location filename="../hmi/MainWindow.cpp" line="3207"/>
         <source>Pause all</source>
         <translation>全部暂停</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3104"/>
+        <location filename="../hmi/MainWindow.cpp" line="3112"/>
         <source>Change the theme</source>
         <translation>更改主题</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3105"/>
+        <location filename="../hmi/MainWindow.cpp" line="3113"/>
         <source>Turn the animations on</source>
         <translation>开启动画</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3108"/>
+        <location filename="../hmi/MainWindow.cpp" line="3116"/>
         <source>Save a diagnostic report</source>
         <translation>保存诊断报告</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3109"/>
+        <location filename="../hmi/MainWindow.cpp" line="3117"/>
         <source>Copy the log for a report</source>
         <translation>复制日志以便报告</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3110"/>
+        <location filename="../hmi/MainWindow.cpp" line="3118"/>
         <source>Import settings</source>
         <translation>导入设置</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3135"/>
+        <location filename="../hmi/MainWindow.cpp" line="3143"/>
         <source>Open %1</source>
         <translation>打开 %1</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3147"/>
+        <location filename="../hmi/MainWindow.cpp" line="3155"/>
         <source>Quit</source>
         <translation>退出</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/MainWindow.cpp" line="3190"/>
+        <location filename="../hmi/MainWindow.cpp" line="3198"/>
         <source>%n active post(s)</source>
         <translation>
             <numerusform>%n 个进行中的发布</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3194"/>
+        <location filename="../hmi/MainWindow.cpp" line="3202"/>
         <source>Nothing is running</source>
         <translation>当前没有任务</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3259"/>
+        <location filename="../hmi/MainWindow.cpp" line="3267"/>
         <source>History file</source>
         <translation>历史记录文件</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3260"/>
+        <location filename="../hmi/MainWindow.cpp" line="3268"/>
         <source>CSV files (*.csv)</source>
         <translation>CSV 文件 (*.csv)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2973"/>
+        <location filename="../hmi/MainWindow.cpp" line="2981"/>
         <source>%1 post(s) were not finished the last time ngPost was closed.
 
 Resume: they are started again (a post that was being sent continues where it stopped, if the files prepared for it are still there).
@@ -3435,274 +3435,274 @@ Decide later: they stay in the queue and will be offered again at the next start
 稍后决定: 它们保留在队列中, 下次启动时会再次提示.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2955"/>
+        <location filename="../hmi/MainWindow.cpp" line="2963"/>
         <source>%1: %2 Article(s) to post again</source>
         <translation>%1: 需要重新发布%2篇文章</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2967"/>
+        <location filename="../hmi/MainWindow.cpp" line="2975"/>
         <source>%1: to post again from the beginning</source>
         <translation>%1: 需要从头重新发布</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2981"/>
+        <location filename="../hmi/MainWindow.cpp" line="2989"/>
         <source>Decide later</source>
         <translation>稍后决定</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2980"/>
+        <location filename="../hmi/MainWindow.cpp" line="2988"/>
         <source>Discard</source>
         <translation>放弃</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2979"/>
-        <location filename="../hmi/MainWindow.cpp" line="3199"/>
+        <location filename="../hmi/MainWindow.cpp" line="2987"/>
+        <location filename="../hmi/MainWindow.cpp" line="3207"/>
         <source>Resume</source>
         <translation>恢复</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2972"/>
+        <location filename="../hmi/MainWindow.cpp" line="2980"/>
         <source>Posts that were not finished</source>
         <translation>未完成的发布任务</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2584"/>
+        <location filename="../hmi/MainWindow.cpp" line="2592"/>
         <source>Queue of the posts</source>
         <translation>发布队列</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3021"/>
+        <location filename="../hmi/MainWindow.cpp" line="3029"/>
         <source>Queue: can&apos;t post again %1: %2</source>
         <translation>队列: 无法重新发布%1: %2</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3007"/>
+        <location filename="../hmi/MainWindow.cpp" line="3015"/>
         <source>Queue: can&apos;t post again the missing Articles of %1: %2</source>
         <translation>队列: 无法重新发布%1缺失的文章: %2</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3012"/>
+        <location filename="../hmi/MainWindow.cpp" line="3020"/>
         <source>Queue: posting again the %1 missing Articles of %2</source>
         <translation>队列: 正在重新发布%2缺失的%1篇文章</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2585"/>
+        <location filename="../hmi/MainWindow.cpp" line="2593"/>
         <source>Save the posts that are not finished, to post them again after a restart</source>
         <translation>保存未完成的发布任务, 以便重启后重新发布</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2586"/>
+        <location filename="../hmi/MainWindow.cpp" line="2594"/>
         <source>The queue also records the password of each archive in clear text (like the history). Turning it off deletes the saved queue.</source>
         <translation>队列也会以明文记录每个压缩包的密码 (与历史记录相同). 关闭后将删除已保存的队列.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2637"/>
+        <location filename="../hmi/MainWindow.cpp" line="2645"/>
         <source>All the groups in every post</source>
         <translation>每个发布使用所有新闻组</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2639"/>
+        <location filename="../hmi/MainWindow.cpp" line="2647"/>
         <source>One random group for each file (with Obfuscate Articles)</source>
         <translation>每个文件随机一个新闻组 (需启用文章混淆)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2638"/>
+        <location filename="../hmi/MainWindow.cpp" line="2646"/>
         <source>One random group for each post</source>
         <translation>每个发布随机一个新闻组</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2730"/>
+        <location filename="../hmi/MainWindow.cpp" line="2738"/>
         <source>There is no newsgroup: add at least one in the Settings (Newsgroups).</source>
         <translation>没有新闻组: 请在设置 (新闻组) 中至少添加一个.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2735"/>
+        <location filename="../hmi/MainWindow.cpp" line="2743"/>
         <source>These newsgroups are not valid: %1. Fix them in the Settings (Newsgroups).</source>
         <translation>这些新闻组无效: %1. 请在设置 (新闻组) 中修正.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2640"/>
+        <location filename="../hmi/MainWindow.cpp" line="2648"/>
         <source>When there are several groups: where the posts go. &quot;For each file&quot; needs the obfuscation of the Articles.</source>
         <translation>有多个新闻组时: 发布到哪里. “每个文件”需要启用文章混淆.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2599"/>
+        <location filename="../hmi/MainWindow.cpp" line="2607"/>
         <source>Help</source>
         <translation>帮助</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2607"/>
+        <location filename="../hmi/MainWindow.cpp" line="2615"/>
         <source>Warn when a post is already in the history (same name and size)</source>
         <translation>当帖子已在历史记录中（名称和大小相同）时提示</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2608"/>
+        <location filename="../hmi/MainWindow.cpp" line="2616"/>
         <source>Quick Post asks before posting it again; the auto posting skips it.</source>
         <translation>Quick Post 会先询问再重新发布；自动发布会跳过。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="474"/>
-        <location filename="../hmi/MainWindow.cpp" line="2498"/>
-        <location filename="../hmi/MainWindow.cpp" line="2550"/>
+        <location filename="../hmi/MainWindow.cpp" line="475"/>
+        <location filename="../hmi/MainWindow.cpp" line="2506"/>
+        <location filename="../hmi/MainWindow.cpp" line="2558"/>
         <source>Notifications</source>
         <translation>通知</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2553"/>
+        <location filename="../hmi/MainWindow.cpp" line="2561"/>
         <source>Notify when a post is finished</source>
         <translation>帖子完成时通知</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2554"/>
+        <location filename="../hmi/MainWindow.cpp" line="2562"/>
         <source>Notify when a post has errors or fails</source>
         <translation>帖子有错误或失败时通知</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2555"/>
+        <location filename="../hmi/MainWindow.cpp" line="2563"/>
         <source>System notification (icon in the notification area)</source>
         <translation>系统通知（通知区域图标）</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2556"/>
+        <location filename="../hmi/MainWindow.cpp" line="2564"/>
         <source>Send:</source>
         <translation>发送：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2557"/>
+        <location filename="../hmi/MainWindow.cpp" line="2565"/>
         <source>one message when all the posts are done</source>
         <translation>所有帖子完成后发送一条消息</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2558"/>
+        <location filename="../hmi/MainWindow.cpp" line="2566"/>
         <source>a message after each post</source>
         <translation>每个帖子之后发送一条消息</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2559"/>
+        <location filename="../hmi/MainWindow.cpp" line="2567"/>
         <source>Discord webhook:</source>
         <translation>Discord webhook：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2560"/>
+        <location filename="../hmi/MainWindow.cpp" line="2568"/>
         <source>Telegram bot token:</source>
         <translation>Telegram 机器人令牌：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2561"/>
+        <location filename="../hmi/MainWindow.cpp" line="2569"/>
         <source>Telegram chat id:</source>
         <translation>Telegram 聊天 ID：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2562"/>
+        <location filename="../hmi/MainWindow.cpp" line="2570"/>
         <source>Other webhook:</source>
         <translation>其他 webhook：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2563"/>
+        <location filename="../hmi/MainWindow.cpp" line="2571"/>
         <source>Send a test message</source>
         <translation>发送测试消息</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2582"/>
+        <location filename="../hmi/MainWindow.cpp" line="2590"/>
         <source>The messages never contain the password or the names of the files. The addresses and the token are saved in clear text in the configuration file (like the other passwords): keep it private.</source>
         <translation>消息中从不包含密码或文件名。地址和令牌以明文保存在配置文件中（与其他密码相同）：请妥善保管。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2551"/>
+        <location filename="../hmi/MainWindow.cpp" line="2559"/>
         <source>What to notify</source>
         <translation>通知内容</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2552"/>
+        <location filename="../hmi/MainWindow.cpp" line="2560"/>
         <source>Where to send the messages</source>
         <translation>消息发送到哪里</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2495"/>
+        <location filename="../hmi/MainWindow.cpp" line="2503"/>
         <source>General</source>
         <translation>常规</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2496"/>
+        <location filename="../hmi/MainWindow.cpp" line="2504"/>
         <source>Posts</source>
         <translation>发布</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2499"/>
+        <location filename="../hmi/MainWindow.cpp" line="2507"/>
         <source>History and queue</source>
         <translation>历史与队列</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2676"/>
+        <location filename="../hmi/MainWindow.cpp" line="2684"/>
         <source>&lt;b&gt;Before your first post:&lt;/b&gt; add a server, the place where your files are uploaded (the data of your Usenet provider).</source>
         <translation>&lt;b&gt;第一次发布之前：&lt;/b&gt;请添加服务器，即上传文件的地方（您的 Usenet 提供商的数据）。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2682"/>
+        <location filename="../hmi/MainWindow.cpp" line="2690"/>
         <source>&lt;b&gt;Before your first post:&lt;/b&gt; add at least one newsgroup, the place where your files are posted.</source>
         <translation>&lt;b&gt;第一次发布之前：&lt;/b&gt;请至少添加一个新闻组，即发布文件的地方。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2677"/>
+        <location filename="../hmi/MainWindow.cpp" line="2685"/>
         <source>Open Servers</source>
         <translation>打开服务器</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2683"/>
+        <location filename="../hmi/MainWindow.cpp" line="2691"/>
         <source>Open Settings</source>
         <translation>打开设置</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="511"/>
-        <location filename="../hmi/MainWindow.cpp" line="2511"/>
+        <location filename="../hmi/MainWindow.cpp" line="512"/>
+        <location filename="../hmi/MainWindow.cpp" line="2519"/>
         <source>Version %1 available</source>
         <translation>有新版本 %1</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="513"/>
+        <location filename="../hmi/MainWindow.cpp" line="514"/>
         <source>A new version of ngPost Deluxe is available: %1 (%2)</source>
         <translation>ngPost Deluxe 有新版本: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2507"/>
+        <location filename="../hmi/MainWindow.cpp" line="2515"/>
         <source>Look for a new version when the program starts</source>
         <translation>程序启动时检查新版本</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2508"/>
+        <location filename="../hmi/MainWindow.cpp" line="2516"/>
         <source>Once a day, asks GitHub (it only sees your IP address) whether a newer release exists, and tells you. Nothing is downloaded or installed.</source>
         <translation>每天向 GitHub 询问一次是否有更新的版本(GitHub 只能看到您的 IP 地址), 并通知您. 不会下载或安装任何内容.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1170"/>
+        <location filename="../hmi/MainWindow.cpp" line="1178"/>
         <source>Guided Post: nothing started (%1)</source>
         <translation>引导发布: 未开始任何发布 (%1)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2468"/>
+        <location filename="../hmi/MainWindow.cpp" line="2476"/>
         <source>Guided Post</source>
         <translation>引导发布</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2603"/>
+        <location filename="../hmi/MainWindow.cpp" line="2611"/>
         <source>Limit the upload speed to</source>
         <translation>限制上传速度为</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2604"/>
+        <location filename="../hmi/MainWindow.cpp" line="2612"/>
         <source>MB/s</source>
         <translation>MB/s</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2605"/>
+        <location filename="../hmi/MainWindow.cpp" line="2613"/>
         <source>For all the connections and all the posts together, so the rest of your connection stays usable. It can be changed while posting. Compression and par2 are not limited.</source>
         <translation>适用于所有连接和所有发布的总和, 让您的网络其余部分仍可正常使用. 发布过程中也可以更改. 压缩和 par2 不受限制.</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1373"/>
-        <location filename="../hmi/MainWindow.cpp" line="1382"/>
+        <location filename="../hmi/MainWindow.cpp" line="1381"/>
         <location filename="../hmi/MainWindow.cpp" line="1390"/>
-        <location filename="../hmi/MainWindow.cpp" line="1392"/>
+        <location filename="../hmi/MainWindow.cpp" line="1398"/>
+        <location filename="../hmi/MainWindow.cpp" line="1400"/>
         <source>Export the settings</source>
         <translation>导出设置</translation>
     </message>
@@ -3737,457 +3737,457 @@ Decide later: they stay in the queue and will be offered again at the next start
         <translation>复制日志的最后几行，连同版本和系统信息，以便粘贴到关于问题的消息中。密码、用户名和文件名已被隐藏：分享之前请先看一遍。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/MainWindow.cpp" line="281"/>
+        <location filename="../hmi/MainWindow.cpp" line="282"/>
         <source>%n new post(s) in the saved searches</source>
         <translation>
             <numerusform>已保存的搜索中有 %n 个新帖子</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="290"/>
+        <location filename="../hmi/MainWindow.cpp" line="291"/>
         <source>Saved search: %1</source>
         <translation>已保存的搜索：%1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/MainWindow.cpp" line="290"/>
+        <location filename="../hmi/MainWindow.cpp" line="291"/>
         <source>%n new post(s). Click to see them.</source>
         <translation>
             <numerusform>%n 个新帖子。点击查看。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="409"/>
+        <location filename="../hmi/MainWindow.cpp" line="410"/>
         <source>Cleared</source>
         <translation>已清除</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="410"/>
-        <location filename="../hmi/MainWindow.cpp" line="2611"/>
+        <location filename="../hmi/MainWindow.cpp" line="411"/>
+        <location filename="../hmi/MainWindow.cpp" line="2619"/>
         <source>Clear the searches</source>
         <translation>清除搜索</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="811"/>
+        <location filename="../hmi/MainWindow.cpp" line="819"/>
         <source>The program keeps running here. Right click the icon to quit.</source>
         <translation>程序仍在此处运行。右键点击图标可退出。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1373"/>
+        <location filename="../hmi/MainWindow.cpp" line="1381"/>
         <source>What do you want in the file?</source>
         <translation>文件中要包含什么？</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1374"/>
+        <location filename="../hmi/MainWindow.cpp" line="1382"/>
         <source>The settings of the program and the options of Quick Post and Auto Posting</source>
         <translation>程序设置以及 Quick Post 和 Auto Posting 的选项</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1375"/>
-        <location filename="../hmi/MainWindow.cpp" line="1415"/>
+        <location filename="../hmi/MainWindow.cpp" line="1383"/>
+        <location filename="../hmi/MainWindow.cpp" line="1423"/>
         <source>The profiles and the favorite newsgroups</source>
         <translation>配置文件（profile）和收藏的新闻组</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1376"/>
+        <location filename="../hmi/MainWindow.cpp" line="1384"/>
         <source>The notifications chosen (not the addresses nor the tokens)</source>
         <translation>所选的通知（不含地址和令牌）</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1377"/>
+        <location filename="../hmi/MainWindow.cpp" line="1385"/>
         <source>The servers (host, port, user, connections: never the password)</source>
         <translation>服务器（主机、端口、用户、连接数：绝不含密码）</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1390"/>
+        <location filename="../hmi/MainWindow.cpp" line="1398"/>
         <source>Settings exported in:
 %1</source>
         <translation>设置已导出到：
 %1</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1397"/>
         <location filename="../hmi/MainWindow.cpp" line="1405"/>
         <location filename="../hmi/MainWindow.cpp" line="1413"/>
-        <location filename="../hmi/MainWindow.cpp" line="1424"/>
-        <location filename="../hmi/MainWindow.cpp" line="1434"/>
-        <location filename="../hmi/MainWindow.cpp" line="1443"/>
+        <location filename="../hmi/MainWindow.cpp" line="1421"/>
+        <location filename="../hmi/MainWindow.cpp" line="1432"/>
+        <location filename="../hmi/MainWindow.cpp" line="1442"/>
+        <location filename="../hmi/MainWindow.cpp" line="1451"/>
         <source>Import the settings</source>
         <translation>导入设置</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1397"/>
+        <location filename="../hmi/MainWindow.cpp" line="1405"/>
         <source>Text files (*.txt);;All files (*)</source>
         <translation>文本文件 (*.txt);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1408"/>
+        <location filename="../hmi/MainWindow.cpp" line="1416"/>
         <source>In the file: %1 settings, %2 notification settings, %3 new profiles (%4 with a name that you have already), %5 new servers (%6 already here).</source>
         <translation>文件中有：%1 项设置、%2 项通知设置、%3 个新配置文件（其中 %4 个与已有的同名）、%5 个新服务器（%6 个已存在）。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1410"/>
+        <location filename="../hmi/MainWindow.cpp" line="1418"/>
         <source>What do you want to import? The settings and the notifications replace the ones of this computer; the new servers are switched off until you type their password.</source>
         <translation>要导入什么？设置和通知将替换本机的设置；新服务器在您输入密码之前保持关闭。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1414"/>
+        <location filename="../hmi/MainWindow.cpp" line="1422"/>
         <source>The settings of the program</source>
         <translation>程序设置</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1416"/>
+        <location filename="../hmi/MainWindow.cpp" line="1424"/>
         <source>The notifications chosen</source>
         <translation>所选的通知</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1417"/>
+        <location filename="../hmi/MainWindow.cpp" line="1425"/>
         <source>The servers that are not here yet</source>
         <translation>尚未存在的服务器</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1418"/>
+        <location filename="../hmi/MainWindow.cpp" line="1426"/>
         <source>Replace the profiles that have the same name (otherwise they are kept)</source>
         <translation>替换同名的配置文件（否则保留现有的）</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1431"/>
+        <location filename="../hmi/MainWindow.cpp" line="1439"/>
         <source>Settings imported (the old config is kept as %1). To use them ngPost must restart.</source>
         <translation>设置已导入（旧配置保存为 %1）。要使用它们，ngPost 必须重新启动。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1433"/>
+        <location filename="../hmi/MainWindow.cpp" line="1441"/>
         <source>%1 new server(s) are switched off: type the password in Servers and switch them on.</source>
         <translation>%1 个新服务器已关闭：请在“服务器”中输入密码并启用它们。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1435"/>
+        <location filename="../hmi/MainWindow.cpp" line="1443"/>
         <source>Restart now</source>
         <translation>立即重新启动</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1436"/>
+        <location filename="../hmi/MainWindow.cpp" line="1444"/>
         <source>Later</source>
         <translation>稍后</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="1443"/>
+        <location filename="../hmi/MainWindow.cpp" line="1451"/>
         <source>Can&apos;t restart: close ngPost and open it again.</source>
         <translation>无法重新启动：请关闭 ngPost 后重新打开。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2464"/>
+        <location filename="../hmi/MainWindow.cpp" line="2472"/>
         <source>Go to...   Ctrl+K</source>
         <translation>转到...   Ctrl+K</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2465"/>
+        <location filename="../hmi/MainWindow.cpp" line="2473"/>
         <source>Home</source>
         <translation>主页</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2475"/>
+        <location filename="../hmi/MainWindow.cpp" line="2483"/>
         <source>Search</source>
         <translation>搜索</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2476"/>
+        <location filename="../hmi/MainWindow.cpp" line="2484"/>
         <source>NZB tools</source>
         <translation>NZB 工具</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2500"/>
-        <location filename="../hmi/MainWindow.cpp" line="3105"/>
+        <location filename="../hmi/MainWindow.cpp" line="2508"/>
+        <location filename="../hmi/MainWindow.cpp" line="3113"/>
         <source>Reduce animations</source>
         <translation>减少动画</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2501"/>
+        <location filename="../hmi/MainWindow.cpp" line="2509"/>
         <source>No fade between the pages and no animation of the quick search.</source>
         <translation>页面之间不渐变，快速搜索也没有动画。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2502"/>
+        <location filename="../hmi/MainWindow.cpp" line="2510"/>
         <source>Show an icon in the notification area (menu, speed, Pause all)</source>
         <translation>在通知区域显示图标（菜单、速度、全部暂停）</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2503"/>
+        <location filename="../hmi/MainWindow.cpp" line="2511"/>
         <source>When the window is closed, keep running in the notification area</source>
         <translation>关闭窗口时继续在通知区域运行</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2504"/>
+        <location filename="../hmi/MainWindow.cpp" line="2512"/>
         <source>The posts go on. To quit, right click the icon and choose Quit.</source>
         <translation>发布会继续进行。要退出，请右键点击图标并选择退出。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2505"/>
+        <location filename="../hmi/MainWindow.cpp" line="2513"/>
         <source>Always start on the Home</source>
         <translation>始终从主页启动</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2506"/>
+        <location filename="../hmi/MainWindow.cpp" line="2514"/>
         <source>When it is off, the program starts on the page Posts.</source>
         <translation>关闭时，程序从发布页面启动。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2520"/>
+        <location filename="../hmi/MainWindow.cpp" line="2528"/>
         <source>After the post</source>
         <translation>发布之后</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2535"/>
+        <location filename="../hmi/MainWindow.cpp" line="2543"/>
         <source>Add an SFV check file to the post</source>
         <translation>在帖子中添加 SFV 校验文件</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2536"/>
+        <location filename="../hmi/MainWindow.cpp" line="2544"/>
         <source>An SFV file lists the CRC32 of each file. Whoever downloads the post can use it to check that the files are the same as the ones posted. It is posted with the files and a copy is written next to the NZB. When the file names are hidden it is not posted, only the copy is written.</source>
         <translation>SFV 文件列出每个文件的 CRC32。下载帖子的人可以用它检查文件是否与发布的文件一致。它会与文件一起发布,同时在 NZB 旁保存一份副本。如果文件名被隐藏,则不会发布,只保存副本。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2588"/>
+        <location filename="../hmi/MainWindow.cpp" line="2596"/>
         <source>Export and import the settings</source>
         <translation>导出和导入设置</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2589"/>
+        <location filename="../hmi/MainWindow.cpp" line="2597"/>
         <source>Export the settings...</source>
         <translation>导出设置...</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2590"/>
+        <location filename="../hmi/MainWindow.cpp" line="2598"/>
         <source>Import the settings...</source>
         <translation>导入设置...</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2591"/>
+        <location filename="../hmi/MainWindow.cpp" line="2599"/>
         <source>To change computer or to share a configuration: the file has the settings, the profiles, the notifications chosen and, if you want, the servers. It never has a password, a token, an address of a notification or a folder of this computer: the servers imported are switched off until you type their password.</source>
         <translation>用于更换电脑或分享配置：文件包含设置、配置文件、所选的通知，以及（如果您愿意）服务器。其中绝不包含密码、令牌、通知地址或本机的文件夹：导入的服务器在您输入密码之前保持关闭。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2564"/>
+        <location filename="../hmi/MainWindow.cpp" line="2572"/>
         <source>More channels</source>
         <translation>更多渠道</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2565"/>
+        <location filename="../hmi/MainWindow.cpp" line="2573"/>
         <source>Slack webhook:</source>
         <translation>Slack webhook：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2565"/>
+        <location filename="../hmi/MainWindow.cpp" line="2573"/>
         <source>ntfy address:</source>
         <translation>ntfy 地址：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2565"/>
+        <location filename="../hmi/MainWindow.cpp" line="2573"/>
         <source>ntfy token (if needed):</source>
         <translation>ntfy 令牌（如需要）：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2565"/>
+        <location filename="../hmi/MainWindow.cpp" line="2573"/>
         <source>Gotify server:</source>
         <translation>Gotify 服务器：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2565"/>
+        <location filename="../hmi/MainWindow.cpp" line="2573"/>
         <source>Gotify token:</source>
         <translation>Gotify 令牌：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2566"/>
+        <location filename="../hmi/MainWindow.cpp" line="2574"/>
         <source>Pushover app token:</source>
         <translation>Pushover 应用令牌：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2566"/>
+        <location filename="../hmi/MainWindow.cpp" line="2574"/>
         <source>Pushover user key:</source>
         <translation>Pushover 用户密钥：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2571"/>
+        <location filename="../hmi/MainWindow.cpp" line="2579"/>
         <source>Email</source>
         <translation>电子邮件</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2572"/>
+        <location filename="../hmi/MainWindow.cpp" line="2580"/>
         <source>Mail server (SMTP):</source>
         <translation>邮件服务器（SMTP）：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2572"/>
+        <location filename="../hmi/MainWindow.cpp" line="2580"/>
         <source>Port:</source>
         <translation>端口：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2572"/>
+        <location filename="../hmi/MainWindow.cpp" line="2580"/>
         <source>Security:</source>
         <translation>安全性：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2572"/>
+        <location filename="../hmi/MainWindow.cpp" line="2580"/>
         <source>User:</source>
         <translation>用户：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2572"/>
+        <location filename="../hmi/MainWindow.cpp" line="2580"/>
         <source>Password:</source>
         <translation>密码：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2572"/>
+        <location filename="../hmi/MainWindow.cpp" line="2580"/>
         <source>From (address):</source>
         <translation>发件人（地址）：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2572"/>
+        <location filename="../hmi/MainWindow.cpp" line="2580"/>
         <source>To (address):</source>
         <translation>收件人（地址）：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2575"/>
+        <location filename="../hmi/MainWindow.cpp" line="2583"/>
         <source>STARTTLS (port 587)</source>
         <translation>STARTTLS（端口 587）</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2576"/>
+        <location filename="../hmi/MainWindow.cpp" line="2584"/>
         <source>SSL/TLS (port 465)</source>
         <translation>SSL/TLS（端口 465）</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2577"/>
+        <location filename="../hmi/MainWindow.cpp" line="2585"/>
         <source>None (not safe)</source>
         <translation>无（不安全）</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2578"/>
+        <location filename="../hmi/MainWindow.cpp" line="2586"/>
         <source>one or more addresses, separated by a comma</source>
         <translation>一个或多个地址，用逗号分隔</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2579"/>
+        <location filename="../hmi/MainWindow.cpp" line="2587"/>
         <source>empty: the user, if it is an address</source>
         <translation>留空：用户名（如果它是一个地址）</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2580"/>
+        <location filename="../hmi/MainWindow.cpp" line="2588"/>
         <source>The message has the same text as the other channels (never the password or the names of the files). The password of the mail server is saved in clear text in the configuration file: with Gmail and similar use an application password.</source>
         <translation>消息的文字与其他渠道相同（绝不含密码或文件名）。邮件服务器的密码以明文保存在配置文件中：使用 Gmail 等服务时请使用应用专用密码。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2524"/>
+        <location filename="../hmi/MainWindow.cpp" line="2532"/>
         <source>Verification of the posts</source>
         <translation>发布的验证</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2538"/>
+        <location filename="../hmi/MainWindow.cpp" line="2546"/>
         <source>Verify each post: check that its Articles are on the server</source>
         <translation>验证每个发布：检查其文章是否在服务器上</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2539"/>
+        <location filename="../hmi/MainWindow.cpp" line="2547"/>
         <source>Once the upload is finished, the server is asked for every Article (it is quick: nothing is downloaded).</source>
         <translation>上传完成后，会向服务器查询每篇文章（速度很快：不会下载任何内容）。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2540"/>
+        <location filename="../hmi/MainWindow.cpp" line="2548"/>
         <source>Wait before checking (seconds):</source>
         <translation>检查前等待（秒）：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2541"/>
+        <location filename="../hmi/MainWindow.cpp" line="2549"/>
         <source>A new post can take some time to reach a server, especially the server of another provider. This wait is also made before each new try.</source>
         <translation>新发布到达服务器（尤其是其他提供商的服务器）可能需要一些时间。每次重新尝试前也会等待这段时间。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2543"/>
+        <location filename="../hmi/MainWindow.cpp" line="2551"/>
         <source>Tries before an Article is declared missing:</source>
         <translation>判定文章缺失前的尝试次数：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2544"/>
+        <location filename="../hmi/MainWindow.cpp" line="2552"/>
         <source>Post again by itself what is missing (and fix the NZB)</source>
         <translation>自动重新发布缺失的部分（并修正 NZB）</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2545"/>
+        <location filename="../hmi/MainWindow.cpp" line="2553"/>
         <source>The servers marked &quot;use to verify&quot; in Servers are asked: a server of another provider shows that the post has really spread (it can be disabled, to be used only to verify). If none is marked, the servers of the post are asked. The files are deleted or moved only after the verification.</source>
         <translation>将询问在“服务器”中勾选了“用于验证”的服务器：其他提供商的服务器可以证明发布确实已传播（它可以处于禁用状态，仅用于验证）。如果没有勾选任何服务器，则询问本次发布的服务器。文件只在验证之后才会被删除或移动。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="389"/>
+        <location filename="../hmi/MainWindow.cpp" line="390"/>
         <source>%1 checked (%2 with missing Articles so far)</source>
         <translation>已检查 %1（目前有 %2 个缺失文章）</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2529"/>
+        <location filename="../hmi/MainWindow.cpp" line="2537"/>
         <source>A sample spread over the whole post is enough to see that it starts to disappear, and is much lighter for the server.</source>
         <translation>分布在整个发布中的样本足以看出它是否开始消失，而且对服务器的负担小得多。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2528"/>
+        <location filename="../hmi/MainWindow.cpp" line="2536"/>
         <source>Articles asked for each post (0: all):</source>
         <translation>每个发布查询的文章数（0：全部）：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2525"/>
+        <location filename="../hmi/MainWindow.cpp" line="2533"/>
         <source>Availability of the old posts</source>
         <translation>旧发布的可用性</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2526"/>
+        <location filename="../hmi/MainWindow.cpp" line="2534"/>
         <source>Check again from time to time that the old posts are still on the servers</source>
         <translation>不时检查旧发布是否仍在服务器上</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2527"/>
+        <location filename="../hmi/MainWindow.cpp" line="2535"/>
         <source>Check each post again after (days):</source>
         <translation>每个发布再次检查的间隔（天）：</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="392"/>
-        <location filename="../hmi/MainWindow.cpp" line="2534"/>
+        <location filename="../hmi/MainWindow.cpp" line="393"/>
+        <location filename="../hmi/MainWindow.cpp" line="2542"/>
         <source>Check now</source>
         <translation>立即检查</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="386"/>
+        <location filename="../hmi/MainWindow.cpp" line="387"/>
         <source>Checking %1 post(s)...</source>
         <translation>正在检查 %1 个发布...</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="393"/>
+        <location filename="../hmi/MainWindow.cpp" line="394"/>
         <source>Last check: %1 post(s), %2 with missing Articles (see the History)</source>
         <translation>上次检查：%1 个发布，其中 %2 个缺失文章（见历史记录）</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="382"/>
+        <location filename="../hmi/MainWindow.cpp" line="383"/>
         <source>No post to check: the History has no NZB file that still exists.</source>
         <translation>没有可检查的发布：历史记录中没有仍然存在的 NZB 文件。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="381"/>
+        <location filename="../hmi/MainWindow.cpp" line="382"/>
         <source>Not now: a post is being uploaded.</source>
         <translation>现在不行：有发布正在上传。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2530"/>
+        <location filename="../hmi/MainWindow.cpp" line="2538"/>
         <source>Once an hour, when nothing is being posted, up to %1 posts of the History are checked with the servers marked &quot;use to verify&quot; (else the enabled servers). The result goes in the History; a post that starts to disappear is notified (Notifications, &quot;post has errors&quot;). It stops when a post starts.</source>
         <translation>每小时一次，在没有发布进行时，用勾选了“用于验证”的服务器（否则为已启用的服务器）检查历史记录中最多 %1 个发布。结果写入历史记录；开始消失的发布会被通知（通知，“发布有错误”）。有发布开始时会停止。</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="385"/>
+        <location filename="../hmi/MainWindow.cpp" line="386"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3027"/>
+        <location filename="../hmi/MainWindow.cpp" line="3035"/>
         <source>Queue: continuing %1 where it stopped (%2 Articles already posted)</source>
         <translation>队列：从中断处继续 %1（已发布 %2 篇文章）</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2964"/>
+        <location filename="../hmi/MainWindow.cpp" line="2972"/>
         <source>%1: continues where it stopped (%2 Articles already posted)</source>
         <translation>%1：从中断处继续（已发布 %2 篇文章）</translation>
     </message>
@@ -4507,7 +4507,7 @@ Decide later: they stay in the queue and will be offered again at the next start
     </message>
     <message>
         <location filename="../NgPost.cpp" line="276"/>
-        <location filename="../NgPost_Config.cpp" line="1430"/>
+        <location filename="../NgPost_Config.cpp" line="1438"/>
         <source>Remove root (parent) folder when compressing Folders using RAR</source>
         <translation>使用RAR压缩文件夹时删除根（父）文件夹</translation>
     </message>
@@ -4827,57 +4827,57 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>新闻组策略：每个文件一个新闻组</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="650"/>
+        <location filename="../NgPost_Config.cpp" line="655"/>
         <source>Error parsing Proxy Socks5 parameters. The syntax should be: %1</source>
         <translation>解析Proxy Socks5参数时出错. 语法应为: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="665"/>
+        <location filename="../NgPost_Config.cpp" line="670"/>
         <source>the post history &apos;%1&apos; can&apos;t be a directory...
 </source>
         <translation>发布历史“%1”不可设置为目录...
 </translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="671"/>
-        <location filename="../NgPost_Config.cpp" line="674"/>
+        <location filename="../NgPost_Config.cpp" line="676"/>
+        <location filename="../NgPost_Config.cpp" line="679"/>
         <source>the post history file &apos;%1&apos; is not writable...
 </source>
         <translation>无法写入发布历史文件“%1”...
 </translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="689"/>
+        <location filename="../NgPost_Config.cpp" line="694"/>
         <source>should be a directory!...</source>
         <translation>应该是一个目录!...</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="691"/>
+        <location filename="../NgPost_Config.cpp" line="696"/>
         <source>should be writable!...</source>
         <translation>应该是可写入的!...</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="696"/>
+        <location filename="../NgPost_Config.cpp" line="701"/>
         <source>Using RAM Storage %1, root: %2, type: %3, size: %4, available: %5</source>
         <translation>使用RAM存储 %1, 根目录: %2, 类型: %3, 大小: %4, 可用: %5</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="710"/>
+        <location filename="../NgPost_Config.cpp" line="715"/>
         <source>should be a ratio between %1 and %2</source>
         <translation>应该是一个比率介于 %1 与 %2 之间</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="748"/>
+        <location filename="../NgPost_Config.cpp" line="753"/>
         <source>obsolete keyword AUTO_COMPRESS, you should use PACK instead, please click SAVE to update your conf and then go check it.</source>
         <translation>废弃的关键词 AUTO_COMPRESS, 您应当使用 PACK 命令, 请点击保存来更新您的配置文件, 更新后请再查看.</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="750"/>
+        <location filename="../NgPost_Config.cpp" line="755"/>
         <source>obsolete keyword AUTO_COMPRESS, you should use PACK instead, please refer to the conf example: %1</source>
         <translation>废弃的关键词 AUTO_COMPRESS, 您应当使用 PACK 命令, 请参照配置文件中的例子: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="769"/>
+        <location filename="../NgPost_Config.cpp" line="774"/>
         <source>Wrong keywords for PACK: %1. It should be a subset of (%2)</source>
         <translation>使用 PACK 命令时使用了错误的关键词: %1. 关键词请使用下面中的 (%2)</translation>
     </message>
@@ -4932,127 +4932,127 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>您可以使用命令 -S 以一串形式提供服务器信息和/或者拆分一个单独服务器的参数（这将覆盖配置文件中的相关信息）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="930"/>
+        <location filename="../NgPost_Config.cpp" line="935"/>
         <source>Using default config file: %1</source>
         <translation>使用默认配置文件: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1079"/>
+        <location filename="../NgPost_Config.cpp" line="1084"/>
         <source>## Lang for the app. Currently supported: EN, FR, ES, DE, NL, PT, ZH, IT</source>
         <translation>## 程序界面语言. 当前支持: 英语, 法语, 西班牙语, 德语, 荷兰语, 葡萄牙语, 意大利语以及简体中文</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1085"/>
+        <location filename="../NgPost_Config.cpp" line="1090"/>
         <source>## use Proxy (only Socks5 type!)</source>
         <translation>## 使用 Proxy (仅限 Socks5!)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1119"/>
+        <location filename="../NgPost_Config.cpp" line="1124"/>
         <source>## you can use several post commands by defining several NZB_POST_CMD</source>
         <translation>## 您可以通过定义多个NZB_POST_CMD来使用多个发布命令</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1120"/>
+        <location filename="../NgPost_Config.cpp" line="1125"/>
         <source>## here is the list of the available placehoders</source>
         <translation>## 这是可用的占位符列表</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1121"/>
+        <location filename="../NgPost_Config.cpp" line="1126"/>
         <source>full path of the written nzb file</source>
         <translation>被写入的nzb文件的完整路径</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1122"/>
+        <location filename="../NgPost_Config.cpp" line="1127"/>
         <source>name of the nzb without the extension (original source name)</source>
         <translation>不包含扩展名的nzb文件名（源文件名)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1123"/>
+        <location filename="../NgPost_Config.cpp" line="1128"/>
         <source>name of the archive files (in case of obfuscation)</source>
         <translation>压缩文件名（如果使用了混淆)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1124"/>
+        <location filename="../NgPost_Config.cpp" line="1129"/>
         <source>archive password</source>
         <translation>压缩文件密码</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1125"/>
+        <location filename="../NgPost_Config.cpp" line="1130"/>
         <source>size of the post (before yEnc encoding)</source>
         <translation>帖子大小 (yEnc 编码前)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1126"/>
+        <location filename="../NgPost_Config.cpp" line="1131"/>
         <source>list of groups (comma separated)</source>
         <translation>新闻组列表 (以逗号分隔)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1127"/>
+        <location filename="../NgPost_Config.cpp" line="1132"/>
         <source>number of files in the post</source>
         <translation>帖子中的文件数</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1128"/>
+        <location filename="../NgPost_Config.cpp" line="1133"/>
         <source>number of Articles</source>
         <translation>文章数</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1129"/>
+        <location filename="../NgPost_Config.cpp" line="1134"/>
         <source>number of Articles that failed to be posted</source>
         <translation>发布失败的文章数</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1151"/>
+        <location filename="../NgPost_Config.cpp" line="1156"/>
         <source>## for monitoring, delay to check the size of an incoming file/folder to make sure it is fully arrived before posting it</source>
         <translation>## 监控时，检查传入文件/文件夹大小的延迟，以确保其完整后再发布</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1152"/>
+        <location filename="../NgPost_Config.cpp" line="1157"/>
         <source>## must be between 1sec and 120sec (otherwise default: 1sec)</source>
         <translation>## 必须在 1 秒到 120 秒之间（否则默认：1 秒）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1359"/>
+        <location filename="../NgPost_Config.cpp" line="1367"/>
         <source>## For GUI ONLY, save the logs in a file (to debug potential crashes)</source>
         <translation>## 仅限图形界面, 保存记录为文件 (为了调试潜在的程序崩溃)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1360"/>
+        <location filename="../NgPost_Config.cpp" line="1368"/>
         <source>## ~/ngPost.log on Linux and MacOS, in the executable folder for Windows</source>
         <translation>## ~/ngPost.log 在 Linux 和 MacOS 平台上, 在Windows平台中保存在可执行文件夹</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1361"/>
+        <location filename="../NgPost_Config.cpp" line="1369"/>
         <source>## The log is overwritten each time ngPost is launched</source>
         <translation>## 记录会在每次ngPost启动时被覆盖</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1362"/>
+        <location filename="../NgPost_Config.cpp" line="1370"/>
         <source>## =&gt; after a crash, please SAVE the log before relaunching ngPost</source>
         <translation>## =&gt; 在程序崩溃后,请在启动ngPost之前保存记录</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1372"/>
+        <location filename="../NgPost_Config.cpp" line="1380"/>
         <source>## Shortcut for automatic packing for both GUI and CMD using --pack</source>
         <translation>## 图形界面和命令行自动打包的快捷方式为使用 --pack</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1373"/>
+        <location filename="../NgPost_Config.cpp" line="1381"/>
         <source>## coma separated list using the keywords COMPRESS, GEN_NAME, GEN_PASS and GEN_PAR2</source>
         <translation>## 在使用关键词 COMPRESS, GEN_NAME, GEN_PASS and GEN_PAR2 时请使用逗号来进行分隔</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1374"/>
+        <location filename="../NgPost_Config.cpp" line="1382"/>
         <source>## For Auto posting and Monitoring if you don&apos;t use COMPRESS you need GEN_PA2</source>
         <translation>## 在使用自动发布功能和监视功能时如果您不使用 COMPRESS 那么您需要使用 GEN_PAR2</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1375"/>
+        <location filename="../NgPost_Config.cpp" line="1383"/>
         <source>#PACK = COMPRESS, GEN_NAME, GEN_PASS, GEN_PAR2</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1376"/>
+        <location filename="../NgPost_Config.cpp" line="1384"/>
         <source>#PACK = GEN_PAR2</source>
         <translation></translation>
     </message>
@@ -5117,513 +5117,518 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>因此，在上面的第二个示例中，nzb文件为: /tmp/file1.nzb</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1075"/>
+        <location filename="../NgPost_Config.cpp" line="1080"/>
         <source># ngPost configuration file</source>
         <translation># ngPost配置文件</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1082"/>
+        <location filename="../NgPost_Config.cpp" line="1087"/>
         <source>## interface theme: AUTO (same as Windows), LIGHT or DARK</source>
         <translation>## 界面主题：AUTO（跟随 Windows）、LIGHT 或 DARK</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1088"/>
+        <location filename="../NgPost_Config.cpp" line="1093"/>
         <source>## destination folder for all your nzb</source>
         <translation>##您所有nzb文件的目标文件夹</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1089"/>
+        <location filename="../NgPost_Config.cpp" line="1094"/>
         <source>## if you don&apos;t put anything, the nzb will be generated in the folder of ngPost on Windows and in /tmp on Linux</source>
         <translation>##如果您什么都不设置，nzb文件将保存到Windows的ngPost文件夹和Linux的/ tmp文件夹</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1090"/>
+        <location filename="../NgPost_Config.cpp" line="1095"/>
         <source>## this will be overwritten if you use the option -o with the full path of the nzb</source>
         <translation>##如果将参数-o与保存nzb的完整路径一起使用，则此设置将被覆盖</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1093"/>
+        <location filename="../NgPost_Config.cpp" line="1098"/>
         <source>## Shutdown command to switch off the computer when ngPost is done with all its queued posting</source>
         <translation>##当ngPost完成所有发布时关闭命令将关闭计算机</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1094"/>
+        <location filename="../NgPost_Config.cpp" line="1099"/>
         <source>## this should mainly used with the auto posting</source>
         <translation>##此选项主要用于自动发布功能</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1095"/>
+        <location filename="../NgPost_Config.cpp" line="1100"/>
         <source>## you could use whatever script instead (like to send a mail...)</source>
         <translation>##您可以改用任何脚本（例如发送邮件...）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1096"/>
+        <location filename="../NgPost_Config.cpp" line="1101"/>
         <source>#SHUTDOWN_CMD = shutdown /s /f /t 0  (Windows)</source>
         <translation>#SHUTDOWN_CMD = shutdown /s /f /t 0  （Windows运行环境）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1097"/>
+        <location filename="../NgPost_Config.cpp" line="1102"/>
         <source>#SHUTDOWN_CMD = sudo -n /sbin/poweroff  (Linux, make sure poweroff has sudo rights without any password or change the command)</source>
         <translation>#SHUTDOWN_CMD = sudo -n /sbin/poweroff（Linux运行环境，请确保poweroff命令具有sudo权限且没有任何密码，否则请更改命令）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1098"/>
+        <location filename="../NgPost_Config.cpp" line="1103"/>
         <source>#SHUTDOWN_CMD = sudo -n shutdown -h now (MacOS, same make sure you&apos;ve sudo rights)</source>
         <translation>#SHUTDOWN_CMD = sudo -n shutdown -h now （MacOS运行环境, 请确认您有 sudo 权限）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1101"/>
+        <location filename="../NgPost_Config.cpp" line="1106"/>
         <source>## upload the nzb to a specific URL</source>
         <translation>##上传nzb文件到特定的URL</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1102"/>
+        <location filename="../NgPost_Config.cpp" line="1107"/>
         <source>## only http, https or ftp (neither ftps or sftp are supported)</source>
         <translation>##只支持http，https或者ftp（不支持ftps和sftp协议）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1103"/>
+        <location filename="../NgPost_Config.cpp" line="1108"/>
         <source>#NZB_UPLOAD_URL = ftp://user:pass@url_or_ip:21</source>
         <translation>#NZB_UPLOAD_URL = ftp://user:pass@url_or_ip:21</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1106"/>
+        <location filename="../NgPost_Config.cpp" line="1111"/>
         <source>## After the post: once a post is complete (after its verification and its missing Articles posted again),</source>
         <translation>## 发布之后：发布完整后（在验证并重新发布缺少的 Articles 之后），</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1107"/>
+        <location filename="../NgPost_Config.cpp" line="1112"/>
         <source>## its NZB file is copied in a folder, sent to NZB_UPLOAD_URL and/or sent to a download program of the [downloader] sections.</source>
         <translation>## 其 NZB 文件会被复制到文件夹，发送到 NZB_UPLOAD_URL，和/或发送到 [downloader] 各节中的下载程序。</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1108"/>
+        <location filename="../NgPost_Config.cpp" line="1113"/>
         <source>## The NZB of a post that is not complete is not sent. A sending that fails is tried again after 30 s, 2 min and 10 min.</source>
         <translation>## 不完整发布的 NZB 不会发送。发送失败时，会在 30 秒、2 分钟和 10 分钟后重试。</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1111"/>
+        <location filename="../NgPost_Config.cpp" line="1116"/>
         <source>## send to NZB_UPLOAD_URL (ON or OFF)</source>
         <translation>## 发送到 NZB_UPLOAD_URL（ON 或 OFF）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1113"/>
+        <location filename="../NgPost_Config.cpp" line="1118"/>
         <source>## send to the download program named nzb_send_to, in the category nzb_send_category (empty: the one of the program)</source>
         <translation>## 发送到名为 nzb_send_to 的下载程序，分类为 nzb_send_category（留空：使用程序自己的分类）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1118"/>
+        <location filename="../NgPost_Config.cpp" line="1123"/>
         <source>## execute a command or script at the end of each post that is complete (see examples)</source>
         <translation>## 在每个完整发布结束时执行命令或脚本（见示例）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1141"/>
+        <location filename="../NgPost_Config.cpp" line="1146"/>
         <source>## nzb files are normally all created in nzbPath</source>
         <translation>##通常所有的nzb文件都会保存在nzbPath</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1142"/>
+        <location filename="../NgPost_Config.cpp" line="1147"/>
         <source>## but using this option, the nzb of each monitoring folder will be stored in their own folder (created in nzbPath)</source>
         <translation>##但是使用此选项，每个监视文件夹的nzb文件将存储在自己的文件夹中（在nzbPath中创建）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1145"/>
+        <location filename="../NgPost_Config.cpp" line="1150"/>
         <source>## for monitoring, extension file filter for new incoming files (coma separated, no dot)</source>
         <translation>##用于监视功能，文件扩展类型筛选用于新的导入文件（逗号分隔，请勿使用点）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1149"/>
+        <location filename="../NgPost_Config.cpp" line="1154"/>
         <source>## for monitoring, ignore new incoming folders</source>
         <translation>##针对监视功能，忽略新导入的文件夹</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1155"/>
+        <location filename="../NgPost_Config.cpp" line="1160"/>
         <source>## Default folder to open to select files from the HMI</source>
         <translation>##在HMI中选择文件时默认打开的文件夹</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1158"/>
+        <location filename="../NgPost_Config.cpp" line="1163"/>
         <source>## History of the uploads (shown in the History page): ON or OFF</source>
         <translation>## 上传历史记录（显示在历史记录页面）：ON 或 OFF</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1159"/>
+        <location filename="../NgPost_Config.cpp" line="1164"/>
         <source>## the file contains the archive passwords in clear text: keep it private</source>
         <translation>## 该文件以明文保存压缩包密码：请妥善保管</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1161"/>
+        <location filename="../NgPost_Config.cpp" line="1166"/>
         <source>## by default the history is saved in ngPost_history.csv next to this file</source>
         <translation>## 默认情况下，历史记录保存在此文件旁边的 ngPost_history.csv 中</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1196"/>
+        <location filename="../NgPost_Config.cpp" line="1201"/>
         <source>## Version whose What&apos;s new was seen (the Home shows a notice when the program is newer)</source>
         <translation>## 已查看新功能的版本(程序版本更新时,主页会显示提示)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1199"/>
+        <location filename="../NgPost_Config.cpp" line="1204"/>
         <source>## Page shown when the program starts: ON the Home, OFF the page Posts</source>
         <translation>## 程序启动时显示的页面：ON 为主页，OFF 为发布页面</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1202"/>
+        <location filename="../NgPost_Config.cpp" line="1207"/>
         <source>## Icon in the notification area (menu, speed, pause all), and keep running there when the window is closed</source>
         <translation>## 通知区域图标（菜单、速度、全部暂停），并在关闭窗口时继续在那里运行</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1205"/>
+        <location filename="../NgPost_Config.cpp" line="1210"/>
         <source>## Search on the indexers: folder of the NZB files found (default: the Downloads folder), and open them with their program (SABnzbd, NZBGet...)</source>
         <translation>## 在索引站上搜索：找到的 NZB 文件所在文件夹（默认：下载文件夹），并用其程序打开（SABnzbd、NZBGet...）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1209"/>
+        <location filename="../NgPost_Config.cpp" line="1214"/>
+        <source>## Posts page: the filter that is chosen when the program starts (all, running, waiting, done or problems)</source>
+        <translation>## 发布列表页面：程序启动时选中的过滤器（all、running、waiting、done 或 problems）</translation>
+    </message>
+    <message>
+        <location filename="../NgPost_Config.cpp" line="1217"/>
         <source>## Reduce animations: no fade between the pages and no animation of the windows</source>
         <translation>## 减少动画：页面之间不渐变，窗口也没有动画</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1241"/>
+        <location filename="../NgPost_Config.cpp" line="1249"/>
         <source>## SFV check file (the CRC32 of each file): posted with the files and written next to the nzb (ON or OFF)</source>
         <translation>## SFV 校验文件(每个文件的 CRC32):与文件一起发布,并保存在 nzb 旁(ON 或 OFF)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1249"/>
+        <location filename="../NgPost_Config.cpp" line="1257"/>
         <source>## The NFO file can show the banner with the name of the program (nfo_banner) and the name of the program at the end and in &quot;Posted with&quot; (nfo_credit): ON or OFF</source>
         <translation>## NFO 文件可以显示带有程序名称的横幅 (nfo_banner)，以及末尾和“Posted with”中的程序名称 (nfo_credit)：ON 或 OFF</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1278"/>
+        <location filename="../NgPost_Config.cpp" line="1286"/>
         <source>## The page Search suggests the last 50 texts searched, kept in ngPost_search_history.json next to this file (ON or OFF)</source>
         <translation>## 搜索页面会建议最近搜索的 50 条文字，保存在此文件旁的 ngPost_search_history.json 中（ON 或 OFF）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1286"/>
+        <location filename="../NgPost_Config.cpp" line="1294"/>
         <source>## History posting file</source>
         <translation>##发布历史日志</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1287"/>
+        <location filename="../NgPost_Config.cpp" line="1295"/>
         <source>## each succesful post will append a line with the date, the file name, the archive name, the password...</source>
         <translation>##每个成功发布的帖子的发布日期，文件名，压缩文件名，密码等将会添加到此文件...</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1291"/>
+        <location filename="../NgPost_Config.cpp" line="1299"/>
         <source>## Character used to separate fields in the history posting file</source>
         <translation>##用于分隔历史发布记录文件中字段的字符</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1296"/>
+        <location filename="../NgPost_Config.cpp" line="1304"/>
         <source>## If you give several Groups (comma separated) you&apos;ve 3 policies for posting:</source>
         <translation>## 如果您指定多个新闻组（以逗号分隔），则您有3个发布策略 :</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1297"/>
+        <location filename="../NgPost_Config.cpp" line="1305"/>
         <source>##    ALL       : everything is posted on ALL the Groups</source>
         <translation>## ALL : 一切任务都将发布到所有新闻组</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1298"/>
+        <location filename="../NgPost_Config.cpp" line="1306"/>
         <source>##    EACH_POST : each Post will be posted on a random Group from the list</source>
         <translation>## EACH_POST : 每个帖子将会随机发布到新闻组列表中的一个新闻组</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1299"/>
+        <location filename="../NgPost_Config.cpp" line="1307"/>
         <source>##    EACH_FILE : each File will be posted on a random Group from the list</source>
         <translation>## EACH_FILE : 每个文件将会随机发布到新闻组列表中的一个新闻组</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1303"/>
+        <location filename="../NgPost_Config.cpp" line="1311"/>
         <source>## uncomment the next line if you want a fixed uploader email (in the nzb and in the header of each articles)</source>
         <translation>##如果您想使用固定的发布者电子邮件，请取消注释下一行（在nzb文件和每篇文章的标题中）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1304"/>
+        <location filename="../NgPost_Config.cpp" line="1312"/>
         <source>## if you let it commented, we&apos;ll generate ONE random email for all the posts of the session</source>
         <translation>##如果您选择设置，我们将为该使用期间的所有帖子生成一个随机邮件地址</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1307"/>
+        <location filename="../NgPost_Config.cpp" line="1315"/>
         <source>## Generate new random poster for each post (--auto or --monitor)</source>
         <translation>##为每个帖子生成新的随机发布者（--auto 或者 --monitor）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1308"/>
+        <location filename="../NgPost_Config.cpp" line="1316"/>
         <source>## if this option is set the FROM email just above will be ignored</source>
         <translation>##如果设置了此选项，则将忽略上面的FROM邮件地址</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1312"/>
+        <location filename="../NgPost_Config.cpp" line="1320"/>
         <source>## uncomment the next line to limit the number of threads,  (by default it&apos;ll use the number of cores)</source>
         <translation>##取消注释下一行以限制线程数，（默认情况下，它将使用内核数）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1313"/>
+        <location filename="../NgPost_Config.cpp" line="1321"/>
         <source>## all the connections are spread equally on those posting threads</source>
         <translation>##所有的连接平均分配在发布线程上</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1317"/>
+        <location filename="../NgPost_Config.cpp" line="1325"/>
         <source>## How to display progressbar in command line: NONE, BAR, FILES</source>
         <translation>##如何在命令行中显示进度条: 无，进度条，文件名</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1322"/>
+        <location filename="../NgPost_Config.cpp" line="1330"/>
         <source>## suffix of the msg_id for all the articles (cf nzb file)</source>
         <translation>##所有文章的msg_id的后缀（配置nzb文件）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1325"/>
+        <location filename="../NgPost_Config.cpp" line="1333"/>
         <source>## article size (default 700k)</source>
         <translation>##文章大小（默认值700K）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1328"/>
+        <location filename="../NgPost_Config.cpp" line="1336"/>
         <source>## number of retry to post an Article in case of failure (probably due to an already existing msg-id)</source>
         <translation>##在发布失败的情况下重试的次数（可能是由于已经存在的msg-id）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1332"/>
+        <location filename="../NgPost_Config.cpp" line="1340"/>
         <source>## uncomment the following line to obfuscate the subjects of each Article</source>
         <translation>##取消注释下一行将混淆每个文章的主题</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1333"/>
+        <location filename="../NgPost_Config.cpp" line="1341"/>
         <source>## /!\ CAREFUL you won&apos;t find your post if you lose the nzb file /!\</source>
         <translation>## /!\ 注意！如果nzb文件丢失您将无法找到发布的文件/!\</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1336"/>
+        <location filename="../NgPost_Config.cpp" line="1344"/>
         <source>## remove accents and special characters from the nzb file names</source>
         <translation>##从nzb文件名中删除重音符号和特殊字符</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1339"/>
+        <location filename="../NgPost_Config.cpp" line="1347"/>
         <source>## close Quick Post Tabs when posted successfully (for the GUI)</source>
         <translation>##成功发布后关闭快速发布标签页（用于GUI界面）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1343"/>
+        <location filename="../NgPost_Config.cpp" line="1351"/>
         <source>## Time to wait (seconds) before trying to resume a Post automatically in case of loss of Network (min: %1)</source>
         <translation>##在失去网络的情况下尝试自动恢复发布之前的等待时间（秒）（至少:%1）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1347"/>
+        <location filename="../NgPost_Config.cpp" line="1355"/>
         <source>## By default, ngPost tries to resume a Post if the network is down.</source>
         <translation>##默认情况下，如果网络中断，ngPost会尝试恢复发布。</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1348"/>
+        <location filename="../NgPost_Config.cpp" line="1356"/>
         <source>## it won&apos;t stop trying until the network is back and the post is finished properly</source>
         <translation>##软件不会停止尝试直到网络恢复正常并且帖子正确发布完成</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1349"/>
+        <location filename="../NgPost_Config.cpp" line="1357"/>
         <source>## you can disable this feature and thus stop a post when you loose the network</source>
         <translation>##您可以禁用此功能，从而在网络断开时停止发布信息</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1352"/>
+        <location filename="../NgPost_Config.cpp" line="1360"/>
         <source>## if there is no activity on a connection it will be closed and restarted</source>
         <translation>##如果连接闲置，它将被关闭并重新启动</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1353"/>
+        <location filename="../NgPost_Config.cpp" line="1361"/>
         <source>## The duration is in second, default: %1, min: %2)</source>
         <translation>##持续时间以秒为单位，默认:%1，最小:%2）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1356"/>
+        <location filename="../NgPost_Config.cpp" line="1364"/>
         <source>## when several Posts are queued, prepare the packing of the next Post while uploading the current one</source>
         <translation>##当有发布任务在等候时，在上传当前发布任务的同时准备下一个发布的文件</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1379"/>
+        <location filename="../NgPost_Config.cpp" line="1387"/>
         <source>## use the same Password for all your Posts using compression</source>
         <translation>##为您所有使用了压缩的帖子使用同样的密码</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1387"/>
+        <location filename="../NgPost_Config.cpp" line="1395"/>
         <source>## temporary folder where the compressed files and par2 will be stored</source>
         <translation>##存放压缩文件以及par2文件的临时文件夹</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1388"/>
+        <location filename="../NgPost_Config.cpp" line="1396"/>
         <source>## so we can post directly a compressed (obfuscated or not) archive of the selected files</source>
         <translation>##这样我们就可以直接发布所选文件的压缩文件（不论混淆与否）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1389"/>
+        <location filename="../NgPost_Config.cpp" line="1397"/>
         <source>## /!\ The directory MUST HAVE WRITE PERMISSION /!\</source>
         <translation>## /!\此目录必须有写入权限/!\</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1390"/>
-        <location filename="../NgPost_Config.cpp" line="1407"/>
+        <location filename="../NgPost_Config.cpp" line="1398"/>
+        <location filename="../NgPost_Config.cpp" line="1415"/>
         <source>## this is set for Linux environment, Windows users MUST change it</source>
         <translation>##这是为Linux运行环境设置的，Windows用户必须修改它</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1394"/>
+        <location filename="../NgPost_Config.cpp" line="1402"/>
         <source>## temporary folder with size constraint, typically a tmpfs partition</source>
         <translation>## 有大小限制的临时文件夹，通常是tmpfs分区</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1395"/>
+        <location filename="../NgPost_Config.cpp" line="1403"/>
         <source>## the size of a post multiply by TMP_RAM_RATIO must available on the disk</source>
         <translation>## 硬盘上必须有至少帖子大小乘以 TMP_RAM_RATIO 的空间</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1396"/>
+        <location filename="../NgPost_Config.cpp" line="1404"/>
         <source>## otherwise ngPost will use TMP_DIR (with no check there)</source>
         <translation>## 否则 ngPost 将会使用 TMP_DIR (没有检查)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1397"/>
+        <location filename="../NgPost_Config.cpp" line="1405"/>
         <source>## (uncomment and define TMP_RAM to activate the feature, make sure the path is writable)</source>
         <translation>## ( 取消注释并定义TMP_RAM以激活此功能，请确保路径可写  )</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1400"/>
+        <location filename="../NgPost_Config.cpp" line="1408"/>
         <source>## Ratio used on the source files size to compensate the par2 generation</source>
         <translation>## 源文件大小上用于补偿par2文件生成的比率</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1401"/>
+        <location filename="../NgPost_Config.cpp" line="1409"/>
         <source>## min is 10% to be sure (so 1.1), max 2.0</source>
         <translation>## 确保最小值为10％（1.1），最大值为2.0</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1405"/>
+        <location filename="../NgPost_Config.cpp" line="1413"/>
         <source>## RAR or 7zip absolute file path (external application)</source>
         <translation>##RAR或7zip绝对路径（外部程序）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1406"/>
+        <location filename="../NgPost_Config.cpp" line="1414"/>
         <source>## /!\ The file MUST EXIST and BE EXECUTABLE /!\</source>
         <translation>## /!\此文件必须存在且可执行/!\</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1410"/>
+        <location filename="../NgPost_Config.cpp" line="1418"/>
         <source>## RAR EXTRA options (the first &apos;a&apos; and &apos;-idp&apos; will be added automatically)</source>
         <translation>##RAR额外选项（参数“a”以及“-idp”将会被自动添加）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1411"/>
+        <location filename="../NgPost_Config.cpp" line="1419"/>
         <source>## -hp will be added if you use a password with --gen_pass, --rar_pass or using the HMI</source>
         <translation>##如果您配合参数--gen_pass，--rar_pass或者HMI使用密码，参数-hp将会被添加</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1412"/>
+        <location filename="../NgPost_Config.cpp" line="1420"/>
         <source>## -v42m will be added with --rar_size or using the HMI</source>
         <translation>##配合参数--rar_size或者使用HMI，参数-v42m将会被添加</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1413"/>
+        <location filename="../NgPost_Config.cpp" line="1421"/>
         <source>## you could change the compression level, lock the archive, add redundancy...</source>
         <translation>##您可以更改压缩级别，锁定压缩包，添加恢复记录...</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1418"/>
+        <location filename="../NgPost_Config.cpp" line="1426"/>
         <source>## size in MB of the RAR volumes (0 by default meaning NO split)</source>
         <translation>##RAR卷的大小（MB）(默认情况下为0，表示不分卷)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1419"/>
+        <location filename="../NgPost_Config.cpp" line="1427"/>
         <source>## feel free to change the value or to comment the next line if you don&apos;t want to split the archive</source>
         <translation>##如果您不想创建分卷压缩包，请随意更改参数值或在下一行添加注释</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1422"/>
+        <location filename="../NgPost_Config.cpp" line="1430"/>
         <source>## maximum number of archive volumes</source>
         <translation>##最大分卷数</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1423"/>
+        <location filename="../NgPost_Config.cpp" line="1431"/>
         <source>## we&apos;ll use RAR_SIZE except if it genereates too many volumes</source>
         <translation>##我们将使用参数RAR_SIZE，除非它会产生过多的分卷</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1424"/>
+        <location filename="../NgPost_Config.cpp" line="1432"/>
         <source>## in that case we&apos;ll update rar_size to be &lt;size of post&gt; / rar_max</source>
         <translation>##在此情况下我们将更新rar_size成&lt;size of post&gt; / rar_max</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1427"/>
+        <location filename="../NgPost_Config.cpp" line="1435"/>
         <source>##  keep rar folder after posting (otherwise it is automatically deleted uppon successful post)</source>
         <translation>##发布后保留rar文件夹（否则成功发布后会自动将其删除）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1433"/>
+        <location filename="../NgPost_Config.cpp" line="1441"/>
         <source>## par2 redundancy percentage (0 by default meaning NO par2 generation)</source>
         <translation>##par2冗余百分比（默认为0表示不生成par2文件）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1436"/>
+        <location filename="../NgPost_Config.cpp" line="1444"/>
         <source>## par2 (or alternative) absolute file path</source>
         <translation>##par2（或替代文件）绝对文件路径</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1437"/>
+        <location filename="../NgPost_Config.cpp" line="1445"/>
         <source>## this is only useful if you compile from source (as par2 is included on Windows and the AppImage)</source>
         <translation>##仅当从源代码编译时才有用（因为par2包含在Windows和AppImage中）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1438"/>
+        <location filename="../NgPost_Config.cpp" line="1446"/>
         <source>## or if you wish to use an alternative to par2 (for exemple Multipar on Windows)</source>
         <translation>##或者如果您希望使用另一种方式替代par2（例如Windows上的Multipar）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1439"/>
+        <location filename="../NgPost_Config.cpp" line="1447"/>
         <source>## (in that case, you may need to set also PAR2_ARGS)</source>
         <translation>##（在此情况下，您可能还需要设置PAR2_ARGS）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1450"/>
+        <location filename="../NgPost_Config.cpp" line="1458"/>
         <source>## fixed parameters for the par2 (or alternative) command</source>
         <translation>##par2（或替代文件）命令的固定参数</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1451"/>
+        <location filename="../NgPost_Config.cpp" line="1459"/>
         <source>## you could for exemple use Multipar on Windows</source>
         <translation>##例如，您可以在Windows上使用Multipar</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1458"/>
+        <location filename="../NgPost_Config.cpp" line="1466"/>
         <source>## length of the random generated archive&apos;s file name</source>
         <translation>##生成的随机压缩文件名的长度</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1461"/>
+        <location filename="../NgPost_Config.cpp" line="1469"/>
         <source>## length of the random archive&apos;s passsword</source>
         <translation>##随机压缩包密码的长度</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1486"/>
+        <location filename="../NgPost_Config.cpp" line="1494"/>
         <source>## You can add as many server if you have several providers by adding other &quot;server&quot; sections</source>
         <translation>##如果您有多个新闻组服务器可以通过“服务器”部分添加</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1504"/>
+        <location filename="../NgPost_Config.cpp" line="1512"/>
         <source>## Indexers of the page Search (Newznab API). Keep these sections at the end of the file.</source>
         <translation>## 搜索页面的索引站（Newznab API）。请把这些节保留在文件末尾。</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1505"/>
+        <location filename="../NgPost_Config.cpp" line="1513"/>
         <source>## Be careful: the API key is written in clear text, like the passwords of the servers.</source>
         <translation>## 注意：API 密钥以明文写入，和服务器的密码一样。</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1521"/>
+        <location filename="../NgPost_Config.cpp" line="1529"/>
         <source>## SABnzbd or NZBGet: the page Search sends them the NZB files (type = sabnzbd or nzbget).</source>
         <translation>## SABnzbd 或 NZBGet：搜索页面会把 NZB 文件发送给它们（type = sabnzbd 或 nzbget）。</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1522"/>
+        <location filename="../NgPost_Config.cpp" line="1530"/>
         <source>## SABnzbd needs its API key, NZBGet its username and password. Keep these sections at the end of the file.</source>
         <translation>## SABnzbd 需要它的 API 密钥，NZBGet 需要它的用户名和密码。请把这些节保留在文件末尾。</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1545"/>
+        <location filename="../NgPost_Config.cpp" line="1553"/>
         <source>the config &apos;%1&apos; file has been updated</source>
         <translation>更新了配置文件“%1”</translation>
     </message>
@@ -5648,78 +5653,78 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>nzb 文件</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1543"/>
-        <location filename="../NgPost_Config.cpp" line="1548"/>
+        <location filename="../NgPost_Config.cpp" line="1551"/>
+        <location filename="../NgPost_Config.cpp" line="1556"/>
         <source>Error: Couldn&apos;t write default configuration file: %1</source>
         <translation>错误: 无法写入默认配置文件: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="946"/>
+        <location filename="../NgPost.h" line="948"/>
         <source>PACKing auto using: %1</source>
         <translation>打包功能自动使用: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="972"/>
+        <location filename="../NgPost.h" line="974"/>
         <source>is a CMD/GUI Usenet binary poster developped in C++11/Qt5:</source>
         <translation>是一个用C++11/Qt开发的命令行/图形界面的新闻组二进制文件发布程序:</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="973"/>
+        <location filename="../NgPost.h" line="975"/>
         <source>It is designed to be as fast as possible and offer all the main features to post data easily and safely.</source>
         <translation>此程序的主要特点是快速发布、提供全部必须的重要功能以及轻松且安全的在新闻组中发布数据.</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="974"/>
+        <location filename="../NgPost.h" line="976"/>
         <source>Here are the main features and advantages of ngPost:</source>
         <translation>以下是ngPost的主要功能和优点：</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="975"/>
+        <location filename="../NgPost.h" line="977"/>
         <source>compress (using your external rar binary) and generate the par2 before posting!</source>
         <translation>压缩（使用外部rar可执行文件）并在发布前生成par2文件！</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="976"/>
+        <location filename="../NgPost.h" line="978"/>
         <source>scan folder(s) and post each file/folder individually after having them compressed</source>
         <translation>扫描文件夹并在压缩后分别发布每个文件/文件夹</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="977"/>
+        <location filename="../NgPost.h" line="979"/>
         <source>monitor folder(s) to post each new file/folder individually after having them compressed</source>
         <translation>监视文件夹并将每个新文件/文件夹压缩后分别发布</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="978"/>
+        <location filename="../NgPost.h" line="980"/>
         <source>auto delete files/folders once posted (only in command line with --auto or --monitor)</source>
         <translation>发布后自动删除文件/文件夹（仅在命令行中配合参数--auto或--monitor）</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="979"/>
+        <location filename="../NgPost.h" line="981"/>
         <source>generate the nzb</source>
         <translation>生成nzb文件</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="980"/>
+        <location filename="../NgPost.h" line="982"/>
         <source>invisible mode: full article obfuscation, unique feature making all Articles completely unrecognizable without the nzb</source>
         <translation>隐身模式：全文章混淆，此独特的功能使所有发布的文件在没有nzb的情况下都无法被识别</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="982"/>
+        <location filename="../NgPost.h" line="984"/>
         <source>for more details, cf %1</source>
         <translation>更多细节请参见，配置文件%1</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1281"/>
+        <location filename="../NgPost_Config.cpp" line="1289"/>
         <source>## Queue of the posts: the posts that are not finished are saved in ngPost_queue.json next to this file</source>
         <translation>## 发布队列: 未完成的发布任务保存在此文件旁边的ngPost_queue.json中</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1284"/>
+        <location filename="../NgPost_Config.cpp" line="1292"/>
         <source>## command line / Docker: post again the unfinished posts at the start (same as --resume_queue)</source>
         <translation>## 命令行 / Docker: 启动时重新发布未完成的任务 (与--resume_queue相同)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1282"/>
+        <location filename="../NgPost_Config.cpp" line="1290"/>
         <source>## so they can be posted again after a restart (ON or OFF). It contains the archive passwords in clear text</source>
         <translation>## 以便重启后重新发布 (ON或OFF). 其中包含明文的压缩包密码</translation>
     </message>
@@ -5860,7 +5865,7 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>原始大小</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1275"/>
+        <location filename="../NgPost_Config.cpp" line="1283"/>
         <source>## Warn when a post is already in the history (same name and size): the GUI asks, the auto posting and the command line skip it (ON or OFF)</source>
         <translation>## 当帖子已在历史记录中（名称和大小相同）时提示：图形界面会询问，自动发布和命令行会跳过（ON 或 OFF）</translation>
     </message>
@@ -5890,12 +5895,12 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>错误：无法读取选项 --nfo_text 的文件：%1</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1238"/>
+        <location filename="../NgPost_Config.cpp" line="1246"/>
         <source>## NFO file: written next to the nzb (gen_nfo), also posted with the files (nfo_in_post),</source>
         <translation>## NFO 文件：写在 nzb 旁边（gen_nfo），也可随文件一起发布（nfo_in_post），</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1239"/>
+        <location filename="../NgPost_Config.cpp" line="1247"/>
         <source>## with the password of the archive (nfo_password) and a text of yours (nfo_text, one line, \n = new line)</source>
         <translation>## 可含压缩包密码（nfo_password）和您自己的文字（nfo_text，一行，\n = 换行）</translation>
     </message>
@@ -5925,12 +5930,12 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>通知 &quot;each&quot;（每个帖子之后）或 &quot;all_done&quot;（所有帖子完成后一次，默认）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1167"/>
+        <location filename="../NgPost_Config.cpp" line="1172"/>
         <source>## Notifications when the posts end: events (notify_ok, notify_errors), system notification (notify_tray, GUI only),</source>
         <translation>## 帖子结束时的通知：事件（notify_ok、notify_errors）、系统通知（notify_tray，仅限图形界面），</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1168"/>
+        <location filename="../NgPost_Config.cpp" line="1173"/>
         <source>## notify_when = all_done (one message when all the posts are done) or each (after each post)</source>
         <translation>## notify_when = all_done（所有帖子完成后发送一条消息）或 each（每个帖子之后）</translation>
     </message>
@@ -5965,12 +5970,12 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>忽略 Posted 文件夹 %1</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1233"/>
+        <location filename="../NgPost_Config.cpp" line="1241"/>
         <source>## Auto Posting: last mode used (choose, scan or watch) and the folder where the posted files are moved</source>
         <translation>## Auto Posting：上次使用的模式（choose、scan 或 watch）以及已发布文件的移动目标文件夹</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1234"/>
+        <location filename="../NgPost_Config.cpp" line="1242"/>
         <source>## (a name like Posted is created next to each file/folder, a full path is used as it is; without it nothing is moved)</source>
         <translation>## （像 Posted 这样的名称会在每个文件/文件夹旁边创建，完整路径按原样使用；不设置则不移动任何内容）</translation>
     </message>
@@ -5990,7 +5995,7 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>监视已继续</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1193"/>
+        <location filename="../NgPost_Config.cpp" line="1198"/>
         <source>## New versions: the GUI looks once a day for a newer release on GitHub and only tells you (nothing is downloaded)</source>
         <translation>## 新版本: 图形界面每天在 GitHub 上查找一次更新的版本, 只做提示(不会下载任何内容)</translation>
     </message>
@@ -6010,7 +6015,7 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>类型</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1213"/>
+        <location filename="../NgPost_Config.cpp" line="1221"/>
         <source>## Guided Post: the last choices (kind of post, options, what happens after the post) and whether to skip the step &quot;Where to post&quot; when everything is set</source>
         <translation>## 引导发布: 上次的选择 (发布类型、选项、发布后的处理) 以及一切就绪时是否跳过“上传到哪里”步骤</translation>
     </message>
@@ -6035,7 +6040,7 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>请为速度限制指定 MB/s 数值 (选项 --max_speed), 0 表示不限制</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1255"/>
+        <location filename="../NgPost_Config.cpp" line="1263"/>
         <source>## Speed limit: maximum upload speed in MB/s for all the connections together (limit_speed ON or OFF, same as --max_speed)</source>
         <translation>## 速度限制: 所有连接合计的最大上传速度, 单位 MB/s (limit_speed ON 或 OFF, 与 --max_speed 相同)</translation>
     </message>
@@ -6045,12 +6050,12 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>(最高 %1 MB/s)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1217"/>
+        <location filename="../NgPost_Config.cpp" line="1225"/>
         <source>## Quick Post and Auto Posting: the options of the last session (compress|random name|random password|par2|par2 %|keep the archives, 1 or 0)</source>
         <translation>## Quick Post 和 Auto Posting: 上次会话的选项 (压缩|随机名称|随机密码|par2|par2 %|保留压缩包, 1 或 0)</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1220"/>
+        <location filename="../NgPost_Config.cpp" line="1228"/>
         <source>Profile chosen when the program was closed (a name of the list of profiles, Recommended, or empty = Custom)</source>
         <translation>关闭程序时选择的配置文件 (配置文件列表中的名称, Recommended, 或留空 = Custom)</translation>
     </message>
@@ -6086,17 +6091,17 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>已恢复</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1230"/>
+        <location filename="../NgPost_Config.cpp" line="1238"/>
         <source>Last number used by {n} in a name template</source>
         <translation>名称模板中 {n} 最后使用的编号</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1226"/>
+        <location filename="../NgPost_Config.cpp" line="1234"/>
         <source>Newsgroups marked as favorites (shown first in the suggestions)</source>
         <translation>标记为收藏的新闻组（在建议中排在最前）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1223"/>
+        <location filename="../NgPost_Config.cpp" line="1231"/>
         <source>Newsgroups, servers, NZB folder and name template of the last session (groups|servers|NZB folder|template, empty = the ones of the Settings)</source>
         <translation>上次会话的新闻组、服务器、NZB 文件夹和名称模板（组|服务器|NZB 文件夹|模板，留空 = 使用设置中的值）</translation>
     </message>
@@ -6116,7 +6121,7 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>错误：选项 --nfo_style 的值未知：%1（classic、clean、box、scene、elegant 或 retro）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1246"/>
+        <location filename="../NgPost_Config.cpp" line="1254"/>
         <source>## Look of the NFO file (nfo_style: classic, clean, box, scene, elegant or retro) and nfo_ascii to use only ASCII characters</source>
         <translation>## NFO 文件的外观（nfo_style：classic、clean、box、scene、elegant 或 retro）以及仅使用 ASCII 字符的 nfo_ascii</translation>
     </message>
@@ -6141,34 +6146,34 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>设置已导入：%1 项设置、%2 个新配置文件、%3 个新服务器（输入密码后需启用 %4 个）。旧配置保存为 %5</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="969"/>
+        <location filename="../NgPost_Config.cpp" line="974"/>
         <source>Can&apos;t read the config file %1</source>
         <translation>无法读取配置文件 %1</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="975"/>
-        <location filename="../NgPost_Config.cpp" line="981"/>
+        <location filename="../NgPost_Config.cpp" line="980"/>
+        <location filename="../NgPost_Config.cpp" line="986"/>
         <source>Can&apos;t write the file %1</source>
         <translation>无法写入文件 %1</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="993"/>
+        <location filename="../NgPost_Config.cpp" line="998"/>
         <source>Can&apos;t read the file %1</source>
         <translation>无法读取文件 %1</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="999"/>
+        <location filename="../NgPost_Config.cpp" line="1004"/>
         <source>%1 is not a file of settings exported by ngPost Deluxe</source>
         <translation>%1 不是 ngPost Deluxe 导出的设置文件</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1020"/>
+        <location filename="../NgPost_Config.cpp" line="1025"/>
         <source>Can&apos;t make a copy of the config file: nothing was changed</source>
         <translation>无法复制配置文件：未做任何更改</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1028"/>
-        <location filename="../NgPost_Config.cpp" line="1034"/>
+        <location filename="../NgPost_Config.cpp" line="1033"/>
+        <location filename="../NgPost_Config.cpp" line="1039"/>
         <source>Can&apos;t write the config file %1</source>
         <translation>无法写入配置文件 %1</translation>
     </message>
@@ -6243,12 +6248,12 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>接收通知的地址（多个地址用逗号分隔）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1169"/>
+        <location filename="../NgPost_Config.cpp" line="1174"/>
         <source>## Discord / Telegram / Slack / ntfy / Gotify / Pushover / email / webhook addresses, tokens and passwords are secrets, like the passwords: keep this file private</source>
         <translation>## Discord / Telegram / Slack / ntfy / Gotify / Pushover / 电子邮件 / webhook 的地址、令牌和密码属于机密，与密码一样：请妥善保管此文件</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1228"/>
+        <location filename="../NgPost_Config.cpp" line="1236"/>
         <source>Folders watched by Auto Posting when the program was closed (offered again at the next start), one line each</source>
         <translation>程序关闭时自动发布所监视的文件夹（下次启动时再次提示），每行一个</translation>
     </message>
@@ -6273,37 +6278,37 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>正在重新发布 %2 缺失的 %1 篇文章</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="578"/>
+        <location filename="../NgPost_Config.cpp" line="583"/>
         <source>verify_wait must be a number of seconds between 0 and 3600</source>
         <translation>verify_wait 必须是 0 到 3600 之间的秒数</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="587"/>
+        <location filename="../NgPost_Config.cpp" line="592"/>
         <source>verify_tries must be a number between 1 and 10</source>
         <translation>verify_tries 必须是 1 到 10 之间的数字</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1259"/>
+        <location filename="../NgPost_Config.cpp" line="1267"/>
         <source>## Verification: once a post is uploaded, check that its Articles are on the server (ON or OFF, same as --verify).</source>
         <translation>## 验证：发布上传完成后，检查其文章是否在服务器上（ON 或 OFF，与 --verify 相同）。</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1260"/>
+        <location filename="../NgPost_Config.cpp" line="1268"/>
         <source>## The servers with nzbCheck = true are asked (a server of another provider shows that the post has spread),</source>
         <translation>## 将询问 nzbCheck = true 的服务器（其他提供商的服务器可以证明发布已传播），</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1261"/>
+        <location filename="../NgPost_Config.cpp" line="1269"/>
         <source>## else the servers of the post. The files are deleted or moved only after the verification.</source>
         <translation>## 否则为本次发布的服务器。文件只在验证之后才会被删除或移动。</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1263"/>
+        <location filename="../NgPost_Config.cpp" line="1271"/>
         <source>## seconds to wait before the check and between the tries, and number of tries before an Article is declared missing</source>
         <translation>## 检查前以及每次尝试之间等待的秒数，以及判定文章缺失前的尝试次数</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1266"/>
+        <location filename="../NgPost_Config.cpp" line="1274"/>
         <source>## post again by itself what is missing, and fix the nzb (ON or OFF)</source>
         <translation>## 自动重新发布缺失的部分并修正 nzb（ON 或 OFF）</translation>
     </message>
@@ -6318,27 +6323,27 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>再次检查历史记录中的旧发布是否仍在服务器上（超过 check_old_days 天未检查的发布，每个检查 check_old_sample 篇文章），然后退出；退出码为缺失文章的发布数量</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="545"/>
+        <location filename="../NgPost_Config.cpp" line="550"/>
         <source>check_old_days must be a number of days between 0 and 365</source>
         <translation>check_old_days 必须是 0 到 365 之间的天数</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="554"/>
+        <location filename="../NgPost_Config.cpp" line="559"/>
         <source>check_old_sample must be a number of Articles (0: all)</source>
         <translation>check_old_sample 必须是文章数量（0：全部）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1268"/>
+        <location filename="../NgPost_Config.cpp" line="1276"/>
         <source>## Availability of the old posts: check again from time to time that the posts of the history are still there</source>
         <translation>## 旧发布的可用性：不时检查历史记录中的发布是否仍然存在</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1269"/>
+        <location filename="../NgPost_Config.cpp" line="1277"/>
         <source>## (ON or OFF; with the window or watched folders, when nothing is posted; --check_old for one check).</source>
         <translation>## （ON 或 OFF；在有窗口或监视文件夹时、没有发布进行时运行；--check_old 只检查一次）。</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1270"/>
+        <location filename="../NgPost_Config.cpp" line="1278"/>
         <source>## A post is checked again after check_old_days days, with check_old_sample Articles (0: all of them)</source>
         <translation>## 每个发布在 check_old_days 天后再次检查，检查 check_old_sample 篇文章（0：全部）</translation>
     </message>
@@ -6358,7 +6363,7 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>队列：从中断处继续 %1（已发布 %2 篇文章）</translation>
     </message>
     <message>
-        <location filename="../NgPost_Config.cpp" line="1496"/>
+        <location filename="../NgPost_Config.cpp" line="1504"/>
         <source>## backup = true: used only if the connections to the other servers are lost (in the order of the list)</source>
         <translation>## backup = true：仅在与其他服务器的连接断开时使用（按列表顺序）</translation>
     </message>
@@ -8627,386 +8632,386 @@ Do you want to post it again?</source>
 <context>
     <name>PostsWidget</name>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="496"/>
-        <location filename="../hmi/PostsWidget.cpp" line="728"/>
+        <location filename="../hmi/PostsWidget.cpp" line="505"/>
+        <location filename="../hmi/PostsWidget.cpp" line="737"/>
         <source>Waiting</source>
         <translation>等待中</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="497"/>
+        <location filename="../hmi/PostsWidget.cpp" line="506"/>
         <source>Compressing</source>
         <translation>压缩中</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="498"/>
+        <location filename="../hmi/PostsWidget.cpp" line="507"/>
         <source>par2</source>
         <translation>par2</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="499"/>
+        <location filename="../hmi/PostsWidget.cpp" line="508"/>
         <source>Uploading</source>
         <translation>上传中</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="500"/>
-        <location filename="../hmi/PostsWidget.cpp" line="655"/>
+        <location filename="../hmi/PostsWidget.cpp" line="509"/>
+        <location filename="../hmi/PostsWidget.cpp" line="664"/>
         <source>Paused</source>
         <translation>已暂停</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="502"/>
-        <location filename="../hmi/PostsWidget.cpp" line="728"/>
+        <location filename="../hmi/PostsWidget.cpp" line="511"/>
+        <location filename="../hmi/PostsWidget.cpp" line="737"/>
         <source>Done</source>
         <translation>已完成</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="503"/>
+        <location filename="../hmi/PostsWidget.cpp" line="512"/>
         <source>Done with errors</source>
         <translation>完成但有错误</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="504"/>
+        <location filename="../hmi/PostsWidget.cpp" line="513"/>
         <source>Stopped</source>
         <translation>已停止</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="505"/>
+        <location filename="../hmi/PostsWidget.cpp" line="514"/>
         <source>Cancelled</source>
         <translation>已取消</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="512"/>
+        <location filename="../hmi/PostsWidget.cpp" line="521"/>
         <source>Quick Post</source>
         <translation>Quick Post</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="513"/>
+        <location filename="../hmi/PostsWidget.cpp" line="522"/>
         <source>Auto Posting</source>
         <translation>自动发布</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="514"/>
+        <location filename="../hmi/PostsWidget.cpp" line="523"/>
         <source>Folder scan</source>
         <translation>扫描文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="515"/>
+        <location filename="../hmi/PostsWidget.cpp" line="524"/>
         <source>Watched folder</source>
         <translation>监视的文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="516"/>
+        <location filename="../hmi/PostsWidget.cpp" line="525"/>
         <source>Resumed</source>
         <translation>已恢复</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="517"/>
+        <location filename="../hmi/PostsWidget.cpp" line="526"/>
         <source>Missing Articles</source>
         <translation>缺失的文章</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="518"/>
+        <location filename="../hmi/PostsWidget.cpp" line="527"/>
         <source>Command line</source>
         <translation>命令行</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2473"/>
-        <location filename="../hmi/PostsWidget.cpp" line="524"/>
+        <location filename="../hmi/MainWindow.cpp" line="2481"/>
+        <location filename="../hmi/PostsWidget.cpp" line="533"/>
         <source>Posts</source>
         <translation>发布列表</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="525"/>
+        <location filename="../hmi/PostsWidget.cpp" line="534"/>
         <source>All the posts of this session: the ones waiting, the one being posted and the finished ones. Select a post to see its details and its log.</source>
         <translation>本次会话的所有发布：等待中的、正在发布的和已完成的。选择一个发布可查看其详情和日志。</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="527"/>
+        <location filename="../hmi/PostsWidget.cpp" line="536"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="527"/>
-        <location filename="../hmi/PostsWidget.cpp" line="780"/>
+        <location filename="../hmi/PostsWidget.cpp" line="536"/>
+        <location filename="../hmi/PostsWidget.cpp" line="789"/>
         <source>State</source>
         <translation>状态</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="527"/>
+        <location filename="../hmi/PostsWidget.cpp" line="536"/>
         <source>Progress</source>
         <translation>进度</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="527"/>
+        <location filename="../hmi/PostsWidget.cpp" line="536"/>
         <source>Size</source>
         <translation>大小</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="528"/>
+        <location filename="../hmi/PostsWidget.cpp" line="537"/>
         <source>Speed</source>
         <translation>速度</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="528"/>
+        <location filename="../hmi/PostsWidget.cpp" line="537"/>
         <source>Remaining</source>
         <translation>剩余时间</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="528"/>
+        <location filename="../hmi/PostsWidget.cpp" line="537"/>
         <source>Started by</source>
         <translation>来源</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="537"/>
+        <location filename="../hmi/PostsWidget.cpp" line="546"/>
         <source>Open NZB folder</source>
         <translation>打开 NZB 文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="538"/>
+        <location filename="../hmi/PostsWidget.cpp" line="547"/>
         <source>Copy NZB</source>
         <translation>复制 NZB</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="539"/>
+        <location filename="../hmi/PostsWidget.cpp" line="548"/>
         <source>Copies the NZB file: paste it in a folder, in a mail or in a chat. Its path is copied as text too.</source>
         <translation>复制 NZB 文件：可粘贴到文件夹、邮件或聊天中。其路径也会作为文本复制。</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="540"/>
+        <location filename="../hmi/PostsWidget.cpp" line="549"/>
         <source>Copy password</source>
         <translation>复制密码</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="541"/>
+        <location filename="../hmi/PostsWidget.cpp" line="550"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="542"/>
+        <location filename="../hmi/PostsWidget.cpp" line="551"/>
         <source>Remove the selected post from the list (only a finished post)</source>
         <translation>从列表中移除所选发布（仅限已结束的发布）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="543"/>
+        <location filename="../hmi/PostsWidget.cpp" line="552"/>
         <source>Remove finished</source>
         <translation>移除已结束的</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="544"/>
+        <location filename="../hmi/PostsWidget.cpp" line="553"/>
         <source>Remove all the finished posts from the list</source>
         <translation>从列表中移除所有已结束的发布</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="545"/>
+        <location filename="../hmi/PostsWidget.cpp" line="554"/>
         <source>No post yet. Prepare one in Guided Post, Quick Post or Auto Posting: it will appear here.</source>
         <translation>还没有发布。 请在引导发布、Quick Post 或自动发布中准备一个：它会显示在这里。</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="546"/>
+        <location filename="../hmi/PostsWidget.cpp" line="555"/>
         <source>Details</source>
         <translation>详情</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="547"/>
+        <location filename="../hmi/PostsWidget.cpp" line="556"/>
         <source>Log of the post</source>
         <translation>发布日志</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="652"/>
+        <location filename="../hmi/PostsWidget.cpp" line="661"/>
         <source>Done, %1 failed</source>
         <translation>已完成，%1 个失败</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="683"/>
+        <location filename="../hmi/PostsWidget.cpp" line="692"/>
         <source>%1 / %2 Articles</source>
         <translation>%1 / %2 篇文章</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="694"/>
+        <location filename="../hmi/PostsWidget.cpp" line="703"/>
         <source>took %1</source>
         <translation>用时 %1</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="728"/>
+        <location filename="../hmi/PostsWidget.cpp" line="737"/>
         <source>All</source>
         <translation>全部</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="728"/>
+        <location filename="../hmi/PostsWidget.cpp" line="737"/>
         <source>Running</source>
         <translation>进行中</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="728"/>
+        <location filename="../hmi/PostsWidget.cpp" line="737"/>
         <source>With problems</source>
         <translation>有问题</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="732"/>
+        <location filename="../hmi/PostsWidget.cpp" line="741"/>
         <source>%1 post(s)</source>
         <translation>%1 个发布</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="732"/>
+        <location filename="../hmi/PostsWidget.cpp" line="741"/>
         <source>%1 running</source>
         <translation>%1 个进行中</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="733"/>
+        <location filename="../hmi/PostsWidget.cpp" line="742"/>
         <source>%1 waiting</source>
         <translation>%1 个等待中</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="736"/>
+        <location filename="../hmi/PostsWidget.cpp" line="745"/>
         <source>%1 done</source>
         <translation>%1 个已完成</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="736"/>
+        <location filename="../hmi/PostsWidget.cpp" line="745"/>
         <source>%1 with problems</source>
         <translation>%1 个有问题</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="772"/>
+        <location filename="../hmi/PostsWidget.cpp" line="781"/>
         <source>Select a post in the list.</source>
         <translation>请在列表中选择一个发布。</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="784"/>
+        <location filename="../hmi/PostsWidget.cpp" line="793"/>
         <source>NZB file</source>
         <translation>NZB 文件</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="785"/>
+        <location filename="../hmi/PostsWidget.cpp" line="794"/>
         <source>Archive</source>
         <translation>压缩包</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="785"/>
+        <location filename="../hmi/PostsWidget.cpp" line="794"/>
         <source>no compression</source>
         <translation>不压缩</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="786"/>
+        <location filename="../hmi/PostsWidget.cpp" line="795"/>
         <source>Password</source>
         <translation>密码</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="786"/>
+        <location filename="../hmi/PostsWidget.cpp" line="795"/>
         <source>none</source>
         <translation>无</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="788"/>
+        <location filename="../hmi/PostsWidget.cpp" line="797"/>
         <source>Newsgroups</source>
         <translation>新闻组</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="790"/>
+        <location filename="../hmi/PostsWidget.cpp" line="799"/>
         <source>Servers</source>
         <translation>服务器</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="797"/>
+        <location filename="../hmi/PostsWidget.cpp" line="806"/>
         <source>and %1 more</source>
         <translation>还有 %1 个</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="798"/>
+        <location filename="../hmi/PostsWidget.cpp" line="807"/>
         <source>Files</source>
         <translation>文件</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="801"/>
+        <location filename="../hmi/PostsWidget.cpp" line="810"/>
         <source>Articles</source>
         <translation>文章</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="801"/>
+        <location filename="../hmi/PostsWidget.cpp" line="810"/>
         <source>%1 / %2, %3 failed</source>
         <translation>%1 / %2，%3 个失败</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="802"/>
+        <location filename="../hmi/PostsWidget.cpp" line="811"/>
         <source>%1 / %2</source>
         <translation>%1 / %2</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="805"/>
+        <location filename="../hmi/PostsWidget.cpp" line="814"/>
         <source>To post again</source>
         <translation>待重新发布</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="805"/>
+        <location filename="../hmi/PostsWidget.cpp" line="814"/>
         <source>%1 Article(s)</source>
         <translation>%1 篇文章</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="806"/>
+        <location filename="../hmi/PostsWidget.cpp" line="815"/>
         <source>Added</source>
         <translation>添加时间</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="808"/>
+        <location filename="../hmi/PostsWidget.cpp" line="817"/>
         <source>Started</source>
         <translation>开始时间</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="810"/>
+        <location filename="../hmi/PostsWidget.cpp" line="819"/>
         <source>Finished</source>
         <translation>结束时间</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="884"/>
+        <location filename="../hmi/PostsWidget.cpp" line="893"/>
         <source>(%1 older line(s) not kept)</source>
         <translation>（未保留 %1 行较早的日志）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="971"/>
-        <location filename="../hmi/PostsWidget.cpp" line="1214"/>
+        <location filename="../hmi/PostsWidget.cpp" line="980"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1223"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="971"/>
+        <location filename="../hmi/PostsWidget.cpp" line="980"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="972"/>
+        <location filename="../hmi/PostsWidget.cpp" line="981"/>
         <source>Remove this post from the queue before it starts</source>
         <translation>在开始前将此发布从队列中移除</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="973"/>
+        <location filename="../hmi/PostsWidget.cpp" line="982"/>
         <source>Stop this post</source>
         <translation>停止此发布</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="976"/>
+        <location filename="../hmi/PostsWidget.cpp" line="985"/>
         <source>Post the missing Articles again (%1)</source>
         <translation>重新发布缺失的文章（%1）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1165"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1174"/>
         <source>Stop the post?</source>
         <translation>停止发布？</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1168"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1177"/>
         <source>Stop the post %1?
 What was already uploaded stays on the server, the rest is not posted.</source>
         <translation>停止发布 %1？
 已上传的内容会留在服务器上，其余部分不会发布。</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1191"/>
-        <location filename="../hmi/PostsWidget.cpp" line="1209"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1200"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1218"/>
         <source>Articles are missing</source>
         <translation>缺少文章</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1192"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1201"/>
         <source>%1 Article(s) of this post couldn&apos;t be posted and the nzb file points to them.
 If you remove it from the list you won&apos;t be able to post them again.
 
@@ -9017,233 +9022,233 @@ Remove it anyway?</source>
 仍要移除吗？</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1210"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1219"/>
         <source>Some finished posts have %1 Article(s) that can still be posted again.
 Keep them in the list?</source>
         <translation>部分已结束的发布还有 %1 篇文章可以重新发布。
 要把它们保留在列表中吗？</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1212"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1221"/>
         <source>Keep them</source>
         <translation>保留</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1213"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1222"/>
         <source>Remove them too</source>
         <translation>也移除</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="2474"/>
+        <location filename="../hmi/MainWindow.cpp" line="2482"/>
         <source>Remove from the page Posts the posts finished without errors</source>
         <translation>从发布列表页面移除无错误完成的发布</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="486"/>
+        <location filename="../hmi/PostsWidget.cpp" line="495"/>
         <source>High</source>
         <translation>高</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="488"/>
+        <location filename="../hmi/PostsWidget.cpp" line="497"/>
         <source>Normal</source>
         <translation>普通</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="487"/>
+        <location filename="../hmi/PostsWidget.cpp" line="496"/>
         <source>Low</source>
         <translation>低</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="527"/>
-        <location filename="../hmi/PostsWidget.cpp" line="529"/>
-        <location filename="../hmi/PostsWidget.cpp" line="782"/>
-        <location filename="../hmi/PostsWidget.cpp" line="1134"/>
+        <location filename="../hmi/PostsWidget.cpp" line="536"/>
+        <location filename="../hmi/PostsWidget.cpp" line="538"/>
+        <location filename="../hmi/PostsWidget.cpp" line="791"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1143"/>
         <source>Priority</source>
         <translation>优先级</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="530"/>
+        <location filename="../hmi/PostsWidget.cpp" line="539"/>
         <source>Priority of the selected waiting post: the posts with a higher priority start first</source>
         <translation>所选等待发布的优先级：优先级更高的发布先开始</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="533"/>
+        <location filename="../hmi/PostsWidget.cpp" line="542"/>
         <source>Move to the top of the queue</source>
         <translation>移到队列顶部</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="534"/>
+        <location filename="../hmi/PostsWidget.cpp" line="543"/>
         <source>Move up</source>
         <translation>上移</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="535"/>
+        <location filename="../hmi/PostsWidget.cpp" line="544"/>
         <source>Move down</source>
         <translation>下移</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="536"/>
+        <location filename="../hmi/PostsWidget.cpp" line="545"/>
         <source>Move to the bottom of the queue</source>
         <translation>移到队列底部</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="656"/>
+        <location filename="../hmi/PostsWidget.cpp" line="665"/>
         <source>The next posts go before it. Resume it to put it back in the queue.</source>
         <translation>后面的发布会先进行。恢复它即可重新排队。</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="660"/>
+        <location filename="../hmi/PostsWidget.cpp" line="669"/>
         <source>Preparing (%1)</source>
         <translation>准备中（%1）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="661"/>
+        <location filename="../hmi/PostsWidget.cpp" line="670"/>
         <source>Compressed now, while the current post is uploading: it starts next</source>
         <translation>正在当前发布上传时提前压缩：它将下一个开始</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="665"/>
+        <location filename="../hmi/PostsWidget.cpp" line="674"/>
         <source>Ready (%1)</source>
         <translation>就绪（%1）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="666"/>
+        <location filename="../hmi/PostsWidget.cpp" line="675"/>
         <source>Already compressed: it starts next</source>
         <translation>已压缩：它将下一个开始</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="669"/>
+        <location filename="../hmi/PostsWidget.cpp" line="678"/>
         <source>Waiting (%1)</source>
         <translation>等待中（%1）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="672"/>
+        <location filename="../hmi/PostsWidget.cpp" line="681"/>
         <source>%1, then paused</source>
         <translation>%1，之后暂停</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="673"/>
+        <location filename="../hmi/PostsWidget.cpp" line="682"/>
         <source>It pauses when the upload starts</source>
         <translation>上传开始时暂停</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="735"/>
+        <location filename="../hmi/PostsWidget.cpp" line="744"/>
         <source>%1 paused</source>
         <translation>%1 个已暂停</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="780"/>
+        <location filename="../hmi/PostsWidget.cpp" line="789"/>
         <source>%1 (paused)</source>
         <translation>%1（已暂停）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="985"/>
+        <location filename="../hmi/PostsWidget.cpp" line="994"/>
         <source>Resume</source>
         <translation>恢复</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="985"/>
+        <location filename="../hmi/PostsWidget.cpp" line="994"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="989"/>
+        <location filename="../hmi/PostsWidget.cpp" line="998"/>
         <source>Resume this post</source>
         <translation>恢复此发布</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="991"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1000"/>
         <source>This post is already compressed for the next start: it can&apos;t be paused or moved</source>
         <translation>此发布已为下一次开始压缩完毕：无法暂停或移动</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="993"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1002"/>
         <source>Keep this post in the queue: the next posts go before it</source>
         <translation>将此发布保留在队列中：后面的发布会先进行</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="995"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1004"/>
         <source>Pause the upload of this post (the other posts wait)</source>
         <translation>暂停此发布的上传（其他发布等待）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="548"/>
+        <location filename="../hmi/PostsWidget.cpp" line="557"/>
         <source>Upload speed</source>
         <translation>上传速度</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="549"/>
+        <location filename="../hmi/PostsWidget.cpp" line="558"/>
         <source>Search in the log</source>
         <translation>在日志中搜索</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="551"/>
+        <location filename="../hmi/PostsWidget.cpp" line="560"/>
         <source>Info</source>
         <translation>信息</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="551"/>
+        <location filename="../hmi/PostsWidget.cpp" line="560"/>
         <source>Phases</source>
         <translation>阶段</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="551"/>
+        <location filename="../hmi/PostsWidget.cpp" line="560"/>
         <source>OK</source>
         <translation>成功</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="551"/>
+        <location filename="../hmi/PostsWidget.cpp" line="560"/>
         <source>Warnings</source>
         <translation>警告</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="551"/>
+        <location filename="../hmi/PostsWidget.cpp" line="560"/>
         <source>Debug</source>
         <translation>调试</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="551"/>
+        <location filename="../hmi/PostsWidget.cpp" line="560"/>
         <source>Errors</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="554"/>
+        <location filename="../hmi/PostsWidget.cpp" line="563"/>
         <source>Copy</source>
         <translation>复制</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="555"/>
+        <location filename="../hmi/PostsWidget.cpp" line="564"/>
         <source>Copy the lines shown in the log</source>
         <translation>复制日志中显示的行</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="892"/>
-        <location filename="../hmi/PostsWidget.cpp" line="910"/>
+        <location filename="../hmi/PostsWidget.cpp" line="901"/>
+        <location filename="../hmi/PostsWidget.cpp" line="919"/>
         <source>%1 of %2 lines shown</source>
         <translation>显示 %1 / %2 行</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="934"/>
+        <location filename="../hmi/PostsWidget.cpp" line="943"/>
         <source>The graph starts when the upload starts.</source>
         <translation>上传开始后才会显示图表。</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="935"/>
+        <location filename="../hmi/PostsWidget.cpp" line="944"/>
         <source>No graph for this post: its upload was too short or did not happen.</source>
         <translation>此发布没有图表：上传时间太短或没有进行。</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="962"/>
+        <location filename="../hmi/PostsWidget.cpp" line="971"/>
         <source>Last %1/s - best %2/s - average %3/s</source>
         <translation>最近 %1/s - 最高 %2/s - 平均 %3/s</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="501"/>
+        <location filename="../hmi/PostsWidget.cpp" line="510"/>
         <source>Verifying</source>
         <translation>正在验证</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1167"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1176"/>
         <source>Stop the verification of %1?
 The post is uploaded: its Articles will be shown as not checked.</source>
         <translation>停止验证 %1？

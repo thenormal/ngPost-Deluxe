@@ -50,6 +50,7 @@ The version starts with the new look, then comes the Search page, so the Search 
 - **Preview and space warning** (done, waiting for the release): a link **Preview** in Quick Post shows what the post will be (about how many archives, par2 size, number of Articles, temporary space needed and free, upload time of the upload only), `--dry_run` prints the same on the command line without connecting; and a warning in the log of the post when the temporary folder may be too small, also for Guided Post, Auto Posting and the command line
 - **Copy the NZB from the Posts list** (done, waiting for the release): a button **Copy NZB** (also in the right click menu) puts the NZB file of the selected post in the clipboard, to paste it in a folder, a mail or a chat; **Open NZB folder** (it already existed) now selects the file on Windows
 - **NZB files open in the NZB tools** (done, waiting for the release): a button **View content** in the page Search (saves the NZB and opens it in the NZB tools); an NZB dropped on any other page, or opened with ngPost (double click, "Open with"), opens in the NZB tools instead of being prepared as a file to post
+- **Small fixes** (done, waiting for the release): mouse wheel over a number box or list that is not selected scrolls the page; the filter of the page Posts is kept after a restart; Auto Posting in small windows (empty list, numbers of the Archive card)
 
 ## Version 1.8 - Automation and web panel (not started)
 

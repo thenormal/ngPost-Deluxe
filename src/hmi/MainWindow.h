@@ -284,6 +284,7 @@ protected:
     void dragEnterEvent(QDragEnterEvent *e) override;
     void dropEvent(QDropEvent *e) override;
 
+    void _installWheelGuard(); //!< the wheel over a number box or a list that is not selected scrolls the page
     void closeEvent(QCloseEvent *event) override;
     void changeEvent(QEvent* event) override;
 
