@@ -28,6 +28,7 @@ Die Schaltfläche **Filter** enthält die Größe (**Größe ab**, bis), das **A
 Wählen Sie einen oder mehrere Posts aus und dann:
 
 - **Senden an SABnzbd / NZBGet**: ngPost sendet die NZB-Datei selbst, damit der API-Schlüssel des Indexers in ngPost bleibt. Das Download-Programm lädt die Posts herunter.
+- **Inhalt ansehen**: speichert die NZB-Datei und öffnet sie auf der Seite [NZB-Werkzeuge](09c-nzb-tools.md), um Dateien, Größen und Passwort vor dem Download zu sehen.
 - **NZB speichern**: Die Dateien werden im angezeigten Ordner gespeichert (**Ändern...**, um einen anderen zu wählen). Mit **Nach dem Speichern öffnen** werden sie mit dem Programm Ihres Computers für `.nzb`-Dateien geöffnet.
 - **Verfügbarkeit prüfen...**: Vor dem Download werden Ihre Server (Seite Server) gefragt, ob die Articles noch da sind. Der Indexer zählt das als Download.
 

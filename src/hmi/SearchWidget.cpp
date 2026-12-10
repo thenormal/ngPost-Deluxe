@@ -232,6 +232,7 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     _folderButton = new QPushButton(_main);
     _openCB = new QCheckBox(_main);
     _checkButton = new QPushButton(_main);
+    _viewButton = new QPushButton(_main);
     _sendButton = new QPushButton(_main);
     _sendMenu = new QMenu(_sendButton);
     _saveButton = new QPushButton(_main);
@@ -241,6 +242,7 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     low->addWidget(_folderButton);
     low->addWidget(_openCB);
     low->addWidget(_checkButton);
+    low->addWidget(_viewButton);
     low->addWidget(_sendButton);
     low->addWidget(_saveButton);
     mv->addLayout(low);
@@ -249,7 +251,8 @@ SearchWidget::SearchWidget(NgPost *ngPost, QWidget *parent) :
     connect(_searchButton, &QAbstractButton::clicked, this, [this](){ _search(false); });
     connect(_queryEdit, &QLineEdit::returnPressed, this, [this](){ _search(false); });
     connect(_moreButton, &QAbstractButton::clicked, this, [this](){ _search(true); });
-    connect(_saveButton, &QAbstractButton::clicked, this, &SearchWidget::_saveSelected);
+    connect(_saveButton, &QAbstractButton::clicked, this, [this](){ _saveSelected(false); });
+    connect(_viewButton, &QAbstractButton::clicked, this, [this](){ _saveSelected(true); });
     connect(_checkButton, &QAbstractButton::clicked, this, &SearchWidget::_checkSelected);
     connect(_sendButton, &QAbstractButton::clicked, this, [this](){
         if (_programs.isEmpty())
@@ -353,7 +356,8 @@ void SearchWidget::_saveDone(const QString &path, const QString &error)
     {
         ++_savedOk;
         _lastSaved = path;
-        if (_ngPost->_openNzbAfterSave)
+        _savedPaths << path;
+        if (_ngPost->_openNzbAfterSave && !_viewAfterSave)
             QDesktopServices::openUrl(QUrl::fromLocalFile(path));
     }
     else
@@ -374,6 +378,9 @@ void SearchWidget::_saveFinished()
     else
         _setStatus(tr("%n NZB file(s) saved", "", _savedOk) + " - " + folderLink, 1);
     _updateButtons();
+    if (_viewAfterSave && !_savedPaths.isEmpty())
+        emit viewNzbRequested(_savedPaths);
+    _viewAfterSave = false;
 }
 
 QString SearchWidget::_folder() const
@@ -470,6 +477,8 @@ void SearchWidget::retranslate()
     _checkButton->setToolTip(tr("Asks your servers (page Servers) if the Articles of the post are still there, before you save it. "
                                 "The indexer counts it as a download."));
     _saveButton->setText(tr("Save the NZB"));
+    _viewButton->setText(tr("View content"));
+    _viewButton->setToolTip(tr("Saves the NZB file and opens it in the page NZB tools, to see its files, sizes and password before downloading."));
     _folderButton->setText(tr("Change..."));
     _openCB->setText(tr("Open after saving"));
     _openCB->setToolTip(tr("The NZB file is opened with the program of your computer for .nzb files (SABnzbd, NZBGet...)."));
@@ -942,10 +951,12 @@ void SearchWidget::_updateStatus()
     _setStatus(html, 0);
 }
 
-void SearchWidget::_saveSelected()
+void SearchWidget::_saveSelected(bool view)
 {
     if (_pendingSaves > 0)
         return;
+    _viewAfterSave = view;
+    _savedPaths.clear();
     const QList<int> indexes = _selectedResults();
     if (indexes.isEmpty())
         return;
@@ -1137,6 +1148,7 @@ void SearchWidget::_updateButtons()
 {
     const int nbSelected = _selectedResults().size();
     _saveButton->setEnabled(nbSelected > 0 && _pendingSaves <= 0);
+    _viewButton->setEnabled(nbSelected > 0 && _pendingSaves <= 0);
     _checkButton->setEnabled(nbSelected == 1 && !_gettingCheck);
     _sendButton->setEnabled(_programs.isEmpty() || (nbSelected > 0 && _sendJobs.isEmpty()));
     _searchButton->setEnabled(_pendingSearches <= 0);

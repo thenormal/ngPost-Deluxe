@@ -211,6 +211,7 @@ public:
     ~MainWindow() override;
 
     void init(NgPost *ngPost);
+    void openNzbInTools(const QStringList &paths); //!< shows the page NZB tools with these NZB files (search, drop, double click on an .nzb)
 
     void updateProgress(const ProgressInfo &info); //!< progress bar, text under it and title of the window
 

@@ -28,6 +28,7 @@ De knop **Filters** bevat de grootte (**Grootte vanaf**, tot), de **Leeftijd tot
 Selecteer een of meer posts en kies dan:
 
 - **Verzenden naar SABnzbd / NZBGet**: ngPost verstuurt het NZB-bestand zelf, zodat de API-sleutel van de indexer in ngPost blijft. Het downloadprogramma downloadt de posts.
+- **Inhoud bekijken**: slaat het NZB-bestand op en opent het op de pagina [NZB-hulpmiddelen](09c-nzb-tools.md), om bestanden, groottes en wachtwoord te zien vóór het downloaden.
 - **NZB opslaan**: de bestanden worden opgeslagen in de getoonde map (**Wijzigen...** om een andere te kiezen). Met **Openen na het opslaan** openen ze met het programma van uw computer voor `.nzb`-bestanden.
 - **Beschikbaarheid controleren...**: vóór het downloaden wordt aan uw servers (pagina Servers) gevraagd of de Articles er nog zijn. De indexer telt dit als een download.
 

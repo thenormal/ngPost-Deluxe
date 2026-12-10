@@ -28,6 +28,7 @@ O botão **Filtros** contém o tamanho (**Tamanho desde**, até), a **Idade até
 Selecione uma ou várias publicações e depois:
 
 - **Enviar para SABnzbd / NZBGet**: o ngPost envia ele próprio o ficheiro NZB, por isso a chave API do indexador fica no ngPost. O programa de transferências descarrega as publicações.
+- **Ver conteúdo**: guarda o ficheiro NZB e abre-o na página [Ferramentas NZB](09c-nzb-tools.md), para ver ficheiros, tamanhos e palavra-passe antes de descarregar.
 - **Guardar o NZB**: os ficheiros são guardados na pasta indicada (**Alterar...** para escolher outra). Com **Abrir depois de guardar** abrem-se com o programa do seu computador para ficheiros `.nzb`.
 - **Verificar disponibilidade...**: antes de descarregar, perguntam-se aos seus servidores (página Servidores) se os Articles ainda lá estão. O indexador conta isto como uma transferência.
 

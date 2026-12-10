@@ -270,6 +270,7 @@ void MainWindow::init(NgPost *ngPost)
     _nzbTools = new NzbToolsWidget(_pages);
     _pages->insertWidget(PAGE_NZB, _nzbTools);
     connect(_search, &SearchWidget::settingsChanged, this, &MainWindow::scheduleAutoSave);
+    connect(_search, &SearchWidget::viewNzbRequested, this, &MainWindow::openNzbInTools);
     connect(_search, &SearchWidget::addIndexerRequested, this, [this](){
         _navButtons[NAV_SERVERS]->click();
         _indexersBox->addNew();
@@ -738,6 +739,17 @@ void MainWindow::dragEnterEvent(QDragEnterEvent *e)
         e->acceptProposedAction();
 }
 
+void MainWindow::openNzbInTools(const QStringList &paths)
+{
+    if (!_nzbTools || paths.isEmpty())
+        return;
+    _navButtons[NAV_NZB]->click();
+    _nzbTools->addFiles(paths);
+    show();
+    raise();
+    activateWindow();
+}
+
 void MainWindow::dropEvent(QDropEvent *e)
 {
     if (_guided && _pages->currentIndex() == PAGE_GUIDED)
@@ -752,6 +764,21 @@ void MainWindow::dropEvent(QDropEvent *e)
             _autoPostTab->handleDropEvent(e);
         else if (currentTabIdx == 0)
             _quickJobTab->handleDropEvent(e);
+        return;
+    }
+    // NZB files dropped on any other page: they are opened in the page NZB tools, not prepared as files to post
+    QStringList nzbs;
+    bool onlyNzb = !e->mimeData()->urls().isEmpty();
+    for (const QUrl &url : e->mimeData()->urls())
+    {
+        if (url.isLocalFile() && url.toLocalFile().endsWith(".nzb", Qt::CaseInsensitive))
+            nzbs << url.toLocalFile();
+        else
+            onlyNzb = false;
+    }
+    if (onlyNzb)
+    {
+        openNzbInTools(nzbs);
         return;
     }
     // any other page (Home, Posts, Servers, Settings...): the files go to Quick Post, ready to be posted

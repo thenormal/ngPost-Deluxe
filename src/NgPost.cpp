@@ -762,6 +762,12 @@ int NgPost::startHMI()
     updateAvailabilityMonitor();
     changeLanguage(_lang); // reforce lang set up...
 
+    // started with .nzb files (double click, "Open with"): they are opened in the page NZB tools
+    QStringList nzbs = QCoreApplication::arguments();
+    nzbs.removeFirst();
+    if (!nzbs.isEmpty())
+        _hmi->openNzbInTools(nzbs);
+
     return _app->exec();
 }
 #endif

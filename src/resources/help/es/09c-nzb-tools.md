@@ -2,7 +2,7 @@
 
 La página **Herramientas NZB** trabaja con archivos NZB: ver lo que contienen, cambiar el título y la contraseña, unirlos, dividirlos y quitar los archivos duplicados.
 
-Elija los archivos NZB con **Añadir archivos NZB...** o arrástrelos a la página. El NZB que abre **nunca se modifica**: cada resultado es un **archivo nuevo junto al original**, y un archivo existente nunca se sobrescribe (se añade un número al nombre).
+Elija los archivos NZB con **Añadir archivos NZB...** o arrástrelos a la página. El NZB que abre **nunca se modifica**: cada resultado es un **archivo nuevo junto al original**, y un archivo existente nunca se sobrescribe (se añade un número al nombre). Un archivo NZB soltado en otra página del programa (no en Quick Post, Guided Post ni el Historial, que lo usan ellos mismos), o abierto con ngPost (doble clic, **Abrir con**), también se abre aquí.
 
 ## Contenido
 
