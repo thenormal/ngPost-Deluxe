@@ -265,6 +265,7 @@ void MainWindow::init(NgPost *ngPost)
     _home = new HomeWidget(_ngPost, _pages);
     _pages->insertWidget(PAGE_HOME, _home);
     // page Search: the indexers
+    _installWheelGuard();
     _search = new SearchWidget(_ngPost, _pages);
     _pages->insertWidget(PAGE_SEARCH, _search);
     _nzbTools = new NzbToolsWidget(_pages);
@@ -717,6 +718,13 @@ bool MainWindow::hasAutoCompress() const
 }
 
 #include <QKeyEvent>
+#include "WheelGuard.h"
+
+void MainWindow::_installWheelGuard()
+{
+    qApp->installEventFilter(new WheelGuard(this));
+}
+
 bool MainWindow::eventFilter(QObject *obj, QEvent *event)
 {
     if (event->type() == QEvent::KeyPress && obj == _ui->postTabWidget)

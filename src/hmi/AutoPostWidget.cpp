@@ -1107,7 +1107,7 @@ void AutoPostWidget::_buildLayout()
     head->addWidget(_ui->removeAllButton);
     head->addWidget(_ui->closeTabsButton);
     root->addLayout(head);
-    _ui->filesList->setMinimumHeight(100); // small windows: the list shrinks before the page has to scroll
+    _ui->filesList->setMinimumHeight(124); // small windows: the list shrinks before the page has to scroll, but not under what the empty screen needs (text and buttons)
     _ui->filesList->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Ignored);
     root->addWidget(_ui->filesList, 1);
     _summary = new QLabel(page);
@@ -1163,8 +1163,8 @@ void AutoPostWidget::_buildLayout()
     _ui->redundancySB->setSuffix(" %");
     // the numbers are short: they must not stretch the card (with 3 cards in Watch mode the page was wider than a 1280 px window)
     for (QSpinBox *sb : {_ui->nameLengthSB, _ui->passLengthSB})
-        sb->setMaximumWidth(64);
-    _ui->redundancySB->setMaximumWidth(80); // "10 %" needs a little more
+        sb->setFixedWidth(76); // the arrows take a part: with 64 the number was cut
+    _ui->redundancySB->setFixedWidth(92); // "10 %" needs a little more
     g->setHorizontalSpacing(6);
     g->setColumnStretch(4, 1);
     cards->addWidget(archive, 3);

@@ -388,6 +388,11 @@ QString NgPost::_parseConfig(const QString &configPath)
                     }
                     else if (opt == "nzb_download_path")
                         _nzbDownloadPath = val;
+                    else if (opt == "posts_filter")
+                    {
+                        const int idx = QStringList({"all", "running", "waiting", "done", "problems"}).indexOf(val.trimmed().toLower());
+                        _postsFilter = idx < 0 ? 0 : idx;
+                    }
                     else if (opt == "open_nzb_after_save")
                     {
                         val = val.toLower();
@@ -1205,6 +1210,9 @@ void NgPost::saveConfig(bool quiet)
                << tr("## Search on the indexers: folder of the NZB files found (default: the Downloads folder), and open them with their program (SABnzbd, NZBGet...)") << "\n"
                << (_nzbDownloadPath.isEmpty() ? "#" : "") << "nzb_download_path = " << _nzbDownloadPath << "\n"
                << "open_nzb_after_save = " << (_openNzbAfterSave ? "ON" : "OFF") << "\n"
+               << "\n"
+               << tr("## Posts page: the filter that is chosen when the program starts (all, running, waiting, done or problems)") << "\n"
+               << "posts_filter = " << QStringList({"all", "running", "waiting", "done", "problems"}).value(_postsFilter, "all") << "\n"
                << "\n"
                << tr("## Reduce animations: no fade between the pages and no animation of the windows") << "\n"
                << "reduce_animations = " << (_reduceAnimations ? "ON" : "OFF") << "\n"
