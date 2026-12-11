@@ -40,7 +40,7 @@ Vous pouvez déposer des fichiers et des dossiers sur n'importe quelle page pour
 
 ## Recherche rapide
 
-**Ctrl+K** (ou le bouton **Aller à...** en haut de la barre de gauche) ouvre une fenêtre pour sauter à une page, à un post, à l'Historique ou à une action : écrivez quelques lettres et appuyez sur Entrée.
+**Ctrl+K** (ou le bouton **Aller à...** en haut de la barre de gauche) ouvre une fenêtre pour sauter à une page, à un post, à l'Historique ou à une action : écrivez quelques lettres et appuyez sur Entrée. Elle cherche dans tout l'Historique ; quand il y a plus de résultats que de lignes, la dernière ligne les ouvre tous dans la page Historique.
 
 ## Apparence et zone de notification
 

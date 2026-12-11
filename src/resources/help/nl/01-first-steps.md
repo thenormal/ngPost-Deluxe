@@ -40,7 +40,7 @@ U kunt bestanden en mappen op elke pagina neerzetten om ze te posten.
 
 ## Snel zoeken
 
-**Ctrl+K** (of de knop **Ga naar...** bovenaan de linkerbalk) opent een venster om naar een pagina, een post, de Geschiedenis of een actie te springen: typ een paar letters en druk op Enter.
+**Ctrl+K** (of de knop **Ga naar...** bovenaan de linkerbalk) opent een venster om naar een pagina, een post, de Geschiedenis of een actie te springen: typ een paar letters en druk op Enter. Het zoekt in de hele Geschiedenis; zijn er meer resultaten dan regels, dan opent de laatste regel ze allemaal op de pagina Geschiedenis.
 
 ## Uiterlijk en systeemvak
 

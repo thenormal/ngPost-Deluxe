@@ -40,7 +40,7 @@ Pode largar ficheiros e pastas em qualquer página para os publicar.
 
 ## Pesquisa rápida
 
-**Ctrl+K** (ou o botão **Ir para...** no topo da barra da esquerda) abre uma janela para saltar para uma página, uma publicação, o Histórico ou uma ação: escreva algumas letras e prima Enter.
+**Ctrl+K** (ou o botão **Ir para...** no topo da barra da esquerda) abre uma janela para saltar para uma página, uma publicação, o Histórico ou uma ação: escreva algumas letras e prima Enter. Pesquisa em todo o Histórico; quando há mais resultados do que linhas, a última linha abre-os todos na página Histórico.
 
 ## Aspeto e área de notificação
 

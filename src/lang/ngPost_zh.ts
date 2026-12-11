@@ -2030,13 +2030,13 @@ It will be irreversible...</source>
     </message>
     <message>
         <location filename="../hmi/HistoryWidget.cpp" line="234"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="552"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="560"/>
         <source>Hide passwords</source>
         <translation>隐藏密码</translation>
     </message>
     <message>
         <location filename="../hmi/HistoryWidget.cpp" line="234"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="552"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="560"/>
         <source>Show passwords</source>
         <translation>显示密码</translation>
     </message>
@@ -2126,120 +2126,120 @@ It will be irreversible...</source>
         <translation>右键单击查看更多操作，双击密码可复制</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="352"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="360"/>
         <source>The history is turned off (Settings).</source>
         <translation>历史记录已关闭（设置）。</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="354"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="362"/>
         <source>File: %1</source>
         <translation>文件：%1</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="427"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="457"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="530"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="435"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="465"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="538"/>
         <source>OK</source>
         <translation>成功</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="428"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="436"/>
         <source>errors %1</source>
         <translation>错误 %1</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="458"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="466"/>
         <source>failed</source>
         <translation>失败</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="458"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="466"/>
         <source>not sent</source>
         <translation>未发送</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="491"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="499"/>
         <source>No upload</source>
         <translation>没有上传</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="493"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="501"/>
         <source>%1 upload(s)  ·  total %2  ·  average speed %3</source>
         <translation>%1 次上传  ·  总计 %2  ·  平均速度 %3</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="500"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="508"/>
         <source>The history is turned off.
 Turn it on in the Settings to record your uploads.</source>
         <translation>历史记录已关闭。
 请在设置中开启以记录你的上传。</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="502"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="510"/>
         <source>No upload recorded yet.
 Each finished post will appear here.</source>
         <translation>尚无上传记录。
 每个完成的帖子都会显示在这里。</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="504"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="512"/>
         <source>No upload matches the search.</source>
         <translation>没有与搜索匹配的上传。</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="564"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="572"/>
         <source>Copy the password</source>
         <translation>复制密码</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="566"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="574"/>
         <source>Copy the name</source>
         <translation>复制名称</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="567"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="575"/>
         <source>Copy the archive name</source>
         <translation>复制压缩包名称</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="570"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="578"/>
         <source>Open the NZB folder</source>
         <translation>打开 NZB 所在文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="572"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="604"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="580"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="612"/>
         <source>Post again</source>
         <translation>再次发布</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="574"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="640"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="675"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="700"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="703"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="582"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="648"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="683"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="708"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="711"/>
         <source>Write the NFO file again</source>
         <translation>重新写入 NFO 文件</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="575"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="618"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="583"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="626"/>
         <source>Send the NZB again</source>
         <translation>再次发送 NZB</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="576"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="584"/>
         <source>Send the NZB file to the places chosen in Settings &gt; NZB files &gt; After the post</source>
         <translation>将 NZB 文件发送到“设置 &gt; NZB 文件 &gt; 发布之后”中选择的位置</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="584"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="592"/>
         <source>Posts made before version 1.6 don&apos;t remember their files</source>
         <translation>1.6 版之前的发布没有记录其文件</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="605"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="676"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="613"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="684"/>
         <source>These files or folders are not there any more:
 
 %1</source>
@@ -2248,46 +2248,46 @@ Each finished post will appear here.</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="618"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="626"/>
         <source>Nothing to send: choose where the NZB goes in Settings &gt; NZB files &gt; After the post.</source>
         <translation>没有可发送的内容：请在“设置 &gt; NZB 文件 &gt; 发布之后”中选择 NZB 的去向。</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="701"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="709"/>
         <source>NFO file written: %1</source>
         <translation>NFO 文件已写入：%1</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="703"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="711"/>
         <source>Couldn&apos;t write the NFO file</source>
         <translation>无法写入 NFO 文件</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="630"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="638"/>
         <source>NZB folder</source>
         <translation>NZB 文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="630"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="640"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="638"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="648"/>
         <source>The folder of this NZB was not found.</source>
         <translation>找不到此 NZB 的文件夹。</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="816"/>
         <location filename="../hmi/HistoryWidget.cpp" line="824"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="847"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="832"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="855"/>
         <source>Export the history</source>
         <translation>导出历史记录</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="818"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="826"/>
         <source>CSV files (*.csv)</source>
         <translation>CSV 文件 (*.csv)</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="824"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="847"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="832"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="855"/>
         <source>Can&apos;t write the file %1</source>
         <translation>无法写入文件 %1</translation>
     </message>
@@ -2307,83 +2307,83 @@ Each finished post will appear here.</source>
         <translation>已验证</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="530"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="538"/>
         <source>OK (%1 posted again)</source>
         <translation>OK（%1 篇已重新发布）</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="533"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="541"/>
         <source>%1 missing</source>
         <translation>缺失 %1</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="535"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="543"/>
         <source>%1 not checked</source>
         <translation>%1 未检查</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="578"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="716"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="721"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="586"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="724"/>
         <location filename="../hmi/HistoryWidget.cpp" line="729"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="734"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="782"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="784"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="737"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="742"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="790"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="792"/>
         <source>Check again</source>
         <translation>重新检查</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="579"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="587"/>
         <source>Ask the server whether all the Articles of the NZB are still there</source>
         <translation>询问服务器该 NZB 的所有文章是否仍然存在</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="721"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="729"/>
         <source>This NZB has no Article.</source>
         <translation>此 NZB 不含任何文章。</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="729"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="737"/>
         <source>There is no server to ask: add one in Servers.</source>
         <translation>没有可询问的服务器：请在“服务器”中添加一个。</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="732"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="740"/>
         <source>Asking %1 for %2 Articles...</source>
         <translation>正在向 %1 查询 %2 篇文章...</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="733"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="741"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="757"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="765"/>
         <source>%1 Article(s) on %2 are missing on the server.</source>
         <translation>%2 篇文章中有 %1 篇在服务器上缺失。</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="759"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="767"/>
         <source>If the files are still there, &quot;Post again&quot; makes a new post.</source>
         <translation>如果文件仍在，“再次发布”会创建一个新的发布。</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="764"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="772"/>
         <source>Check stopped: %1 Article(s) on %2 not checked.</source>
         <translation>检查已停止：%2 篇文章中有 %1 篇未检查。</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="765"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="773"/>
         <source>%1 Article(s) on %2 could not be checked.</source>
         <translation>%2 篇文章中有 %1 篇无法检查。</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="770"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="778"/>
         <source>The %1 Articles are on the server.</source>
         <translation>%1 篇文章都在服务器上。</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="773"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="781"/>
         <source>%1 more Article(s) could not be checked.</source>
         <translation>另有 %1 篇文章无法检查。</translation>
     </message>
@@ -3359,8 +3359,8 @@ Passwords, usernames and file names are masked.</source>
     </message>
     <message>
         <location filename="../hmi/MainWindow.cpp" line="3109"/>
-        <location filename="../hmi/MainWindow.cpp" line="3146"/>
-        <location filename="../hmi/MainWindow.cpp" line="3207"/>
+        <location filename="../hmi/MainWindow.cpp" line="3150"/>
+        <location filename="../hmi/MainWindow.cpp" line="3211"/>
         <source>Pause all</source>
         <translation>全部暂停</translation>
     </message>
@@ -3390,34 +3390,34 @@ Passwords, usernames and file names are masked.</source>
         <translation>导入设置</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3143"/>
+        <location filename="../hmi/MainWindow.cpp" line="3147"/>
         <source>Open %1</source>
         <translation>打开 %1</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3155"/>
+        <location filename="../hmi/MainWindow.cpp" line="3159"/>
         <source>Quit</source>
         <translation>退出</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/MainWindow.cpp" line="3198"/>
+        <location filename="../hmi/MainWindow.cpp" line="3202"/>
         <source>%n active post(s)</source>
         <translation>
             <numerusform>%n 个进行中的发布</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3202"/>
+        <location filename="../hmi/MainWindow.cpp" line="3206"/>
         <source>Nothing is running</source>
         <translation>当前没有任务</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3278"/>
+        <location filename="../hmi/MainWindow.cpp" line="3282"/>
         <source>History file</source>
         <translation>历史记录文件</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3279"/>
+        <location filename="../hmi/MainWindow.cpp" line="3283"/>
         <source>CSV files (*.csv)</source>
         <translation>CSV 文件 (*.csv)</translation>
     </message>
@@ -3456,7 +3456,7 @@ Decide later: they stay in the queue and will be offered again at the next start
     </message>
     <message>
         <location filename="../hmi/MainWindow.cpp" line="2987"/>
-        <location filename="../hmi/MainWindow.cpp" line="3207"/>
+        <location filename="../hmi/MainWindow.cpp" line="3211"/>
         <source>Resume</source>
         <translation>恢复</translation>
     </message>
@@ -9447,39 +9447,49 @@ The post is uploaded: its Articles will be shown as not checked.</source>
 <context>
     <name>QuickSearchDialog</name>
     <message>
-        <location filename="../hmi/QuickSearchDialog.cpp" line="32"/>
+        <location filename="../hmi/QuickSearchDialog.cpp" line="30"/>
         <source>Page</source>
         <translation>页面</translation>
     </message>
     <message>
-        <location filename="../hmi/QuickSearchDialog.cpp" line="33"/>
+        <location filename="../hmi/QuickSearchDialog.cpp" line="31"/>
         <source>Action</source>
         <translation>操作</translation>
     </message>
     <message>
-        <location filename="../hmi/QuickSearchDialog.cpp" line="34"/>
+        <location filename="../hmi/QuickSearchDialog.cpp" line="32"/>
         <source>Post</source>
         <translation>发布</translation>
     </message>
     <message>
-        <location filename="../hmi/QuickSearchDialog.cpp" line="35"/>
+        <location filename="../hmi/QuickSearchDialog.cpp" line="33"/>
         <source>History</source>
         <translation>历史记录</translation>
     </message>
     <message>
-        <location filename="../hmi/QuickSearchDialog.cpp" line="48"/>
+        <location filename="../hmi/QuickSearchDialog.cpp" line="46"/>
         <source>Go to a page, a post, the history or an action...</source>
         <translation>转到页面、发布、历史记录或某个操作...</translation>
     </message>
     <message>
-        <location filename="../hmi/QuickSearchDialog.cpp" line="56"/>
+        <location filename="../hmi/QuickSearchDialog.cpp" line="54"/>
         <source>Nothing found</source>
         <translation>没有找到任何内容</translation>
     </message>
     <message>
-        <location filename="../hmi/QuickSearchDialog.cpp" line="60"/>
+        <location filename="../hmi/QuickSearchDialog.cpp" line="62"/>
         <source>Up / Down to choose, Enter to go, Esc to close</source>
         <translation>上 / 下选择，回车前往，Esc 关闭</translation>
+    </message>
+    <message>
+        <location filename="../hmi/QuickSearchDialog.cpp" line="142"/>
+        <source>Show all %1 matching entries in the History</source>
+        <translation>在历史记录中显示全部 %1 个匹配项</translation>
+    </message>
+    <message>
+        <location filename="../hmi/QuickSearchDialog.cpp" line="148"/>
+        <source>%1 of %2 shown: type more words to narrow down.</source>
+        <translation>已显示 %2 项中的 %1 项：请输入更多字词以缩小范围。</translation>
     </message>
 </context>
 <context>

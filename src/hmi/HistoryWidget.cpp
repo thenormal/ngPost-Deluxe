@@ -285,6 +285,14 @@ static QDateTime parseDate(const QString &str)
     return QDateTime::fromString(str, Qt::ISODate);
 }
 
+void HistoryWidget::showSearch(const QString &text)
+{
+    _viewButtons[0]->click();
+    _period->setCurrentIndex(0); // all the periods
+    _search->setText(text);
+    _search->setFocus();
+}
+
 QList<HistoryWidget::Entry> HistoryWidget::readEntries(NgPost *ngPost)
 {
     QList<Entry> entries;

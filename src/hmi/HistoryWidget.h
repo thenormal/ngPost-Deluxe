@@ -72,6 +72,7 @@ public:
 
     void reload();       //!< read the history file again
     static QList<Entry> readEntries(NgPost *ngPost); //!< the entries of the history file (oldest first, as written)
+    void showSearch(const QString &text);            //!< the list (not the statistics) with these words in the search box
     void openCheckNzb() { onCheckNzb(); }           //!< the window "Check an NZB"
     void checkAgain(const Entry &entry);             //!< asks the servers for the Articles of an entry again (same as the right click)
     void retranslate();

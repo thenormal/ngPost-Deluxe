@@ -4,6 +4,10 @@ What changed in each version of ngPost Deluxe, in more detail than the [release 
 
 Newest first.
 
+## Version 1.7.2 - Small fixes (ready, waiting for the release)
+
+- **Quick search (Ctrl+K)**: it searched only the last 100 entries of the History and showed at most 12 lines without saying that there were more. Now it searches the whole History, shows up to 50 lines (the list scrolls), says how many were found ("50 of 87 shown") and its last line opens all the matches in the History page, with the same words in the search box
+
 ## Version 1.7.1 - Small fixes
 
 - **Graph of the speed** (Posts page, and the other graphs): the room for the numbers of the scale follows the size of the text, so they are no longer cut on 4K screens with a Windows scale of 150% or more (issue #183)
