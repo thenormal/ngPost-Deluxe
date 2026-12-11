@@ -4,6 +4,11 @@ What changed in each version of ngPost Deluxe, in more detail than the [release 
 
 Newest first.
 
+## Version 1.7.1 - Small fixes (ready, waiting for the release)
+
+- **Graph of the speed** (Posts page, and the other graphs): the room for the numbers of the scale follows the size of the text, so they are no longer cut on 4K screens with a Windows scale of 150% or more (issue #183)
+- **One ngPost at a time**: starting ngPost while it is already running (hidden in the notification area, for example) shows the running window and closes the new copy, instead of opening a second one that could not save the queue. A `.nzb` file given to the new copy is opened in the NZB tools of the running one
+
 ## Version 1.7 - New look, Search and NZB
 
 - **Home page**, new first entry of the side bar and the page the program opens on (Settings > General: "Always start on the Home"; `home_start`, on by default; when it is off the program opens on Posts). It shows four numbers (active posts, speed now, sent today, percentage of posts verified in the last 30 days), the graph of the total speed of the last 5 minutes, the notices (posts with missing Articles, with the buttons **Check again** and **Post again**, and the last verification completed), the running posts with their progress bar and the last 5 posts with the result of the verification. The buttons **New post** and **Check an NZB...** are at the top

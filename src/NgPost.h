@@ -467,6 +467,7 @@ public:
     bool checkSupportSSL();
 #ifdef __USE_HMI__
     int startHMI() override;
+    void _listenForNewInstances(); //!< a second start of ngPost shows this window (and gives it its .nzb files)
     void applyTheme(); //!< light or dark theme (Fusion + :/theme/theme.qss), disabled with the env variable NGPOST_NO_THEME
     void setTheme(const QString &theme); //!< auto, light or dark (applied immediately)
     inline const QString &theme() const { return _theme; }

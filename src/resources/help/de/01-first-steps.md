@@ -44,7 +44,7 @@ Sie können Dateien und Ordner auf jede Seite ziehen, um sie zu posten.
 
 ## Aussehen und Infobereich
 
-In den **Einstellungen**, Kategorie **Allgemein**, können Sie das Design wählen (hell, dunkel oder **Windows folgen**), **Animationen reduzieren** und ein Symbol im **Infobereich** mit der Geschwindigkeit und einem Menü anzeigen (Öffnen, **Alle pausieren**, Beenden). Mit **Beim Schließen des Fensters im Infobereich weiterlaufen** laufen die Posts nach dem Schließen des Fensters weiter. Ein Klick auf die Benachrichtigung eines Posts öffnet ihn.
+In den **Einstellungen**, Kategorie **Allgemein**, können Sie das Design wählen (hell, dunkel oder **Windows folgen**), **Animationen reduzieren** und ein Symbol im **Infobereich** mit der Geschwindigkeit und einem Menü anzeigen (Öffnen, **Alle pausieren**, Beenden). Mit **Beim Schließen des Fensters im Infobereich weiterlaufen** laufen die Posts nach dem Schließen des Fensters weiter. Ein Klick auf die Benachrichtigung eines Posts öffnet ihn. Wenn Sie ngPost erneut starten, während es schon läuft (zum Beispiel versteckt im Benachrichtigungsbereich), kommt das laufende Fenster nach vorn und die neue Kopie schließt sich; eine ihr übergebene `.nzb`-Datei wird in den NZB-Werkzeugen geöffnet.
 
 ## Neue Versionen
 

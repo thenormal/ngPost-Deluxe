@@ -745,8 +745,88 @@ void NgPost::applyTheme()
         _hmi->onThemeApplied();
 }
 
+#include <QLocalServer>
+#include <QLocalSocket>
+#include <QCryptographicHash>
+#ifdef Q_OS_WIN
+#include <windows.h>
+#endif
+
+//! one ngPost window per user: the name of the local server is the same for every copy started with this home folder
+static QString singleInstanceName()
+{
+    const QByteArray h = QCryptographicHash::hash(QDir::homePath().toUtf8(), QCryptographicHash::Sha1).toHex().left(12);
+    return QString("ngPostDeluxe-%1").arg(QString::fromLatin1(h));
+}
+
+/*!
+ * If another ngPost is already running (for example hidden in the notification area), asks it to show its window,
+ * gives it the .nzb files of the command line and returns true: this copy must then close.
+ */
+static bool passToRunningInstance(const QStringList &nzbs)
+{
+    if (qEnvironmentVariableIsSet("NGPOST_NO_SINGLE_INSTANCE"))
+        return false;
+    QLocalSocket socket;
+    socket.connectToServer(singleInstanceName());
+    if (!socket.waitForConnected(500))
+        return false;
+    socket.write(nzbs.join('\n').toUtf8() + '\n');
+    socket.waitForBytesWritten(1000);
+    // the running copy answers with its process id: it may then come to the front
+    if (socket.waitForReadyRead(1500))
+    {
+#ifdef Q_OS_WIN
+        const DWORD pid = static_cast<DWORD>(socket.readLine().trimmed().toULongLong());
+        if (pid)
+            AllowSetForegroundWindow(pid);
+#endif
+    }
+    socket.waitForDisconnected(500);
+    return true;
+}
+
+void NgPost::_listenForNewInstances()
+{
+    if (qEnvironmentVariableIsSet("NGPOST_NO_SINGLE_INSTANCE"))
+        return;
+    QLocalServer::removeServer(singleInstanceName()); // a crashed copy may have left its socket (Linux, macOS)
+    QLocalServer *server = new QLocalServer(this);
+    server->setSocketOptions(QLocalServer::UserAccessOption);
+    if (!server->listen(singleInstanceName()))
+    {
+        _error(tr("Could not listen for a second start of ngPost: %1").arg(server->errorString()));
+        return;
+    }
+    connect(server, &QLocalServer::newConnection, this, [this, server](){
+        while (QLocalSocket *c = server->nextPendingConnection())
+        {
+            connect(c, &QLocalSocket::disconnected, c, &QObject::deleteLater);
+            auto handle = [this, c](){
+                if (!c->canReadLine())
+                    return;
+                QStringList nzbs = QString::fromUtf8(c->readLine()).trimmed().split('\n', Qt::SkipEmptyParts);
+                c->write(QByteArray::number(static_cast<qulonglong>(QCoreApplication::applicationPid())) + '\n');
+                c->flush();
+                c->disconnectFromServer();
+                if (_hmi)
+                    _hmi->showFromOutside(nzbs);
+            };
+            connect(c, &QLocalSocket::readyRead, c, handle);
+            handle(); // the data may already be here
+        }
+    });
+}
+
 int NgPost::startHMI()
 {
+    // already running (hidden in the notification area, for example): show that one and close this one
+    {
+        QStringList args = QCoreApplication::arguments();
+        args.removeFirst();
+        if (passToRunningInstance(args))
+            return 0;
+    }
     QString err = parseDefaultConfig();
     applyTheme(); // after the config (theme)
     if (!err.isEmpty())
@@ -759,6 +839,7 @@ int NgPost::startHMI()
 #endif
     _hmi->init(this);
     _hmi->show();
+    _listenForNewInstances();
     updateAvailabilityMonitor();
     changeLanguage(_lang); // reforce lang set up...
 

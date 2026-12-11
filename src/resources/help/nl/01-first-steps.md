@@ -44,7 +44,7 @@ U kunt bestanden en mappen op elke pagina neerzetten om ze te posten.
 
 ## Uiterlijk en systeemvak
 
-In **Instellingen**, categorie **Algemeen**, kunt u het thema kiezen (licht, donker of **Windows volgen**), **Animaties verminderen**, en een pictogram in het **systeemvak** tonen met de snelheid en een menu (Openen, **Alles pauzeren**, Afsluiten). Met **Bij het sluiten van het venster doorgaan in het systeemvak** gaan de posts door nadat u het venster sluit. Een klik op de melding van een post opent die.
+In **Instellingen**, categorie **Algemeen**, kunt u het thema kiezen (licht, donker of **Windows volgen**), **Animaties verminderen**, en een pictogram in het **systeemvak** tonen met de snelheid en een menu (Openen, **Alles pauzeren**, Afsluiten). Met **Bij het sluiten van het venster doorgaan in het systeemvak** gaan de posts door nadat u het venster sluit. Een klik op de melding van een post opent die. Als je ngPost opnieuw start terwijl het al draait (bijvoorbeeld verborgen in het meldingsgebied), komt het draaiende venster naar voren en sluit de nieuwe kopie zich; een `.nzb`-bestand dat je meegeeft wordt geopend in de NZB-hulpmiddelen.
 
 ## Nieuwe versies
 
