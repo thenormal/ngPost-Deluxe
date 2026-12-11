@@ -21,7 +21,7 @@ Legend: **Done**, **In progress**, **Not started**.
 
 Details of each version: [CHANGELOG.md](CHANGELOG.md).
 
-## Version 1.7 - New look, Search and NZB (in progress)
+## Version 1.7 - New look, Search and NZB (ready, waiting for the release)
 
 The version starts with the new look, then comes the Search page, so the Search is built inside the new interface and does not need to be done twice. A preview of the screens (light and dark theme) was drawn and approved before the work starts.
 
