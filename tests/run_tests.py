@@ -1710,6 +1710,20 @@ def test_group_search_unit(work):
     check(r.returncode == 0, "unit test failed\n" + r.stdout + r.stderr)
 
 
+def test_version_numbers_agree(work):
+    # the version shown by the program (APP_VERSION), the one of the .exe (VERSION) and the one of the installer must be the same number
+    here = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.dirname(here)
+    pri = open(os.path.join(root, "src", "ngPost.pri"), encoding="utf-8").read()
+    iss = open(os.path.join(root, "installer", "ngPostDeluxe.iss"), encoding="utf-8").read()
+    app = re.search(r'APP_VERSION=\\"([0-9.]+)\\"', pri)
+    exe = re.search(r'^\s*VERSION\s*=\s*([0-9.]+)', pri, re.M)
+    inno = re.search(r'#define AppVersion "([0-9.]+)"', iss)
+    check(app and exe and inno, "a version number was not found (ngPost.pri / ngPostDeluxe.iss)")
+    check(exe.group(1) == app.group(1) + ".0", "VERSION %s of the .exe does not match APP_VERSION %s of the program" % (exe.group(1), app.group(1)))
+    check(inno.group(1) == app.group(1), "AppVersion %s of the installer does not match APP_VERSION %s" % (inno.group(1), app.group(1)))
+
+
 def test_version_number_unit(work):
     # comparison of the version numbers (new version notice): a small program built with qmake
     qmake = shutil.which("qmake") or shutil.which("qmake-qt5")
@@ -2752,7 +2766,7 @@ TESTS = [test_single_file, test_several_files_and_folder, test_obfuscation,
          test_other_server_used, test_second_round, test_too_many_failures,
          test_repost_missing, test_repost_nothing_to_do, test_repost_still_failing,
          test_originals_kept_when_articles_failed, test_repost_cleans_and_deletes_originals,
-         test_queue_resume_after_crash, test_queue_continue_after_crash, test_queue_continue_compressed, test_backup_server, test_speed_test, test_speed_tuner_unit, test_yenc_unit, test_sfv_unit, test_post_preview_unit, test_wheel_guard_unit, test_quick_search_unit, test_dry_run, test_sfv_file, test_queue_file_gone, test_queue_missing_articles,
+         test_queue_resume_after_crash, test_queue_continue_after_crash, test_queue_continue_compressed, test_backup_server, test_speed_test, test_speed_tuner_unit, test_yenc_unit, test_sfv_unit, test_post_preview_unit, test_wheel_guard_unit, test_quick_search_unit, test_version_numbers_agree, test_dry_run, test_sfv_file, test_queue_file_gone, test_queue_missing_articles,
          test_queue_used_by_another_ngpost, test_phase_durations, test_progress_line_has_eta, test_groups_are_cleaned,
          test_help_pages, test_latency_is_measured, test_feedback_forms,
          test_duplicate_is_skipped, test_history_columns, test_verify_ok, test_verify_missing_is_posted_again, test_verify_on_another_server,
