@@ -49,6 +49,8 @@ Gebruik je al ngPost? Kopieer je `ngPost.conf` naar `%APPDATA%\ngPost Deluxe` en
 | ![Statistieken (donker thema)](docs/screenshots/statistics-dark.png) | ![Instellingen (donker thema)](docs/screenshots/settings-dark.png) |
 | **Servers (donker thema)** |  |
 | ![Servers (donker thema)](docs/screenshots/servers-dark.png) |  |
+| **Start (licht thema)** | **NZB-hulpmiddelen (licht thema)** |
+| ![Start](docs/screenshots/home.png) | ![NZB-hulpmiddelen](docs/screenshots/nzb-tools.png) |
 
 ### Wat is er anders in deze fork
 
@@ -85,6 +87,15 @@ Gebruik je al ngPost? Kopieer je `ngPost.conf` naar `%APPDATA%\ngPost Deluxe` en
 -   **Een post gaat verder waar hij gebleven was**: na een herstart, een crash of verloren verbindingen worden de al voorbereide archieven en par2-bestanden gebruikt en worden alleen de artikelen verstuurd die nog niet op de server staan
 -   **Back-upservers**: een server gemarkeerd als "backup" wordt alleen gebruikt als alle andere verbindingen verloren gaan of worden geweigerd, zo gaat de post vanzelf door
 -   **Beschikbaarheid van posts**: **Een NZB controleren** (pagina Geschiedenis of `--check`) toont per bestand hoeveel van een post nog op de servers staat; één keer per uur, als er niets wordt gepost, worden de oude posts uit de geschiedenis opnieuw gecontroleerd en krijgt u een melding als er een begint te verdwijnen (standaard uit; `--check_old`). Rechtermuisklik in de Geschiedenis: **Opnieuw posten**, **NFO-bestand opnieuw schrijven**, **Opnieuw controleren**
+
+**Nieuw uiterlijk, Zoeken en NZB** (1.7)
+-   **Nieuw uiterlijk**: een pagina **Start** met een gids voor de eerste keer, een zijbalk met markeringen, de snelzoeker **Ctrl+K** (een pagina, een post of een actie), filters op status in de pagina Posts en lichte animaties (uit te zetten)
+-   **Zoeken op Usenet**: de pagina **Zoeken** gebruikt je indexers met de Newznab-API (de standaard van Sonarr, Radarr en SABnzbd): alle indexers samen, controle van de beschikbaarheid, geschiedenis en opgeslagen zoekopdrachten met een melding bij nieuwe resultaten
+-   **Versturen naar SABnzbd of NZBGet**: vanuit Zoeken en na de post (kopie in een map, versturen naar een adres of een downloadprogramma, met nieuwe pogingen als het mislukt). De Geschiedenis toont **NZB verzonden**
+-   **NZB-hulpmiddelen**: de inhoud van een NZB bekijken, titel en wachtwoord wijzigen, samenvoegen, splitsen, dubbele bestanden verwijderen en gedownloade bestanden controleren met een **SFV**-bestand. De NZB die je opent wordt nooit gewijzigd
+-   **Voorbeeld voor het posten**: archieven, par2, Articles, tijdelijke ruimte en uploadtijd (`--dry_run` op de opdrachtregel), en een waarschuwing in het logboek als de tijdelijke map te klein kan zijn
+-   **SFV-controlebestand** in de post, **NFO-bestand zonder reclame** en meer kant-en-klare profielen (Snel, Maximale bescherming, Verborgen naam, Archieven bewaren)
+-   **NZB kopiëren** vanuit de pagina Posts, een NZB die op een willekeurige pagina wordt neergezet opent in de NZB-hulpmiddelen, en een **zoekopdracht naar newsgroups** op je server terwijl je typt
 
 **Snel en onder controle**
 -   **ParPar** (een veel snellere par2-generator) wordt meegeleverd voor Windows 64bit (v0.4.6, publiek domein) en automatisch gebruikt als `parpar.exe` in de ngPost-map staat. De 64bit par2cmdline is uit het pakket verwijderd, de 32bit-versie blijft voor Windows 32bit

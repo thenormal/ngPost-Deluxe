@@ -49,6 +49,8 @@ Vous utilisez déjà ngPost ? Copiez votre `ngPost.conf` dans `%APPDATA%\ngPost 
 | ![Statistiques (thème sombre)](docs/screenshots/statistics-dark.png) | ![Paramètres (thème sombre)](docs/screenshots/settings-dark.png) |
 | **Serveurs (thème sombre)** |  |
 | ![Serveurs (thème sombre)](docs/screenshots/servers-dark.png) |  |
+| **Accueil (thème clair)** | **Outils NZB (thème clair)** |
+| ![Accueil](docs/screenshots/home.png) | ![Outils NZB](docs/screenshots/nzb-tools.png) |
 
 ### Ce qui change dans ce fork
 
@@ -85,6 +87,15 @@ Vous utilisez déjà ngPost ? Copiez votre `ngPost.conf` dans `%APPDATA%\ngPost 
 -   **Un post reprend là où il s'est arrêté** : après un redémarrage, un plantage ou des connexions perdues, les archives et les fichiers par2 déjà préparés sont utilisés et seuls les articles qui ne sont pas encore sur le serveur sont envoyés
 -   **Serveurs de secours** : un serveur marqué « backup » n'est utilisé que lorsque toutes les autres connexions sont perdues ou refusées, le post continue ainsi tout seul
 -   **Disponibilité des posts** : **Vérifier un NZB** (page Historique ou `--check`) montre, fichier par fichier, ce qui reste d'un post sur les serveurs ; une fois par heure, quand rien n'est posté, les anciens posts de l'historique sont revérifiés et vous êtes prévenu quand l'un commence à disparaître (désactivée par défaut ; `--check_old`). Clic droit dans l'Historique : **Reposter**, **Réécrire le fichier NFO**, **Revérifier**
+
+**Nouvel aspect, Recherche et NZB** (1.7)
+-   **Nouvel aspect** : une page **Accueil** avec un guide pour le premier démarrage, une barre latérale avec des pastilles, la recherche rapide **Ctrl+K** (une page, un post ou une action), des filtres par état dans la page Posts et de légères animations (désactivables)
+-   **Recherche sur Usenet** : la page **Recherche** utilise vos indexeurs avec l'API Newznab (le standard de Sonarr, Radarr et SABnzbd) : tous les indexeurs ensemble, vérification de la disponibilité, historique et recherches enregistrées avec une alerte pour les nouveaux résultats
+-   **Envoi vers SABnzbd ou NZBGet** : depuis la Recherche, et après le post (copie dans un dossier, envoi à une adresse ou à un programme de téléchargement, avec de nouveaux essais en cas d'échec). L'Historique montre **NZB envoyé**
+-   **Outils NZB** : voir le contenu d'un NZB, changer son titre et son mot de passe, fusionner, découper, retirer les fichiers en double et vérifier les fichiers téléchargés avec un fichier **SFV**. Le NZB que vous ouvrez n'est jamais modifié
+-   **Aperçu avant de poster** : archives, par2, Articles, espace temporaire et durée d'envoi (`--dry_run` en ligne de commande), et un avertissement dans le journal quand le dossier temporaire risque d'être trop petit
+-   **Fichier de contrôle SFV** dans le post, **fichier NFO sans publicité** et plus de profils prêts à l'emploi (Rapide, Protection maximale, Nom caché, Garder les archives)
+-   **Copier le NZB** depuis la page Posts, un NZB déposé sur n'importe quelle page s'ouvre dans les Outils NZB, et une **recherche de newsgroups** sur votre serveur pendant la saisie
 
 **Rapide et maîtrisé**
 -   **ParPar** (un générateur de par2 bien plus rapide) est fourni pour Windows 64bit (v0.4.6, domaine public) et utilisé automatiquement quand `parpar.exe` est dans le dossier de ngPost. par2cmdline 64bit a été retiré du package, la version 32bit est conservée pour Windows 32bit

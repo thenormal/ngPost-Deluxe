@@ -10,6 +10,7 @@ Legend: **Done**, **In progress**, **Not started**.
 
 | Version | Theme |
 |---|---|
+| 1.7 | New look, Search and NZB: Home page, Search on Usenet with indexers, send to SABnzbd/NZBGet, NZB tools, SFV, preview before posting, more profiles |
 | 1.6.3 | Fix release: the RAR password was ignored by RAR 7.10 and newer; a RAR archive without the password is never posted |
 | 1.6.2 | Progress of the check of an NZB: numbers, time left, waiting for the server |
 | 1.6.1 | Fix release: crash when the window is closed (macOS) |
@@ -20,37 +21,6 @@ Legend: **Done**, **In progress**, **Not started**.
 | 1.2 | Reliability: tests, retry of failed Articles, persistent queue, colored log, Help section |
 
 Details of each version: [CHANGELOG.md](CHANGELOG.md).
-
-## Version 1.7 - New look, Search and NZB (ready, waiting for the release)
-
-The version starts with the new look, then comes the Search page, so the Search is built inside the new interface and does not need to be done twice. A preview of the screens (light and dark theme) was drawn and approved before the work starts.
-
-- **New look**: in steps, one pull request each, each step usable by itself:
-  1. **Base** (done, waiting for the release): new side bar with icons and badges (number of running posts), and the **Home page**, now the page the program opens on (a check box "Always open on the Home" in the Settings; if it is off, the program opens on Posts): numbers of the day, graph of the total speed, notices (missing Articles with the buttons "Check again" and "Post again"), running posts, last posts. **Light theme** by default; the dark theme stays as a choice, with also "Follow Windows"
-  2. **Posts page** (done, waiting for the release): filters by state, the servers used in the details of the post, and drag and drop of files and folders on any page (the colored progress bars, the details with the log filters and the buttons Pause, Cancel and Open NZB folder were already there)
-  3. **First start guide** (done, waiting for the release): while there is no server or no newsgroup, the Home shows three steps (add the server, choose a newsgroup, post) instead of empty cards, and a button to import an existing configuration
-  4. **Notifications and tray** (done, waiting for the release): a click on the notification of a post opens it, an icon in the notification area with the speed, Open, Pause all and Quit, and the choice to keep running there when the window is closed (the posts go on)
-  5. **Quick search with Ctrl+K** (done, waiting for the release) to jump to a page, a post, the history or an action, short animations with the choice **"Reduce animations"**, and a **log with filters** (errors, warnings) and a button "Copy for a report"
-- **Search on Usenet with indexers**: a page "Search" in the side bar, to find what other people posted and prepare the NZB file ready to download. It uses the **Newznab API**, the standard that Sonarr, Radarr and SABnzbd also use, so any indexer that supports it works; you need your own account (API key) on at least one indexer. ngPost only searches and prepares the NZB: it does not download (the NZB is sent to SABnzbd or NZBGet, or saved). In three steps, one pull request each:
-  1. **Base** (done, waiting for the release): settings of the indexers (name, address, API key, connection test), search by text and category, table of the results, **save the NZB** (and open it with its program)
-  2. **Filters and comfort** (done, waiting for the release): size, age, newsgroup and number of files; search on all the indexers together (results merged, duplicates removed, sortable); the number of requests left for the day is shown; **availability check before the download** with the servers of the program
-  3. **After the search**, in three parts:
-     - **Send to SABnzbd or NZBGet** (done, waiting for the release): download programs in the page Servers, button "Send to" in the page Search; ngPost sends the NZB file itself, so the API key of the indexer stays in ngPost
-     - **Saved searches with a notice** (done, waiting for the release): a search saved with its indexer, category and filters, checked again every few hours while the program is open (every 6 hours by default, from 1 to 24; each check costs one request for each indexer), a notice and a number next to Search when something new appears. No automatic sending (that is the work of Sonarr and Radarr)
-     - **History of the searches** (done, waiting for the release): the last 50 searches suggested while typing, a button to clear them, a choice in the Settings to not keep them (on by default), kept in a file apart from the configuration
-- **NZB tools** (done, waiting for the release): a page in the side bar to see the content of an NZB, change the title and the password, merge, split (by number of files and/or size) and remove the duplicate files; the result is always a new file
-- **After the post**: send the NZB to a folder, to an address (URL) or to SABnzbd / NZBGet (the same code is used by the Search page)
-  1. **Destinations and tries again** (done, waiting for the release): Settings > NZB files > After the post; only once the post is complete
-  2. **In the History** (done, waiting for the release): column "NZB sent" and "Send the NZB again"
-- **Search of newsgroups on the server** (done, waiting for the release): type a part of a name in a newsgroups box and the program asks the first active server only for the groups that match (no download of the whole list; if the provider does not support it, the program says so)
-- **NFO file without advertising** (done, waiting for the release): options to turn off, separately, the banner and the name of the program in the NFO file (both on by default)
-- **More ready-made profiles** (done, waiting for the release): Fast, Maximum protection, Hidden name without password, Keep the archives, next to Recommended
-- **SFV check file** (done, waiting for the release): option "Add an SFV check file to the post" in Settings > NZB files (`--gen_sfv`): the CRC32 of each file, posted with the files and saved next to the NZB; and the tab **Verify** in NZB tools, to check what was downloaded with an SFV file
-- **What's new** (done, waiting for the release): a page "What's new" in the Help (version 1.7 first, one line for each older version), a button **What's new** in the About window, and a notice on the Home the first time the program starts after an update, with a button to read it and a cross to close it (the version seen is kept in `last_seen_version`; not shown to a first installation)
-- **Preview and space warning** (done, waiting for the release): a link **Preview** in Quick Post shows what the post will be (about how many archives, par2 size, number of Articles, temporary space needed and free, upload time of the upload only), `--dry_run` prints the same on the command line without connecting; and a warning in the log of the post when the temporary folder may be too small, also for Guided Post, Auto Posting and the command line
-- **Copy the NZB from the Posts list** (done, waiting for the release): a button **Copy NZB** (also in the right click menu) puts the NZB file of the selected post in the clipboard, to paste it in a folder, a mail or a chat; **Open NZB folder** (it already existed) now selects the file on Windows
-- **NZB files open in the NZB tools** (done, waiting for the release): a button **View content** in the page Search (saves the NZB and opens it in the NZB tools); an NZB dropped on any other page, or opened with ngPost (double click, "Open with"), opens in the NZB tools instead of being prepared as a file to post
-- **Small fixes** (done, waiting for the release): mouse wheel over a number box or list that is not selected scrolls the page; the filter of the page Posts is kept after a restart; Auto Posting in small windows (empty list, numbers of the Archive card)
 
 ## Version 1.8 - Automation and web panel (not started)
 
