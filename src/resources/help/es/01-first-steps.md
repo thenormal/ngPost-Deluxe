@@ -44,7 +44,7 @@ Puede arrastrar archivos y carpetas a cualquier página para publicarlos.
 
 ## Aspecto y área de notificación
 
-En **Ajustes**, categoría **General**, puede elegir el tema (claro, oscuro o **Seguir Windows**), **Reducir animaciones**, y mostrar un icono en el **área de notificación** con la velocidad y un menú (Abrir, **Pausar todo**, Salir). Con **Al cerrar la ventana, seguir en el área de notificación** las publicaciones continúan después de cerrar la ventana. Un clic en la notificación de una publicación la abre.
+En **Ajustes**, categoría **General**, puede elegir el tema (claro, oscuro o **Seguir Windows**), **Reducir animaciones**, y mostrar un icono en el **área de notificación** con la velocidad y un menú (Abrir, **Pausar todo**, Salir). Con **Al cerrar la ventana, seguir en el área de notificación** las publicaciones continúan después de cerrar la ventana. Un clic en la notificación de una publicación la abre. Si inicias ngPost de nuevo mientras ya está en marcha (oculto en el área de notificación, por ejemplo), la ventana en marcha pasa al primer plano y la copia nueva se cierra; un archivo `.nzb` que se le dé se abre en las Herramientas NZB.
 
 ## Nuevas versiones
 

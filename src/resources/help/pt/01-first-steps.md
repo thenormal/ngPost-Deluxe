@@ -44,7 +44,7 @@ Pode largar ficheiros e pastas em qualquer página para os publicar.
 
 ## Aspeto e área de notificação
 
-Nas **Definições**, categoria **Geral**, pode escolher o tema (claro, escuro ou **Seguir o Windows**), **Reduzir animações**, e mostrar um ícone na **área de notificação** com a velocidade e um menu (Abrir, **Pausar tudo**, Sair). Com **Ao fechar a janela, continuar na área de notificação** as publicações continuam depois de fechar a janela. Um clique na notificação de uma publicação abre-a.
+Nas **Definições**, categoria **Geral**, pode escolher o tema (claro, escuro ou **Seguir o Windows**), **Reduzir animações**, e mostrar um ícone na **área de notificação** com a velocidade e um menu (Abrir, **Pausar tudo**, Sair). Com **Ao fechar a janela, continuar na área de notificação** as publicações continuam depois de fechar a janela. Um clique na notificação de uma publicação abre-a. Se iniciar o ngPost outra vez enquanto já está em execução (escondido na área de notificação, por exemplo), a janela em execução passa para o primeiro plano e a nova cópia fecha-se; um ficheiro `.nzb` que lhe seja dado abre-se nas Ferramentas NZB.
 
 ## Novas versões
 

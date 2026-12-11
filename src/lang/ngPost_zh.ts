@@ -1076,7 +1076,7 @@ Decide later: it will be offered again at the next start.</source>
 <context>
     <name>ChartWidget</name>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="343"/>
+        <location filename="../hmi/StatsWidget.cpp" line="363"/>
         <source>No data for this period.</source>
         <translation>此时间段没有数据.</translation>
     </message>
@@ -3412,12 +3412,12 @@ Passwords, usernames and file names are masked.</source>
         <translation>当前没有任务</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3267"/>
+        <location filename="../hmi/MainWindow.cpp" line="3278"/>
         <source>History file</source>
         <translation>历史记录文件</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3268"/>
+        <location filename="../hmi/MainWindow.cpp" line="3279"/>
         <source>CSV files (*.csv)</source>
         <translation>CSV 文件 (*.csv)</translation>
     </message>
@@ -4562,22 +4562,22 @@ Decide later: they stay in the queue and will be offered again at the next start
         <translation>正在处理新导入的文件: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="935"/>
+        <location filename="../NgPost.cpp" line="1016"/>
         <source>error loading translator %1</source>
         <translation>载入语言文件时发生错误%1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="947"/>
+        <location filename="../NgPost.cpp" line="1028"/>
         <source>ERROR: couldn&apos;t find translator for lang %1</source>
         <translation>错误: 无法找到语言文件%1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1705"/>
+        <location filename="../NgPost.cpp" line="1786"/>
         <source> =&gt; closing application</source>
         <translation> =&gt;关闭程序</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1839"/>
+        <location filename="../NgPost.cpp" line="1920"/>
         <source>Network access changed: %1</source>
         <translation>网络访问已更改: %1</translation>
     </message>
@@ -4645,32 +4645,37 @@ To list the available options use: %2 --help
         <translation>您可以配置PACK命令定义的子命令(COMPRESS, GEN_NAME, GEN_PASS, GEN_PAR2)来打包发帖</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="966"/>
+        <location filename="../NgPost.cpp" line="798"/>
+        <source>Could not listen for a second start of ngPost: %1</source>
+        <translation>无法监听 ngPost 的第二次启动：%1</translation>
+    </message>
+    <message>
+        <location filename="../NgPost.cpp" line="1047"/>
         <source>SSL issue on your system...</source>
         <translation>你的系统存在 SSL 问题……</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1147"/>
+        <location filename="../NgPost.cpp" line="1228"/>
         <source>NZB Post cmd: %1 started: %2</source>
         <translation>NZB 后处理命令：%1 已启动：%2</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1151"/>
+        <location filename="../NgPost.cpp" line="1232"/>
         <source>Couldn&apos;t start the NZB Post cmd: %1</source>
         <translation>无法启动 NZB 后处理命令：%1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1390"/>
+        <location filename="../NgPost.cpp" line="1471"/>
         <source>no packing needed for next pending job %1</source>
         <translation>待处理任务无需打包 %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1431"/>
+        <location filename="../NgPost.cpp" line="1512"/>
         <source>start non packing job...</source>
         <translation>开始非打包任务...</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1740"/>
+        <location filename="../NgPost.cpp" line="1821"/>
         <source>Cancelled pending job?</source>
         <translation>取消待处理的任务?</translation>
     </message>
@@ -5659,57 +5664,57 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>错误: 无法写入默认配置文件: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="948"/>
+        <location filename="../NgPost.h" line="949"/>
         <source>PACKing auto using: %1</source>
         <translation>打包功能自动使用: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="974"/>
+        <location filename="../NgPost.h" line="975"/>
         <source>is a CMD/GUI Usenet binary poster developped in C++11/Qt5:</source>
         <translation>是一个用C++11/Qt开发的命令行/图形界面的新闻组二进制文件发布程序:</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="975"/>
+        <location filename="../NgPost.h" line="976"/>
         <source>It is designed to be as fast as possible and offer all the main features to post data easily and safely.</source>
         <translation>此程序的主要特点是快速发布、提供全部必须的重要功能以及轻松且安全的在新闻组中发布数据.</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="976"/>
+        <location filename="../NgPost.h" line="977"/>
         <source>Here are the main features and advantages of ngPost:</source>
         <translation>以下是ngPost的主要功能和优点：</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="977"/>
+        <location filename="../NgPost.h" line="978"/>
         <source>compress (using your external rar binary) and generate the par2 before posting!</source>
         <translation>压缩（使用外部rar可执行文件）并在发布前生成par2文件！</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="978"/>
+        <location filename="../NgPost.h" line="979"/>
         <source>scan folder(s) and post each file/folder individually after having them compressed</source>
         <translation>扫描文件夹并在压缩后分别发布每个文件/文件夹</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="979"/>
+        <location filename="../NgPost.h" line="980"/>
         <source>monitor folder(s) to post each new file/folder individually after having them compressed</source>
         <translation>监视文件夹并将每个新文件/文件夹压缩后分别发布</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="980"/>
+        <location filename="../NgPost.h" line="981"/>
         <source>auto delete files/folders once posted (only in command line with --auto or --monitor)</source>
         <translation>发布后自动删除文件/文件夹（仅在命令行中配合参数--auto或--monitor）</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="981"/>
+        <location filename="../NgPost.h" line="982"/>
         <source>generate the nzb</source>
         <translation>生成nzb文件</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="982"/>
+        <location filename="../NgPost.h" line="983"/>
         <source>invisible mode: full article obfuscation, unique feature making all Articles completely unrecognizable without the nzb</source>
         <translation>隐身模式：全文章混淆，此独特的功能使所有发布的文件在没有nzb的情况下都无法被识别</translation>
     </message>
     <message>
-        <location filename="../NgPost.h" line="984"/>
+        <location filename="../NgPost.h" line="985"/>
         <source>for more details, cf %1</source>
         <translation>更多细节请参见，配置文件%1</translation>
     </message>
@@ -5799,58 +5804,58 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>nzb文件已不存在: %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="842"/>
+        <location filename="../NgPost.cpp" line="923"/>
         <source>Compression</source>
         <translation>压缩</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="843"/>
+        <location filename="../NgPost.cpp" line="924"/>
         <source>par2</source>
         <translation>par2</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="844"/>
+        <location filename="../NgPost.cpp" line="925"/>
         <source>Paused</source>
         <translation>已暂停</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="844"/>
+        <location filename="../NgPost.cpp" line="925"/>
         <source>Upload</source>
         <translation>上传</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="852"/>
+        <location filename="../NgPost.cpp" line="933"/>
         <source>Completed</source>
         <translation>已完成</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="852"/>
+        <location filename="../NgPost.cpp" line="933"/>
         <source>Completed, %1 Article(s) failed</source>
         <translation>已完成, %1篇文章失败</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="854"/>
+        <location filename="../NgPost.cpp" line="935"/>
         <source>Stopped</source>
         <translation>已停止</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="859"/>
-        <location filename="../NgPost.cpp" line="906"/>
+        <location filename="../NgPost.cpp" line="940"/>
+        <location filename="../NgPost.cpp" line="987"/>
         <source>ETA %1</source>
         <translation>剩余 %1</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1037"/>
+        <location filename="../NgPost.cpp" line="1118"/>
         <source>The address must start with http://, https:// or ftp:// and have a host.</source>
         <translation>地址必须以 http://、https:// 或 ftp:// 开头，并包含主机。</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1070"/>
+        <location filename="../NgPost.cpp" line="1151"/>
         <source>The NZB is not sent: the post is not complete (Articles missing). Once they are posted again, it will be sent.</source>
         <translation>NZB 未发送：发布不完整（缺少 Articles）。重新发布后会发送。</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1953"/>
+        <location filename="../NgPost.cpp" line="2034"/>
         <source>%1 is already in the history (posted on %2): skipped. Use --allow_repost (or warn_duplicates = off in the config) to post it again.</source>
         <translation>%1 已在历史记录中（发布于 %2）：已跳过。使用 --allow_repost（或在配置中设置 warn_duplicates = off）可再次发布。</translation>
     </message>
@@ -6045,7 +6050,7 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>## 速度限制: 所有连接合计的最大上传速度, 单位 MB/s (limit_speed ON 或 OFF, 与 --max_speed 相同)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="864"/>
+        <location filename="../NgPost.cpp" line="945"/>
         <source>(max %1 MB/s)</source>
         <translation>(最高 %1 MB/s)</translation>
     </message>
@@ -6060,8 +6065,8 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>关闭程序时选择的配置文件 (配置文件列表中的名称, Recommended, 或留空 = Custom)</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1727"/>
-        <location filename="../NgPost.cpp" line="1743"/>
+        <location filename="../NgPost.cpp" line="1808"/>
+        <location filename="../NgPost.cpp" line="1824"/>
         <source>Cancelled before it started</source>
         <translation>在开始前已取消</translation>
     </message>
@@ -6071,7 +6076,7 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>无法重新发布 %1 缺失的文章：%2</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1996"/>
+        <location filename="../NgPost.cpp" line="2077"/>
         <source>Added paused: it starts when you resume it</source>
         <translation>已暂停加入：恢复后才会开始</translation>
     </message>
@@ -6263,17 +6268,17 @@ Either use --par2_pct or set PAR2_PCT or PAR2_ARGS in the config file.</source>
         <translation>上传完成后，检查文章是否在服务器上（nzbCheck = true 的服务器，否则为本次发布的服务器），并重新发布缺失的部分</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="847"/>
+        <location filename="../NgPost.cpp" line="928"/>
         <source>Verification: waiting for the server</source>
         <translation>验证：等待服务器</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="849"/>
+        <location filename="../NgPost.cpp" line="930"/>
         <source>Verification %1/%2</source>
         <translation>验证 %1/%2</translation>
     </message>
     <message>
-        <location filename="../NgPost.cpp" line="1661"/>
+        <location filename="../NgPost.cpp" line="1742"/>
         <source>Posting again the %1 missing Article(s) of %2</source>
         <translation>正在重新发布 %2 缺失的 %1 篇文章</translation>
     </message>
@@ -8247,7 +8252,7 @@ Example: {name} [{date}]. Empty: the name of the file or folder.</source>
     </message>
     <message>
         <location filename="../hmi/PostingWidget.ui" line="226"/>
-        <location filename="../hmi/PostingWidget.cpp" line="1211"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1212"/>
         <source>Remove All</source>
         <translation>删除所有</translation>
     </message>
@@ -8370,7 +8375,7 @@ Example: {name} [{date}]. Empty: the name of the file or folder.</source>
     </message>
     <message>
         <location filename="../hmi/PostingWidget.ui" line="512"/>
-        <location filename="../hmi/PostingWidget.cpp" line="1212"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1213"/>
         <source>Post Files</source>
         <translation>发布文件</translation>
     </message>
@@ -8480,87 +8485,87 @@ Would you like to overwrite it ?</source>
         <translation>请记住，您可以选择列表中的项目，然后按DEL删除它们</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1189"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1190"/>
         <source>&lt;b&gt;One release:&lt;/b&gt; all the files and folders of this list are posted together, with a single NZB file and, if Compress is on, a single archive. To post separate releases, post them one after the other (the page &lt;i&gt;Posts&lt;/i&gt; shows them all) or use the &lt;i&gt;%1&lt;/i&gt; tab, which makes one post for each file or folder.</source>
         <translation>&lt;b&gt;一个发布：&lt;/b&gt;此列表中的所有文件和文件夹会一起发布，只生成一个 NZB 文件，如果开启压缩则只生成一个压缩包。要分开发布，请逐个发布（&lt;i&gt;发布列表&lt;/i&gt;页面会显示全部），或使用 &lt;i&gt;%1&lt;/i&gt; 选项卡，它会为每个文件或文件夹分别发布。</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1195"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1196"/>
         <source>Files to post</source>
         <translation>要发布的文件</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1196"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1197"/>
         <source>NZB</source>
         <translation>NZB</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1197"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1198"/>
         <source>Archive</source>
         <translation>压缩包</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1198"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1199"/>
         <source>Advanced options</source>
         <translation>高级选项</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1199"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1200"/>
         <source>▾ Hide advanced options</source>
         <translation>▾ 隐藏高级选项</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1199"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1200"/>
         <source>▸ Advanced options (temporary folder, rar / 7z, volumes)</source>
         <translation>▸ 高级选项（临时文件夹、rar / 7z、分卷）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1201"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1202"/>
         <source>File</source>
         <translation>文件</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1202"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1203"/>
         <source>Password</source>
         <translation>密码</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1203"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1204"/>
         <source>Compress</source>
         <translation>压缩</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1204"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1205"/>
         <source>par2</source>
         <translation>par2</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1205"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1206"/>
         <source>redundancy (%)</source>
         <translation>冗余度（%）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1206"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1207"/>
         <source>keep the archives</source>
         <translation>保留压缩包</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1207"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1208"/>
         <source>Temporary folder</source>
         <translation>临时文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1208"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1209"/>
         <source>rar / 7z program</source>
         <translation>rar / 7z 程序</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1209"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1210"/>
         <source>Volume size (MB)</source>
         <translation>分卷大小（MB）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1210"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1211"/>
         <source>limit the number of volumes</source>
         <translation>限制分卷数量</translation>
     </message>
@@ -8609,22 +8614,22 @@ Do you want to post it again?</source>
         <translation>上传时间：约 %1</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1215"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1216"/>
         <source>Preview</source>
         <translation>预览</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1216"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1217"/>
         <source>Shows what this post will be: archives, par2, Articles, size to upload, temporary space and upload time. Nothing is posted.</source>
         <translation>显示此发布将是什么样子：压缩包、par2、Articles、上传大小、临时空间和上传时间。不会发布任何内容。</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1220"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1221"/>
         <source>Add paused</source>
         <translation>暂停加入</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1221"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1222"/>
         <source>The post goes in the queue (page Posts) but doesn&apos;t start: resume it there when you want</source>
         <translation>发布进入队列（发布列表页面）但不开始：需要时在那里恢复</translation>
     </message>
@@ -8632,386 +8637,386 @@ Do you want to post it again?</source>
 <context>
     <name>PostsWidget</name>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="505"/>
-        <location filename="../hmi/PostsWidget.cpp" line="737"/>
+        <location filename="../hmi/PostsWidget.cpp" line="507"/>
+        <location filename="../hmi/PostsWidget.cpp" line="739"/>
         <source>Waiting</source>
         <translation>等待中</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="506"/>
+        <location filename="../hmi/PostsWidget.cpp" line="508"/>
         <source>Compressing</source>
         <translation>压缩中</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="507"/>
+        <location filename="../hmi/PostsWidget.cpp" line="509"/>
         <source>par2</source>
         <translation>par2</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="508"/>
+        <location filename="../hmi/PostsWidget.cpp" line="510"/>
         <source>Uploading</source>
         <translation>上传中</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="509"/>
-        <location filename="../hmi/PostsWidget.cpp" line="664"/>
+        <location filename="../hmi/PostsWidget.cpp" line="511"/>
+        <location filename="../hmi/PostsWidget.cpp" line="666"/>
         <source>Paused</source>
         <translation>已暂停</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="511"/>
-        <location filename="../hmi/PostsWidget.cpp" line="737"/>
+        <location filename="../hmi/PostsWidget.cpp" line="513"/>
+        <location filename="../hmi/PostsWidget.cpp" line="739"/>
         <source>Done</source>
         <translation>已完成</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="512"/>
+        <location filename="../hmi/PostsWidget.cpp" line="514"/>
         <source>Done with errors</source>
         <translation>完成但有错误</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="513"/>
+        <location filename="../hmi/PostsWidget.cpp" line="515"/>
         <source>Stopped</source>
         <translation>已停止</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="514"/>
+        <location filename="../hmi/PostsWidget.cpp" line="516"/>
         <source>Cancelled</source>
         <translation>已取消</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="521"/>
+        <location filename="../hmi/PostsWidget.cpp" line="523"/>
         <source>Quick Post</source>
         <translation>Quick Post</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="522"/>
+        <location filename="../hmi/PostsWidget.cpp" line="524"/>
         <source>Auto Posting</source>
         <translation>自动发布</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="523"/>
+        <location filename="../hmi/PostsWidget.cpp" line="525"/>
         <source>Folder scan</source>
         <translation>扫描文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="524"/>
+        <location filename="../hmi/PostsWidget.cpp" line="526"/>
         <source>Watched folder</source>
         <translation>监视的文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="525"/>
+        <location filename="../hmi/PostsWidget.cpp" line="527"/>
         <source>Resumed</source>
         <translation>已恢复</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="526"/>
+        <location filename="../hmi/PostsWidget.cpp" line="528"/>
         <source>Missing Articles</source>
         <translation>缺失的文章</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="527"/>
+        <location filename="../hmi/PostsWidget.cpp" line="529"/>
         <source>Command line</source>
         <translation>命令行</translation>
     </message>
     <message>
         <location filename="../hmi/MainWindow.cpp" line="2481"/>
-        <location filename="../hmi/PostsWidget.cpp" line="533"/>
+        <location filename="../hmi/PostsWidget.cpp" line="535"/>
         <source>Posts</source>
         <translation>发布列表</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="534"/>
+        <location filename="../hmi/PostsWidget.cpp" line="536"/>
         <source>All the posts of this session: the ones waiting, the one being posted and the finished ones. Select a post to see its details and its log.</source>
         <translation>本次会话的所有发布：等待中的、正在发布的和已完成的。选择一个发布可查看其详情和日志。</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="536"/>
+        <location filename="../hmi/PostsWidget.cpp" line="538"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="536"/>
-        <location filename="../hmi/PostsWidget.cpp" line="789"/>
+        <location filename="../hmi/PostsWidget.cpp" line="538"/>
+        <location filename="../hmi/PostsWidget.cpp" line="798"/>
         <source>State</source>
         <translation>状态</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="536"/>
+        <location filename="../hmi/PostsWidget.cpp" line="538"/>
         <source>Progress</source>
         <translation>进度</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="536"/>
+        <location filename="../hmi/PostsWidget.cpp" line="538"/>
         <source>Size</source>
         <translation>大小</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="537"/>
+        <location filename="../hmi/PostsWidget.cpp" line="539"/>
         <source>Speed</source>
         <translation>速度</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="537"/>
+        <location filename="../hmi/PostsWidget.cpp" line="539"/>
         <source>Remaining</source>
         <translation>剩余时间</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="537"/>
+        <location filename="../hmi/PostsWidget.cpp" line="539"/>
         <source>Started by</source>
         <translation>来源</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="546"/>
+        <location filename="../hmi/PostsWidget.cpp" line="548"/>
         <source>Open NZB folder</source>
         <translation>打开 NZB 文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="547"/>
+        <location filename="../hmi/PostsWidget.cpp" line="549"/>
         <source>Copy NZB</source>
         <translation>复制 NZB</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="548"/>
+        <location filename="../hmi/PostsWidget.cpp" line="550"/>
         <source>Copies the NZB file: paste it in a folder, in a mail or in a chat. Its path is copied as text too.</source>
         <translation>复制 NZB 文件：可粘贴到文件夹、邮件或聊天中。其路径也会作为文本复制。</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="549"/>
+        <location filename="../hmi/PostsWidget.cpp" line="551"/>
         <source>Copy password</source>
         <translation>复制密码</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="550"/>
+        <location filename="../hmi/PostsWidget.cpp" line="552"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="551"/>
+        <location filename="../hmi/PostsWidget.cpp" line="553"/>
         <source>Remove the selected post from the list (only a finished post)</source>
         <translation>从列表中移除所选发布（仅限已结束的发布）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="552"/>
+        <location filename="../hmi/PostsWidget.cpp" line="554"/>
         <source>Remove finished</source>
         <translation>移除已结束的</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="553"/>
+        <location filename="../hmi/PostsWidget.cpp" line="555"/>
         <source>Remove all the finished posts from the list</source>
         <translation>从列表中移除所有已结束的发布</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="554"/>
+        <location filename="../hmi/PostsWidget.cpp" line="556"/>
         <source>No post yet. Prepare one in Guided Post, Quick Post or Auto Posting: it will appear here.</source>
         <translation>还没有发布。 请在引导发布、Quick Post 或自动发布中准备一个：它会显示在这里。</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="555"/>
+        <location filename="../hmi/PostsWidget.cpp" line="557"/>
         <source>Details</source>
         <translation>详情</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="556"/>
+        <location filename="../hmi/PostsWidget.cpp" line="558"/>
         <source>Log of the post</source>
         <translation>发布日志</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="661"/>
+        <location filename="../hmi/PostsWidget.cpp" line="663"/>
         <source>Done, %1 failed</source>
         <translation>已完成，%1 个失败</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="692"/>
+        <location filename="../hmi/PostsWidget.cpp" line="694"/>
         <source>%1 / %2 Articles</source>
         <translation>%1 / %2 篇文章</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="703"/>
+        <location filename="../hmi/PostsWidget.cpp" line="705"/>
         <source>took %1</source>
         <translation>用时 %1</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="737"/>
+        <location filename="../hmi/PostsWidget.cpp" line="739"/>
         <source>All</source>
         <translation>全部</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="737"/>
+        <location filename="../hmi/PostsWidget.cpp" line="739"/>
         <source>Running</source>
         <translation>进行中</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="737"/>
+        <location filename="../hmi/PostsWidget.cpp" line="739"/>
         <source>With problems</source>
         <translation>有问题</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="741"/>
+        <location filename="../hmi/PostsWidget.cpp" line="750"/>
         <source>%1 post(s)</source>
         <translation>%1 个发布</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="741"/>
+        <location filename="../hmi/PostsWidget.cpp" line="750"/>
         <source>%1 running</source>
         <translation>%1 个进行中</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="742"/>
+        <location filename="../hmi/PostsWidget.cpp" line="751"/>
         <source>%1 waiting</source>
         <translation>%1 个等待中</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="745"/>
+        <location filename="../hmi/PostsWidget.cpp" line="754"/>
         <source>%1 done</source>
         <translation>%1 个已完成</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="745"/>
+        <location filename="../hmi/PostsWidget.cpp" line="754"/>
         <source>%1 with problems</source>
         <translation>%1 个有问题</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="781"/>
+        <location filename="../hmi/PostsWidget.cpp" line="790"/>
         <source>Select a post in the list.</source>
         <translation>请在列表中选择一个发布。</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="793"/>
+        <location filename="../hmi/PostsWidget.cpp" line="802"/>
         <source>NZB file</source>
         <translation>NZB 文件</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="794"/>
+        <location filename="../hmi/PostsWidget.cpp" line="803"/>
         <source>Archive</source>
         <translation>压缩包</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="794"/>
+        <location filename="../hmi/PostsWidget.cpp" line="803"/>
         <source>no compression</source>
         <translation>不压缩</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="795"/>
+        <location filename="../hmi/PostsWidget.cpp" line="804"/>
         <source>Password</source>
         <translation>密码</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="795"/>
+        <location filename="../hmi/PostsWidget.cpp" line="804"/>
         <source>none</source>
         <translation>无</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="797"/>
+        <location filename="../hmi/PostsWidget.cpp" line="806"/>
         <source>Newsgroups</source>
         <translation>新闻组</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="799"/>
+        <location filename="../hmi/PostsWidget.cpp" line="808"/>
         <source>Servers</source>
         <translation>服务器</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="806"/>
+        <location filename="../hmi/PostsWidget.cpp" line="815"/>
         <source>and %1 more</source>
         <translation>还有 %1 个</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="807"/>
+        <location filename="../hmi/PostsWidget.cpp" line="816"/>
         <source>Files</source>
         <translation>文件</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="810"/>
+        <location filename="../hmi/PostsWidget.cpp" line="819"/>
         <source>Articles</source>
         <translation>文章</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="810"/>
+        <location filename="../hmi/PostsWidget.cpp" line="819"/>
         <source>%1 / %2, %3 failed</source>
         <translation>%1 / %2，%3 个失败</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="811"/>
+        <location filename="../hmi/PostsWidget.cpp" line="820"/>
         <source>%1 / %2</source>
         <translation>%1 / %2</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="814"/>
+        <location filename="../hmi/PostsWidget.cpp" line="823"/>
         <source>To post again</source>
         <translation>待重新发布</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="814"/>
+        <location filename="../hmi/PostsWidget.cpp" line="823"/>
         <source>%1 Article(s)</source>
         <translation>%1 篇文章</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="815"/>
+        <location filename="../hmi/PostsWidget.cpp" line="824"/>
         <source>Added</source>
         <translation>添加时间</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="817"/>
+        <location filename="../hmi/PostsWidget.cpp" line="826"/>
         <source>Started</source>
         <translation>开始时间</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="819"/>
+        <location filename="../hmi/PostsWidget.cpp" line="828"/>
         <source>Finished</source>
         <translation>结束时间</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="893"/>
+        <location filename="../hmi/PostsWidget.cpp" line="902"/>
         <source>(%1 older line(s) not kept)</source>
         <translation>（未保留 %1 行较早的日志）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="980"/>
-        <location filename="../hmi/PostsWidget.cpp" line="1223"/>
+        <location filename="../hmi/PostsWidget.cpp" line="989"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1232"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="980"/>
+        <location filename="../hmi/PostsWidget.cpp" line="989"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="981"/>
+        <location filename="../hmi/PostsWidget.cpp" line="990"/>
         <source>Remove this post from the queue before it starts</source>
         <translation>在开始前将此发布从队列中移除</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="982"/>
+        <location filename="../hmi/PostsWidget.cpp" line="991"/>
         <source>Stop this post</source>
         <translation>停止此发布</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="985"/>
+        <location filename="../hmi/PostsWidget.cpp" line="994"/>
         <source>Post the missing Articles again (%1)</source>
         <translation>重新发布缺失的文章（%1）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1174"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1183"/>
         <source>Stop the post?</source>
         <translation>停止发布？</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1177"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1186"/>
         <source>Stop the post %1?
 What was already uploaded stays on the server, the rest is not posted.</source>
         <translation>停止发布 %1？
 已上传的内容会留在服务器上，其余部分不会发布。</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1200"/>
-        <location filename="../hmi/PostsWidget.cpp" line="1218"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1209"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1227"/>
         <source>Articles are missing</source>
         <translation>缺少文章</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1201"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1210"/>
         <source>%1 Article(s) of this post couldn&apos;t be posted and the nzb file points to them.
 If you remove it from the list you won&apos;t be able to post them again.
 
@@ -9022,19 +9027,19 @@ Remove it anyway?</source>
 仍要移除吗？</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1219"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1228"/>
         <source>Some finished posts have %1 Article(s) that can still be posted again.
 Keep them in the list?</source>
         <translation>部分已结束的发布还有 %1 篇文章可以重新发布。
 要把它们保留在列表中吗？</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1221"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1230"/>
         <source>Keep them</source>
         <translation>保留</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1222"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1231"/>
         <source>Remove them too</source>
         <translation>也移除</translation>
     </message>
@@ -9044,211 +9049,211 @@ Keep them in the list?</source>
         <translation>从发布列表页面移除无错误完成的发布</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="495"/>
+        <location filename="../hmi/PostsWidget.cpp" line="497"/>
         <source>High</source>
         <translation>高</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="497"/>
+        <location filename="../hmi/PostsWidget.cpp" line="499"/>
         <source>Normal</source>
         <translation>普通</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="496"/>
+        <location filename="../hmi/PostsWidget.cpp" line="498"/>
         <source>Low</source>
         <translation>低</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="536"/>
         <location filename="../hmi/PostsWidget.cpp" line="538"/>
-        <location filename="../hmi/PostsWidget.cpp" line="791"/>
-        <location filename="../hmi/PostsWidget.cpp" line="1143"/>
+        <location filename="../hmi/PostsWidget.cpp" line="540"/>
+        <location filename="../hmi/PostsWidget.cpp" line="800"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1152"/>
         <source>Priority</source>
         <translation>优先级</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="539"/>
+        <location filename="../hmi/PostsWidget.cpp" line="541"/>
         <source>Priority of the selected waiting post: the posts with a higher priority start first</source>
         <translation>所选等待发布的优先级：优先级更高的发布先开始</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="542"/>
+        <location filename="../hmi/PostsWidget.cpp" line="544"/>
         <source>Move to the top of the queue</source>
         <translation>移到队列顶部</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="543"/>
+        <location filename="../hmi/PostsWidget.cpp" line="545"/>
         <source>Move up</source>
         <translation>上移</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="544"/>
+        <location filename="../hmi/PostsWidget.cpp" line="546"/>
         <source>Move down</source>
         <translation>下移</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="545"/>
+        <location filename="../hmi/PostsWidget.cpp" line="547"/>
         <source>Move to the bottom of the queue</source>
         <translation>移到队列底部</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="665"/>
+        <location filename="../hmi/PostsWidget.cpp" line="667"/>
         <source>The next posts go before it. Resume it to put it back in the queue.</source>
         <translation>后面的发布会先进行。恢复它即可重新排队。</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="669"/>
+        <location filename="../hmi/PostsWidget.cpp" line="671"/>
         <source>Preparing (%1)</source>
         <translation>准备中（%1）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="670"/>
+        <location filename="../hmi/PostsWidget.cpp" line="672"/>
         <source>Compressed now, while the current post is uploading: it starts next</source>
         <translation>正在当前发布上传时提前压缩：它将下一个开始</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="674"/>
+        <location filename="../hmi/PostsWidget.cpp" line="676"/>
         <source>Ready (%1)</source>
         <translation>就绪（%1）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="675"/>
+        <location filename="../hmi/PostsWidget.cpp" line="677"/>
         <source>Already compressed: it starts next</source>
         <translation>已压缩：它将下一个开始</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="678"/>
+        <location filename="../hmi/PostsWidget.cpp" line="680"/>
         <source>Waiting (%1)</source>
         <translation>等待中（%1）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="681"/>
+        <location filename="../hmi/PostsWidget.cpp" line="683"/>
         <source>%1, then paused</source>
         <translation>%1，之后暂停</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="682"/>
+        <location filename="../hmi/PostsWidget.cpp" line="684"/>
         <source>It pauses when the upload starts</source>
         <translation>上传开始时暂停</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="744"/>
+        <location filename="../hmi/PostsWidget.cpp" line="753"/>
         <source>%1 paused</source>
         <translation>%1 个已暂停</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="789"/>
+        <location filename="../hmi/PostsWidget.cpp" line="798"/>
         <source>%1 (paused)</source>
         <translation>%1（已暂停）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="994"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1003"/>
         <source>Resume</source>
         <translation>恢复</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="994"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1003"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="998"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1007"/>
         <source>Resume this post</source>
         <translation>恢复此发布</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1000"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1009"/>
         <source>This post is already compressed for the next start: it can&apos;t be paused or moved</source>
         <translation>此发布已为下一次开始压缩完毕：无法暂停或移动</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1002"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1011"/>
         <source>Keep this post in the queue: the next posts go before it</source>
         <translation>将此发布保留在队列中：后面的发布会先进行</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1004"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1013"/>
         <source>Pause the upload of this post (the other posts wait)</source>
         <translation>暂停此发布的上传（其他发布等待）</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="557"/>
+        <location filename="../hmi/PostsWidget.cpp" line="559"/>
         <source>Upload speed</source>
         <translation>上传速度</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="558"/>
+        <location filename="../hmi/PostsWidget.cpp" line="560"/>
         <source>Search in the log</source>
         <translation>在日志中搜索</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="560"/>
+        <location filename="../hmi/PostsWidget.cpp" line="562"/>
         <source>Info</source>
         <translation>信息</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="560"/>
+        <location filename="../hmi/PostsWidget.cpp" line="562"/>
         <source>Phases</source>
         <translation>阶段</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="560"/>
+        <location filename="../hmi/PostsWidget.cpp" line="562"/>
         <source>OK</source>
         <translation>成功</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="560"/>
+        <location filename="../hmi/PostsWidget.cpp" line="562"/>
         <source>Warnings</source>
         <translation>警告</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="560"/>
+        <location filename="../hmi/PostsWidget.cpp" line="562"/>
         <source>Debug</source>
         <translation>调试</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="560"/>
+        <location filename="../hmi/PostsWidget.cpp" line="562"/>
         <source>Errors</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="563"/>
+        <location filename="../hmi/PostsWidget.cpp" line="565"/>
         <source>Copy</source>
         <translation>复制</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="564"/>
+        <location filename="../hmi/PostsWidget.cpp" line="566"/>
         <source>Copy the lines shown in the log</source>
         <translation>复制日志中显示的行</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="901"/>
-        <location filename="../hmi/PostsWidget.cpp" line="919"/>
+        <location filename="../hmi/PostsWidget.cpp" line="910"/>
+        <location filename="../hmi/PostsWidget.cpp" line="928"/>
         <source>%1 of %2 lines shown</source>
         <translation>显示 %1 / %2 行</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="943"/>
+        <location filename="../hmi/PostsWidget.cpp" line="952"/>
         <source>The graph starts when the upload starts.</source>
         <translation>上传开始后才会显示图表。</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="944"/>
+        <location filename="../hmi/PostsWidget.cpp" line="953"/>
         <source>No graph for this post: its upload was too short or did not happen.</source>
         <translation>此发布没有图表：上传时间太短或没有进行。</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="971"/>
+        <location filename="../hmi/PostsWidget.cpp" line="980"/>
         <source>Last %1/s - best %2/s - average %3/s</source>
         <translation>最近 %1/s - 最高 %2/s - 平均 %3/s</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="510"/>
+        <location filename="../hmi/PostsWidget.cpp" line="512"/>
         <source>Verifying</source>
         <translation>正在验证</translation>
     </message>
     <message>
-        <location filename="../hmi/PostsWidget.cpp" line="1176"/>
+        <location filename="../hmi/PostsWidget.cpp" line="1185"/>
         <source>Stop the verification of %1?
 The post is uploaded: its Articles will be shown as not checked.</source>
         <translation>停止验证 %1？
@@ -10486,424 +10491,424 @@ Click on &quot;Add&quot; to configure your Usenet provider.</source>
 <context>
     <name>StatsWidget</name>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="686"/>
+        <location filename="../hmi/StatsWidget.cpp" line="706"/>
         <source>Quick Post</source>
         <translation>快速发布</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="687"/>
+        <location filename="../hmi/StatsWidget.cpp" line="707"/>
         <source>Auto Posting: chosen items</source>
         <translation>自动发布: 所选项目</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="688"/>
+        <location filename="../hmi/StatsWidget.cpp" line="708"/>
         <source>Auto Posting: folder scan</source>
         <translation>自动发布: 扫描文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="689"/>
+        <location filename="../hmi/StatsWidget.cpp" line="709"/>
         <source>Auto Posting: watched folder</source>
         <translation>自动发布: 监视文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="690"/>
+        <location filename="../hmi/StatsWidget.cpp" line="710"/>
         <source>Command line</source>
         <translation>命令行</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="696"/>
+        <location filename="../hmi/StatsWidget.cpp" line="716"/>
         <source>Today</source>
         <translation>今天</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="697"/>
+        <location filename="../hmi/StatsWidget.cpp" line="717"/>
         <source>Last 7 days</source>
         <translation>最近 7 天</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="698"/>
+        <location filename="../hmi/StatsWidget.cpp" line="718"/>
         <source>Last 30 days</source>
         <translation>最近 30 天</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="699"/>
+        <location filename="../hmi/StatsWidget.cpp" line="719"/>
         <source>Last 12 months</source>
         <translation>最近 12 个月</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="700"/>
+        <location filename="../hmi/StatsWidget.cpp" line="720"/>
         <source>All</source>
         <translation>全部</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="701"/>
-        <location filename="../hmi/StatsWidget.cpp" line="829"/>
+        <location filename="../hmi/StatsWidget.cpp" line="721"/>
+        <location filename="../hmi/StatsWidget.cpp" line="849"/>
         <source>Data uploaded</source>
         <translation>上传数据量</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="702"/>
-        <location filename="../hmi/StatsWidget.cpp" line="713"/>
+        <location filename="../hmi/StatsWidget.cpp" line="722"/>
+        <location filename="../hmi/StatsWidget.cpp" line="733"/>
         <source>Speed</source>
         <translation>速度</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="703"/>
+        <location filename="../hmi/StatsWidget.cpp" line="723"/>
         <source>Results</source>
         <translation>结果</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="704"/>
+        <location filename="../hmi/StatsWidget.cpp" line="724"/>
         <source>Most used newsgroups</source>
         <translation>最常用的新闻组</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="705"/>
+        <location filename="../hmi/StatsWidget.cpp" line="725"/>
         <source>Servers</source>
         <translation>服务器</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="706"/>
+        <location filename="../hmi/StatsWidget.cpp" line="726"/>
         <source>How the posts were started</source>
         <translation>发布的启动方式</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="707"/>
+        <location filename="../hmi/StatsWidget.cpp" line="727"/>
         <source>Options</source>
         <translation>选项</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="708"/>
+        <location filename="../hmi/StatsWidget.cpp" line="728"/>
         <source>When you post (day and hour)</source>
         <translation>发布时间 (星期和小时)</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="711"/>
+        <location filename="../hmi/StatsWidget.cpp" line="731"/>
         <source>Largest posts</source>
         <translation>最大的发布</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="712"/>
+        <location filename="../hmi/StatsWidget.cpp" line="732"/>
         <source>Busiest days</source>
         <translation>最忙的日子</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="713"/>
+        <location filename="../hmi/StatsWidget.cpp" line="733"/>
         <source>Date</source>
         <translation>日期</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="713"/>
-        <location filename="../hmi/StatsWidget.cpp" line="1082"/>
+        <location filename="../hmi/StatsWidget.cpp" line="733"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1102"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="713"/>
-        <location filename="../hmi/StatsWidget.cpp" line="714"/>
+        <location filename="../hmi/StatsWidget.cpp" line="733"/>
+        <location filename="../hmi/StatsWidget.cpp" line="734"/>
         <source>Size</source>
         <translation>大小</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="714"/>
-        <location filename="../hmi/StatsWidget.cpp" line="1069"/>
+        <location filename="../hmi/StatsWidget.cpp" line="734"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1089"/>
         <source>Day</source>
         <translation>日期</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="714"/>
-        <location filename="../hmi/StatsWidget.cpp" line="829"/>
+        <location filename="../hmi/StatsWidget.cpp" line="734"/>
+        <location filename="../hmi/StatsWidget.cpp" line="849"/>
         <source>Posts</source>
         <translation>发布数</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="728"/>
+        <location filename="../hmi/StatsWidget.cpp" line="748"/>
         <source>%1 d %2 h</source>
         <translation>%1 天 %2 小时</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="730"/>
+        <location filename="../hmi/StatsWidget.cpp" line="750"/>
         <source>%1 h %2 min</source>
         <translation>%1 小时 %2 分</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="731"/>
+        <location filename="../hmi/StatsWidget.cpp" line="751"/>
         <source>%1 min %2 s</source>
         <translation>%1 分钟 %2 秒</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="768"/>
+        <location filename="../hmi/StatsWidget.cpp" line="788"/>
         <source>The history is turned off: turn it on in the Settings to get statistics.</source>
         <translation>历史记录已关闭: 请在“设置”中开启以获取统计数据.</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="769"/>
+        <location filename="../hmi/StatsWidget.cpp" line="789"/>
         <source>No upload yet: the statistics appear after your first post.</source>
         <translation>尚无上传: 第一次发布后会显示统计数据.</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="770"/>
+        <location filename="../hmi/StatsWidget.cpp" line="790"/>
         <source>No upload in this period.</source>
         <translation>此时间段没有上传.</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="776"/>
-        <location filename="../hmi/StatsWidget.cpp" line="783"/>
+        <location filename="../hmi/StatsWidget.cpp" line="796"/>
+        <location filename="../hmi/StatsWidget.cpp" line="803"/>
         <source>Data since %1 (%2 post(s) in the history).</source>
         <translation>数据始于 %1 (历史记录中共 %2 个发布).</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="785"/>
+        <location filename="../hmi/StatsWidget.cpp" line="805"/>
         <source>The sizes of the posts made before version 1.4 are rounded.</source>
         <translation>1.4 版之前的发布大小为近似值.</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="829"/>
+        <location filename="../hmi/StatsWidget.cpp" line="849"/>
         <source>Time spent posting</source>
         <translation>发布所用时间</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="829"/>
+        <location filename="../hmi/StatsWidget.cpp" line="849"/>
         <source>Posts without errors</source>
         <translation>无错误的发布</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="830"/>
+        <location filename="../hmi/StatsWidget.cpp" line="850"/>
         <source>Average speed</source>
         <translation>平均速度</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="830"/>
+        <location filename="../hmi/StatsWidget.cpp" line="850"/>
         <source>Best speed</source>
         <translation>最高速度</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="830"/>
+        <location filename="../hmi/StatsWidget.cpp" line="850"/>
         <source>Largest post</source>
         <translation>最大的发布</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="830"/>
+        <location filename="../hmi/StatsWidget.cpp" line="850"/>
         <source>Average per day</source>
         <translation>日均</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="837"/>
+        <location filename="../hmi/StatsWidget.cpp" line="857"/>
         <source>Compression, par2 and upload</source>
         <translation>压缩、par2 和上传</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="923"/>
+        <location filename="../hmi/StatsWidget.cpp" line="943"/>
         <source>Average</source>
         <translation>平均</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="923"/>
+        <location filename="../hmi/StatsWidget.cpp" line="943"/>
         <source>Best</source>
         <translation>最高</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="924"/>
+        <location filename="../hmi/StatsWidget.cpp" line="944"/>
         <source>Without errors</source>
         <translation>无错误</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="924"/>
+        <location filename="../hmi/StatsWidget.cpp" line="944"/>
         <source>With errors</source>
         <translation>有错误</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="953"/>
+        <location filename="../hmi/StatsWidget.cpp" line="973"/>
         <source>Compression</source>
         <translation>压缩</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="953"/>
+        <location filename="../hmi/StatsWidget.cpp" line="973"/>
         <source>Password</source>
         <translation>密码</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="953"/>
+        <location filename="../hmi/StatsWidget.cpp" line="973"/>
         <source>par2</source>
         <translation>par2</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="954"/>
+        <location filename="../hmi/StatsWidget.cpp" line="974"/>
         <source>Archives kept</source>
         <translation>保留压缩包</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="954"/>
+        <location filename="../hmi/StatsWidget.cpp" line="974"/>
         <source>Files posted as they are</source>
         <translation>文件按原样上传</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="960"/>
+        <location filename="../hmi/StatsWidget.cpp" line="980"/>
         <source>%1 post(s)</source>
         <translation>%1 个发布</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="963"/>
+        <location filename="../hmi/StatsWidget.cpp" line="983"/>
         <source>By hour</source>
         <translation>按小时</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="963"/>
+        <location filename="../hmi/StatsWidget.cpp" line="983"/>
         <source>By day</source>
         <translation>按天</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="963"/>
+        <location filename="../hmi/StatsWidget.cpp" line="983"/>
         <source>By month</source>
         <translation>按月</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="964"/>
+        <location filename="../hmi/StatsWidget.cpp" line="984"/>
         <source>Average and best speed of the posts</source>
         <translation>发布的平均速度和最高速度</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="965"/>
-        <location filename="../hmi/StatsWidget.cpp" line="969"/>
+        <location filename="../hmi/StatsWidget.cpp" line="985"/>
+        <location filename="../hmi/StatsWidget.cpp" line="989"/>
         <source>Number of posts</source>
         <translation>发布数量</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="966"/>
+        <location filename="../hmi/StatsWidget.cpp" line="986"/>
         <source>Number of posts in each newsgroup (10 most used)</source>
         <translation>每个新闻组的发布数量 (最常用的 10 个)</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="967"/>
+        <location filename="../hmi/StatsWidget.cpp" line="987"/>
         <source>Number of posts started at each hour of each day of the week</source>
         <translation>一周每天各小时开始的发布数量</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="968"/>
+        <location filename="../hmi/StatsWidget.cpp" line="988"/>
         <source>Known for %1 of the %2 post(s): it is recorded since version 1.4.</source>
         <translation>%2 个发布中有 %1 个已知: 自 1.4 版起记录.</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="654"/>
+        <location filename="../hmi/StatsWidget.cpp" line="674"/>
         <source>PDF document (to print or read)</source>
         <translation>PDF 文档 (用于打印或阅读)</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="655"/>
+        <location filename="../hmi/StatsWidget.cpp" line="675"/>
         <source>Web page (HTML)</source>
         <translation>网页 (HTML)</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="656"/>
+        <location filename="../hmi/StatsWidget.cpp" line="676"/>
         <source>Spreadsheet (CSV)</source>
         <translation>电子表格 (CSV)</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="657"/>
+        <location filename="../hmi/StatsWidget.cpp" line="677"/>
         <source>Images of the charts (PNG)</source>
         <translation>图表图片 (PNG)</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="709"/>
+        <location filename="../hmi/StatsWidget.cpp" line="729"/>
         <source>Export</source>
         <translation>导出</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="710"/>
+        <location filename="../hmi/StatsWidget.cpp" line="730"/>
         <source>Save the statistics of the period shown</source>
         <translation>保存所显示时间段的统计数据</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="1025"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1045"/>
         <source>bytes</source>
         <translation>字节</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="1027"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1047"/>
         <source>bytes/s</source>
         <translation>字节/秒</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="1028"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1048"/>
         <source>posts</source>
         <translation>发布</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="1033"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1053"/>
         <source>Statistics of ngPost Deluxe - %1</source>
         <translation>ngPost Deluxe 统计 - %1</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="1045"/>
-        <location filename="../hmi/StatsWidget.cpp" line="1051"/>
-        <location filename="../hmi/StatsWidget.cpp" line="1111"/>
-        <location filename="../hmi/StatsWidget.cpp" line="1154"/>
-        <location filename="../hmi/StatsWidget.cpp" line="1157"/>
-        <location filename="../hmi/StatsWidget.cpp" line="1162"/>
-        <location filename="../hmi/StatsWidget.cpp" line="1226"/>
-        <location filename="../hmi/StatsWidget.cpp" line="1231"/>
-        <location filename="../hmi/StatsWidget.cpp" line="1243"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1065"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1071"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1131"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1174"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1177"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1182"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1246"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1251"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1263"/>
         <source>Export the statistics</source>
         <translation>导出统计数据</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="1045"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1065"/>
         <source>CSV files (*.csv)</source>
         <translation>CSV 文件 (*.csv)</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="1051"/>
-        <location filename="../hmi/StatsWidget.cpp" line="1111"/>
-        <location filename="../hmi/StatsWidget.cpp" line="1157"/>
-        <location filename="../hmi/StatsWidget.cpp" line="1226"/>
-        <location filename="../hmi/StatsWidget.cpp" line="1243"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1071"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1131"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1177"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1246"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1263"/>
         <source>Can&apos;t write the file %1</source>
         <translation>无法写入文件 %1</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="1059"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1079"/>
         <source>Totals</source>
         <translation>总计</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="1082"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1102"/>
         <source>Period</source>
         <translation>时间段</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="1116"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1136"/>
         <source>Folder for the images of the charts</source>
         <translation>图表图片的保存文件夹</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="1155"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1175"/>
         <source>%1 images saved in %2</source>
         <translation>已将 %1 张图片保存到 %2</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="1162"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1182"/>
         <source>Web pages (*.html)</source>
         <translation>网页 (*.html)</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="1185"/>
-        <location filename="../hmi/StatsWidget.cpp" line="1279"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1205"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1299"/>
         <source>Statistics of ngPost Deluxe</source>
         <translation>ngPost Deluxe 统计</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="1186"/>
-        <location filename="../hmi/StatsWidget.cpp" line="1281"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1206"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1301"/>
         <source>Made on %1</source>
         <translation>生成于 %1</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="1231"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1251"/>
         <source>PDF documents (*.pdf)</source>
         <translation>PDF 文档 (*.pdf)</translation>
     </message>
     <message>
-        <location filename="../hmi/StatsWidget.cpp" line="1257"/>
+        <location filename="../hmi/StatsWidget.cpp" line="1277"/>
         <source>Page %1</source>
         <translation>第 %1 页</translation>
     </message>

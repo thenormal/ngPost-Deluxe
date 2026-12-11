@@ -44,7 +44,7 @@ You can drop files and folders on any page to post them.
 
 ## Look and notification area
 
-In **Settings**, category **General**, you can choose the theme (light, dark or **Follow Windows**), **Reduce animations**, and show an icon in the **notification area** with the speed and a menu (Open, **Pause all**, Quit). With **When the window is closed, keep running in the notification area** the posts go on after you close the window. A click on the notification of a post opens it.
+In **Settings**, category **General**, you can choose the theme (light, dark or **Follow Windows**), **Reduce animations**, and show an icon in the **notification area** with the speed and a menu (Open, **Pause all**, Quit). With **When the window is closed, keep running in the notification area** the posts go on after you close the window. A click on the notification of a post opens it. If you start ngPost again while it is running (hidden in the notification area, for example), the running window comes to the front and the new copy closes; a `.nzb` file given to it is opened in the NZB tools.
 
 ## New versions
 

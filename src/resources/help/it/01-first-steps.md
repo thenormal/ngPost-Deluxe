@@ -44,7 +44,7 @@ Puoi trascinare file e cartelle su qualsiasi pagina per postarli.
 
 ## Aspetto e area di notifica
 
-In **Impostazioni**, categoria **Generale**, puoi scegliere il tema (chiaro, scuro o **Segui Windows**), **Riduci le animazioni**, e mostrare un'icona nell'**area di notifica** con la velocità e un menu (Apri, **Metti tutto in pausa**, Esci). Con **Quando la finestra viene chiusa, continua nell'area di notifica** i post vanno avanti dopo che hai chiuso la finestra. Un clic sulla notifica di un post lo apre.
+In **Impostazioni**, categoria **Generale**, puoi scegliere il tema (chiaro, scuro o **Segui Windows**), **Riduci le animazioni**, e mostrare un'icona nell'**area di notifica** con la velocità e un menu (Apri, **Metti tutto in pausa**, Esci). Con **Quando la finestra viene chiusa, continua nell'area di notifica** i post vanno avanti dopo che hai chiuso la finestra. Un clic sulla notifica di un post lo apre. Se avvii di nuovo ngPost mentre è già in esecuzione (nascosto nell'area di notifica, per esempio), la finestra in esecuzione torna in primo piano e la nuova copia si chiude; un file `.nzb` che le dai viene aperto negli Strumenti NZB.
 
 ## Nuove versioni
 

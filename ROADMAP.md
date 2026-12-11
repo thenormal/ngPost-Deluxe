@@ -22,6 +22,11 @@ Legend: **Done**, **In progress**, **Not started**.
 
 Details of each version: [CHANGELOG.md](CHANGELOG.md).
 
+## Version 1.7.1 - Small fixes (ready, waiting for the release)
+
+- [x] The numbers of the speed graph are no longer cut on 4K screens with a Windows scale of 150% or more (the room for them follows the size of the text) (issue #183)
+- [x] One ngPost at a time: starting it again shows the running window (even from the notification area) and closes the new copy; a `.nzb` file is opened in the NZB tools of the running one
+
 ## Version 1.8 - Automation and web panel (not started)
 
 - **Web panel for Docker and NAS**: queue, progress, history and pause from a browser (access with password, local network only by default), with a **REST API, a health check and metrics** (for Grafana, Uptime Kuma and similar)

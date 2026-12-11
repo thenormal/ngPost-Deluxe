@@ -3209,6 +3209,17 @@ void MainWindow::_updateTray()
     }
 }
 
+void MainWindow::showFromOutside(const QStringList &nzbs)
+{
+    setWindowState((windowState() & ~Qt::WindowMinimized) | Qt::WindowActive);
+    show();
+    showNormal();
+    raise();
+    activateWindow();
+    if (!nzbs.isEmpty())
+        openNzbInTools(nzbs);
+}
+
 void MainWindow::_showFromTray(int postId)
 {
     showNormal();

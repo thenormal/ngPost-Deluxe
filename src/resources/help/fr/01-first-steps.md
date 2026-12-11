@@ -44,7 +44,7 @@ Vous pouvez déposer des fichiers et des dossiers sur n'importe quelle page pour
 
 ## Apparence et zone de notification
 
-Dans **Paramètres**, catégorie **Général**, vous pouvez choisir le thème (clair, sombre ou **Suivre Windows**), **Réduire les animations**, et afficher une icône dans la **zone de notification** avec la vitesse et un menu (Ouvrir, **Tout mettre en pause**, Quitter). Avec **Quand la fenêtre est fermée, continuer dans la zone de notification**, les posts continuent après la fermeture de la fenêtre. Un clic sur la notification d'un post l'ouvre.
+Dans **Paramètres**, catégorie **Général**, vous pouvez choisir le thème (clair, sombre ou **Suivre Windows**), **Réduire les animations**, et afficher une icône dans la **zone de notification** avec la vitesse et un menu (Ouvrir, **Tout mettre en pause**, Quitter). Avec **Quand la fenêtre est fermée, continuer dans la zone de notification**, les posts continuent après la fermeture de la fenêtre. Un clic sur la notification d'un post l'ouvre. Si vous relancez ngPost alors qu'il tourne déjà (caché dans la zone de notification, par exemple), la fenêtre en cours passe au premier plan et la nouvelle copie se ferme ; un fichier `.nzb` qui lui est donné s'ouvre dans les Outils NZB.
 
 ## Nouvelles versions
 

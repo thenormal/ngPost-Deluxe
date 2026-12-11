@@ -162,6 +162,13 @@ QSize ChartWidget::minimumSizeHint() const
     return QSize(220, 170);
 }
 
+QFont ChartWidget::_smallFont() const
+{
+    QFont small = font();
+    small.setPointSizeF(qMax(7.0, font().pointSizeF() - 1));
+    return small;
+}
+
 QRectF ChartWidget::_plotRect() const
 {
     QRectF r = _area.isNull() ? QRectF(rect()) : _area;
@@ -169,7 +176,21 @@ QRectF ChartWidget::_plotRect() const
     {
     case Type::Bars:
     case Type::Line:
-        return r.adjusted(68, _series.size() > 1 ? 26 : 8, -10, -24);
+    {
+        // room for the numbers of the scale and the labels: follows the size of the text (high DPI, big fonts)
+        const QFontMetrics fm(_smallFont());
+        int labelW = 0;
+        if (_fmt && !isEmpty())
+        {
+            const double max = _maxValue();
+            for (double v : {max, max * 1.25, max * 0.5})
+                labelW = qMax(labelW, fm.horizontalAdvance(_fmt(v)));
+        }
+        const int left   = qMax(68, labelW + 16);
+        const int bottom = qMax(24, fm.height() + 10);
+        const int top    = _series.size() > 1 ? qMax(26, fm.height() + 12) : qMax(8, fm.height() / 2 + 2);
+        return r.adjusted(left, top, -10, -bottom);
+    }
     case Type::HBars:
     {
         double labelW = qMin(r.width() * 0.45, 210.0);
@@ -332,8 +353,7 @@ void ChartWidget::_draw(QPainter &p, bool print)
     const QRectF area = _area.isNull() ? QRectF(rect()) : _area;
     p.setRenderHint(QPainter::Antialiasing, true);
     const Palette pal = chartPalette(_ngPost, print);
-    QFont small = font();
-    small.setPointSizeF(qMax(7.0, font().pointSizeF() - 1));
+    const QFont small = _smallFont();
     p.setFont(small);
     const QFontMetrics fm(small);
 
