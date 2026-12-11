@@ -47,10 +47,10 @@
 | ![自动发布（浅色主题）](docs/screenshots/auto-posting.png) | ![历史记录](docs/screenshots/history.png) |
 | **统计（深色主题）** | **设置（深色主题）** |
 | ![统计（深色主题）](docs/screenshots/statistics-dark.png) | ![设置（深色主题）](docs/screenshots/settings-dark.png) |
-| **服务器（深色主题）** |  |
-| ![服务器（深色主题）](docs/screenshots/servers-dark.png) |  |
-| **主页（浅色主题）** | **NZB 工具（浅色主题）** |
-| ![主页](docs/screenshots/home.png) | ![NZB 工具](docs/screenshots/nzb-tools.png) |
+| **服务器（深色主题）** | **主页（浅色主题）** |
+| ![服务器（深色主题）](docs/screenshots/servers-dark.png) | ![主页](docs/screenshots/home.png) |
+| **NZB 工具（浅色主题）** | **搜索（浅色主题）** |
+| ![NZB 工具](docs/screenshots/nzb-tools.png) | ![搜索](docs/screenshots/search.png) |
 
 ### 本分支的不同之处
 

@@ -47,10 +47,10 @@ Du benutzt schon ngPost? Kopiere deine `ngPost.conf` nach `%APPDATA%\ngPost Delu
 | ![Auto Posting (helles Design)](docs/screenshots/auto-posting.png) | ![Verlauf](docs/screenshots/history.png) |
 | **Statistik (dunkles Design)** | **Einstellungen (dunkles Design)** |
 | ![Statistik (dunkles Design)](docs/screenshots/statistics-dark.png) | ![Einstellungen (dunkles Design)](docs/screenshots/settings-dark.png) |
-| **Server (dunkles Design)** |  |
-| ![Server (dunkles Design)](docs/screenshots/servers-dark.png) |  |
-| **Startseite (helles Design)** | **NZB-Werkzeuge (helles Design)** |
-| ![Startseite](docs/screenshots/home.png) | ![NZB-Werkzeuge](docs/screenshots/nzb-tools.png) |
+| **Server (dunkles Design)** | **Startseite (helles Design)** |
+| ![Server (dunkles Design)](docs/screenshots/servers-dark.png) | ![Startseite](docs/screenshots/home.png) |
+| **NZB-Werkzeuge (helles Design)** | **Suche (helles Design)** |
+| ![NZB-Werkzeuge](docs/screenshots/nzb-tools.png) | ![Suche](docs/screenshots/search.png) |
 
 ### Was in diesem Fork anders ist
 

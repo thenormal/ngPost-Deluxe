@@ -47,10 +47,10 @@ Gebruik je al ngPost? Kopieer je `ngPost.conf` naar `%APPDATA%\ngPost Deluxe` en
 | ![Auto Posting (licht thema)](docs/screenshots/auto-posting.png) | ![Geschiedenis](docs/screenshots/history.png) |
 | **Statistieken (donker thema)** | **Instellingen (donker thema)** |
 | ![Statistieken (donker thema)](docs/screenshots/statistics-dark.png) | ![Instellingen (donker thema)](docs/screenshots/settings-dark.png) |
-| **Servers (donker thema)** |  |
-| ![Servers (donker thema)](docs/screenshots/servers-dark.png) |  |
-| **Start (licht thema)** | **NZB-hulpmiddelen (licht thema)** |
-| ![Start](docs/screenshots/home.png) | ![NZB-hulpmiddelen](docs/screenshots/nzb-tools.png) |
+| **Servers (donker thema)** | **Start (licht thema)** |
+| ![Servers (donker thema)](docs/screenshots/servers-dark.png) | ![Start](docs/screenshots/home.png) |
+| **NZB-hulpmiddelen (licht thema)** | **Zoeken (licht thema)** |
+| ![NZB-hulpmiddelen](docs/screenshots/nzb-tools.png) | ![Zoeken](docs/screenshots/search.png) |
 
 ### Wat is er anders in deze fork
 

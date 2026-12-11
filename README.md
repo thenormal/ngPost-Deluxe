@@ -47,10 +47,10 @@ Already using ngPost? Copy your `ngPost.conf` into `%APPDATA%\ngPost Deluxe` and
 | ![Auto Posting (light theme)](docs/screenshots/auto-posting.png) | ![History](docs/screenshots/history.png) |
 | **Statistics (dark theme)** | **Settings (dark theme)** |
 | ![Statistics (dark theme)](docs/screenshots/statistics-dark.png) | ![Settings (dark theme)](docs/screenshots/settings-dark.png) |
-| **Servers (dark theme)** |  |
-| ![Servers (dark theme)](docs/screenshots/servers-dark.png) |  |
-| **Home (light theme)** | **NZB tools (light theme)** |
-| ![Home](docs/screenshots/home.png) | ![NZB tools](docs/screenshots/nzb-tools.png) |
+| **Servers (dark theme)** | **Home (light theme)** |
+| ![Servers (dark theme)](docs/screenshots/servers-dark.png) | ![Home](docs/screenshots/home.png) |
+| **NZB tools (light theme)** | **Search (light theme)** |
+| ![NZB tools](docs/screenshots/nzb-tools.png) | ![Search](docs/screenshots/search.png) |
 
 ### What is different in this fork
 

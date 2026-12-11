@@ -47,10 +47,10 @@ Es un fork de [mbruel/ngPost](https://github.com/mbruel/ngPost) (v4.16, licencia
 | ![Publicación Automática (tema claro)](docs/screenshots/auto-posting.png) | ![Historial](docs/screenshots/history.png) |
 | **Estadísticas (tema oscuro)** | **Ajustes (tema oscuro)** |
 | ![Estadísticas (tema oscuro)](docs/screenshots/statistics-dark.png) | ![Ajustes (tema oscuro)](docs/screenshots/settings-dark.png) |
-| **Servidores (tema oscuro)** |  |
-| ![Servidores (tema oscuro)](docs/screenshots/servers-dark.png) |  |
-| **Inicio (tema claro)** | **Herramientas NZB (tema claro)** |
-| ![Inicio](docs/screenshots/home.png) | ![Herramientas NZB](docs/screenshots/nzb-tools.png) |
+| **Servidores (tema oscuro)** | **Inicio (tema claro)** |
+| ![Servidores (tema oscuro)](docs/screenshots/servers-dark.png) | ![Inicio](docs/screenshots/home.png) |
+| **Herramientas NZB (tema claro)** | **Buscar (tema claro)** |
+| ![Herramientas NZB](docs/screenshots/nzb-tools.png) | ![Buscar](docs/screenshots/search.png) |
 
 ### Qué cambia en este fork
 
