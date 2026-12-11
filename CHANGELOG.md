@@ -4,7 +4,7 @@ What changed in each version of ngPost Deluxe, in more detail than the [release 
 
 Newest first.
 
-## Version 1.7.1 - Small fixes (ready, waiting for the release)
+## Version 1.7.1 - Small fixes
 
 - **Graph of the speed** (Posts page, and the other graphs): the room for the numbers of the scale follows the size of the text, so they are no longer cut on 4K screens with a Windows scale of 150% or more (issue #183)
 - **One ngPost at a time**: starting ngPost while it is already running (hidden in the notification area, for example) shows the running window and closes the new copy, instead of opening a second one that could not save the queue. A `.nzb` file given to the new copy is opened in the NZB tools of the running one

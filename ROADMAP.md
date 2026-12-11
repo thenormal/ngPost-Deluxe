@@ -10,6 +10,7 @@ Legend: **Done**, **In progress**, **Not started**.
 
 | Version | Theme |
 |---|---|
+| 1.7.1 | Small fixes: the numbers of the speed graph are no longer cut on 4K screens; only one ngPost at a time (a second start shows the running window) |
 | 1.7 | New look, Search and NZB: Home page, Search on Usenet with indexers, send to SABnzbd/NZBGet, NZB tools, SFV, preview before posting, more profiles |
 | 1.6.3 | Fix release: the RAR password was ignored by RAR 7.10 and newer; a RAR archive without the password is never posted |
 | 1.6.2 | Progress of the check of an NZB: numbers, time left, waiting for the server |
@@ -21,11 +22,6 @@ Legend: **Done**, **In progress**, **Not started**.
 | 1.2 | Reliability: tests, retry of failed Articles, persistent queue, colored log, Help section |
 
 Details of each version: [CHANGELOG.md](CHANGELOG.md).
-
-## Version 1.7.1 - Small fixes (ready, waiting for the release)
-
-- [x] The numbers of the speed graph are no longer cut on 4K screens with a Windows scale of 150% or more (the room for them follows the size of the text) (issue #183)
-- [x] One ngPost at a time: starting it again shows the running window (even from the notification area) and closes the new copy; a `.nzb` file is opened in the NZB tools of the running one
 
 ## Version 1.8 - Automation and web panel (not started)
 
