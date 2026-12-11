@@ -389,8 +389,10 @@ PostsWidget::PostsWidget(NgPost *ngPost, MainWindow *hmi, QWidget *parent) :
     _speedTitle->setObjectName("cardTitle");
     _speedChart = new ChartWidget(ChartWidget::Type::Line, ngPost, detailsBox);
     _speedChart->setBinaryScale(true);
-    _speedChart->setMinimumHeight(130);
-    _speedChart->setMaximumHeight(160);
+    // the height follows the text: bigger fonts (high DPI) need more room for the scale
+    const int textH = _speedChart->fontMetrics().height();
+    _speedChart->setMinimumHeight(qMax(130, textH * 8));
+    _speedChart->setMaximumHeight(qMax(160, textH * 10));
     _speedInfo = new QLabel(detailsBox);
     _speedInfo->setWordWrap(true);
     detailsLayout->addWidget(_detailsTitle);

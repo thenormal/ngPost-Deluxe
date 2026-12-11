@@ -77,6 +77,7 @@ protected:
 private:
     void   _draw(QPainter &p, bool print);
     QRectF _plotRect() const;
+    QFont  _smallFont() const;
     int    _hit(const QPoint &pos, int *col = nullptr) const;
     double _maxValue() const;
     QString _tooltip(int index, int col) const;
