@@ -1,6 +1,6 @@
 QT += core network
 
-DEFINES += "APP_VERSION=\"1.7.1\""
+DEFINES += "APP_VERSION=\"1.7.2\""
 
 INCLUDEPATH += $$PWD
 
