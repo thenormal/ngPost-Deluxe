@@ -31,7 +31,7 @@ win32: {
     RC_ICONS += ngPost.ico
 
 # information shown by Windows (Explorer > Properties > Details)
-    VERSION = 1.7.1.0
+    VERSION = 1.7.2.0
     QMAKE_TARGET_PRODUCT     = "ngPost Deluxe"
     QMAKE_TARGET_DESCRIPTION = "ngPost Deluxe - Usenet poster"
     QMAKE_TARGET_COPYRIGHT   = "Copyright (C) 2020 Matthieu Bruel - fork ngPost Deluxe"
