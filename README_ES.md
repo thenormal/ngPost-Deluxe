@@ -49,6 +49,8 @@ Es un fork de [mbruel/ngPost](https://github.com/mbruel/ngPost) (v4.16, licencia
 | ![Estadísticas (tema oscuro)](docs/screenshots/statistics-dark.png) | ![Ajustes (tema oscuro)](docs/screenshots/settings-dark.png) |
 | **Servidores (tema oscuro)** |  |
 | ![Servidores (tema oscuro)](docs/screenshots/servers-dark.png) |  |
+| **Inicio (tema claro)** | **Herramientas NZB (tema claro)** |
+| ![Inicio](docs/screenshots/home.png) | ![Herramientas NZB](docs/screenshots/nzb-tools.png) |
 
 ### Qué cambia en este fork
 
@@ -85,6 +87,15 @@ Es un fork de [mbruel/ngPost](https://github.com/mbruel/ngPost) (v4.16, licencia
 -   **Una publicación continúa donde se quedó**: tras un reinicio, un fallo o conexiones perdidas se usan los archivos comprimidos y los par2 ya preparados y solo se envían los artículos que aún no están en el servidor
 -   **Servidores de reserva**: un servidor marcado como «backup» solo se usa cuando se pierden o se rechazan todas las demás conexiones, así la publicación sigue sola
 -   **Disponibilidad de las publicaciones**: **Comprobar un NZB** (página Historial o `--check`) muestra, archivo por archivo, cuánto de una publicación sigue en los servidores; una vez por hora, cuando no se publica nada, se vuelven a comprobar las publicaciones antiguas del historial y se avisa cuando una empieza a desaparecer (desactivada por defecto; `--check_old`). Clic derecho en el Historial: **Publicar de nuevo**, **Escribir de nuevo el archivo NFO**, **Comprobar de nuevo**
+
+**Nuevo aspecto, Búsqueda y NZB** (1.7)
+-   **Nuevo aspecto**: una página **Inicio** con una guía para el primer arranque, una barra lateral con indicadores, la búsqueda rápida **Ctrl+K** (una página, una publicación o una acción), filtros por estado en la página Publicaciones y animaciones suaves (se pueden desactivar)
+-   **Búsqueda en Usenet**: la página **Buscar** usa tus indexadores con la API Newznab (el estándar de Sonarr, Radarr y SABnzbd): todos los indexadores juntos, comprobación de disponibilidad, historial y búsquedas guardadas con aviso de los resultados nuevos
+-   **Envío a SABnzbd o NZBGet**: desde la Búsqueda y después de la publicación (copia en una carpeta, envío a una dirección o a un programa de descarga, con nuevos intentos si falla). El Historial muestra **NZB enviado**
+-   **Herramientas NZB**: ver el contenido de un NZB, cambiar su título y contraseña, unir, dividir, quitar los archivos repetidos y comprobar los archivos descargados con un archivo **SFV**. El NZB que abres nunca se modifica
+-   **Vista previa antes de publicar**: archivos comprimidos, par2, Articles, espacio temporal y tiempo de subida (`--dry_run` en la línea de comandos), y un aviso en el registro cuando la carpeta temporal puede ser demasiado pequeña
+-   **Archivo de control SFV** en la publicación, **archivo NFO sin publicidad** y más perfiles listos (Rápido, Máxima protección, Nombre oculto, Conservar los archivos)
+-   **Copiar NZB** desde la página Publicaciones, un NZB soltado en cualquier página se abre en las Herramientas NZB, y una **búsqueda de newsgroups** en tu servidor mientras escribes
 
 **Rápido y bajo control**
 -   **ParPar** (un generador de par2 mucho más rápido) se incluye para Windows de 64 bits (v0.4.6, dominio público) y se usa automáticamente cuando `parpar.exe` está en la carpeta de ngPost. Se ha quitado par2cmdline de 64 bits del paquete; el de 32 bits se mantiene para Windows de 32 bits

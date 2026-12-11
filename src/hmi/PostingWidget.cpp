@@ -1018,6 +1018,7 @@ void PostingWidget::_buildLayout()
     QHBoxLayout *leftRow = new QHBoxLayout();
     leftRow->setContentsMargins(0, 0, 0, 0);
     leftRow->addWidget(_advancedToggle);
+    leftRow->addSpacing(24); // the two links must not read as one sentence
     leftRow->addWidget(_previewButton);
     leftRow->addStretch(1);
     bottom->addLayout(leftRow, 0, 0, Qt::AlignLeft | Qt::AlignVCenter);

@@ -49,6 +49,8 @@ Already using ngPost? Copy your `ngPost.conf` into `%APPDATA%\ngPost Deluxe` and
 | ![Statistics (dark theme)](docs/screenshots/statistics-dark.png) | ![Settings (dark theme)](docs/screenshots/settings-dark.png) |
 | **Servers (dark theme)** |  |
 | ![Servers (dark theme)](docs/screenshots/servers-dark.png) |  |
+| **Home (light theme)** | **NZB tools (light theme)** |
+| ![Home](docs/screenshots/home.png) | ![NZB tools](docs/screenshots/nzb-tools.png) |
 
 ### What is different in this fork
 
@@ -85,6 +87,15 @@ Already using ngPost? Copy your `ngPost.conf` into `%APPDATA%\ngPost Deluxe` and
 -   **A post continues where it stopped**: after a restart, a crash or lost connections, the archives and par2 files already prepared are used and only the Articles that are not on the server yet are sent
 -   **Backup servers**: a server marked "backup" is used only when all the other connections are lost or refused, so the post goes on by itself
 -   **Availability of the posts**: **Check an NZB** (History page, or `--check`) shows how much of a post is still on the servers, file by file; once an hour, when nothing is posted, the old posts of the history are checked again and you are warned when one starts to disappear (off by default; `--check_old`). Right click in the History: **Post again**, **Write the NFO file again**, **Check again**
+
+**New look, Search and NZB** (1.7)
+-   **New look**: a **Home** page with a guide for the first start, a side bar with badges, the quick search **Ctrl+K** (a page, a post or an action), filters by state in the page Posts and light animations (they can be turned off)
+-   **Search on Usenet**: the page **Search** uses your indexers with the Newznab API (the standard of Sonarr, Radarr and SABnzbd): all the indexers together, check of availability, history and saved searches with a notice for the new results
+-   **Send to SABnzbd or NZBGet**: from the Search, and after the post (copy in a folder, send to an address or to a download program, with new tries if it fails). The History shows **NZB sent**
+-   **NZB tools**: see the content of an NZB, change its title and password, merge, split, remove the files that are twice, and check the downloaded files with an **SFV** file. The NZB you open is never changed
+-   **Preview before posting**: archives, par2, Articles, temporary space and upload time (`--dry_run` from the command line), and a warning in the log when the temporary folder may be too small
+-   **SFV check file** in the post, an **NFO file without advertising** and more ready-made profiles (Fast, Maximum protection, Hidden name, Keep the archives)
+-   **Copy NZB** from the page Posts, an NZB dropped on any page opens in the NZB tools, and a **search of newsgroups** on your server while you type
 
 **Fast and in control**
 -   **ParPar** (a much faster par2 generator) is shipped for Windows 64bit (v0.4.6, public domain) and used automatically when `parpar.exe` is in the ngPost folder. The 64bit par2cmdline has been removed from the package, the 32bit one is kept for Windows 32bit
