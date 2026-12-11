@@ -23,6 +23,10 @@ Legend: **Done**, **In progress**, **Not started**.
 
 Details of each version: [CHANGELOG.md](CHANGELOG.md).
 
+## Version 1.7.2 - Small fixes (ready, waiting for the release)
+
+- [x] Quick search (Ctrl+K): the whole History is searched, more lines are shown, the cut is said and all the matches can be opened in the History page
+
 ## Version 1.8 - Automation and web panel (not started)
 
 - **Web panel for Docker and NAS**: queue, progress, history and pause from a browser (access with password, local network only by default), with a **REST API, a health check and metrics** (for Grafana, Uptime Kuma and similar)

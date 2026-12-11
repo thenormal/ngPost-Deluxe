@@ -16,8 +16,6 @@
 //
 //========================================================================
 
-#include "HomeWidget.h"
-
 #include "QuickSearchDialog.h"
 
 #include <QKeyEvent>
@@ -57,6 +55,10 @@ QuickSearchDialog::QuickSearchDialog(QWidget *parent, bool animated) :
     _empty->setObjectName("hint");
     _empty->setAlignment(Qt::AlignCenter);
     l->addWidget(_empty);
+    _more = new QLabel(this);
+    _more->setObjectName("hint");
+    _more->hide();
+    l->addWidget(_more);
     QLabel *keys = new QLabel(tr("Up / Down to choose, Enter to go, Esc to close"), this);
     keys->setObjectName("hint");
     l->addWidget(keys);
@@ -90,14 +92,18 @@ void QuickSearchDialog::popup()
 
 void QuickSearchDialog::_filter()
 {
-    const QStringList words = _edit->text().toLower().split(' ', Qt::SkipEmptyParts);
+    const QString text = _edit->text().trimmed();
+    const QStringList words = text.toLower().split(' ', Qt::SkipEmptyParts);
     _list->clear();
     _shown.clear();
-    const int maxItems = 12;
+    // without words: the pages and the actions; with words: more room, the list scrolls
+    const int maxItems = words.isEmpty() ? 12 : sMaxShown;
     // the pages and actions first, then the posts, then the history
     static const QStringList order = {"Page", "Action", "Post", "History"};
+    QList<int> matches;
+    int historyMatches = 0, historyShown = 0;
     for (const QString &group : order)
-        for (int i = 0; i < _items.size() && _shown.size() < maxItems; ++i)
+        for (int i = 0; i < _items.size(); ++i)
         {
             const Item &it = _items.at(i);
             if (it.group != group)
@@ -108,15 +114,39 @@ void QuickSearchDialog::_filter()
                 all = all && hay.contains(w);
             if (!all)
                 continue;
-            QListWidgetItem *li = new QListWidgetItem(_list);
-            QLabel *lbl = new QLabel(QString("<b>%1</b>&nbsp;&nbsp;<span style='color:gray'>%2%3</span>")
-                                     .arg(it.title.toHtmlEscaped(), groupLabel(group).toHtmlEscaped(),
-                                          it.subtitle.isEmpty() ? QString() : QString(" \xC2\xB7 ") + it.subtitle.toHtmlEscaped()));
-            lbl->setContentsMargins(8, 6, 8, 6);
-            li->setSizeHint(QSize(0, 34));
-            _list->setItemWidget(li, lbl);
-            _shown << i;
+            matches << i;
+            if (group == "History")
+                ++historyMatches;
         }
+    for (int i : matches)
+    {
+        if (_shown.size() >= maxItems)
+            break;
+        const Item &it = _items.at(i);
+        if (it.group == "History")
+            ++historyShown;
+        QListWidgetItem *li = new QListWidgetItem(_list);
+        QLabel *lbl = new QLabel(QString("<b>%1</b>&nbsp;&nbsp;<span style='color:gray'>%2%3</span>")
+                                 .arg(it.title.toHtmlEscaped(), groupLabel(it.group).toHtmlEscaped(),
+                                      it.subtitle.isEmpty() ? QString() : QString(" \xC2\xB7 ") + it.subtitle.toHtmlEscaped()));
+        lbl->setContentsMargins(8, 6, 8, 6);
+        li->setSizeHint(QSize(0, 34));
+        _list->setItemWidget(li, lbl);
+        _shown << i;
+    }
+    // more matches than lines: it is said, and the whole history can be opened with the same words
+    const bool cut = matches.size() > _shown.size();
+    if (cut && historyMatches > historyShown && _historySearch && !text.isEmpty())
+    {
+        QListWidgetItem *li = new QListWidgetItem(_list);
+        QLabel *lbl = new QLabel(QString("<b>%1</b>").arg(tr("Show all %1 matching entries in the History").arg(historyMatches).toHtmlEscaped()));
+        lbl->setContentsMargins(8, 6, 8, 6);
+        li->setSizeHint(QSize(0, 34));
+        _list->setItemWidget(li, lbl);
+        _shown << static_cast<int>(sShowInHistory);
+    }
+    _more->setText(tr("%1 of %2 shown: type more words to narrow down.").arg(_shown.size() - (_shown.contains(static_cast<int>(sShowInHistory)) ? 1 : 0)).arg(matches.size()));
+    _more->setVisible(cut);
     if (_list->count())
         _list->setCurrentRow(0);
     _empty->setVisible(_list->count() == 0);
@@ -128,6 +158,14 @@ void QuickSearchDialog::_runCurrent()
     const int row = _list->currentRow();
     if (row < 0 || row >= _shown.size())
         return;
+    if (_shown.at(row) == sShowInHistory)
+    {
+        const QString text = _edit->text().trimmed();
+        close();
+        if (_historySearch)
+            _historySearch(text);
+        return;
+    }
     std::function<void()> run = _items.at(_shown.at(row)).run;
     close();
     if (run)

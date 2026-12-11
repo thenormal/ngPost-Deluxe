@@ -40,7 +40,7 @@ Puoi trascinare file e cartelle su qualsiasi pagina per postarli.
 
 ## Ricerca rapida
 
-**Ctrl+K** (o il pulsante **Vai a...** in alto nella barra a sinistra) apre una finestra per saltare a una pagina, a un post, alla Cronologia o a un'azione: scrivi qualche lettera e premi Invio.
+**Ctrl+K** (o il pulsante **Vai a...** in alto nella barra a sinistra) apre una finestra per saltare a una pagina, a un post, alla Cronologia o a un'azione: scrivi qualche lettera e premi Invio. Cerca in tutta la Cronologia; quando i risultati sono più delle righe, l'ultima riga li apre tutti nella pagina Cronologia.
 
 ## Aspetto e area di notifica
 

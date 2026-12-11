@@ -40,7 +40,7 @@ Sie können Dateien und Ordner auf jede Seite ziehen, um sie zu posten.
 
 ## Schnellsuche
 
-**Strg+K** (oder die Schaltfläche **Gehe zu...** oben in der linken Leiste) öffnet ein Fenster, um zu einer Seite, einem Post, dem Verlauf oder einer Aktion zu springen: Tippen Sie ein paar Buchstaben und drücken Sie die Eingabetaste.
+**Strg+K** (oder die Schaltfläche **Gehe zu...** oben in der linken Leiste) öffnet ein Fenster, um zu einer Seite, einem Post, dem Verlauf oder einer Aktion zu springen: Tippen Sie ein paar Buchstaben und drücken Sie die Eingabetaste. Sie durchsucht den gesamten Verlauf; gibt es mehr Treffer als Zeilen, öffnet die letzte Zeile alle auf der Seite Verlauf.
 
 ## Aussehen und Infobereich
 

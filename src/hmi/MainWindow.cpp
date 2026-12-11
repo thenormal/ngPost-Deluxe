@@ -3118,7 +3118,7 @@ void MainWindow::_openQuickSearch()
     add(tr("Import settings"), QString(), "Action", [this](){ onImportSettings(); });
     // the posts of the session
     if (const PostList *list = _ngPost->postList())
-        for (int i = list->entries().size() - 1; i >= 0 && i >= list->entries().size() - 50; --i)
+        for (int i = list->entries().size() - 1; i >= 0; --i)
         {
             const PostEntry &e = list->entries().at(i);
             const int id = e.id;
@@ -3127,9 +3127,13 @@ void MainWindow::_openQuickSearch()
     // the history
     {
         const QList<HistoryWidget::Entry> entries = HistoryWidget::readEntries(_ngPost);
-        for (int i = entries.size() - 1; i >= 0 && i >= entries.size() - 100; --i)
+        for (int i = entries.size() - 1; i >= 0; --i)
             add(entries.at(i).name, QLocale().toString(entries.at(i).date, QLocale::ShortFormat), "History", [this](){ _navButtons[NAV_HISTORY]->click(); });
     }
+    _quickSearch->setHistorySearch([this](const QString &text){
+        _navButtons[NAV_HISTORY]->click();
+        _history->showSearch(text);
+    });
     _quickSearch->setItems(items);
     _quickSearch->popup();
 }

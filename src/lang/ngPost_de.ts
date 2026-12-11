@@ -2031,13 +2031,13 @@ Es wird nicht mehr rückgängig zu machen sein...</translation>
     </message>
     <message>
         <location filename="../hmi/HistoryWidget.cpp" line="234"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="552"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="560"/>
         <source>Hide passwords</source>
         <translation>Passwörter ausblenden</translation>
     </message>
     <message>
         <location filename="../hmi/HistoryWidget.cpp" line="234"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="552"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="560"/>
         <source>Show passwords</source>
         <translation>Passwörter anzeigen</translation>
     </message>
@@ -2127,120 +2127,120 @@ Es wird nicht mehr rückgängig zu machen sein...</translation>
         <translation>Rechtsklick für weitere Aktionen, Doppelklick auf ein Passwort, um es zu kopieren</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="352"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="360"/>
         <source>The history is turned off (Settings).</source>
         <translation>Der Verlauf ist ausgeschaltet (Einstellungen).</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="354"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="362"/>
         <source>File: %1</source>
         <translation>Datei: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="427"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="457"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="530"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="435"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="465"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="538"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="428"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="436"/>
         <source>errors %1</source>
         <translation>Fehler %1</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="458"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="466"/>
         <source>failed</source>
         <translation>fehlgeschlagen</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="458"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="466"/>
         <source>not sent</source>
         <translation>nicht gesendet</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="491"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="499"/>
         <source>No upload</source>
         <translation>Kein Upload</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="493"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="501"/>
         <source>%1 upload(s)  ·  total %2  ·  average speed %3</source>
         <translation>%1 Upload(s)  ·  gesamt %2  ·  Durchschnittsgeschwindigkeit %3</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="500"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="508"/>
         <source>The history is turned off.
 Turn it on in the Settings to record your uploads.</source>
         <translation>Der Verlauf ist ausgeschaltet.
 Schalte ihn in den Einstellungen ein, um deine Uploads zu speichern.</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="502"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="510"/>
         <source>No upload recorded yet.
 Each finished post will appear here.</source>
         <translation>Noch kein Upload gespeichert.
 Jeder fertige Post erscheint hier.</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="504"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="512"/>
         <source>No upload matches the search.</source>
         <translation>Kein Upload entspricht der Suche.</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="564"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="572"/>
         <source>Copy the password</source>
         <translation>Passwort kopieren</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="566"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="574"/>
         <source>Copy the name</source>
         <translation>Name kopieren</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="567"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="575"/>
         <source>Copy the archive name</source>
         <translation>Archivnamen kopieren</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="570"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="578"/>
         <source>Open the NZB folder</source>
         <translation>NZB-Ordner öffnen</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="572"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="604"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="580"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="612"/>
         <source>Post again</source>
         <translation>Erneut posten</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="574"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="640"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="675"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="700"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="703"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="582"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="648"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="683"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="708"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="711"/>
         <source>Write the NFO file again</source>
         <translation>NFO-Datei erneut schreiben</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="575"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="618"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="583"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="626"/>
         <source>Send the NZB again</source>
         <translation>NZB erneut senden</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="576"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="584"/>
         <source>Send the NZB file to the places chosen in Settings &gt; NZB files &gt; After the post</source>
         <translation>Die NZB-Datei an die Ziele senden, die unter Einstellungen &gt; NZB-Dateien &gt; Nach dem Post gewählt sind</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="584"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="592"/>
         <source>Posts made before version 1.6 don&apos;t remember their files</source>
         <translation>Posts vor Version 1.6 kennen ihre Dateien nicht</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="605"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="676"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="613"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="684"/>
         <source>These files or folders are not there any more:
 
 %1</source>
@@ -2249,46 +2249,46 @@ Jeder fertige Post erscheint hier.</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="618"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="626"/>
         <source>Nothing to send: choose where the NZB goes in Settings &gt; NZB files &gt; After the post.</source>
         <translation>Nichts zu senden: Wählen Sie unter Einstellungen &gt; NZB-Dateien &gt; Nach dem Post, wohin die NZB geht.</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="701"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="709"/>
         <source>NFO file written: %1</source>
         <translation>NFO-Datei geschrieben: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="703"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="711"/>
         <source>Couldn&apos;t write the NFO file</source>
         <translation>Die NFO-Datei konnte nicht geschrieben werden</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="630"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="638"/>
         <source>NZB folder</source>
         <translation>NZB-Ordner</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="630"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="640"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="638"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="648"/>
         <source>The folder of this NZB was not found.</source>
         <translation>Der Ordner dieser NZB wurde nicht gefunden.</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="816"/>
         <location filename="../hmi/HistoryWidget.cpp" line="824"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="847"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="832"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="855"/>
         <source>Export the history</source>
         <translation>Verlauf exportieren</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="818"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="826"/>
         <source>CSV files (*.csv)</source>
         <translation>CSV-Dateien (*.csv)</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="824"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="847"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="832"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="855"/>
         <source>Can&apos;t write the file %1</source>
         <translation>Die Datei %1 kann nicht geschrieben werden</translation>
     </message>
@@ -2308,83 +2308,83 @@ Jeder fertige Post erscheint hier.</translation>
         <translation>Geprüft</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="530"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="538"/>
         <source>OK (%1 posted again)</source>
         <translation>OK (%1 erneut gepostet)</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="533"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="541"/>
         <source>%1 missing</source>
         <translation>%1 fehlen</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="535"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="543"/>
         <source>%1 not checked</source>
         <translation>%1 nicht geprüft</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="578"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="716"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="721"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="586"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="724"/>
         <location filename="../hmi/HistoryWidget.cpp" line="729"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="734"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="782"/>
-        <location filename="../hmi/HistoryWidget.cpp" line="784"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="737"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="742"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="790"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="792"/>
         <source>Check again</source>
         <translation>Erneut prüfen</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="579"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="587"/>
         <source>Ask the server whether all the Articles of the NZB are still there</source>
         <translation>Den Server fragen, ob alle Artikel der NZB noch da sind</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="721"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="729"/>
         <source>This NZB has no Article.</source>
         <translation>Diese NZB enthält keinen Artikel.</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="729"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="737"/>
         <source>There is no server to ask: add one in Servers.</source>
         <translation>Es gibt keinen Server zum Fragen: fügen Sie einen unter Server hinzu.</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="732"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="740"/>
         <source>Asking %1 for %2 Articles...</source>
         <translation>%1 wird nach %2 Artikeln gefragt...</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="733"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="741"/>
         <source>Stop</source>
         <translation>Stoppen</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="757"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="765"/>
         <source>%1 Article(s) on %2 are missing on the server.</source>
         <translation>%1 von %2 Artikeln fehlen auf dem Server.</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="759"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="767"/>
         <source>If the files are still there, &quot;Post again&quot; makes a new post.</source>
         <translation>Wenn die Dateien noch da sind, macht &quot;Erneut posten&quot; einen neuen Post.</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="764"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="772"/>
         <source>Check stopped: %1 Article(s) on %2 not checked.</source>
         <translation>Prüfung gestoppt: %1 von %2 Artikeln nicht geprüft.</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="765"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="773"/>
         <source>%1 Article(s) on %2 could not be checked.</source>
         <translation>%1 von %2 Artikeln konnten nicht geprüft werden.</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="770"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="778"/>
         <source>The %1 Articles are on the server.</source>
         <translation>Die %1 Artikel sind auf dem Server.</translation>
     </message>
     <message>
-        <location filename="../hmi/HistoryWidget.cpp" line="773"/>
+        <location filename="../hmi/HistoryWidget.cpp" line="781"/>
         <source>%1 more Article(s) could not be checked.</source>
         <translation>%1 weitere Artikel konnten nicht geprüft werden.</translation>
     </message>
@@ -3361,8 +3361,8 @@ Sind Sie sicher, dass Sie beenden möchten?</translation>
     </message>
     <message>
         <location filename="../hmi/MainWindow.cpp" line="3109"/>
-        <location filename="../hmi/MainWindow.cpp" line="3146"/>
-        <location filename="../hmi/MainWindow.cpp" line="3207"/>
+        <location filename="../hmi/MainWindow.cpp" line="3150"/>
+        <location filename="../hmi/MainWindow.cpp" line="3211"/>
         <source>Pause all</source>
         <translation>Alle pausieren</translation>
     </message>
@@ -3392,17 +3392,17 @@ Sind Sie sicher, dass Sie beenden möchten?</translation>
         <translation>Einstellungen importieren</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3143"/>
+        <location filename="../hmi/MainWindow.cpp" line="3147"/>
         <source>Open %1</source>
         <translation>%1 öffnen</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3155"/>
+        <location filename="../hmi/MainWindow.cpp" line="3159"/>
         <source>Quit</source>
         <translation>Beenden</translation>
     </message>
     <message numerus="yes">
-        <location filename="../hmi/MainWindow.cpp" line="3198"/>
+        <location filename="../hmi/MainWindow.cpp" line="3202"/>
         <source>%n active post(s)</source>
         <translation>
             <numerusform>%n aktiver Post</numerusform>
@@ -3410,17 +3410,17 @@ Sind Sie sicher, dass Sie beenden möchten?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3202"/>
+        <location filename="../hmi/MainWindow.cpp" line="3206"/>
         <source>Nothing is running</source>
         <translation>Nichts läuft</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3278"/>
+        <location filename="../hmi/MainWindow.cpp" line="3282"/>
         <source>History file</source>
         <translation>Verlaufsdatei</translation>
     </message>
     <message>
-        <location filename="../hmi/MainWindow.cpp" line="3279"/>
+        <location filename="../hmi/MainWindow.cpp" line="3283"/>
         <source>CSV files (*.csv)</source>
         <translation>CSV-Dateien (*.csv)</translation>
     </message>
@@ -3459,7 +3459,7 @@ Später entscheiden: Sie bleiben in der Warteschlange und werden beim nächsten 
     </message>
     <message>
         <location filename="../hmi/MainWindow.cpp" line="2987"/>
-        <location filename="../hmi/MainWindow.cpp" line="3207"/>
+        <location filename="../hmi/MainWindow.cpp" line="3211"/>
         <source>Resume</source>
         <translation>Fortsetzen</translation>
     </message>
@@ -9461,39 +9461,49 @@ Der Post ist hochgeladen: seine Artikel werden als nicht geprüft angezeigt.</tr
 <context>
     <name>QuickSearchDialog</name>
     <message>
-        <location filename="../hmi/QuickSearchDialog.cpp" line="32"/>
+        <location filename="../hmi/QuickSearchDialog.cpp" line="30"/>
         <source>Page</source>
         <translation>Seite</translation>
     </message>
     <message>
-        <location filename="../hmi/QuickSearchDialog.cpp" line="33"/>
+        <location filename="../hmi/QuickSearchDialog.cpp" line="31"/>
         <source>Action</source>
         <translation>Aktion</translation>
     </message>
     <message>
-        <location filename="../hmi/QuickSearchDialog.cpp" line="34"/>
+        <location filename="../hmi/QuickSearchDialog.cpp" line="32"/>
         <source>Post</source>
         <translation>Posten</translation>
     </message>
     <message>
-        <location filename="../hmi/QuickSearchDialog.cpp" line="35"/>
+        <location filename="../hmi/QuickSearchDialog.cpp" line="33"/>
         <source>History</source>
         <translation>Verlauf</translation>
     </message>
     <message>
-        <location filename="../hmi/QuickSearchDialog.cpp" line="48"/>
+        <location filename="../hmi/QuickSearchDialog.cpp" line="46"/>
         <source>Go to a page, a post, the history or an action...</source>
         <translation>Zu einer Seite, einem Post, dem Verlauf oder einer Aktion gehen...</translation>
     </message>
     <message>
-        <location filename="../hmi/QuickSearchDialog.cpp" line="56"/>
+        <location filename="../hmi/QuickSearchDialog.cpp" line="54"/>
         <source>Nothing found</source>
         <translation>Nichts gefunden</translation>
     </message>
     <message>
-        <location filename="../hmi/QuickSearchDialog.cpp" line="60"/>
+        <location filename="../hmi/QuickSearchDialog.cpp" line="62"/>
         <source>Up / Down to choose, Enter to go, Esc to close</source>
         <translation>Hoch / Runter zum Auswählen, Eingabe zum Öffnen, Esc zum Schließen</translation>
+    </message>
+    <message>
+        <location filename="../hmi/QuickSearchDialog.cpp" line="142"/>
+        <source>Show all %1 matching entries in the History</source>
+        <translation>Alle %1 Treffer im Verlauf anzeigen</translation>
+    </message>
+    <message>
+        <location filename="../hmi/QuickSearchDialog.cpp" line="148"/>
+        <source>%1 of %2 shown: type more words to narrow down.</source>
+        <translation>%1 von %2 angezeigt: Geben Sie mehr Wörter ein, um die Suche einzugrenzen.</translation>
     </message>
 </context>
 <context>

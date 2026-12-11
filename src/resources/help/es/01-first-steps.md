@@ -40,7 +40,7 @@ Puede arrastrar archivos y carpetas a cualquier página para publicarlos.
 
 ## Búsqueda rápida
 
-**Ctrl+K** (o el botón **Ir a...** en la parte superior de la barra izquierda) abre una ventana para saltar a una página, una publicación, el Historial o una acción: escriba unas letras y pulse Intro.
+**Ctrl+K** (o el botón **Ir a...** en la parte superior de la barra izquierda) abre una ventana para saltar a una página, una publicación, el Historial o una acción: escriba unas letras y pulse Intro. Busca en todo el Historial; cuando hay más resultados que líneas, la última línea los abre todos en la página Historial.
 
 ## Aspecto y área de notificación
 

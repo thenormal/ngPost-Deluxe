@@ -40,7 +40,7 @@ You can drop files and folders on any page to post them.
 
 ## Quick search
 
-**Ctrl+K** (or the button **Go to...** at the top of the left bar) opens a window to jump to a page, a post, the History or an action: write a few letters and press Enter.
+**Ctrl+K** (or the button **Go to...** at the top of the left bar) opens a window to jump to a page, a post, the History or an action: write a few letters and press Enter. It searches the whole History; when there are more results than lines, the last line opens them all in the History page.
 
 ## Look and notification area
 
