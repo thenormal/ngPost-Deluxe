@@ -4,7 +4,7 @@ What changed in each version of ngPost Deluxe, in more detail than the [release 
 
 Newest first.
 
-## Version 1.7.3 - Small fixes (ready, waiting for the release)
+## Version 1.7.3 - Small fixes
 
 - **Auto Posting with a long list** (issue #189): "Post the list" with about 600 files froze the program for more than a minute and used more than 3 GB of memory (a hidden Quick Post form was built for each file and kept until the end, and the queue file was rewritten twice for each post). Now one form prepares the whole list, the queue file is written once, and a list of 20 items or more shows a progress window with Cancel: 600 files take about 2 seconds
 - The order of the queue is computed in one pass (it compared every post with every other one, for each post added)
