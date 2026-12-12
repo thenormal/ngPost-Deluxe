@@ -4,7 +4,7 @@ A Postagem Automática publica muitos ficheiros e pastas sem preparar cada um à
 
 ## Postar o que eu escolher
 
-Adicione os ficheiros e pastas que quer (arraste-os para a lista, ou use **Selecionar ficheiros** / **Selecione uma Pasta**) e carregue em **Publicar a lista**: cada ficheiro ou pasta torna-se uma publicação separada. Com **Adicionar em pausa** marcado (também para **Verificar uma pasta uma vez**), as publicações esperam na página **Publicações** até as retomar.
+Adicione os ficheiros e pastas que quer (arraste-os para a lista, ou use **Selecionar ficheiros** / **Selecione uma Pasta**) e carregue em **Publicar a lista**: cada ficheiro ou pasta torna-se uma publicação separada. Com **Adicionar em pausa** marcado (também para **Verificar uma pasta uma vez**), as publicações esperam na página **Publicações** até as retomar. Com uma lista longa (20 elementos ou mais) aparece uma janela de progresso enquanto as publicações são preparadas; **Cancelar** para depois do elemento em curso e as publicações já preparadas ficam na fila.
 
 ## Analisar uma pasta uma vez
 

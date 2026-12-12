@@ -68,6 +68,8 @@ private:
     NfoCard            *_nfoCard;
     QPushButton        *_advancedToggle;
     bool                _showAdvanced;
+    bool                _preparingPosts = false; //!< "Post the list" is preparing its posts (a long list lets the events run)
+    static const int    sProgressFrom   = 20;    //!< from this number of files a progress window is shown
     // the three ways of posting
     enum class Mode { Choose, Scan, Watch };
     Mode                _mode;

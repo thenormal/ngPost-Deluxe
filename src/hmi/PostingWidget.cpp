@@ -625,34 +625,7 @@ void PostingWidget::_buildFilesList(QFileInfoList &files, bool &hasFolder)
 
 void PostingWidget::init()
 {
-    _ui->rarMaxCB->setChecked(_ngPost->_useRarMax);
-
-    _ui->nzbPassCB->setChecked(false);
-    onNzbPassToggled(false);
-
-    _ui->compressPathEdit->setText(_ngPost->_tmpPath);
-    _ui->rarEdit->setText(_ngPost->_rarPath);
-
-    _ui->rarSizeEdit->setText(QString::number(_ngPost->_rarSize));
-    _ui->rarSizeEdit->setValidator(new QIntValidator(1, 1000000, _ui->rarSizeEdit));
-
-    _ui->keepRarCB->setChecked(_ngPost->_keepRar);
-
-    _ui->redundancySB->setRange(0, 100);
-    _ui->redundancySB->setValue(static_cast<int>(_ngPost->_par2Pct));
-    _ui->redundancySB->setEnabled(_ngPost->_par2Args.isEmpty());
-
-    if (!_ngPost->_rarPassFixed.isEmpty())
-    {
-        _ui->nzbPassCB->setChecked(true);
-        _ui->nzbPassEdit->setText(_ngPost->_rarPassFixed);
-    }
-
-    _ui->nameLengthSB->setRange(5, 50);
-    _ui->nameLengthSB->setValue(static_cast<int>(_ngPost->_lengthName));
-    _ui->passLengthSB->setRange(5, 50);
-    _ui->passLengthSB->setValue(static_cast<int>(_ngPost->_lengthPass));
-
+    _loadSettingsBeforeConnect();
     _ui->filesList->setSelectionMode(QAbstractItemView::ExtendedSelection);
 
     connect(_ui->selectFilesButton, &QAbstractButton::clicked, this, &PostingWidget::onSelectFilesClicked);
@@ -673,6 +646,45 @@ void PostingWidget::init()
     connect(_ui->aboutButton,       &QAbstractButton::clicked, _ngPost, &NgPost::onAboutClicked);
 
 
+    _loadSettingsAfterConnect();
+}
+
+//! the values of the Settings (first part of init(): the widgets are not connected yet the first time)
+void PostingWidget::_loadSettingsBeforeConnect()
+{
+    _ui->rarMaxCB->setChecked(_ngPost->_useRarMax);
+
+    _ui->nzbPassCB->setChecked(false);
+    onNzbPassToggled(false);
+
+    _ui->compressPathEdit->setText(_ngPost->_tmpPath);
+    _ui->rarEdit->setText(_ngPost->_rarPath);
+
+    _ui->rarSizeEdit->setText(QString::number(_ngPost->_rarSize));
+    if (!_ui->rarSizeEdit->validator())
+        _ui->rarSizeEdit->setValidator(new QIntValidator(1, 1000000, _ui->rarSizeEdit));
+
+    _ui->keepRarCB->setChecked(_ngPost->_keepRar);
+
+    _ui->redundancySB->setRange(0, 100);
+    _ui->redundancySB->setValue(static_cast<int>(_ngPost->_par2Pct));
+    _ui->redundancySB->setEnabled(_ngPost->_par2Args.isEmpty());
+
+    if (!_ngPost->_rarPassFixed.isEmpty())
+    {
+        _ui->nzbPassCB->setChecked(true);
+        _ui->nzbPassEdit->setText(_ngPost->_rarPassFixed);
+    }
+
+    _ui->nameLengthSB->setRange(5, 50);
+    _ui->nameLengthSB->setValue(static_cast<int>(_ngPost->_lengthName));
+    _ui->passLengthSB->setRange(5, 50);
+    _ui->passLengthSB->setValue(static_cast<int>(_ngPost->_lengthPass));
+}
+
+//! the values of the Settings, the profile and the targets of the last session (end of init())
+void PostingWidget::_loadSettingsAfterConnect()
+{
     onCompressCB(_ngPost->_doCompress);
     if (_ngPost->_doCompress)
         _ui->compressCB->setChecked(true);
@@ -701,6 +713,28 @@ void PostingWidget::init()
         _profileBar->applyRecommendedIfNew(); // first start of a new installation
     // newsgroups, servers, NZB folder and name template of the last session
     _applyTargets(_ngPost->_quickOptions.targets, false);
+}
+
+void PostingWidget::reloadForHiddenPost(const QFileInfoList &files)
+{
+    // the same state as a new hidden form (MainWindow::newHiddenQuickPost): nothing is kept from the previous post
+    _ui->filesList->clear();
+    _ui->nzbFileEdit->clear();
+    _ui->compressNameEdit->clear();
+    _ui->nzbPassEdit->clear();
+    _ui->nzbPassCB->setChecked(false);
+    _ui->par2CB->setChecked(false);
+    _ui->compressCB->setChecked(false);
+    _ui->keepRarCB->setChecked(false);
+    _autoNzbFile.clear();
+    _nzbBase.clear();
+    _nameFromFile = false;
+    _sourceBytes  = 0;
+    _loadSettingsBeforeConnect();
+    _loadSettingsAfterConnect();
+    setTargets(PostTargets()); // the Settings, not the newsgroups... of the Quick Post page (Auto Posting gives its own)
+    for (const QFileInfo &file : files)
+        addPath(file.absoluteFilePath(), 0, file.isDir());
 }
 
 void PostingWidget::genNameAndPassword(bool genName, bool genPass, bool doPar2, bool useRarMax)

@@ -17,6 +17,9 @@
 //========================================================================
 
 #include "PostQueue.h"
+
+#include <QHash>
+#include <QVector>
 #include <QFile>
 #include <QSaveFile>
 #include <QLockFile>
@@ -31,6 +34,11 @@ PostQueue::PostQueue() : _path(), _lock(nullptr), _isOpen(false), _entries() {}
 
 PostQueue::~PostQueue()
 {
+    if (_isOpen && _dirty)
+    {   // closed in the middle of a batch: nothing is lost
+        _batchDepth = 0;
+        _save();
+    }
     delete _lock; // releases the lock
 }
 
@@ -120,21 +128,45 @@ void PostQueue::reorder(const QStringList &ids)
 {
     if (!_isOpen)
         return;
+    // the position of each entry by its id: one pass (it is called for each post added, a list of 600 posts was very slow)
+    QHash<QString, int> indexOfId;
+    indexOfId.reserve(_entries.size());
+    for (int i = 0 ; i < _entries.size() ; ++i)
+        indexOfId.insert(_entries.at(i).value("id").toString(), i);
     QList<QJsonObject> ordered;
+    ordered.reserve(_entries.size());
+    QVector<bool> taken(_entries.size(), false);
     for (const QString &id : ids)
-        for (const QJsonObject &entry : _entries)
-            if (entry.value("id").toString() == id)
-            {
-                ordered << entry;
-                break;
-            }
-    for (const QJsonObject &entry : _entries)
-        if (!ids.contains(entry.value("id").toString()))
-            ordered << entry;
-    if (ordered == _entries)
+    {
+        auto it = indexOfId.constFind(id);
+        if (it == indexOfId.constEnd() || taken.at(it.value()))
+            continue;
+        taken[it.value()] = true;
+        ordered << _entries.at(it.value());
+    }
+    for (int i = 0 ; i < _entries.size() ; ++i)
+        if (!taken.at(i))
+            ordered << _entries.at(i);
+    bool same = true;
+    for (int i = 0 ; same && i < ordered.size() ; ++i)
+        same = ordered.at(i).value("id") == _entries.at(i).value("id");
+    if (same)
         return;
     _entries = ordered;
     _save();
+}
+
+void PostQueue::beginBatch()
+{
+    ++_batchDepth;
+}
+
+void PostQueue::endBatch()
+{
+    if (_batchDepth <= 0)
+        return;
+    if (--_batchDepth == 0 && _dirty)
+        _save();
 }
 
 void PostQueue::clear()
@@ -152,6 +184,12 @@ QString PostQueue::newId()
 
 bool PostQueue::_save()
 {
+    if (_batchDepth > 0)
+    {   // written once at the end of the batch
+        _dirty = true;
+        return true;
+    }
+    _dirty = false;
     if (_entries.isEmpty())
     {
         QFile::remove(_path);

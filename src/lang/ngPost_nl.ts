@@ -407,7 +407,7 @@
     </message>
     <message>
         <location filename="../hmi/AutoPostWidget.ui" line="560"/>
-        <location filename="../hmi/AutoPostWidget.cpp" line="792"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="834"/>
         <source>Remove All</source>
         <translation>Alles verwijderen</translation>
     </message>
@@ -472,54 +472,81 @@
         <translation>Genereer Posts</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1401"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1448"/>
         <source>Select Files</source>
         <translation>Bestanden kiezen</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="187"/>
-        <location filename="../hmi/AutoPostWidget.cpp" line="919"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="192"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="966"/>
         <source>Nothing to post...</source>
         <translation>Niets te posten...</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="69"/>
-        <location filename="../hmi/AutoPostWidget.cpp" line="327"/>
-        <location filename="../hmi/AutoPostWidget.cpp" line="363"/>
-        <location filename="../hmi/AutoPostWidget.cpp" line="614"/>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1401"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="72"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="369"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="405"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="656"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1448"/>
         <source>Select a Folder</source>
         <translation>Selecteer een Map</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="342"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="286"/>
+        <source>Preparing the posts...</source>
+        <translation>De posts worden voorbereid...</translation>
+    </message>
+    <message>
+        <location filename="../hmi/AutoPostWidget.cpp" line="286"/>
+        <source>Cancel</source>
+        <translation>Annuleren</translation>
+    </message>
+    <message>
+        <location filename="../hmi/AutoPostWidget.cpp" line="287"/>
+        <source>Auto Posting</source>
+        <translation>Auto Posting</translation>
+    </message>
+    <message>
+        <location filename="../hmi/AutoPostWidget.cpp" line="309"/>
+        <source>Preparation of the posts cancelled: %1 of %2 added to the queue.</source>
+        <translation>Voorbereiden van de posts geannuleerd: %1 van %2 aan de wachtrij toegevoegd.</translation>
+    </message>
+    <message>
+        <location filename="../hmi/AutoPostWidget.cpp" line="313"/>
+        <source>Preparing the posts: %1 of %2
+%3</source>
+        <translation>De posts worden voorbereid: %1 van %2
+%3</translation>
+    </message>
+    <message>
+        <location filename="../hmi/AutoPostWidget.cpp" line="384"/>
         <source>Select rar executable</source>
         <translation>Selecteer rar programma</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="355"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="397"/>
         <source>the selected file is not executable...</source>
         <translation>het geselecteerde bestand is niet uitvoerbaar ...</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="387"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="429"/>
         <source>No auto directory selected...</source>
         <translation>Geen automatische directory geselecteerd ...</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="388"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="430"/>
         <source>There is no auto directory!
 Please select one.</source>
         <translation>Er is geen automatische directory!
 Selecteer er een alstublieft.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="398"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="440"/>
         <source>Ongoing Monitoring post</source>
         <translation>Lopende gemonitorde  post</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="399"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="441"/>
         <source>There are still ongoing or pending Monitoring Posts.
  We&apos;re going to stop all of them.
 Are you sure you want to proceed?</source>
@@ -528,43 +555,43 @@ Are you sure you want to proceed?</source>
 Weet je zeker dat je verder wilt gaan?</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="421"/>
-        <location filename="../hmi/AutoPostWidget.cpp" line="874"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="463"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="921"/>
         <source>Error accessing Auto Dir...</source>
         <translation>Fout toegang Auto Dir...</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="421"/>
-        <location filename="../hmi/AutoPostWidget.cpp" line="874"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="463"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="921"/>
         <source>The auto directory must exist and be readable...</source>
         <translation>De automatische map moet bestaan ​​en leesbaar zijn ...</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="426"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="468"/>
         <source>To be implemented...</source>
         <translation>Uit te voeren...</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="427"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="469"/>
         <source>You can&apos;t monitor a folder without compression using the GUI...
 It&apos;s possible in command line if MONITOR_IGNORE_DIR is enabled in your configuration file.</source>
         <translation>U kunt een map niet controleren zonder compressie met behulp van de GUI...
 Het is mogelijk in de opdrachtregel als MONITOR_IGNORE_DIR is ingeschakeld in uw configuratiebestand.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="535"/>
-        <location filename="../hmi/AutoPostWidget.cpp" line="635"/>
-        <location filename="../hmi/AutoPostWidget.cpp" line="886"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="577"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="677"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="933"/>
         <source>Monitoring %1</source>
         <translation>Monitoring %1</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="606"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="648"/>
         <source>Deleting files/folders once posted</source>
         <translation>Bestanden / mappen verwijderen zodra ze zijn gepost</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="607"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="649"/>
         <source>You&apos;re about to delete files from your computer once they&apos;ve been posted!
 Use it at your own risk!
 It will be irreversible...</source>
@@ -573,414 +600,419 @@ Gebruik het op eigen risico!
 Bestanden worden definitief verwijderd...</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="626"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="668"/>
         <source>Select a Monitoring Folder to add</source>
         <translation>Selecteer een te monitorern map om toe te voegen</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="686"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="728"/>
         <source>Select one or more files</source>
         <translation>Selecteer 1 of meer bestanden</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="793"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="835"/>
         <source>Remove all the files and folders from the list?
 The posts already started and the files on disk are not touched.</source>
         <translation>Alle bestanden en mappen uit de lijst verwijderen?
 Al gestarte posts en de bestanden op schijf blijven ongemoeid.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="828"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="870"/>
         <source>limit the number of archive volume to %1 (cf config RAR_MAX)</source>
         <translation>beperk het aantal archiefvolumes tot%1 (zie configuratie RAR_MAX)</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="829"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="871"/>
         <source>Using PAR2_ARGS from config file: %1</source>
         <translation>PAR2_ARGS gebruiken vanuit configuratiebestand:%1</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="830"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="872"/>
         <source>Remove from the list the files/folders that have been uploaded without error</source>
         <translation>Verwijder uit de lijst de bestanden/mappen die zonder fouten zijn geüpload</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="831"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="873"/>
         <source>Empty the whole list (the posts already started and the files on disk are not touched)</source>
         <translation>De hele lijst leegmaken (al gestarte posts en bestanden op schijf blijven ongemoeid)</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="832"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="874"/>
         <source>Close the Quick Post tabs whose upload is finished</source>
         <translation>Sluit de Quick Post-tabbladen waarvan de upload klaar is</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1303"/>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1396"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="909"/>
+        <source>Auto Posting is preparing other posts: try again when it is done.</source>
+        <translation>Auto Posting bereidt andere posts voor: probeer het opnieuw als het klaar is.</translation>
+    </message>
+    <message>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1350"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1443"/>
         <source>Files and folders to post</source>
         <translation>Te posten bestanden en mappen</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1389"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1436"/>
         <source>Folder to scan</source>
         <translation>Te scannen map</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1304"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1351"/>
         <source>Archive</source>
         <translation>Archief</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1306"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1353"/>
         <source>Advanced options</source>
         <translation>Geavanceerde opties</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1312"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1359"/>
         <source>▾ Hide advanced options</source>
         <translation>▾ Geavanceerde opties verbergen</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1312"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1359"/>
         <source>▸ Advanced options (temporary folder, rar / 7z, volumes)</source>
         <translation>▸ Geavanceerde opties (tijdelijke map, rar / 7z, volumes)</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1314"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1361"/>
         <source>Folder</source>
         <translation>Map</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1315"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1362"/>
         <source>Extensions</source>
         <translation>Extensies</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1316"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1363"/>
         <source>all (ex: mkv,mp4,iso)</source>
         <translation>alle (bv. mkv,mp4,iso)</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1317"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1364"/>
         <source>Scan</source>
         <translation>Scannen</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1318"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1365"/>
         <source>post the folders</source>
         <translation>de mappen posten</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1322"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1369"/>
         <source>Compress</source>
         <translation>Comprimeren</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1323"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1370"/>
         <source>keep the archives</source>
         <translation>de archieven bewaren</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1324"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1371"/>
         <source>random name</source>
         <translation>willekeurige naam</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1325"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1372"/>
         <source>random password</source>
         <translation>willekeurig wachtwoord</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1326"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1373"/>
         <source>par2</source>
         <translation>par2</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1327"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1374"/>
         <source>redundancy (%)</source>
         <translation>redundantie (%)</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1328"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1375"/>
         <source>Temporary folder</source>
         <translation>Tijdelijke map</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1329"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1376"/>
         <source>rar / 7z program</source>
         <translation>rar / 7z programma</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1330"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1377"/>
         <source>Volume size (MB)</source>
         <translation>Volumegrootte (MB)</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1331"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1378"/>
         <source>limit the number of volumes</source>
         <translation>het aantal volumes beperken</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1296"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1343"/>
         <source>Post what I choose</source>
         <translation>Post wat ik kies</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1297"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1344"/>
         <source>Scan a folder once</source>
         <translation>Eén keer een map scannen</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1298"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1345"/>
         <source>Watch a folder and post what arrives</source>
         <translation>Een map bewaken en posten wat binnenkomt</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1299"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1346"/>
         <source>Add the files and folders you want, then post them.</source>
         <translation>Voeg de gewenste bestanden en mappen toe en post ze.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1300"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1347"/>
         <source>List what is in a folder, uncheck what you don&apos;t want, then post.</source>
         <translation>Toon de inhoud van een map, vink uit wat je niet wilt en post.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1301"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1348"/>
         <source>Every new file or folder that arrives in the folder is posted automatically.</source>
         <translation>Elk nieuw bestand of elke nieuwe map in de map wordt automatisch gepost.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1302"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1349"/>
         <source>Watching</source>
         <translation>Bewaking</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="435"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="477"/>
         <source>Watching %1</source>
         <translation>Bewaakt: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1396"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1443"/>
         <source>Posts of the watched folder</source>
         <translation>Posts van de bewaakte map</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1389"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1436"/>
         <source>Folder to watch</source>
         <translation>Te bewaken map</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="411"/>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1321"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="453"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1368"/>
         <source>Start watching</source>
         <translation>Bewaking starten</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="439"/>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1321"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="481"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1368"/>
         <source>Stop watching</source>
         <translation>Bewaking stoppen</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1395"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1442"/>
         <source>Post the list</source>
         <translation>Lijst posten</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1400"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1447"/>
         <source>Drag here the files or folders to post, or choose them: each file or folder becomes a post.</source>
         <translation>Sleep de te posten bestanden of mappen hierheen of kies ze: elk bestand of elke map wordt een post.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="833"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="875"/>
         <source>Uncheck what you don&apos;t want to post. To remove items from the list, select them and press DEL.</source>
         <translation>Vink uit wat je niet wilt posten. Om items uit de lijst te halen, selecteer ze en druk op DEL.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1499"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1546"/>
         <source>%1 of %2 selected</source>
         <translation>%1 van %2 geselecteerd</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1501"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1548"/>
         <source>calculating the size...</source>
         <translation>grootte wordt berekend...</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1507"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1554"/>
         <source>about %1 to upload</source>
         <translation>ongeveer %1 te uploaden</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1509"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1556"/>
         <source>upload time: shown after the first post</source>
         <translation>uploadtijd: na de eerste post</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1509"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1556"/>
         <source>upload time: about %1</source>
         <translation>uploadtijd: ongeveer %1</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="188"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="193"/>
         <source>There is nothing to post!
 Add files or folders, or scan a folder, and keep checked what you want to post.</source>
         <translation>Er is niets te posten!
 Voeg bestanden of mappen toe, of scan een map, en laat aangevinkt wat je wilt posten.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1403"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1450"/>
         <source>Choose the folder to scan below and press Scan: what is inside is listed here, then uncheck what you don&apos;t want to post.</source>
         <translation>Kies hieronder de te scannen map en druk op ‘Scan’: de inhoud verschijnt hier, vink daarna uit wat je niet wilt posten.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1406"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1453"/>
         <source>Choose the folder to watch below, then press Start watching: every new file or folder that arrives is posted.</source>
         <translation>Kies hieronder de te bewaken map en druk op ‘Bewaking starten’: elk nieuw bestand of elke nieuwe map wordt gepost.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1319"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1366"/>
         <source>Add another folder</source>
         <translation>Nog een map toevoegen</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1320"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1367"/>
         <source>Watch one more folder while the watching is running</source>
         <translation>Een extra map bewaken terwijl de bewaking loopt</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1307"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1354"/>
         <source>After posting:</source>
         <translation>Na het posten:</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1308"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1355"/>
         <source>Do nothing with the files</source>
         <translation>Niets doen met de bestanden</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1309"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1356"/>
         <source>Move them to a &quot;Posted&quot; folder</source>
         <translation>Verplaats naar een map ‘Posted’</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1310"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1357"/>
         <source>Delete them</source>
         <translation>Verwijderen</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1311"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1358"/>
         <source>A name like Posted creates this folder next to each file or folder. A full path is used as it is. The files are moved only when everything is posted without error.</source>
         <translation>Een naam als Posted maakt deze map naast elk bestand of elke map aan. Een volledig pad wordt zoals het is gebruikt. De bestanden worden alleen verplaatst als alles zonder fouten is gepost.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="253"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="258"/>
         <source>%1 is already in the history (posted on %2): not posted again.</source>
         <translation>%1 staat al in de geschiedenis (gepost op %2): niet opnieuw gepost.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="261"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="266"/>
         <source>Already posted on %1</source>
         <translation>Al gepost op %1</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="565"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="607"/>
         <source>⏸ Paused: %1</source>
         <translation>⏸ Gepauzeerd: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="566"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="608"/>
         <source>%1 new file(s) waiting</source>
         <translation>%1 nieuw(e) bestand(en) wachten</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="567"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="609"/>
         <source>Resume watching</source>
         <translation>Bewaking hervatten</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="568"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="610"/>
         <source>Post the files that are waiting and go on watching</source>
         <translation>Plaats de wachtende bestanden en blijf bewaken</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="572"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="614"/>
         <source>● Watching: %1</source>
         <translation>● Bewaakt: %1</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="573"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="615"/>
         <source>Pause watching</source>
         <translation>Bewaking pauzeren</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="574"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="616"/>
         <source>The new files wait until you resume. The posts already started go on.</source>
         <translation>Nieuwe bestanden wachten tot u hervat. Reeds gestarte posts gaan door.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="576"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="618"/>
         <source>%1 post(s) today</source>
         <translation>%1 post(s) vandaag</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="578"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="620"/>
         <source>%1 with errors</source>
         <translation>%1 met fouten</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="581"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="623"/>
         <source>%1 in progress or waiting</source>
         <translation>%1 bezig of wachtend</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1332"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1379"/>
         <source>Add paused</source>
         <translation>Gepauzeerd toevoegen</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1333"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1380"/>
         <source>The posts go in the queue (page Posts) but don&apos;t start: resume them there when you want</source>
         <translation>De posts gaan in de wachtrij (pagina Posts) maar starten niet: hervat ze daar wanneer je wilt</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="1305"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="1352"/>
         <source>Name, newsgroups and servers</source>
         <translation>Naam, nieuwsgroepen en servers</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="212"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="217"/>
         <source>These newsgroups are not valid: %1. Fix them in the card %2.</source>
         <translation>Deze nieuwsgroepen zijn ongeldig: %1. Verbeter ze in de kaart %2.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="883"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="930"/>
         <source>%1 is already watched</source>
         <translation>%1 wordt al gevolgd</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="891"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="938"/>
         <source>%1 is also watched, with the options of the folders already watched</source>
         <translation>%1 wordt ook gevolgd, met de opties van de al gevolgde mappen</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="907"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="954"/>
         <source>A folder is watched</source>
         <translation>Er wordt een map gevolgd</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="908"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="955"/>
         <source>Stop watching the folder before scanning another one.</source>
         <translation>Stop met het volgen van de map voordat je een andere doorzoekt.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="919"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="966"/>
         <source>The folder %1 is empty.</source>
         <translation>De map %1 is leeg.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="505"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="547"/>
         <source>%1 folder(s) were being watched the last time ngPost was closed.
 
 Watch again: the watching starts again with the options of this page.
@@ -993,27 +1025,27 @@ Vergeten: de lijst wordt verwijderd.
 Later beslissen: ze wordt bij de volgende start opnieuw aangeboden.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="510"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="552"/>
         <source>%1 folder(s) of the list do not exist any more and are left out.</source>
         <translation>%1 map(pen) uit de lijst bestaan niet meer en worden overgeslagen.</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="511"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="553"/>
         <source>Folders that were watched</source>
         <translation>Mappen die bewaakt werden</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="513"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="555"/>
         <source>Watch again</source>
         <translation>Opnieuw bewaken</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="514"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="556"/>
         <source>Forget</source>
         <translation>Vergeten</translation>
     </message>
     <message>
-        <location filename="../hmi/AutoPostWidget.cpp" line="515"/>
+        <location filename="../hmi/AutoPostWidget.cpp" line="557"/>
         <source>Decide later</source>
         <translation>Later beslissen</translation>
     </message>
@@ -7447,17 +7479,17 @@ Gebruik --par2_pct of stel PAR2_PCT of PAR2_ARGS in het configuratiebestand in.<
 <context>
     <name>PostQueue</name>
     <message>
-        <location filename="../PostQueue.cpp" line="57"/>
+        <location filename="../PostQueue.cpp" line="65"/>
         <source>can&apos;t read the queue of the posts: %1</source>
         <translation>kan de wachtrij van de posts niet lezen: %1</translation>
     </message>
     <message>
-        <location filename="../PostQueue.cpp" line="69"/>
+        <location filename="../PostQueue.cpp" line="77"/>
         <source>the queue of the posts is damaged, it has been renamed %1</source>
         <translation>de wachtrij van de posts is beschadigd en is hernoemd naar %1</translation>
     </message>
     <message>
-        <location filename="../PostQueue.cpp" line="44"/>
+        <location filename="../PostQueue.cpp" line="52"/>
         <source>the queue of the posts is used by another ngPost (%1): this one won&apos;t save its posts</source>
         <translation>de wachtrij van de posts wordt gebruikt door een andere ngPost (%1): deze slaat zijn posts niet op</translation>
     </message>
@@ -8261,7 +8293,7 @@ Voorbeeld: {name} [{date}]. Leeg: de naam van het bestand of de map.</translatio
     <message>
         <location filename="../hmi/PostingWidget.ui" line="212"/>
         <location filename="../hmi/PostingWidget.cpp" line="78"/>
-        <location filename="../hmi/PostingWidget.cpp" line="784"/>
+        <location filename="../hmi/PostingWidget.cpp" line="818"/>
         <source>Select Files</source>
         <translation>Selecteer bestanden</translation>
     </message>
@@ -8272,7 +8304,7 @@ Voorbeeld: {name} [{date}]. Leeg: de naam van het bestand of de map.</translatio
     </message>
     <message>
         <location filename="../hmi/PostingWidget.ui" line="226"/>
-        <location filename="../hmi/PostingWidget.cpp" line="1212"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1246"/>
         <source>Remove All</source>
         <translation>Verwijder alles</translation>
     </message>
@@ -8284,7 +8316,7 @@ Voorbeeld: {name} [{date}]. Leeg: de naam van het bestand of de map.</translatio
     <message>
         <location filename="../hmi/PostingWidget.ui" line="240"/>
         <location filename="../hmi/PostingWidget.cpp" line="78"/>
-        <location filename="../hmi/PostingWidget.cpp" line="784"/>
+        <location filename="../hmi/PostingWidget.cpp" line="818"/>
         <source>Select Folder</source>
         <translation>Selecteer map</translation>
     </message>
@@ -8395,13 +8427,13 @@ Voorbeeld: {name} [{date}]. Leeg: de naam van het bestand of de map.</translatio
     </message>
     <message>
         <location filename="../hmi/PostingWidget.ui" line="512"/>
-        <location filename="../hmi/PostingWidget.cpp" line="1213"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1247"/>
         <source>Post Files</source>
         <translation>Post Bestanden</translation>
     </message>
     <message>
         <location filename="../hmi/PostingWidget.cpp" line="77"/>
-        <location filename="../hmi/PostingWidget.cpp" line="783"/>
+        <location filename="../hmi/PostingWidget.cpp" line="817"/>
         <source>Drag files or folders here, or choose them with the buttons below.</source>
         <translation>Sleep hier bestanden of mappen naartoe, of kies ze met de knoppen hieronder.</translation>
     </message>
@@ -8470,122 +8502,122 @@ Wil je het overschrijven?</translation>
         <translation>het geselecteerde bestand is niet uitvoerbaar...</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="785"/>
+        <location filename="../hmi/PostingWidget.cpp" line="819"/>
         <source>limit the number of archive volume to %1 (cf config RAR_MAX)</source>
         <translation>beperk het aantal rar bestanden tot %1 (zie configuratie RAR_MAX)</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="786"/>
+        <location filename="../hmi/PostingWidget.cpp" line="820"/>
         <source>Using PAR2_ARGS from config file: %1</source>
         <translation>PAR2_ARGS gebruiken vanuit  het configuratiebestand:%1</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="788"/>
+        <location filename="../hmi/PostingWidget.cpp" line="822"/>
         <source>You can add files or folder by:</source>
         <translation>Je kunt bestanden of mappen toevoegen door:</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="789"/>
+        <location filename="../hmi/PostingWidget.cpp" line="823"/>
         <source>Drag &amp; Drop files/folders</source>
         <translation>Bestanden en mappen slepen en neerzetten</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="790"/>
+        <location filename="../hmi/PostingWidget.cpp" line="824"/>
         <source>Right Click to add Files</source>
         <translation>Klik met de rechtermuisknop om bestanden toe te voegen</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="791"/>
+        <location filename="../hmi/PostingWidget.cpp" line="825"/>
         <source>Click on Select Files/Folder buttons</source>
         <translation>Klik op de  Selecteer Bestanden / Mappen knop</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="792"/>
+        <location filename="../hmi/PostingWidget.cpp" line="826"/>
         <source>Bare in mind you can select items in the list and press DEL to remove them</source>
         <translation>Weet dat je items in de lijst kunt selecteren en op DEL kunt drukken om ze te verwijderen</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1190"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1224"/>
         <source>&lt;b&gt;One release:&lt;/b&gt; all the files and folders of this list are posted together, with a single NZB file and, if Compress is on, a single archive. To post separate releases, post them one after the other (the page &lt;i&gt;Posts&lt;/i&gt; shows them all) or use the &lt;i&gt;%1&lt;/i&gt; tab, which makes one post for each file or folder.</source>
         <translation>&lt;b&gt;Eén release:&lt;/b&gt; alle bestanden en mappen van deze lijst worden samen gepost, met één NZB-bestand en, als Comprimeren aan staat, één archief. Voor aparte releases post je ze na elkaar (de pagina &lt;i&gt;Posts&lt;/i&gt; toont ze allemaal) of gebruik je het tabblad &lt;i&gt;%1&lt;/i&gt;, dat voor elk bestand of elke map een post maakt.</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1196"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1230"/>
         <source>Files to post</source>
         <translation>Te posten bestanden</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1197"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1231"/>
         <source>NZB</source>
         <translation>NZB</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1198"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1232"/>
         <source>Archive</source>
         <translation>Archief</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1199"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1233"/>
         <source>Advanced options</source>
         <translation>Geavanceerde opties</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1200"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1234"/>
         <source>▾ Hide advanced options</source>
         <translation>▾ Geavanceerde opties verbergen</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1200"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1234"/>
         <source>▸ Advanced options (temporary folder, rar / 7z, volumes)</source>
         <translation>▸ Geavanceerde opties (tijdelijke map, rar / 7z, volumes)</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1202"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1236"/>
         <source>File</source>
         <translation>Bestand</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1203"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1237"/>
         <source>Password</source>
         <translation>Wachtwoord</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1204"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1238"/>
         <source>Compress</source>
         <translation>Comprimeren</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1205"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1239"/>
         <source>par2</source>
         <translation>par2</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1206"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1240"/>
         <source>redundancy (%)</source>
         <translation>redundantie (%)</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1207"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1241"/>
         <source>keep the archives</source>
         <translation>de archieven bewaren</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1208"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1242"/>
         <source>Temporary folder</source>
         <translation>Tijdelijke map</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1209"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1243"/>
         <source>rar / 7z program</source>
         <translation>rar / 7z programma</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1210"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1244"/>
         <source>Volume size (MB)</source>
         <translation>Volumegrootte (MB)</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1211"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1245"/>
         <source>limit the number of volumes</source>
         <translation>het aantal volumes beperken</translation>
     </message>
@@ -8634,22 +8666,22 @@ Wilt u hem opnieuw posten?</translation>
         <translation>uploadtijd: ongeveer %1</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1216"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1250"/>
         <source>Preview</source>
         <translation>Voorbeeld</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1217"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1251"/>
         <source>Shows what this post will be: archives, par2, Articles, size to upload, temporary space and upload time. Nothing is posted.</source>
         <translation>Toont hoe deze post zal zijn: archieven, par2, Articles, grootte van de upload, tijdelijke ruimte en uploadtijd. Er wordt niets gepost.</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1221"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1255"/>
         <source>Add paused</source>
         <translation>Gepauzeerd toevoegen</translation>
     </message>
     <message>
-        <location filename="../hmi/PostingWidget.cpp" line="1222"/>
+        <location filename="../hmi/PostingWidget.cpp" line="1256"/>
         <source>The post goes in the queue (page Posts) but doesn&apos;t start: resume it there when you want</source>
         <translation>De post gaat in de wachtrij (pagina Posts) maar start niet: hervat hem daar wanneer je wilt</translation>
     </message>
