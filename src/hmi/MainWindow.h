@@ -117,6 +117,7 @@ private:
     QCheckBox      *_verifyRepostCB = nullptr;
     QCheckBox      *_genSfvCB = nullptr;    //!< add an SFV check file to the post
     QLabel         *_verifyHint     = nullptr;
+    QLabel         *_posterHint     = nullptr; //!< why the Poster can't be changed (obfuscation, new one for each post)
     void _updateVerifyWidgets();
     // availability of the old posts (1.6)
     QCheckBox      *_checkOldCB      = nullptr;
@@ -325,6 +326,7 @@ private slots:
     void _applyTraySettings();                //!< shows or hides the icon, and the behaviour when the window is closed
 
     void onObfucateToggled(bool checked);
+    void _updatePosterWidgets();
 
 
 

@@ -564,9 +564,16 @@ void MainWindow::updateProgress(const ProgressInfo &info)
     QProgressBar *bar = _ui->progressBar;
 
     // bar: busy (animated) while the files are packed, then the Articles
+    const bool verifying = info.phase == ProgressInfo::VERIFYING;
     if (info.phase == ProgressInfo::COMPRESSING || info.phase == ProgressInfo::PAR2
-            || (info.phase == ProgressInfo::UPLOADING && info.nbTotal == 0))
-        bar->setRange(0, 0);
+            || (info.phase == ProgressInfo::UPLOADING && info.nbTotal == 0)
+            || (verifying && (info.verifyWaiting || info.verifyTotal <= 0)))
+        bar->setRange(0, 0); // busy: waiting before asking the server
+    else if (verifying)
+    {   // once uploaded, the bar starts again for the verification of the Articles
+        bar->setRange(0, info.verifyTotal);
+        bar->setValue(qMin(info.verifyDone, info.verifyTotal));
+    }
     else
     {
         bar->setRange(0, static_cast<int>(qMax(info.nbTotal, 1u)));
@@ -607,6 +614,8 @@ void MainWindow::updateProgress(const ProgressInfo &info)
     title.remove(QRegularExpression(QString::fromUtf8(" \u2013 \\d+%$")));
     if (info.phase == ProgressInfo::UPLOADING && info.nbTotal)
         title += QString::fromUtf8(" \u2013 %1%").arg(static_cast<int>(100. * info.nbUploaded / info.nbTotal));
+    else if (verifying && info.verifyTotal > 0 && !info.verifyWaiting)
+        title += QString::fromUtf8(" \u2013 %1%").arg(static_cast<int>(100. * info.verifyDone / info.verifyTotal));
     if (title != windowTitle())
         setWindowTitle(title);
 }
@@ -886,13 +895,31 @@ void MainWindow::changeEvent(QEvent *event)
 
 
 
-void MainWindow::onObfucateToggled(bool checked)
+void MainWindow::onObfucateToggled(bool)
 {
-    bool enabled = !checked;
+    _updatePosterWidgets();
+}
+
+void MainWindow::_updatePosterWidgets()
+{
+    // the Poster is not used when the Articles are obfuscated (random From for each Article)
+    // or when a new one is made for each post: the field is disabled and the reason is shown under it
+    const bool obfuscated = _ui->obfuscateMsgIdCB->isChecked();
+    const bool unique     = _ui->uniqueFromCB->isChecked();
+    const bool enabled    = !obfuscated && !unique;
     _ui->fromEdit->setEnabled(enabled);
     _ui->genPoster->setEnabled(enabled);
     _ui->saveFromCB->setEnabled(enabled);
-    _ui->uniqueFromCB->setEnabled(enabled);
+    _ui->uniqueFromCB->setEnabled(!obfuscated);
+    if (!_posterHint)
+        return;
+    if (obfuscated)
+        _posterHint->setText(tr("The Poster can't be changed: the obfuscation of the Articles is on (card Privacy, below), "
+                                "so each Article is posted with a new random Poster."));
+    else if (unique)
+        _posterHint->setText(tr("The Poster can't be changed: \"%1\" is on, "
+                                "so each post gets a new random Poster.").arg(_ui->uniqueFromCB->text()));
+    _posterHint->setVisible(!enabled);
 }
 
 
@@ -1232,12 +1259,9 @@ void MainWindow::onGenPoster()
     _ui->fromEdit->setText(_ngPost->randomFrom());
 }
 
-void MainWindow::onUniqueFromToggled(bool checked)
+void MainWindow::onUniqueFromToggled(bool)
 {
-    bool enabled = !checked;
-    _ui->genPoster->setEnabled(enabled);
-    _ui->fromEdit->setEnabled(enabled);
-    _ui->saveFromCB->setEnabled(enabled);
+    _updatePosterWidgets();
 }
 
 void MainWindow::onRarPassToggled(bool checked)
@@ -1770,6 +1794,7 @@ void MainWindow::onPauseClicked()
 #include <QMenuBar>
 #include <QDesktopServices>
 #include <QUrl>
+#include <QToolTip>
 
 QIcon MainWindow::_navIcon(const QString &path, const QColor &normal, const QColor &checked)
 {
@@ -2133,6 +2158,9 @@ QWidget *MainWindow::_buildSettingsPage()
     g->addWidget(_ui->fromLbl, 0, 0);
     g->addLayout(hbox({_ui->fromEdit, _ui->genPoster}, false), 0, 1);
     g->addLayout(hbox({_ui->saveFromCB, _ui->uniqueFromCB}), 1, 1);
+    _posterHint = newLabel("hint", poster);
+    _posterHint->setWordWrap(true);
+    g->addWidget(_posterHint, 2, 1);
     g->setColumnStretch(1, 1);
     put(CAT_POST, poster);
 
@@ -2520,6 +2548,7 @@ void MainWindow::_retranslateShell()
     updateFirstSteps();
 
     _cardTitles["poster"]->setText(tr("Poster"));
+    _updatePosterWidgets();
     _cardTitles["archives"]->setText(tr("Archives and password"));
     _cardTitles["groups"]->setText(tr("Newsgroups"));
     _retranslateGroups();

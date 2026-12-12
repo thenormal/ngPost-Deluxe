@@ -32,7 +32,7 @@ Nella pagina **Cronologia**, il pulsante **Controlla un NZB...** (o un file NZB 
 
 ## Cronologia
 
-La pagina **Cronologia** elenca i tuoi upload passati (data, nome, dimensione, velocità, archivio, password, gruppi). Puoi disattivare la cronologia nelle Impostazioni. La password è salvata in chiaro.
+La pagina **Cronologia** elenca i tuoi upload passati (data, nome, dimensione, velocità, archivio, password, gruppi). Puoi disattivare la cronologia nelle Impostazioni. La password è salvata in chiaro. **Mostra password** le mostra nella colonna **Password**; un post senza password lì mostra *-*. Doppio clic su una password per copiarla.
 
 La vista **Statistiche** di questa pagina (il selettore accanto a **Elenco**) trasforma la cronologia in totali e grafici: vedi [Statistiche](09b-statistics.md).
 

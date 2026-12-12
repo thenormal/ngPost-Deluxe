@@ -10,7 +10,7 @@ Le repost apparaît comme une nouvelle ligne dans la liste ; s'il se termine san
 
 ## Vérification des posts
 
-Dans **Paramètres**, catégorie **Envois**, carte **Vérification des posts**, activez **Vérifier chaque post**. Une fois l'envoi terminé, ngPost interroge le serveur pour chaque article (c'est rapide : rien n'est téléchargé). Le post affiche **Vérification** dans la page **Envois** et l'Historique reçoit le résultat dans la colonne **Vérifié**.
+Dans **Paramètres**, catégorie **Envois**, carte **Vérification des posts**, activez **Vérifier chaque post**. Une fois l'envoi terminé, ngPost interroge le serveur pour chaque article (c'est rapide : rien n'est téléchargé). Le post affiche **Vérification** dans la page **Envois** et l'Historique reçoit le résultat dans la colonne **Vérifié**. Pendant ce temps, la barre en bas de la fenêtre et la ligne du post comptent les articles vérifiés (par exemple *Vérification 120/308*) ; pendant l'attente avant la vérification, la barre bouge sans pourcentage.
 
 - **Quel serveur** : les serveurs cochés **utiliser pour vérifier** dans **Serveurs**. Un serveur d'un autre fournisseur montre que le post s'est vraiment propagé ; il peut être désactivé, pour servir seulement à vérifier. Si aucun serveur n'est coché, les serveurs du post sont interrogés.
 - **Attente et essais** : un nouveau post peut mettre du temps à arriver sur un autre serveur. ngPost attend avant de vérifier (30 secondes par défaut) et cherche de nouveau les articles manquants (3 essais par défaut) avant de les déclarer manquants.

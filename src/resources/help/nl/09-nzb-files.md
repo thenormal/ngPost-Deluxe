@@ -32,7 +32,7 @@ Op de pagina **Geschiedenis** opent de knop **Een NZB controleren...** (of een N
 
 ## Geschiedenis
 
-De pagina **Geschiedenis** somt uw eerdere uploads op (datum, naam, grootte, snelheid, archief, wachtwoord, groepen). U kunt de geschiedenis uitzetten in de Instellingen. Het wachtwoord wordt in leesbare tekst opgeslagen.
+De pagina **Geschiedenis** somt uw eerdere uploads op (datum, naam, grootte, snelheid, archief, wachtwoord, groepen). U kunt de geschiedenis uitzetten in de Instellingen. Het wachtwoord wordt in leesbare tekst opgeslagen. **Wachtwoorden tonen** toont ze in de kolom **Wachtwoord**; een post zonder wachtwoord toont daar *-*. Dubbelklik op een wachtwoord om het te kopiëren.
 
 De weergave **Statistieken** van deze pagina (de schakelaar naast **Lijst**) maakt van de geschiedenis totalen en grafieken: zie [Statistieken](09b-statistics.md).
 

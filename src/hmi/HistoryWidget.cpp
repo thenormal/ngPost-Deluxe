@@ -39,6 +39,8 @@
 #include <QDir>
 #include <QTextStream>
 #include <QMenu>
+#include <QToolTip>
+#include <QCursor>
 #include <QApplication>
 #include <QClipboard>
 #include <QDesktopServices>
@@ -210,7 +212,7 @@ HistoryWidget::HistoryWidget(NgPost *ngPost, QWidget *parent) :
     connect(_table, &QTableWidget::cellDoubleClicked, this, [this](int row, int col){
         if (col == COL_PASS)
             if (const Entry *e = _entryAt(row))
-                QApplication::clipboard()->setText(e->pass);
+                _copyPassword(*e);
     });
 
     retranslate();
@@ -456,8 +458,11 @@ void HistoryWidget::_fillTable()
         _table->setItem(row, COL_FILES, new SortItem(e.nbFiles >= 0 ? QString::number(e.nbFiles) : QString("-"), e.nbFiles));
         _table->setItem(row, COL_DURATION, new SortItem(e.duration.isEmpty() ? QString("-") : e.duration, e.durationSec));
         _table->setItem(row, COL_ARCHIVE, new SortItem(e.archive, e.archive));
-        QString pass = e.pass.isEmpty() ? QString() : (_showPasswords ? e.pass : sHiddenPass);
-        _table->setItem(row, COL_PASS,   new SortItem(pass, e.pass));
+        QString pass = e.pass.isEmpty() ? QString("-") : (_showPasswords ? e.pass : sHiddenPass);
+        SortItem *passItem = new SortItem(pass, e.pass);
+        if (e.pass.isEmpty())
+            passItem->setForeground(_ngPost->isDarkTheme() ? QColor("#8a8a8a") : QColor("#767676"));
+        _table->setItem(row, COL_PASS, passItem);
         _table->setItem(row, COL_GROUPS, new SortItem(e.groups, e.groups));
         _table->setItem(row, COL_FROM,   new SortItem(e.from, e.from));
         {
@@ -474,7 +479,9 @@ void HistoryWidget::_fillTable()
         }
         for (int col = 0; col < NB_COLUMNS; ++col)
             if (QTableWidgetItem *item = _table->item(row, col))
-                item->setToolTip(col == COL_PASS && !_showPasswords ? QString() : item->text());
+                item->setToolTip(col != COL_PASS ? item->text()
+                                 : e.pass.isEmpty() ? tr("This post has no password")
+                                 : _showPasswords ? item->text() : tr("Double click to copy the password"));
         ++row;
     }
 
@@ -559,6 +566,40 @@ void HistoryWidget::onShowPasswords(bool show)
     _showPasswords = show;
     _passButton->setText(_showPasswords ? tr("Hide passwords") : tr("Show passwords"));
     _fillTable();
+    if (!show)
+        return;
+    // nothing changes when no post shown has a password: say why, else the button seems to do nothing
+    bool anyPass = false;
+    for (int row = 0; row < _table->rowCount() && !anyPass; ++row)
+        if (const Entry *e = _entryAt(row))
+            anyPass = !e->pass.isEmpty();
+    if (anyPass)
+    {   // the column is far on the right: on a small window it can be out of sight
+        const int top = qMax(0, _table->rowAt(0));
+        if (QTableWidgetItem *item = _table->item(top, COL_PASS))
+            _table->scrollToItem(item, QAbstractItemView::EnsureVisible);
+    }
+    else
+        _flash(_passButton, _table->rowCount() ? tr("None of the posts shown has a password.\n"
+                                                    "A post has one when it is posted with \"Password\" (usually with an archive).")
+                                               : tr("No post is shown."));
+}
+
+void HistoryWidget::_flash(QWidget *near, const QString &text)
+{
+    QPoint pos = near ? near->mapToGlobal(QPoint(0, near->height())) : QCursor::pos();
+    QToolTip::showText(pos, text, near ? near : this);
+}
+
+void HistoryWidget::_copyPassword(const Entry &entry)
+{
+    if (entry.pass.isEmpty())
+    {
+        QToolTip::showText(QCursor::pos(), tr("This post has no password"), _table);
+        return;
+    }
+    QApplication::clipboard()->setText(entry.pass);
+    QToolTip::showText(QCursor::pos(), tr("Password copied to the clipboard"), _table);
 }
 
 void HistoryWidget::onContextMenu(const QPoint &pos)
@@ -569,7 +610,7 @@ void HistoryWidget::onContextMenu(const QPoint &pos)
         return;
     Entry entry = *e; // copy: the table can be reloaded while the menu is open
     QMenu menu(this);
-    QAction *copyPass = menu.addAction(tr("Copy the password"));
+    QAction *copyPass = menu.addAction(entry.pass.isEmpty() ? tr("Copy the password (this post has none)") : tr("Copy the password"));
     copyPass->setEnabled(!entry.pass.isEmpty());
     QAction *copyName    = menu.addAction(tr("Copy the name"));
     QAction *copyArchive = menu.addAction(tr("Copy the archive name"));
@@ -596,7 +637,7 @@ void HistoryWidget::onContextMenu(const QPoint &pos)
 
     QAction *res = menu.exec(_table->viewport()->mapToGlobal(pos));
     if (res == copyPass)
-        QApplication::clipboard()->setText(entry.pass);
+        _copyPassword(entry);
     else if (res == copyName)
         QApplication::clipboard()->setText(entry.name);
     else if (res == copyArchive)

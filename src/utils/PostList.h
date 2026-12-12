@@ -63,6 +63,9 @@ struct PostEntry
     double  speed       = 0.;   //!< average upload speed in bytes per second
     qint64  etaSec      = -1;   //!< remaining time of the upload (-1: not known)
     qint64  durationMs  = 0;    //!< duration of the post (without the pauses)
+    int     verifyDone  = 0;    //!< (verification) Articles answered by the server
+    int     verifyTotal = 0;    //!< (verification) Articles to check (0: not known yet)
+    bool    verifyWaiting = false; //!< (verification) waiting before asking the server
 
     QDateTime added;
     QDateTime started;

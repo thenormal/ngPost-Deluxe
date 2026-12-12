@@ -32,7 +32,7 @@ Auf der Seite **Verlauf** öffnet die Schaltfläche **Eine NZB prüfen...** (ode
 
 ## Verlauf
 
-Die Seite **Verlauf** listet Ihre früheren Uploads auf (Datum, Name, Größe, Geschwindigkeit, Archiv, Passwort, Gruppen). Sie können den Verlauf in den Einstellungen abschalten. Das Passwort wird im Klartext gespeichert.
+Die Seite **Verlauf** listet Ihre früheren Uploads auf (Datum, Name, Größe, Geschwindigkeit, Archiv, Passwort, Gruppen). Sie können den Verlauf in den Einstellungen abschalten. Das Passwort wird im Klartext gespeichert. **Passwörter anzeigen** zeigt sie in der Spalte **Passwort**; ein Post ohne Passwort zeigt dort *-*. Doppelklicken Sie auf ein Passwort, um es zu kopieren.
 
 Die Ansicht **Statistiken** dieser Seite (der Umschalter neben **Liste**) macht aus dem Verlauf Summen und Diagramme: siehe [Statistiken](09b-statistics.md).
 

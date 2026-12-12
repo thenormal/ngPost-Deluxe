@@ -48,6 +48,7 @@ public:
     static constexpr int sIdRole       = Qt::UserRole + 1; //!< id of the post (first column)
     static constexpr int sPercentRole  = Qt::UserRole + 2; //!< progress (column Progress)
     static constexpr int sStateRole    = Qt::UserRole + 3; //!< PostEntry::State (column Progress)
+    static constexpr int sBusyRole     = Qt::UserRole + 4; //!< (column Progress) no percentage yet: the bar is drawn busy
 
     PostsWidget(NgPost *ngPost, MainWindow *hmi, QWidget *parent = nullptr);
 

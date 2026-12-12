@@ -8,6 +8,9 @@ Newest first.
 
 - **Auto Posting with a long list** (issue #189): "Post the list" with about 600 files froze the program for more than a minute and used more than 3 GB of memory (a hidden Quick Post form was built for each file and kept until the end, and the queue file was rewritten twice for each post). Now one form prepares the whole list, the queue file is written once, and a list of 20 items or more shows a progress window with Cancel: 600 files take about 2 seconds
 - The order of the queue is computed in one pass (it compared every post with every other one, for each post added)
+- **Progress of the verification**: with "Verify each post" on, the bar at the bottom of the window stopped at the end of the upload and showed "Completed" during the whole verification. Now the bar and the line of the post (page Posts) count the Articles checked ("Verifying 120/308"), and move without a percentage while the program waits before checking
+- **History, passwords**: a post without a password shows "-" in the column Password, "Copy the password" says when the post has none, copying gives a short confirmation, and "Show passwords" says when none of the posts shown has one (it seemed to do nothing). The column is brought into view when the passwords are shown. A password given without an archive (it is written in the NZB) is now kept in the History too
+- **Settings, Poster**: when the field can't be changed (obfuscation of the Articles, or a new random Poster for each post), a line under it says why. Turning off one of the two options no longer enables the field while the other one is still on
 
 ## Version 1.7.2 - Small fixes
 
