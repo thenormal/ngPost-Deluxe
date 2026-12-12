@@ -25,6 +25,10 @@ Legend: **Done**, **In progress**, **Not started**.
 
 Details of each version: [CHANGELOG.md](CHANGELOG.md).
 
+## Version 1.7.4 - Small fixes (not started)
+
+- [ ] History: for the old posts that have no password in the History (posts made without an archive before 1.7.3), read the password from the NZB file of the post (meta "password"), if the file still exists
+
 ## Version 1.8 - Automation and web panel (not started)
 
 - **Web panel for Docker and NAS**: queue, progress, history and pause from a browser (access with password, local network only by default), with a **REST API, a health check and metrics** (for Grafana, Uptime Kuma and similar)
