@@ -94,6 +94,7 @@ public:
         case PostEntry::State::STOPPED:
         case PostEntry::State::CANCELLED:        fill = dark ? QColor("#d9534f") : QColor("#c9302c"); break;
         case PostEntry::State::PAUSED:           fill = QColor("#8a8f98"); break;
+        case PostEntry::State::VERIFYING:        fill = dark ? QColor("#3fb46d") : QColor("#107c10"); break; // same as the Home
         default:                                 fill = dark ? QColor("#4aa3ff") : QColor("#0b63ce"); break;
         }
 
@@ -103,7 +104,8 @@ public:
         painter->setPen(Qt::NoPen);
         painter->setBrush(dark ? QColor(255, 255, 255, 28) : QColor(0, 0, 0, 22));
         painter->drawRoundedRect(r, 4, 4);
-        bool busy = state == PostEntry::State::COMPRESSING || state == PostEntry::State::PAR2;
+        bool busy = state == PostEntry::State::COMPRESSING || state == PostEntry::State::PAR2
+                || index.data(PostsWidget::sBusyRole).toBool();
         if (percent > 0 || busy)
         {
             QRect done = r;
@@ -683,6 +685,8 @@ void PostsWidget::_fillRow(int row, const PostEntry &e)
         state = tr("%1, then paused").arg(stateText(e.state));
         stateTip = tr("It pauses when the upload starts");
     }
+    else if (e.state == PostEntry::State::VERIFYING && e.verifyTotal > 0 && !e.verifyWaiting)
+        state = tr("Verifying %1/%2").arg(e.verifyDone).arg(e.verifyTotal);
     _table->item(row, COL_STATE)->setText(state);
     _table->item(row, COL_STATE)->setToolTip(stateTip);
     bool waiting = e.queuePos >= 0;
@@ -691,7 +695,13 @@ void PostsWidget::_fillRow(int row, const PostEntry &e)
     QTableWidgetItem *progress = _table->item(row, COL_PROGRESS);
     progress->setData(sPercentRole, e.progressPercent());
     progress->setData(sStateRole, static_cast<int>(e.state));
-    progress->setToolTip(e.nbArticles ? tr("%1 / %2 Articles").arg(e.nbUploaded).arg(e.nbArticles) : QString());
+    progress->setData(sBusyRole, e.state == PostEntry::State::VERIFYING && (e.verifyWaiting || e.verifyTotal <= 0));
+    if (e.state == PostEntry::State::VERIFYING)
+        progress->setToolTip(e.verifyWaiting || e.verifyTotal <= 0
+                             ? tr("Uploaded. Verification: waiting so that the Articles reach the server")
+                             : tr("Uploaded. Verification: %1 / %2 Articles checked on the server").arg(e.verifyDone).arg(e.verifyTotal));
+    else
+        progress->setToolTip(e.nbArticles ? tr("%1 / %2 Articles").arg(e.nbUploaded).arg(e.nbArticles) : QString());
 
     _table->item(row, COL_SIZE)->setText(e.sizeTotal ? humanBytes(static_cast<double>(e.sizeTotal)) : QString());
     _table->item(row, COL_SIZE)->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);

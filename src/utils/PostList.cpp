@@ -37,6 +37,8 @@ int PostEntry::progressPercent() const
 {
     if (state == State::DONE || state == State::DONE_WITH_ERRORS)
         return 100;
+    if (state == State::VERIFYING) // the bar shows the verification once the upload is done
+        return verifyTotal > 0 && !verifyWaiting ? qMin(100, verifyDone * 100 / verifyTotal) : 0;
     if (nbArticles > 0) // same as the progress bar of the window
         return static_cast<int>(qMin<uint>(100, nbUploaded * 100 / nbArticles));
     if (sizeTotal > 0)
@@ -148,6 +150,7 @@ bool PostList::update(const PostEntry &s)
     bool changed = e->state != s.state || e->sizeTotal != s.sizeTotal || e->sizeDone != s.sizeDone
             || e->nbArticles != s.nbArticles || e->nbUploaded != s.nbUploaded || e->nbFailed != s.nbFailed
             || e->etaSec != s.etaSec || qAbs(e->speed - s.speed) > 0.5
+            || e->verifyDone != s.verifyDone || e->verifyTotal != s.verifyTotal || e->verifyWaiting != s.verifyWaiting
             || e->priority != s.priority || e->paused != s.paused || e->prepared != s.prepared
             || (!s.name.isEmpty() && e->name != s.name) || (!s.nzbPath.isEmpty() && e->nzbPath != s.nzbPath)
             || (!s.archiveName.isEmpty() && e->archiveName != s.archiveName)
@@ -165,6 +168,9 @@ bool PostList::update(const PostEntry &s)
     e->speed      = s.speed;
     e->etaSec     = s.etaSec;
     e->durationMs = s.durationMs;
+    e->verifyDone    = s.verifyDone;
+    e->verifyTotal   = s.verifyTotal;
+    e->verifyWaiting = s.verifyWaiting;
     e->priority   = s.priority;
     e->paused     = s.paused;
     e->prepared   = s.state == PostEntry::State::WAITING ? s.prepared : 0;

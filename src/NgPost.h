@@ -501,6 +501,7 @@ public:
     void queueJobEnded(PostingJob *job); //!< remove the entry, keep it, or turn it into "missing Articles"
     void writeHistoryLine(PostingJob *job, const QString &verified); //!< (once per post) its line in the history file
     void queueJobUploaded(PostingJob *job); //!< the upload is done, the verification follows: a restart must not post it again
+    void verificationStarted(PostingJob *job); //!< the bar of the window follows the verification (it stopped at the end of the upload)
     int  resumeQueue();                  //!< command line: post again the posts of the queue, returns the number of jobs
     //! why the missing Articles of the queue can't be posted again (empty if they can): nzb or files gone or modified
     static QString queueProblemMissing(const RepostInfo &info);

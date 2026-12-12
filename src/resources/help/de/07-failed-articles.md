@@ -10,7 +10,7 @@ Das erneute Posten erscheint als neue Zeile in der Liste; endet es ohne Fehler, 
 
 ## Prüfung der Posts
 
-In **Einstellungen**, Kategorie **Posts**, Karte **Prüfung der Posts**, schalten Sie **Jeden Post prüfen** ein. Nach dem Upload fragt ngPost den Server nach jedem Artikel (das geht schnell: nichts wird heruntergeladen). Der Post zeigt **Prüfung** auf der Seite **Posts**, und der Verlauf erhält das Ergebnis in der Spalte **Geprüft**.
+In **Einstellungen**, Kategorie **Posts**, Karte **Prüfung der Posts**, schalten Sie **Jeden Post prüfen** ein. Nach dem Upload fragt ngPost den Server nach jedem Artikel (das geht schnell: nichts wird heruntergeladen). Der Post zeigt **Prüfung** auf der Seite **Posts**, und der Verlauf erhält das Ergebnis in der Spalte **Geprüft**. Währenddessen zählen die Leiste unten im Fenster und die Zeile des Posts die geprüften Artikel (zum Beispiel *Prüfung 120/308*); während der Wartezeit vor der Prüfung bewegt sich die Leiste ohne Prozentangabe.
 
 - **Welcher Server**: die Server, die unter **Server** mit **zum Prüfen verwenden** markiert sind. Ein Server eines anderen Anbieters zeigt, dass sich der Post wirklich verbreitet hat; er kann deaktiviert sein, um nur zum Prüfen zu dienen. Ist kein Server markiert, werden die Server des Posts gefragt.
 - **Wartezeit und Versuche**: ein neuer Post kann etwas Zeit brauchen, bis er einen anderen Server erreicht. ngPost wartet vor der Prüfung (standardmäßig 30 Sekunden) und sucht die fehlenden Artikel erneut (standardmäßig 3 Versuche), bevor sie als fehlend gelten.

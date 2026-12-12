@@ -32,7 +32,7 @@ Na página **Histórico**, o botão **Verificar um NZB...** (ou um ficheiro NZB 
 
 ## Histórico
 
-A página **Histórico** lista os seus envios passados (data, nome, tamanho, velocidade, arquivo, palavra-passe, grupos). Pode desativar o histórico nas Definições. A palavra-passe é guardada em texto simples.
+A página **Histórico** lista os seus envios passados (data, nome, tamanho, velocidade, arquivo, palavra-passe, grupos). Pode desativar o histórico nas Definições. A palavra-passe é guardada em texto simples. **Mostrar palavras-passe** mostra-as na coluna **Palavra-passe**; uma publicação sem palavra-passe mostra *-* aí. Faça duplo clique numa palavra-passe para a copiar.
 
 A vista **Estatísticas** desta página (o seletor ao lado de **Lista**) transforma o histórico em totais e gráficos: veja [Estatísticas](09b-statistics.md).
 

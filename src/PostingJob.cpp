@@ -1715,6 +1715,7 @@ bool PostingJob::_startVerification()
     _ngPost->writeHistoryLine(this, QString("NOT CHECKED (%1/%1)").arg(ids.size()));
     _logAs(NgPost::LOG_PHASE, tr("Verification of %1 Articles on %2").arg(ids.size()).arg(_verifier->serverNames()));
     _verifier->start(ids);
+    _ngPost->verificationStarted(this);
     return true;
 }
 

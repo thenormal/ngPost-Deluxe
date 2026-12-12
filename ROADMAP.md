@@ -27,6 +27,9 @@ Details of each version: [CHANGELOG.md](CHANGELOG.md).
 ## Version 1.7.3 - Small fixes (ready, waiting for the release)
 
 - [x] Auto Posting with a long list (600 files) no longer freezes the program nor uses gigabytes of memory; progress window with Cancel (issue #189)
+- [x] The bar of the window and the line of the post show the progress of the verification (it showed "Completed")
+- [x] History: clear messages when a post has no password (Copy the password, Show passwords); a password without an archive is kept
+- [x] Settings: the reason why the Poster can't be changed is shown under the field
 
 ## Version 1.8 - Automation and web panel (not started)
 

@@ -10,7 +10,7 @@ Het opnieuw posten verschijnt als een nieuwe regel in de lijst; eindigt het zond
 
 ## Controle van de posts
 
-Zet in **Instellingen**, categorie **Posts**, kaart **Controle van de posts**, **Elke post controleren** aan. Na de upload vraagt ngPost de server naar elk artikel (dat gaat snel: er wordt niets gedownload). De post toont **Controle** op de pagina **Posts** en de Geschiedenis krijgt het resultaat in de kolom **Gecontroleerd**.
+Zet in **Instellingen**, categorie **Posts**, kaart **Controle van de posts**, **Elke post controleren** aan. Na de upload vraagt ngPost de server naar elk artikel (dat gaat snel: er wordt niets gedownload). De post toont **Controle** op de pagina **Posts** en de Geschiedenis krijgt het resultaat in de kolom **Gecontroleerd**. Ondertussen tellen de balk onderaan het venster en de regel van de post de gecontroleerde artikelen (bijvoorbeeld *Controle 120/308*); tijdens het wachten vóór de controle beweegt de balk zonder percentage.
 
 - **Welke server**: de servers die bij **Servers** zijn aangevinkt met **gebruiken om te controleren**. Een server van een andere provider laat zien dat de post zich echt verspreid heeft; hij mag uitgeschakeld zijn, om alleen te controleren. Is er geen server aangevinkt, dan worden de servers van de post gevraagd.
 - **Wachten en pogingen**: een nieuwe post kan even nodig hebben om een andere server te bereiken. ngPost wacht vóór de controle (standaard 30 seconden) en zoekt de ontbrekende artikelen opnieuw (standaard 3 pogingen) voordat ze als ontbrekend gelden.

@@ -10,7 +10,7 @@ The repost appears as a new line in the list; when it ends without errors, nothi
 
 ## Verification of the posts
 
-In **Settings**, category **Posts**, card **Verification of the posts**, turn on **Verify each post**. Once the upload is finished, ngPost asks the server for every article (it is quick: nothing is downloaded). The post shows **Verifying** in the page **Posts**, and the History gets the result in the column **Verified**.
+In **Settings**, category **Posts**, card **Verification of the posts**, turn on **Verify each post**. Once the upload is finished, ngPost asks the server for every article (it is quick: nothing is downloaded). The post shows **Verifying** in the page **Posts**, and the History gets the result in the column **Verified**. While it runs, the bar at the bottom of the window and the line of the post count the articles checked (for example *Verifying 120/308*); during the wait before the check the bar moves without a percentage.
 
 - **Which server**: the servers marked **use to verify** in **Servers**. A server of another provider shows that the post has really spread; it can be disabled, to be used only to verify. If no server is marked, the servers of the post are asked.
 - **Wait and tries**: a new post can take some time to reach another server. ngPost waits before checking (30 seconds by default) and looks again for the missing articles (3 tries by default) before it declares them missing.

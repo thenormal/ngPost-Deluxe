@@ -32,7 +32,7 @@ In the **History** page, the button **Check an NZB...** (or an NZB file dropped 
 
 ## History
 
-The **History** page lists your past uploads (date, name, size, speed, archive, password, groups). You can turn the history off in Settings. The password is saved in clear text.
+The **History** page lists your past uploads (date, name, size, speed, archive, password, groups). You can turn the history off in Settings. The password is saved in clear text. **Show passwords** shows them in the column **Password**; a post without a password shows *-* there. Double click on a password to copy it.
 
 The **Statistics** view of this page (the switch next to **List**) turns the history into totals and charts: see [Statistics](09b-statistics.md).
 

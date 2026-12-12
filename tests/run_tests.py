@@ -1123,6 +1123,27 @@ def last_history(hist):
     return open(hist, encoding="utf-8").read().splitlines()[-1].split(";")
 
 
+def test_history_password_without_archive(work):
+    # a password given without compression is written in the NZB: the history keeps it too (it showed nothing before 1.7.3)
+    stub = NntpStub().start()
+    try:
+        hist = os.path.join(work, "history.csv")
+        conf = os.path.join(work, "pass.conf")
+        with open(conf, "w") as f:
+            f.write("POST_HISTORY = %s\n" % hist)
+        src = os.path.join(work, "nopack.bin")
+        make_file(src, 120_000, 37)
+        nzb = os.path.join(work, "nopack.nzb")
+        r = run_ngpost(stub, work, [src], nzb, extra=["--conf", conf, "--rar_pass", "Secret42"])
+        check(r.returncode == 0, "post failed\n" + LAST_OUTPUT)
+        check('<meta type="password">Secret42</meta>' in open(nzb, encoding="utf-8").read(), "no password in the NZB")
+        f = open(hist, encoding="utf-8").read().splitlines()[-1].split(";")
+        check(f[4] == "", "archive column of a post without archive: %r" % f[4])
+        check(f[5] == "Secret42", "password column: %r" % f[5])
+    finally:
+        stub.stop()
+
+
 def test_verify_ok(work):
     # verification on: every Article is asked to the server (STAT) and the history says OK
     stub = NntpStub().start()
@@ -2786,7 +2807,7 @@ TESTS = [test_single_file, test_several_files_and_folder, test_obfuscation,
          test_queue_resume_after_crash, test_queue_continue_after_crash, test_queue_continue_compressed, test_backup_server, test_speed_test, test_speed_tuner_unit, test_yenc_unit, test_sfv_unit, test_post_preview_unit, test_wheel_guard_unit, test_quick_search_unit, test_post_queue_unit, test_version_numbers_agree, test_dry_run, test_sfv_file, test_queue_file_gone, test_queue_missing_articles,
          test_queue_used_by_another_ngpost, test_phase_durations, test_progress_line_has_eta, test_groups_are_cleaned,
          test_help_pages, test_latency_is_measured, test_feedback_forms,
-         test_duplicate_is_skipped, test_history_columns, test_verify_ok, test_verify_missing_is_posted_again, test_verify_on_another_server,
+         test_duplicate_is_skipped, test_history_columns, test_history_password_without_archive, test_verify_ok, test_verify_missing_is_posted_again, test_verify_on_another_server,
          test_verify_server_unreachable, test_check_nzb_command_line, test_check_old_posts, test_verify_crash_not_posted_again, test_nfo_file, test_nfo_media_info, test_profiles_and_par2_default, test_post_checker_unit, test_move_posted, test_move_posted_never_overwrites,
          test_move_posted_kept_when_articles_failed, test_move_posted_options, test_posted_mover_unit, test_newznab_unit, test_downloader_unit, test_saved_searches_unit, test_search_history_unit, test_nzb_editor_unit, test_group_search_unit, test_notifications,
          test_notification_when_all_done, test_version_number_unit, test_post_request_unit, test_translations_compiled,

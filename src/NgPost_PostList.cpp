@@ -110,7 +110,12 @@ void NgPost::_postListRefresh(PostingJob *job)
     case PostingJob::Phase::UPLOADING:
         s.state = job->isPaused() ? PostEntry::State::PAUSED : PostEntry::State::UPLOADING;
         break;
-    case PostingJob::Phase::VERIFYING:   s.state = PostEntry::State::VERIFYING;   break;
+    case PostingJob::Phase::VERIFYING:
+        s.state         = PostEntry::State::VERIFYING;
+        s.verifyDone    = job->verifyDone();
+        s.verifyTotal   = job->verifyTotal();
+        s.verifyWaiting = job->verifyWaiting();
+        break;
     case PostingJob::Phase::DONE:        s.state = PostEntry::State::UPLOADING;   break; // finish() gives the real end
     }
     if (job != _activeJob && !job->hasPostStarted())

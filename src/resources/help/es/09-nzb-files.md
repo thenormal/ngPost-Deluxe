@@ -32,7 +32,7 @@ En la página **Historial**, el botón **Comprobar un NZB...** (o un archivo NZB
 
 ## Historial
 
-La página **Historial** lista tus subidas pasadas (fecha, nombre, tamaño, velocidad, archivo comprimido, contraseña, grupos). Puedes desactivar el historial en Ajustes. La contraseña se guarda en texto claro.
+La página **Historial** lista tus subidas pasadas (fecha, nombre, tamaño, velocidad, archivo comprimido, contraseña, grupos). Puedes desactivar el historial en Ajustes. La contraseña se guarda en texto claro. **Mostrar contraseñas** las muestra en la columna **Contraseña**; una publicación sin contraseña muestra *-* ahí. Haz doble clic en una contraseña para copiarla.
 
 La vista **Estadísticas** de esta página (el selector junto a **Lista**) convierte el historial en totales y gráficos: consulta [Estadísticas](09b-statistics.md).
 

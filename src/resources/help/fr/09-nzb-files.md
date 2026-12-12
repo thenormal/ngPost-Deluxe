@@ -32,7 +32,7 @@ Dans la page **Historique**, le bouton **Vérifier un NZB...** (ou un fichier NZ
 
 ## Historique
 
-La page **Historique** liste vos téléversements passés (date, nom, taille, vitesse, archive, mot de passe, groupes). Vous pouvez désactiver l'historique dans les Paramètres. Le mot de passe est enregistré en clair.
+La page **Historique** liste vos téléversements passés (date, nom, taille, vitesse, archive, mot de passe, groupes). Vous pouvez désactiver l'historique dans les Paramètres. Le mot de passe est enregistré en clair. **Afficher les mots de passe** les affiche dans la colonne **Mot de passe** ; un post sans mot de passe y affiche *-*. Double-cliquez sur un mot de passe pour le copier.
 
 La vue **Statistiques** de cette page (la bascule à côté de **Liste**) transforme l'historique en totaux et graphiques : voir [Statistiques](09b-statistics.md).
 

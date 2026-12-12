@@ -98,6 +98,8 @@ protected:
     void dropEvent(QDropEvent *e) override;
 
 private:
+    void _flash(QWidget *near, const QString &text);   //!< short message under a widget (tooltip)
+    void _copyPassword(const Entry &entry);            //!< copies the password, or says that the post has none
     void _fillTable();
     void _writeNfoAgain(const Entry &entry);
     void _checkAgain(const Entry &entry);

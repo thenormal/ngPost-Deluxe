@@ -602,6 +602,22 @@ int NgPost::nbMissingArticles() const
     return _nzbCheck->nbMissingArticles();
 }
 
+void NgPost::verificationStarted(PostingJob *job)
+{
+#ifdef __USE_HMI__
+    // _finishPosting() stopped the refresh at the end of the upload: without it the window
+    // shows "Completed" during the whole verification
+    if (_hmi && job == _activeJob)
+    {
+        connect(&_progressbarTimer, &QTimer::timeout, this, &NgPost::onRefreshprogressbarBar,
+                Qt::ConnectionType(Qt::DirectConnection | Qt::UniqueConnection));
+        onRefreshprogressbarBar(); // (starts the timer again)
+    }
+#else
+    Q_UNUSED(job)
+#endif
+}
+
 void NgPost::_finishPosting()
 {
 #ifdef __USE_HMI__
@@ -1600,11 +1616,9 @@ void NgPost::writeHistoryLine(PostingJob *job, const QString &verified)
                << _historyFieldSeparator << job->nzbName()
                << _historyFieldSeparator << job->postSize()
                << _historyFieldSeparator << job->avgSpeed().trimmed();
-        if (job->hasCompressed())
-            stream << _historyFieldSeparator << job->rarName()
-                   << _historyFieldSeparator << job->rarPass();
-        else
-            stream << _historyFieldSeparator << _historyFieldSeparator;
+        // the password is written in the NZB even without an archive: it is kept in the history too
+        stream << _historyFieldSeparator << (job->hasCompressed() ? job->rarName() : QString())
+               << _historyFieldSeparator << job->rarPass();
 
         stream << _historyFieldSeparator << job->groups()
                << _historyFieldSeparator << job->from()
@@ -1653,6 +1667,8 @@ qDebug() << "[MB_TRACE][Issue#82][NgPost::onPostingJobFinished] job: " << job
         if (_hmi)
         {
             job->setDone(); // a post stopped before the upload shows "Stopped"
+            // (connected again for the verification: the bar must stay on the result)
+            disconnect(&_progressbarTimer, &QTimer::timeout, this, &NgPost::onRefreshprogressbarBar);
             _hmi->updateProgress(progressInfo());
         }
 #endif

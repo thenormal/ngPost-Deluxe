@@ -86,6 +86,22 @@ int main(int argc, char *argv[])
     CHECK(list.entry(idBig)->logDropped == 50);
     CHECK(list.entry(idBig)->log.first().text == "line 50");
 
+    // verification: the bar follows the Articles checked (0 while it waits)
+    {
+        PostEntry v = s;
+        v.state = State::VERIFYING;
+        v.verifyWaiting = true; v.verifyTotal = 40;
+        CHECK(list.update(v));
+        CHECK(list.entry(idA)->progressPercent() == 0);
+        v.verifyWaiting = false; v.verifyDone = 10;
+        const int before = changed;
+        CHECK(list.update(v) && changed == before + 1); // a new count is a change
+        CHECK(list.entry(idA)->progressPercent() == 25 && list.entry(idA)->verifyDone == 10);
+        CHECK(list.update(v) && changed == before + 1); // same values: no change
+        v.verifyDone = 40;
+        CHECK(list.update(v) && list.entry(idA)->progressPercent() == 100);
+    }
+
     // end of the posts
     CHECK(!list.remove(idA));                        // a running post can't be removed
     CHECK(list.finish(idA, State::DONE_WITH_ERRORS));
