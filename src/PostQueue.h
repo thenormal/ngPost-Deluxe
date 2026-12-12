@@ -64,6 +64,23 @@ public:
     void reorder(const QStringList &ids);
     void clear();
 
+    //! many changes in a row (a long list of Auto Posting): the file is written once, at the end of the last batch
+    void beginBatch();
+    void endBatch();
+    inline bool inBatch() const { return _batchDepth > 0; }
+
+    //! RAII: beginBatch() / endBatch() (the file is written even when the work stops early)
+    class Batch
+    {
+    public:
+        explicit Batch(PostQueue *queue) : _queue(queue) { if (_queue) _queue->beginBatch(); }
+        ~Batch() { if (_queue) _queue->endBatch(); }
+        Batch(const Batch &) = delete;
+        Batch &operator=(const Batch &) = delete;
+    private:
+        PostQueue *_queue;
+    };
+
     static QString newId();
 
     static QJsonObject repostToJson(const RepostInfo &info);
@@ -76,6 +93,8 @@ private:
     QLockFile         *_lock;
     bool               _isOpen;
     QList<QJsonObject> _entries;
+    int                _batchDepth = 0;
+    bool               _dirty      = false; //!< (batch) something changed: the file is written at the end
 };
 
 #endif // POSTQUEUE_H

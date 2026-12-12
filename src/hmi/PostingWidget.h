@@ -80,6 +80,8 @@ private:
     bool    _fromAuto = false;
     bool    _afterAct = false;
     QString _afterMoveTo;
+    void _loadSettingsBeforeConnect(); //!< init(): the values of the Settings
+    void _loadSettingsAfterConnect();  //!< init(): the options, the profile and the targets of the last session
     bool _checkBeforePosting(const QFileInfoList &files, bool hasFolder); //!< checks (and fixes) before a post started with the button
     bool _applyFix(PostChecker::Code code); //!< false: the user has to continue elsewhere (the post is cancelled)
     void _updateReleaseInfo();
@@ -100,6 +102,8 @@ public:
 
     void init();
     void genNameAndPassword(bool genName, bool genPass, bool doPar2, bool useRarMax);
+    //! (hidden form of Auto Posting) back to the state of a new form, with these files: one form prepares a whole list
+    void reloadForHiddenPost(const QFileInfoList &files);
     //! what to do with the original files once posted (Auto Posting): nothing, delete them, or move them to \a moveTo
     //! the tab was created by Auto Posting: duplicates were already asked in one window, an existing nzb gets a number
     void setFromAutoPosting() { _fromAuto = true; }

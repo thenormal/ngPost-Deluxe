@@ -24,6 +24,10 @@ Legend: **Done**, **In progress**, **Not started**.
 
 Details of each version: [CHANGELOG.md](CHANGELOG.md).
 
+## Version 1.7.3 - Small fixes (ready, waiting for the release)
+
+- [x] Auto Posting with a long list (600 files) no longer freezes the program nor uses gigabytes of memory; progress window with Cancel (issue #189)
+
 ## Version 1.8 - Automation and web panel (not started)
 
 - **Web panel for Docker and NAS**: queue, progress, history and pause from a browser (access with password, local network only by default), with a **REST API, a health check and metrics** (for Grafana, Uptime Kuma and similar)

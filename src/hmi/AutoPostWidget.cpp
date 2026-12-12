@@ -18,6 +18,9 @@
 //========================================================================
 
 #include "AutoPostWidget.h"
+#include "PostQueue.h"
+#include <QCoreApplication>
+#include <QProgressDialog>
 #include "utils/PostList.h"
 #include "ProfileBar.h"
 #include "PostTargetsBox.h"
@@ -179,6 +182,8 @@ void AutoPostWidget::init()
 
 void AutoPostWidget::onGenQuickPosts()
 {
+    if (_preparingPosts) // (the progress window lets the events run)
+        return;
     bool hasFolder = false;
     QFileInfoList files = _checkedFiles(&hasFolder);
     if (files.isEmpty())
@@ -273,24 +278,61 @@ bool AutoPostWidget::_postFiles(QFileInfoList files, bool hasFolder, bool forceS
     Q_UNUSED(forceStart)
     bool useRarMax = _ui->rarMaxCB->isChecked();
     int firstPost = -1;
-    for (const QFileInfo &file : files)
+
+    // a long list: a progress window (with Cancel) and the window stays alive
+    QProgressDialog *progress = nullptr;
+    if (files.size() >= sProgressFrom)
     {
-        // a Quick Post form that is not shown prepares each post (same checks, names and options)
-        PostingWidget *form = _hmi->newHiddenQuickPost({file});
-        form->setFromAutoPosting();
-        form->setAfterPost(afterAct, afterMoveTo);
-        form->setAddPaused(_ui->startJobsCB->isChecked());
-        form->setTargets(targets); // name template, newsgroups, servers and NZB folder of Auto Posting
-        form->genNameAndPassword(_ngPost->_genName, _ngPost->_genPass, _ngPost->_doPar2, useRarMax);
-        int postId = form->postFiles(false);
-        form->deleteLater();
-        if (postId >= 0)
-        {
-            _itemOfPost.insert(postId, file.filePath()); // to color the item and "Remove completed"
-            if (firstPost < 0)
-                firstPost = postId;
-        }
+        progress = new QProgressDialog(tr("Preparing the posts..."), tr("Cancel"), 0, files.size(), this);
+        progress->setWindowTitle(tr("Auto Posting"));
+        progress->setWindowModality(Qt::WindowModal);
+        progress->setMinimumDuration(400);
+        progress->setAutoClose(false);
+        progress->setAutoReset(false);
     }
+    _preparingPosts = true;
+    _ui->postButton->setEnabled(false);
+    {
+        // the queue file is written once at the end, not after each post (it was rewritten 2 times per post)
+        PostQueue::Batch batch(_ngPost->postQueue());
+        // one hidden Quick Post form prepares all the posts (same checks, names and options as a new form for each one:
+        // a form per file was slow and kept all of them in memory until the end of the list, 3 GB for 600 files)
+        PostingWidget *form = _hmi->newHiddenQuickPost();
+        form->setFromAutoPosting();
+        int done = 0;
+        for (const QFileInfo &file : files)
+        {
+            if (progress)
+            {
+                if (progress->wasCanceled())
+                {
+                    _ngPost->_log(tr("Preparation of the posts cancelled: %1 of %2 added to the queue.").arg(done).arg(files.size()));
+                    break;
+                }
+                progress->setValue(done);
+                progress->setLabelText(tr("Preparing the posts: %1 of %2\n%3").arg(done + 1).arg(files.size()).arg(file.fileName()));
+                QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
+                QCoreApplication::processEvents(); // the Cancel button
+            }
+            form->reloadForHiddenPost({file});
+            form->setAfterPost(afterAct, afterMoveTo);
+            form->setAddPaused(_ui->startJobsCB->isChecked());
+            form->setTargets(targets); // name template, newsgroups, servers and NZB folder of Auto Posting
+            form->genNameAndPassword(_ngPost->_genName, _ngPost->_genPass, _ngPost->_doPar2, useRarMax);
+            int postId = form->postFiles(false);
+            ++done;
+            if (postId >= 0)
+            {
+                _itemOfPost.insert(postId, file.filePath()); // to color the item and "Remove completed"
+                if (firstPost < 0)
+                    firstPost = postId;
+            }
+        }
+        form->deleteLater(); // (it may still have queued events)
+    }
+    _preparingPosts = false;
+    _ui->postButton->setEnabled(true);
+    delete progress;
     if (firstPost >= 0)
         _hmi->showPostsPage(firstPost);
     return firstPost >= 0;
@@ -862,6 +904,11 @@ void AutoPostWidget::_applyRequestOptions(const PostRequest &request)
 
 bool AutoPostWidget::postRequest(const PostRequest &request)
 {
+    if (_preparingPosts)
+    {
+        _hmi->logError(tr("Auto Posting is preparing other posts: try again when it is done."));
+        return false;
+    }
     using Kind = PostRequest::Kind;
     if (!request.usesAutoPosting())
         return false;
