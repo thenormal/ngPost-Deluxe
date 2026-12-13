@@ -10,6 +10,7 @@ Legend: **Done**, **In progress**, **Not started**.
 
 | Version | Theme |
 |---|---|
+| 1.7.4 | Small fixes: Check again on several posts of the History, password of the old posts, NZB password with special characters |
 | 1.7.3 | Small fixes: Auto Posting with a long list (600 files), progress of the verification, passwords in the History, Poster field |
 | 1.7.2 | Small fixes: the quick search (Ctrl+K) searches the whole History and says when results are not shown |
 | 1.7.1 | Small fixes: the numbers of the speed graph are no longer cut on 4K screens; only one ngPost at a time (a second start shows the running window) |
@@ -24,12 +25,6 @@ Legend: **Done**, **In progress**, **Not started**.
 | 1.2 | Reliability: tests, retry of failed Articles, persistent queue, colored log, Help section |
 
 Details of each version: [CHANGELOG.md](CHANGELOG.md).
-
-## Version 1.7.4 - Small fixes (ready, waiting for the release)
-
-- [x] History: for the old posts that have no password in the History (posts made without an archive before 1.7.3), read the password from the NZB file of the post (meta "password"), if the file still exists
-- [x] History: "Check again" on several selected posts checks them one after the other, with one progress window ("Post 3 of 20", with Stop), the result written in the column "verified" of each post and one summary at the end (issue #194)
-- [x] NZB: a password with `&`, `<`, `>` or `"` no longer makes the NZB invalid (the characters are escaped)
 
 ## Version 1.8 - Automation and web panel (not started)
 
