@@ -1144,6 +1144,25 @@ def test_history_password_without_archive(work):
         stub.stop()
 
 
+def test_nzb_password_xml_characters(work):
+    # a password with & < > " must not break the XML of the NZB (it was written as it is: the NZB could not be read)
+    import xml.etree.ElementTree as ET
+    stub = NntpStub().start()
+    try:
+        src = os.path.join(work, "xmlpass.bin")
+        make_file(src, 60_000, 41)
+        nzb = os.path.join(work, "xmlpass.nzb")
+        password = 'a&b<c>d"e\'f'
+        r = run_ngpost(stub, work, [src], nzb, extra=["--rar_pass", password])
+        check(r.returncode == 0, "post failed\n" + LAST_OUTPUT)
+        root = ET.parse(nzb).getroot()          # not valid XML before the fix
+        ns = {"n": "http://www.newzbin.com/DTD/2003/nzb"}
+        metas = {m.get("type"): m.text for m in root.findall("n:head/n:meta", ns)}
+        check(metas.get("password") == password, "password read back: %r" % metas.get("password"))
+    finally:
+        stub.stop()
+
+
 def test_verify_ok(work):
     # verification on: every Article is asked to the server (STAT) and the history says OK
     stub = NntpStub().start()
@@ -2506,6 +2525,23 @@ def test_post_queue_unit(work):
     check(r.returncode == 0, "unit test failed\n" + r.stdout + r.stderr)
 
 
+def test_nzb_password_unit(work):
+    # password read in the head of the NZB (History of the posts without archive made before 1.7.3)
+    qmake = shutil.which("qmake") or shutil.which("qmake-qt5")
+    if not qmake:
+        print("      (qmake not found: this test is skipped)")
+        return
+    here = os.path.dirname(os.path.abspath(__file__))
+    build = os.path.join(work, "unit_nzb_password")
+    os.makedirs(build)
+    r = subprocess.run([qmake, os.path.join(here, "unit", "nzb_password_test.pro")], cwd=build, capture_output=True, text=True)
+    check(r.returncode == 0, "qmake failed\n" + r.stdout + r.stderr)
+    r = subprocess.run(["make", "-j4"], cwd=build, capture_output=True, text=True)
+    check(r.returncode == 0, "build failed\n" + r.stdout[-2000:] + r.stderr[-2000:])
+    r = subprocess.run([os.path.join(build, "nzb_password_test")], capture_output=True, text=True)
+    check(r.returncode == 0, "unit test failed\n" + r.stdout + r.stderr)
+
+
 def test_quick_search_unit(work):
     # quick search (Ctrl+K): the whole history is searched, the lines cut are counted, "show all in the History" is the last line
     qmake = shutil.which("qmake") or shutil.which("qmake-qt5")
@@ -2804,10 +2840,10 @@ TESTS = [test_single_file, test_several_files_and_folder, test_obfuscation,
          test_other_server_used, test_second_round, test_too_many_failures,
          test_repost_missing, test_repost_nothing_to_do, test_repost_still_failing,
          test_originals_kept_when_articles_failed, test_repost_cleans_and_deletes_originals,
-         test_queue_resume_after_crash, test_queue_continue_after_crash, test_queue_continue_compressed, test_backup_server, test_speed_test, test_speed_tuner_unit, test_yenc_unit, test_sfv_unit, test_post_preview_unit, test_wheel_guard_unit, test_quick_search_unit, test_post_queue_unit, test_version_numbers_agree, test_dry_run, test_sfv_file, test_queue_file_gone, test_queue_missing_articles,
+         test_queue_resume_after_crash, test_queue_continue_after_crash, test_queue_continue_compressed, test_backup_server, test_speed_test, test_speed_tuner_unit, test_yenc_unit, test_sfv_unit, test_post_preview_unit, test_wheel_guard_unit, test_quick_search_unit, test_post_queue_unit, test_nzb_password_unit, test_version_numbers_agree, test_dry_run, test_sfv_file, test_queue_file_gone, test_queue_missing_articles,
          test_queue_used_by_another_ngpost, test_phase_durations, test_progress_line_has_eta, test_groups_are_cleaned,
          test_help_pages, test_latency_is_measured, test_feedback_forms,
-         test_duplicate_is_skipped, test_history_columns, test_history_password_without_archive, test_verify_ok, test_verify_missing_is_posted_again, test_verify_on_another_server,
+         test_duplicate_is_skipped, test_history_columns, test_history_password_without_archive, test_nzb_password_xml_characters, test_verify_ok, test_verify_missing_is_posted_again, test_verify_on_another_server,
          test_verify_server_unreachable, test_check_nzb_command_line, test_check_old_posts, test_verify_crash_not_posted_again, test_nfo_file, test_nfo_media_info, test_profiles_and_par2_default, test_post_checker_unit, test_move_posted, test_move_posted_never_overwrites,
          test_move_posted_kept_when_articles_failed, test_move_posted_options, test_posted_mover_unit, test_newznab_unit, test_downloader_unit, test_saved_searches_unit, test_search_history_unit, test_nzb_editor_unit, test_group_search_unit, test_notifications,
          test_notification_when_all_done, test_version_number_unit, test_post_request_unit, test_translations_compiled,

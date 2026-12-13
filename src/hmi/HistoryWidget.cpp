@@ -54,6 +54,8 @@
 #include <QEventLoop>
 #include "ArticleChecker.h"
 #include "NzbCheck.h"
+#include "utils/NzbPassword.h"
+#include <QHash>
 #include "NzbCheckDialog.h"
 #include <QMimeData>
 #include <QDragEnterEvent>
@@ -295,6 +297,25 @@ void HistoryWidget::showSearch(const QString &text)
     _search->setFocus();
 }
 
+//! the password written in the NZB of a post (the History of the posts without archive made before 1.7.3 has none).
+//! Kept while the file doesn't change: the History is read again at each reload.
+static QString _passwordOfNzb(const QString &nzbPath)
+{
+    struct Cached { QDateTime modified; qint64 size = -1; QString pass; };
+    static QHash<QString, Cached> cache;
+    const QFileInfo fi(nzbPath);
+    if (!fi.isFile())
+        return QString();
+    Cached &c = cache[nzbPath];
+    if (c.size != fi.size() || c.modified != fi.lastModified())
+    {
+        c.size     = fi.size();
+        c.modified = fi.lastModified();
+        c.pass     = NzbPassword::read(nzbPath);
+    }
+    return c.pass;
+}
+
 QList<HistoryWidget::Entry> HistoryWidget::readEntries(NgPost *ngPost)
 {
     QList<Entry> entries;
@@ -345,6 +366,8 @@ QList<HistoryWidget::Entry> HistoryWidget::readEntries(NgPost *ngPost)
             e.verified   = f.value(18).trimmed();
             e.lastCheck  = QDateTime::fromString(f.value(19).trimmed(), "yyyy/MM/dd hh:mm:ss");
             e.nzbSent    = f.value(NgPost::HISTORY_COL_NZB_SENT).trimmed();
+            if (e.pass.isEmpty() && !e.nzbPath.isEmpty())
+                e.pass = _passwordOfNzb(QDir::fromNativeSeparators(e.nzbPath)); // posts without archive before 1.7.3
             bool exactOk = false;
             const double exact = e.exactBytes.toDouble(&exactOk);
             if (exactOk && exact > 0)
@@ -609,6 +632,24 @@ void HistoryWidget::onContextMenu(const QPoint &pos)
     if (!e)
         return;
     Entry entry = *e; // copy: the table can be reloaded while the menu is open
+    // the lines selected that can be checked (the NZB is there): "Check again" is for all of them when the line clicked is one of them
+    QList<Entry> toCheck;
+    {
+        const QModelIndexList rows = _table->selectionModel()->selectedRows();
+        bool clickedIsSelected = false;
+        QList<int> sorted;
+        for (const QModelIndex &idx : rows)
+        {
+            sorted << idx.row();
+            clickedIsSelected = clickedIsSelected || idx.row() == row;
+        }
+        std::sort(sorted.begin(), sorted.end()); // in the order of the table
+        if (clickedIsSelected && sorted.size() > 1)
+            for (int r : sorted)
+                if (const Entry *se = _entryAt(r))
+                    if (QFileInfo(QDir::fromNativeSeparators(se->nzbPath)).isFile())
+                        toCheck << *se;
+    }
     QMenu menu(this);
     QAction *copyPass = menu.addAction(entry.pass.isEmpty() ? tr("Copy the password (this post has none)") : tr("Copy the password"));
     copyPass->setEnabled(!entry.pass.isEmpty());
@@ -624,7 +665,8 @@ void HistoryWidget::onContextMenu(const QPoint &pos)
     QAction *sendAgain = menu.addAction(tr("Send the NZB again"));
     sendAgain->setToolTip(tr("Send the NZB file to the places chosen in Settings > NZB files > After the post"));
     sendAgain->setEnabled(QFileInfo(QDir::fromNativeSeparators(entry.nzbPath)).isFile() && _ngPost->afterPostSettings().hasDestination());
-    QAction *checkAgain = menu.addAction(tr("Check again"));
+    const bool checkMany = toCheck.size() > 1;
+    QAction *checkAgain = menu.addAction(checkMany ? tr("Check again (%1 selected posts)").arg(toCheck.size()) : tr("Check again"));
     checkAgain->setToolTip(tr("Ask the server whether all the Articles of the NZB are still there"));
     checkAgain->setEnabled(QFileInfo(QDir::fromNativeSeparators(entry.nzbPath)).isFile());
     nfoAgain->setEnabled(!entry.source.isEmpty() && !entry.nzbPath.isEmpty());
@@ -659,7 +701,12 @@ void HistoryWidget::onContextMenu(const QPoint &pos)
     else if (res == nfoAgain)
         _writeNfoAgain(entry);
     else if (res == checkAgain)
-        _checkAgain(entry);
+    {
+        if (checkMany)
+            _checkMany(toCheck);
+        else
+            _checkAgain(entry);
+    }
     else if (res == sendAgain)
     {
         const int nb = _ngPost->resendNzb(QDir::fromNativeSeparators(entry.nzbPath), entry.date.toString("yyyy/MM/dd hh:mm:ss"));
@@ -752,49 +799,54 @@ void HistoryWidget::_writeNfoAgain(const Entry &entry)
         QMessageBox::warning(this, tr("Write the NFO file again"), tr("Couldn't write the NFO file"));
 }
 
-//! asks the servers (the ones marked "use to verify", else the enabled ones) for every Article of the NZB,
-//! shows the result and writes it in the column "verified" of the line
-void HistoryWidget::_checkAgain(const Entry &entry)
+//! asks the servers (the ones marked "use to verify", else the enabled ones) for every Article of the NZB of a line
+//! and writes the result in the column "verified" of the line. Nothing is shown here but in the dialog given:
+//! the caller says the result (alone for one post, in a summary for several).
+//! \a many: the dialog follows several posts (its bar counts the posts, the label says where the check is)
+HistoryWidget::CheckOutcome HistoryWidget::_runCheck(const Entry &entry, QProgressDialog &progress, bool many, const QString &where)
 {
+    CheckOutcome out;
     const QString nzb = QDir::fromNativeSeparators(entry.nzbPath);
     QStringList ids;
     int missingInNzb = 0;
     QString error;
     if (!NzbCheck::readNzb(nzb, ids, missingInNzb, error))
     {
-        QMessageBox::warning(this, tr("Check again"), error);
-        return;
+        out.text = error;
+        return out; // Failed
     }
     if (ids.isEmpty())
     {
-        QMessageBox::warning(this, tr("Check again"), tr("This NZB has no Article."));
-        return;
+        out.text = tr("This NZB has no Article.");
+        return out; // Failed
     }
     ArticleChecker checker;
     checker.setServers(NzbCheck::checkServers(_ngPost->_nntpServers));
     checker.setDebug(_ngPost->debugMode());
     if (!checker.hasServers())
     {
-        QMessageBox::warning(this, tr("Check again"), tr("There is no server to ask: add one in Servers."));
-        return;
+        out.text  = tr("There is no server to ask: add one in Servers.");
+        out.fatal = true; // no use to try the other posts
+        return out;
     }
-    QProgressDialog progress(tr("Asking %1 for %2 Articles...").arg(checker.serverNames()).arg(ids.size()),
-                             tr("Stop"), 0, ids.size(), this);
-    progress.setWindowTitle(tr("Check again"));
-    progress.setWindowModality(Qt::WindowModal);
-    progress.setMinimumDuration(0);
-    progress.setValue(0);
+    const QString asking = tr("Asking %1 for %2 Articles...").arg(checker.serverNames()).arg(ids.size());
+    progress.setLabelText(where.isEmpty() ? asking : where + "\n" + asking);
     QEventLoop loop;
-    connect(&checker, &ArticleChecker::progress, &progress, [&progress](int done, int total, int) {
-        progress.setMaximum(total);
-        progress.setValue(qMin(done, total - 1)); // the dialog closes itself at the maximum: it is closed at the end
+    connect(&checker, &ArticleChecker::progress, &progress, [&progress, many, &where, &asking](int done, int total, int) {
+        if (many)
+            progress.setLabelText(where + "\n" + asking + QString("  %1 / %2").arg(done).arg(total));
+        else
+        {
+            progress.setMaximum(total);
+            progress.setValue(qMin(done, total - 1)); // the dialog closes itself at the maximum: it is closed at the end
+        }
     });
     connect(&progress, &QProgressDialog::canceled, &checker, &ArticleChecker::abort);
     connect(&checker, &ArticleChecker::finished, &loop, &QEventLoop::quit);
     checker.start(ids);
     if (checker.isRunning())
         loop.exec();
-    progress.reset();
+    disconnect(&progress, &QProgressDialog::canceled, &checker, &ArticleChecker::abort);
 
     const ArticleChecker::Result &res = checker.result();
     const int total = res.total + missingInNzb;
@@ -802,6 +854,7 @@ void HistoryWidget::_checkAgain(const Entry &entry)
     QString verified, text;
     if (nbMissing)
     {
+        out.kind = CheckOutcome::Missing;
         verified = QString("MISSING (%1/%2)").arg(nbMissing).arg(total);
         text = tr("%1 Article(s) on %2 are missing on the server.").arg(nbMissing).arg(total);
         if (!entry.source.isEmpty())
@@ -809,12 +862,14 @@ void HistoryWidget::_checkAgain(const Entry &entry)
     }
     else if (!res.unchecked.isEmpty())
     {
+        out.kind = res.aborted ? CheckOutcome::Stopped : CheckOutcome::NotChecked;
         verified = QString("NOT CHECKED (%1/%2)").arg(res.unchecked.size()).arg(total);
         text = res.aborted ? tr("Check stopped: %1 Article(s) on %2 not checked.").arg(res.unchecked.size()).arg(total)
                            : tr("%1 Article(s) on %2 could not be checked.").arg(res.unchecked.size()).arg(total);
     }
     else
     {
+        out.kind = CheckOutcome::Ok;
         verified = "OK";
         text = tr("The %1 Articles are on the server.").arg(total);
     }
@@ -822,12 +877,102 @@ void HistoryWidget::_checkAgain(const Entry &entry)
         text += "\n" + tr("%1 more Article(s) could not be checked.").arg(res.unchecked.size());
     if (!res.errors.isEmpty())
         text += "\n\n" + res.errors.mid(0, 5).join("\n");
+    out.text = text;
 
     // a check stopped by the user doesn't change the history
     if (!res.aborted)
         _ngPost->setHistoryCheck(nzb, entry.date.toString("yyyy/MM/dd hh:mm:ss"), verified,
                                  QDateTime::currentDateTime().toString("yyyy/MM/dd hh:mm:ss"));
-    if (nbMissing)
+    return out;
+}
+
+//! one post: the result is said at once
+void HistoryWidget::_checkAgain(const Entry &entry)
+{
+    QProgressDialog progress(QString(), tr("Stop"), 0, 100, this);
+    progress.setWindowTitle(tr("Check again"));
+    progress.setWindowModality(Qt::WindowModal);
+    progress.setMinimumDuration(0);
+    progress.setValue(0);
+    const CheckOutcome out = _runCheck(entry, progress, false, QString());
+    progress.reset();
+    if (out.kind == CheckOutcome::Failed || out.kind == CheckOutcome::Missing)
+        QMessageBox::warning(this, tr("Check again"), out.text);
+    else
+        QMessageBox::information(this, tr("Check again"), out.text);
+    if (out.kind != CheckOutcome::Failed)
+        reload();
+}
+
+//! several posts (selected lines): one after the other, one progress window ("Post 3 of 20", Stop),
+//! the result of each one in its column "verified" and one summary at the end
+void HistoryWidget::_checkMany(const QList<Entry> &entries)
+{
+    const int nb = entries.size();
+    QProgressDialog progress(QString(), tr("Stop"), 0, nb, this);
+    progress.setWindowTitle(tr("Check again"));
+    progress.setWindowModality(Qt::WindowModal);
+    progress.setMinimumDuration(0);
+    progress.setAutoClose(false);
+    progress.setAutoReset(false);
+    progress.setValue(0);
+
+    int ok = 0, missing = 0, notChecked = 0, failed = 0, done = 0;
+    bool stopped = false;
+    QStringList problems; // the posts that are not OK: "name: what"
+    QString fatal;
+    for (const Entry &entry : entries)
+    {
+        if (progress.wasCanceled())
+        {
+            stopped = true;
+            break;
+        }
+        const QString where = tr("Post %1 of %2: %3").arg(done + 1).arg(nb).arg(entry.name);
+        const CheckOutcome out = _runCheck(entry, progress, true, where);
+        if (out.fatal)
+        {
+            fatal = out.text;
+            break;
+        }
+        if (out.kind == CheckOutcome::Stopped || progress.wasCanceled())
+        {
+            stopped = true; // the post stopped is not counted: its line is not changed
+            break;
+        }
+        ++done;
+        progress.setValue(done);
+        switch (out.kind)
+        {
+        case CheckOutcome::Ok:         ++ok; break;
+        case CheckOutcome::Missing:    ++missing;    problems << QString("%1: %2").arg(entry.name, out.text.section('\n', 0, 0)); break;
+        case CheckOutcome::NotChecked: ++notChecked; problems << QString("%1: %2").arg(entry.name, out.text.section('\n', 0, 0)); break;
+        default:                       ++failed;     problems << QString("%1: %2").arg(entry.name, out.text.section('\n', 0, 0)); break;
+        }
+    }
+    progress.reset();
+
+    QString text = tr("%1 posts checked on %2.").arg(done).arg(nb);
+    if (stopped)
+        text += " " + tr("Check stopped.");
+    text += "\n\n" + tr("OK: %1").arg(ok);
+    if (missing)
+        text += "\n" + tr("With missing Articles: %1").arg(missing);
+    if (notChecked)
+        text += "\n" + tr("Not fully checked: %1").arg(notChecked);
+    if (failed)
+        text += "\n" + tr("Not checked (NZB not readable): %1").arg(failed);
+    if (!fatal.isEmpty())
+        text += "\n\n" + fatal;
+    if (!problems.isEmpty())
+    {
+        const int maxShown = 10;
+        text += "\n\n" + problems.mid(0, maxShown).join("\n");
+        if (problems.size() > maxShown)
+            text += "\n" + tr("... and %1 more.").arg(problems.size() - maxShown);
+        text += "\n\n" + tr("The result of each post is in the column \"Verified\".");
+    }
+    if (missing || failed || !fatal.isEmpty())
         QMessageBox::warning(this, tr("Check again"), text);
     else
         QMessageBox::information(this, tr("Check again"), text);

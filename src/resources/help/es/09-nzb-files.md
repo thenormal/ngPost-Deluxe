@@ -26,13 +26,13 @@ El NZB de una publicación con Articles que faltan **no** se envía: se envía c
 
 En la línea de comandos, `--check` verifica que los artículos de un NZB siguen disponibles en el servidor.
 
-En el **Historial**, haz clic derecho en una publicación y elige **Comprobar de nuevo**: la misma comprobación, con los servidores marcados **usar para verificar** (o los servidores activados); el resultado va a la columna **Verificado**.
+En el **Historial**, haz clic derecho en una publicación y elige **Comprobar de nuevo**: la misma comprobación, con los servidores marcados **usar para verificar** (o los servidores activados); el resultado va a la columna **Verificado**. Con varias publicaciones seleccionadas (Mayús o Ctrl), haz clic derecho en una de ellas: **Comprobar de nuevo** las comprueba una tras otra, con una sola ventana (*Publicación 3 de 20*, con **Detener**) y un solo resumen al final; el resultado de cada publicación va a su columna **Verificado**. No hay espera antes de preguntar al servidor: deja que las publicaciones nuevas se propaguen por los servidores antes de empezar.
 
 En la página **Historial**, el botón **Comprobar un NZB...** (o un archivo NZB soltado en la página) abre una ventana que comprueba cualquier NZB, tuyo o no: cuántos artículos siguen ahí, archivo por archivo. **Comprobación rápida** solo pregunta por 200 artículos repartidos por la publicación: mucho más rápido, el porcentaje es entonces una estimación.
 
 ## Historial
 
-La página **Historial** lista tus subidas pasadas (fecha, nombre, tamaño, velocidad, archivo comprimido, contraseña, grupos). Puedes desactivar el historial en Ajustes. La contraseña se guarda en texto claro. **Mostrar contraseñas** las muestra en la columna **Contraseña**; una publicación sin contraseña muestra *-* ahí. Haz doble clic en una contraseña para copiarla.
+La página **Historial** lista tus subidas pasadas (fecha, nombre, tamaño, velocidad, archivo comprimido, contraseña, grupos). Puedes desactivar el historial en Ajustes. La contraseña se guarda en texto claro. **Mostrar contraseñas** las muestra en la columna **Contraseña**; una publicación sin contraseña muestra *-* ahí. Haz doble clic en una contraseña para copiarla. En las publicaciones hechas sin archivo antes de la 1.7.3 (su línea no tiene contraseña), la contraseña se lee del NZB de la publicación, si el archivo sigue ahí.
 
 La vista **Estadísticas** de esta página (el selector junto a **Lista**) convierte el historial en totales y gráficos: consulta [Estadísticas](09b-statistics.md).
 

@@ -26,13 +26,13 @@ Die NZB eines Posts mit fehlenden Articles wird **nicht** gesendet: Sie wird ges
 
 In der Kommandozeile prüft `--check`, ob die Artikel einer NZB noch auf dem Server verfügbar sind.
 
-Im **Verlauf** mit der rechten Maustaste auf einen Post klicken und **Erneut prüfen** wählen: dieselbe Prüfung, mit den Servern, die mit **zum Prüfen verwenden** markiert sind (oder den aktivierten Servern); das Ergebnis kommt in die Spalte **Geprüft**.
+Im **Verlauf** mit der rechten Maustaste auf einen Post klicken und **Erneut prüfen** wählen: dieselbe Prüfung, mit den Servern, die mit **zum Prüfen verwenden** markiert sind (oder den aktivierten Servern); das Ergebnis kommt in die Spalte **Geprüft**. Sind mehrere Posts ausgewählt (Umschalt oder Strg), mit der rechten Maustaste auf einen davon klicken: **Erneut prüfen** prüft sie nacheinander, mit einem Fenster (*Post 3 von 20*, mit **Stopp**) und einer Zusammenfassung am Ende; das Ergebnis jedes Posts steht in seiner Spalte **Geprüft**. Vor der Anfrage an den Server wird nicht gewartet: Lassen Sie neue Posts sich auf den Servern verbreiten, bevor Sie beginnen.
 
 Auf der Seite **Verlauf** öffnet die Schaltfläche **Eine NZB prüfen...** (oder eine auf die Seite gezogene NZB-Datei) ein Fenster, das jede NZB prüft, ob Ihre oder nicht: wie viele Artikel noch da sind, Datei für Datei. **Schnelle Prüfung** fragt nur 200 über den Post verteilte Artikel: viel schneller, der Prozentsatz ist dann eine Schätzung.
 
 ## Verlauf
 
-Die Seite **Verlauf** listet Ihre früheren Uploads auf (Datum, Name, Größe, Geschwindigkeit, Archiv, Passwort, Gruppen). Sie können den Verlauf in den Einstellungen abschalten. Das Passwort wird im Klartext gespeichert. **Passwörter anzeigen** zeigt sie in der Spalte **Passwort**; ein Post ohne Passwort zeigt dort *-*. Doppelklicken Sie auf ein Passwort, um es zu kopieren.
+Die Seite **Verlauf** listet Ihre früheren Uploads auf (Datum, Name, Größe, Geschwindigkeit, Archiv, Passwort, Gruppen). Sie können den Verlauf in den Einstellungen abschalten. Das Passwort wird im Klartext gespeichert. **Passwörter anzeigen** zeigt sie in der Spalte **Passwort**; ein Post ohne Passwort zeigt dort *-*. Doppelklicken Sie auf ein Passwort, um es zu kopieren. Bei Posts ohne Archiv, die vor 1.7.3 gemacht wurden (ihre Zeile hat kein Passwort), wird das Passwort aus der NZB des Posts gelesen, wenn die Datei noch vorhanden ist.
 
 Die Ansicht **Statistiken** dieser Seite (der Umschalter neben **Liste**) macht aus dem Verlauf Summen und Diagramme: siehe [Statistiken](09b-statistics.md).
 
