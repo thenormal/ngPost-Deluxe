@@ -464,9 +464,9 @@ void PostingJob::_postFilesGo()
         {
             _nzbStream << tab << "<head>\n";
             for (auto itMeta = _ngPost->_meta.cbegin(); itMeta != _ngPost->_meta.cend() ; ++itMeta)
-                _nzbStream << tab << tab << "<meta type=\"" << itMeta.key() << "\">" << itMeta.value() << "</meta>\n";
-            if (!_rarPass.isEmpty())
-                _nzbStream << tab << tab << "<meta type=\"password\">" << _rarPass << "</meta>\n";
+                _nzbStream << tab << tab << "<meta type=\"" << itMeta.key().toHtmlEscaped() << "\">" << itMeta.value().toHtmlEscaped() << "</meta>\n";
+            if (!_rarPass.isEmpty()) // a password with & < > or " must not break the XML of the NZB
+                _nzbStream << tab << tab << "<meta type=\"password\">" << QString(_rarPass).toHtmlEscaped() << "</meta>\n";
             _nzbStream << tab << "</head>\n\n";
         }
         _nzbStream << MB_FLUSH;
