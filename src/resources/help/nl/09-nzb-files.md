@@ -26,13 +26,13 @@ De NZB van een post met ontbrekende Articles wordt **niet** verzonden: hij wordt
 
 Op de opdrachtregel controleert `--check` of de artikelen van een NZB nog beschikbaar zijn op de server.
 
-Klik in de **Geschiedenis** met de rechtermuisknop op een post en kies **Opnieuw controleren**: dezelfde controle, met de servers die zijn aangevinkt met **gebruiken om te controleren** (of de ingeschakelde servers); het resultaat komt in de kolom **Gecontroleerd**.
+Klik in de **Geschiedenis** met de rechtermuisknop op een post en kies **Opnieuw controleren**: dezelfde controle, met de servers die zijn aangevinkt met **gebruiken om te controleren** (of de ingeschakelde servers); het resultaat komt in de kolom **Gecontroleerd**. Met meerdere posts geselecteerd (Shift of Ctrl): klik met de rechtermuisknop op een ervan: **Opnieuw controleren** controleert ze een voor een, met één venster (*Post 3 van 20*, met **Stop**) en één samenvatting aan het eind; het resultaat van elke post komt in zijn kolom **Gecontroleerd**. Er wordt niet gewacht voordat de server wordt gevraagd: laat nieuwe posts zich eerst over de servers verspreiden.
 
 Op de pagina **Geschiedenis** opent de knop **Een NZB controleren...** (of een NZB-bestand dat op de pagina wordt neergezet) een venster dat elke NZB controleert, van u of niet: hoeveel artikelen er nog zijn, bestand voor bestand. **Snelle controle** vraagt alleen naar 200 artikelen verspreid over de post: veel sneller, het percentage is dan een schatting.
 
 ## Geschiedenis
 
-De pagina **Geschiedenis** somt uw eerdere uploads op (datum, naam, grootte, snelheid, archief, wachtwoord, groepen). U kunt de geschiedenis uitzetten in de Instellingen. Het wachtwoord wordt in leesbare tekst opgeslagen. **Wachtwoorden tonen** toont ze in de kolom **Wachtwoord**; een post zonder wachtwoord toont daar *-*. Dubbelklik op een wachtwoord om het te kopiëren.
+De pagina **Geschiedenis** somt uw eerdere uploads op (datum, naam, grootte, snelheid, archief, wachtwoord, groepen). U kunt de geschiedenis uitzetten in de Instellingen. Het wachtwoord wordt in leesbare tekst opgeslagen. **Wachtwoorden tonen** toont ze in de kolom **Wachtwoord**; een post zonder wachtwoord toont daar *-*. Dubbelklik op een wachtwoord om het te kopiëren. Voor posts zonder archief die vóór 1.7.3 zijn gemaakt (hun regel heeft geen wachtwoord) wordt het wachtwoord uit de NZB van de post gelezen, als het bestand er nog is.
 
 De weergave **Statistieken** van deze pagina (de schakelaar naast **Lijst**) maakt van de geschiedenis totalen en grafieken: zie [Statistieken](09b-statistics.md).
 

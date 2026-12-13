@@ -26,13 +26,13 @@ O NZB de uma publicação com Articles em falta **não** é enviado: é enviado 
 
 Na linha de comandos, `--check` verifica se os artigos de um NZB ainda estão disponíveis no servidor.
 
-No **Histórico**, clique com o botão direito numa publicação e escolha **Verificar de novo**: a mesma verificação, com os servidores marcados **usar para verificar** (ou os servidores ativos); o resultado vai para a coluna **Verificado**.
+No **Histórico**, clique com o botão direito numa publicação e escolha **Verificar de novo**: a mesma verificação, com os servidores marcados **usar para verificar** (ou os servidores ativos); o resultado vai para a coluna **Verificado**. Com várias publicações selecionadas (Shift ou Ctrl), clique com o botão direito numa delas: **Verificar de novo** verifica-as uma a seguir à outra, com uma só janela (*Publicação 3 de 20*, com **Parar**) e um só resumo no fim; o resultado de cada publicação vai para a sua coluna **Verificado**. Não há espera antes de perguntar ao servidor: deixe as publicações novas propagarem-se pelos servidores antes de começar.
 
 Na página **Histórico**, o botão **Verificar um NZB...** (ou um ficheiro NZB largado na página) abre uma janela que verifica qualquer NZB, seu ou não: quantos artigos ainda lá estão, ficheiro a ficheiro. **Verificação rápida** só pergunta por 200 artigos distribuídos pela publicação: muito mais rápido, a percentagem é então uma estimativa.
 
 ## Histórico
 
-A página **Histórico** lista os seus envios passados (data, nome, tamanho, velocidade, arquivo, palavra-passe, grupos). Pode desativar o histórico nas Definições. A palavra-passe é guardada em texto simples. **Mostrar palavras-passe** mostra-as na coluna **Palavra-passe**; uma publicação sem palavra-passe mostra *-* aí. Faça duplo clique numa palavra-passe para a copiar.
+A página **Histórico** lista os seus envios passados (data, nome, tamanho, velocidade, arquivo, palavra-passe, grupos). Pode desativar o histórico nas Definições. A palavra-passe é guardada em texto simples. **Mostrar palavras-passe** mostra-as na coluna **Palavra-passe**; uma publicação sem palavra-passe mostra *-* aí. Faça duplo clique numa palavra-passe para a copiar. Nas publicações feitas sem arquivo antes da 1.7.3 (a sua linha não tem palavra-passe), a palavra-passe é lida do NZB da publicação, se o ficheiro ainda lá estiver.
 
 A vista **Estatísticas** desta página (o seletor ao lado de **Lista**) transforma o histórico em totais e gráficos: veja [Estatísticas](09b-statistics.md).
 

@@ -26,13 +26,13 @@ L'NZB di un post con Articles mancanti **non** viene inviato: viene inviato quan
 
 Da riga di comando, `--check` verifica che gli articoli di un NZB siano ancora disponibili sul server.
 
-Nella **Cronologia**, clic destro su un post e scegli **Controlla di nuovo**: lo stesso controllo, con i server segnati **usa per verificare** (o i server attivi); il risultato va nella colonna **Verificato**.
+Nella **Cronologia**, clic destro su un post e scegli **Controlla di nuovo**: lo stesso controllo, con i server segnati **usa per verificare** (o i server attivi); il risultato va nella colonna **Verificato**. Con più post selezionati (Maiusc o Ctrl), clic destro su uno di essi: **Controlla di nuovo** li controlla uno dopo l'altro, con una sola finestra (*Post 3 di 20*, con **Stop**) e un solo riepilogo alla fine; il risultato di ogni post va nella sua colonna **Verificato**. Non c'è attesa prima di interrogare il server: lascia che i post nuovi si diffondano sui server prima di iniziare.
 
 Nella pagina **Cronologia**, il pulsante **Controlla un NZB...** (o un file NZB trascinato sulla pagina) apre una finestra che controlla qualsiasi NZB, tuo o no: quanti articoli ci sono ancora, file per file. **Controllo rapido** chiede solo 200 articoli distribuiti sul post: molto più veloce, la percentuale è allora una stima.
 
 ## Cronologia
 
-La pagina **Cronologia** elenca i tuoi upload passati (data, nome, dimensione, velocità, archivio, password, gruppi). Puoi disattivare la cronologia nelle Impostazioni. La password è salvata in chiaro. **Mostra password** le mostra nella colonna **Password**; un post senza password lì mostra *-*. Doppio clic su una password per copiarla.
+La pagina **Cronologia** elenca i tuoi upload passati (data, nome, dimensione, velocità, archivio, password, gruppi). Puoi disattivare la cronologia nelle Impostazioni. La password è salvata in chiaro. **Mostra password** le mostra nella colonna **Password**; un post senza password lì mostra *-*. Doppio clic su una password per copiarla. Per i post fatti senza archivio prima della 1.7.3 (la loro riga non ha la password), la password viene letta dall'NZB del post, se il file c'è ancora.
 
 La vista **Statistiche** di questa pagina (il selettore accanto a **Elenco**) trasforma la cronologia in totali e grafici: vedi [Statistiche](09b-statistics.md).
 

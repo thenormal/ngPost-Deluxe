@@ -26,13 +26,13 @@ The NZB of a post with missing Articles is **not** sent: it is sent once they ar
 
 On the command line, `--check` verifies that the articles of an NZB are still available on the server.
 
-In the **History**, right click on a post and choose **Check again**: the same check, with the servers marked **use to verify** (or the enabled servers); the result goes in the column **Verified**.
+In the **History**, right click on a post and choose **Check again**: the same check, with the servers marked **use to verify** (or the enabled servers); the result goes in the column **Verified**. With several posts selected (Shift or Ctrl), right click on one of them: **Check again** checks them one after the other, with one window (*Post 3 of 20*, with **Stop**) and one summary at the end; the result of each post goes in its column **Verified**. There is no wait before asking the server: let the new posts spread on the servers before you start.
 
 In the **History** page, the button **Check an NZB...** (or an NZB file dropped on the page) opens a window that checks any NZB, yours or not: how many articles are still there, file by file. **Quick check** asks only 200 articles spread over the post: much faster, the percentage is then an estimate.
 
 ## History
 
-The **History** page lists your past uploads (date, name, size, speed, archive, password, groups). You can turn the history off in Settings. The password is saved in clear text. **Show passwords** shows them in the column **Password**; a post without a password shows *-* there. Double click on a password to copy it.
+The **History** page lists your past uploads (date, name, size, speed, archive, password, groups). You can turn the history off in Settings. The password is saved in clear text. **Show passwords** shows them in the column **Password**; a post without a password shows *-* there. Double click on a password to copy it. For the posts made without an archive before 1.7.3 (their line has no password), the password is read from the NZB of the post, if the file is still there.
 
 The **Statistics** view of this page (the switch next to **List**) turns the history into totals and charts: see [Statistics](09b-statistics.md).
 

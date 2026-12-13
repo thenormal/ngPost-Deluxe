@@ -26,13 +26,13 @@ Le NZB d'un post avec des Articles manquants n'est **pas** envoyé : il l'est un
 
 En ligne de commande, `--check` vérifie que les articles d'un NZB sont toujours disponibles sur le serveur.
 
-Dans l'**Historique**, clic droit sur un post puis **Vérifier à nouveau** : la même vérification, avec les serveurs cochés **utiliser pour vérifier** (ou les serveurs activés) ; le résultat va dans la colonne **Vérifié**.
+Dans l'**Historique**, clic droit sur un post puis **Vérifier à nouveau** : la même vérification, avec les serveurs cochés **utiliser pour vérifier** (ou les serveurs activés) ; le résultat va dans la colonne **Vérifié**. Avec plusieurs posts sélectionnés (Maj ou Ctrl), clic droit sur l'un d'eux : **Vérifier à nouveau** les vérifie l'un après l'autre, avec une seule fenêtre (*Envoi 3 sur 20*, avec **Stop**) et un seul récapitulatif à la fin ; le résultat de chaque post va dans sa colonne **Vérifié**. Il n'y a pas d'attente avant d'interroger le serveur : laissez les nouveaux posts se propager sur les serveurs avant de commencer.
 
 Dans la page **Historique**, le bouton **Vérifier un NZB...** (ou un fichier NZB déposé sur la page) ouvre une fenêtre qui vérifie n'importe quel NZB, le vôtre ou non : combien d'articles sont encore là, fichier par fichier. **Vérification rapide** n'interroge que 200 articles répartis sur le post : beaucoup plus rapide, le pourcentage est alors une estimation.
 
 ## Historique
 
-La page **Historique** liste vos téléversements passés (date, nom, taille, vitesse, archive, mot de passe, groupes). Vous pouvez désactiver l'historique dans les Paramètres. Le mot de passe est enregistré en clair. **Afficher les mots de passe** les affiche dans la colonne **Mot de passe** ; un post sans mot de passe y affiche *-*. Double-cliquez sur un mot de passe pour le copier.
+La page **Historique** liste vos téléversements passés (date, nom, taille, vitesse, archive, mot de passe, groupes). Vous pouvez désactiver l'historique dans les Paramètres. Le mot de passe est enregistré en clair. **Afficher les mots de passe** les affiche dans la colonne **Mot de passe** ; un post sans mot de passe y affiche *-*. Double-cliquez sur un mot de passe pour le copier. Pour les posts faits sans archive avant la 1.7.3 (leur ligne n'a pas de mot de passe), le mot de passe est lu dans le NZB du post, si le fichier est encore là.
 
 La vue **Statistiques** de cette page (la bascule à côté de **Liste**) transforme l'historique en totaux et graphiques : voir [Statistiques](09b-statistics.md).
 

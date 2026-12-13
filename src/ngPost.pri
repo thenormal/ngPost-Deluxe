@@ -107,6 +107,7 @@ SOURCES += \
         utils/MediaInfoReader.cpp \
         utils/PostProfile.cpp \
         utils/PostList.cpp \
+        utils/NzbPassword.cpp \
         utils/QueueOrder.cpp \
         utils/PostRequest.cpp \
         utils/PostChecker.cpp \
@@ -159,6 +160,7 @@ HEADERS += \
     utils/MediaInfoReader.h \
     utils/PostProfile.h \
     utils/PostList.h \
+    utils/NzbPassword.h \
     utils/QueueOrder.h \
     utils/PostRequest.h \
     utils/PostChecker.h \

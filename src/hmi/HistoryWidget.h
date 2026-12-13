@@ -27,6 +27,7 @@
 #include <QStringList>
 
 class NgPost;
+class QProgressDialog;
 class QTableWidget;
 class QLineEdit;
 class QComboBox;
@@ -102,7 +103,14 @@ private:
     void _copyPassword(const Entry &entry);            //!< copies the password, or says that the post has none
     void _fillTable();
     void _writeNfoAgain(const Entry &entry);
-    void _checkAgain(const Entry &entry);
+    struct CheckOutcome {
+        enum Kind { Failed, Ok, Missing, NotChecked, Stopped } kind = Failed; //!< Failed: the NZB can't be read or there is no server
+        QString text;       //!< what is said to the user
+        bool    fatal = false; //!< no use to try other posts (no server)
+    };
+    CheckOutcome _runCheck(const Entry &entry, QProgressDialog &progress, bool many, const QString &where);
+    void _checkAgain(const Entry &entry);               //!< one post: the result is said at once
+    void _checkMany(const QList<Entry> &entries);       //!< selected posts: one progress window, one summary
     QString _verifiedText(const QString &verified) const;
     QList<int> _visibleEntries() const;
     const Entry *_entryAt(int row) const;

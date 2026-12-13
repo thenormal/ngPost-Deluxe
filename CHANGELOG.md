@@ -4,6 +4,11 @@ What changed in each version of ngPost Deluxe, in more detail than the [release 
 
 Newest first.
 
+## Version 1.7.4 - Small fixes (ready, waiting for the release)
+
+- **History, check of several posts** (issue #194): with several posts selected (Shift or Ctrl), right click and **Check again** checks them one after the other, with one progress window ("Post 3 of 20", with Stop) and one summary at the end (OK, missing Articles, not fully checked, NZB not readable). The result of each post goes in its column "Verified"; a check stopped by the user doesn't change the post it stopped on. Before, only the post clicked was checked
+- **History, password of the old posts**: a post made without an archive before 1.7.3 has no password in its History line; it is now read from the NZB of the post (`<meta type="password">`), if the file is still there. Only the head of the NZB is read, and the result is kept while the file doesn't change
+
 ## Version 1.7.3 - Small fixes
 
 - **Auto Posting with a long list** (issue #189): "Post the list" with about 600 files froze the program for more than a minute and used more than 3 GB of memory (a hidden Quick Post form was built for each file and kept until the end, and the queue file was rewritten twice for each post). Now one form prepares the whole list, the queue file is written once, and a list of 20 items or more shows a progress window with Cancel: 600 files take about 2 seconds

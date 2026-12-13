@@ -25,10 +25,10 @@ Legend: **Done**, **In progress**, **Not started**.
 
 Details of each version: [CHANGELOG.md](CHANGELOG.md).
 
-## Version 1.7.4 - Small fixes (not started)
+## Version 1.7.4 - Small fixes (ready, waiting for the release)
 
-- [ ] History: for the old posts that have no password in the History (posts made without an archive before 1.7.3), read the password from the NZB file of the post (meta "password"), if the file still exists
-- [ ] History: "Check again" on several selected posts checks them one after the other, with one progress window ("Post 3 of 20", with Stop), the result written in the column "verified" of each post and one summary at the end (issue #194)
+- [x] History: for the old posts that have no password in the History (posts made without an archive before 1.7.3), read the password from the NZB file of the post (meta "password"), if the file still exists
+- [x] History: "Check again" on several selected posts checks them one after the other, with one progress window ("Post 3 of 20", with Stop), the result written in the column "verified" of each post and one summary at the end (issue #194)
 
 ## Version 1.8 - Automation and web panel (not started)
 
