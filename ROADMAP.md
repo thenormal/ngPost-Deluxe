@@ -56,6 +56,7 @@ Details of each version: [CHANGELOG.md](CHANGELOG.md).
 
 - **Update from inside the program**: the check for a new version exists since 1.3; this would download the new version, check its checksum and ask before anything is installed. After the signed installer of 2.0
 - **The graphical program controls another ngPost** (on a NAS or in Docker) through the API of 1.8: the same windows for the posts that run somewhere else
+- **Full web interface** (idea from issue #199): everything the desktop program does, from the browser of a NAS, VPS or Docker: servers, all the settings and new posts by hand, not only the queue and the history of the panel of 1.8. It needs a file chooser on the server and safe handling of the passwords of the servers; to decide after seeing how the panel of 1.8 is used
 
 ## Version 2.2 - Qt 6 (not started)
 
