@@ -26,6 +26,10 @@ Legend: **Done**, **In progress**, **Not started**.
 
 Details of each version: [CHANGELOG.md](CHANGELOG.md).
 
+## Version 1.7.5 - Small fixes (not started)
+
+- [ ] Posts: **Resume all** to start all the waiting posts that were paused (added with "Add paused" in Quick Post or Auto Posting, or paused by hand), and **selection of several posts** in the list, to resume (or pause) only some of them; the posts still go one at a time, in the order of the queue and respecting the priorities
+
 ## Version 1.8 - Automation and web panel (not started)
 
 - **Web panel for Docker and NAS**: queue, progress, history and pause from a browser (access with password, local network only by default), with a **REST API, a health check and metrics** (for Grafana, Uptime Kuma and similar)
