@@ -36,6 +36,7 @@ Details of each version: [CHANGELOG.md](CHANGELOG.md).
 - **Command before the post** (next to NZB_POST_CMD, which runs after) and **JSON output** on the command line, for scripts and Docker
 - **Temporary files in RAM**: easier on Windows, and chosen automatically when there is room
 - **Resume all and selection of several posts** in the list Posts: **Resume all** starts all the waiting posts that were paused (added with "Add paused" in Quick Post or Auto Posting, or paused by hand), and the selection of several posts resumes (or pauses) only some of them; the posts still go one at a time, in the order of the queue and respecting the priorities
+- **Full backup and restore** in one file (zip `.ngpostbackup`): settings, profiles, servers, saved searches and their history, the history of the posts and the statistics, with a file that says the version of the program and the date; to move to another computer, to reinstall or to start in Docker. Restore in two ways: complete on a new installation, or merging the history with the existing one without duplicates; the old configuration is always kept as `.before-import`. The passwords (history and servers) are an option, off by default with a clear warning; the encryption with a password chosen by the user comes with the encrypted history of 2.0. The folders of the computer (downloads, temporary files) are not saved and go back to the default values. Button "Backup / Restore" in the Settings and `--backup` and `--restore` on the command line (for Docker)
 
 ## Version 1.9 - Self-repairing posts (not started)
 
