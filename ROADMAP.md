@@ -26,10 +26,6 @@ Legend: **Done**, **In progress**, **Not started**.
 
 Details of each version: [CHANGELOG.md](CHANGELOG.md).
 
-## Version 1.7.5 - Small fixes (not started)
-
-- [ ] Posts: **Resume all** to start all the waiting posts that were paused (added with "Add paused" in Quick Post or Auto Posting, or paused by hand), and **selection of several posts** in the list, to resume (or pause) only some of them; the posts still go one at a time, in the order of the queue and respecting the priorities
-
 ## Version 1.8 - Automation and web panel (not started)
 
 - **Web panel for Docker and NAS**: queue, progress, history and pause from a browser (access with password, local network only by default), with a **REST API, a health check and metrics** (for Grafana, Uptime Kuma and similar)
@@ -39,6 +35,7 @@ Details of each version: [CHANGELOG.md](CHANGELOG.md).
 - **Rules for each folder** in Auto Posting: another profile or newsgroups for each folder or extension, wait until the file is complete
 - **Command before the post** (next to NZB_POST_CMD, which runs after) and **JSON output** on the command line, for scripts and Docker
 - **Temporary files in RAM**: easier on Windows, and chosen automatically when there is room
+- **Resume all and selection of several posts** in the list Posts: **Resume all** starts all the waiting posts that were paused (added with "Add paused" in Quick Post or Auto Posting, or paused by hand), and the selection of several posts resumes (or pauses) only some of them; the posts still go one at a time, in the order of the queue and respecting the priorities
 
 ## Version 1.9 - Self-repairing posts (not started)
 
