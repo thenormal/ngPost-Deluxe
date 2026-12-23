@@ -40,6 +40,7 @@ Details of each version: [CHANGELOG.md](CHANGELOG.md).
 - **Post a folder without an archive**: the files of a folder (also in the subfolders) are posted one by one in the same release, without RAR or 7z; the par2 are made with ParPar, which keeps the paths. Today a folder needs an archive, because on Usenet there are no folders (idea from a user of the forum)
 - **Verification: missing Articles for each file**: after the verification, the log and the post show in which files the missing Articles are (for example 3 in a RAR volume, 9 in a par2 file), not only the total (idea from a user of the forum)
 - **Warning when par2cmdline is used on a 64 bit Windows**: in the checks before posting, a message in plain words that ParPar is much faster, with a one-click fix (use the ParPar shipped with the program, or remove a `PAR2_PATH` line that points to an old par2.exe) (idea from a user of the forum)
+- **Fix: accented letters in names and passwords** (á, é, ñ, ü, ç, ß): on Windows the NZB and the History are written with the system encoding and read as UTF-8, so the letters become "�" and the NZB can't be checked; everything is written in UTF-8, the old History lines and NZB files stay readable, and the passwords typed with accented letters are kept right (issue #207)
 
 ## Version 1.9 - Self-repairing posts (not started)
 
