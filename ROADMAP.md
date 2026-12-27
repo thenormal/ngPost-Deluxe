@@ -45,6 +45,7 @@ Details of each version: [CHANGELOG.md](CHANGELOG.md).
 - **Failed and stopped posts stay in the list** also after a restart: a failed post is marked **Failed** with the reason, a post stopped by the user **Stopped**; they never start again by themselves, and have **Retry** and **Remove** (and one command to remove all of them)
 - **Another temporary folder for one post**: when the space is not enough, a message shows the space needed and **Choose another folder** (a bigger disk), only for that post and saved in the queue; also later with **Retry with another folder**; in Auto Posting and watched folders no window appears, the post waits as Failed and the others go on
 - **Fix: accented letters in names and passwords** (á, é, ñ, ü, ç, ß): on Windows the NZB and the History are written with the system encoding and read as UTF-8, so the letters become "�" and the NZB can't be checked; everything is written in UTF-8, the old History lines and NZB files stay readable, and the passwords typed with accented letters are kept right (issue #207)
+- **OpenSSL 3 on Windows**, staying on Qt 5: OpenSSL 1.1.1 has no public security updates since September 2023, and the Qt 5.15.2 used by the build needs it; the build of Windows will compile a newer Qt 5.15 with OpenSSL 3.5 (long term support until April 2030), for 64 and 32 bit, and keep it in the cache. To check with a test build: the compiler (MinGW 8.1) and Windows 7. Docker already uses OpenSSL 3
 
 ## Version 1.9 - Self-repairing posts (not started)
 
