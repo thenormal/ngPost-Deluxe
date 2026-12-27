@@ -71,4 +71,4 @@ Details of each version: [CHANGELOG.md](CHANGELOG.md).
 
 ## Version 2.2 - Qt 6 (not started)
 
-- **Move to Qt 6**, a version of its own because it changes the base of the program (it would also allow a newer OpenSSL on Windows). To decide when the time comes: Qt 6 may not support Windows 32 bit and older Windows versions, and for now the 32 bit version stays
+- **Move to Qt 6**, a version of its own because it changes the base of the program. To decide when the time comes: Qt 6 may not support Windows 32 bit and older Windows versions, and for now the 32 bit version stays
